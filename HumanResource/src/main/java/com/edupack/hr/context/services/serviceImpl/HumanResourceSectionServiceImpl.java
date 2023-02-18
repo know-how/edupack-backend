@@ -37,9 +37,9 @@ implements HumanResourceSectionService {
     @Override
     public HumanResourceSection create(CreateSection createSection) {
         try {
-            validate(createSection);
+//            validate(createSection);
             val subDepartment = humanResourceSubDepartmentService.findById(createSection.getSubDepartment());
-            if(humanResourceSectionRepository.existsByNameAndIdAndSubDepartment(createSection.getName(),createSection.getCode(), createSection.getSubDepartment())){
+            if(humanResourceSectionRepository.existsByNameAndCodeAndSubDepartment(createSection.getName(),createSection.getCode(), createSection.getSubDepartment())){
                 throw new InvalidRequestException("Section with the same name already exists");
             };
             val section = HumanResourceSection.fromCommand(createSection);
