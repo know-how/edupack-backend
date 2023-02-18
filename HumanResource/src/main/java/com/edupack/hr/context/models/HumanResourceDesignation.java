@@ -4,6 +4,7 @@ import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.hr.context.services.Create.CreateDesignation;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.util.List;
@@ -17,6 +18,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
+@Where(clause = "deleted=0")
 public class HumanResourceDesignation extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 

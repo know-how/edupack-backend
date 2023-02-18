@@ -72,7 +72,7 @@ public class SectionController {
     @DeleteMapping("/delete-section/{sectionId}")
     @ApiOperation("Delete Department")
     public HumanResourceSection delete(@PathVariable long sectionId) {
-        humanResourceSectionService.delete(sectionId);
+        humanResourceSectionService.pseudoDelete(sectionId);
         return null;
     }
 }

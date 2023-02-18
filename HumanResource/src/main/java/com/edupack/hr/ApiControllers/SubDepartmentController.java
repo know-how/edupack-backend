@@ -71,7 +71,7 @@ public class SubDepartmentController {
     @DeleteMapping("/delete-sub_department/{subDepartmentId}")
     @ApiOperation("Delete Department")
     public HumanResourceSubDepartment delete(@PathVariable long subDepartmentId) {
-         humanResourceSubDepartmentService.delete(subDepartmentId);
+         humanResourceSubDepartmentService.pseudoDelete(subDepartmentId);
          return null;
     }
 }

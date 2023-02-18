@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
+@Where(clause = "deleted=0")
 //@Table(uniqueConstraints={@UniqueConstraint(columnNames = {"id_1" , "id_2"})})
 public class HumanResourceSubDepartment extends BaseEntity {
     /* Created by knowhow on 5/11/2022 */
@@ -32,7 +34,7 @@ public class HumanResourceSubDepartment extends BaseEntity {
     @Column(unique = true,nullable = false)
     private String code;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceDepartment department;
 

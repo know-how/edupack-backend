@@ -5,6 +5,7 @@ import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.hr.context.services.Create.CreateGrade;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
+@Where(clause = "deleted=0")
 public class HumanResourceEmployeeGrade extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 

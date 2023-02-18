@@ -2,6 +2,7 @@ package com.edupack.hr.context.models;
 
 import com.edupack.commons.jpa.BaseEntity;
 import lombok.Data;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 
@@ -12,6 +13,7 @@ import javax.persistence.*;
  * @Date 8/11/2022
  */
 @Entity
+@Where(clause = "deleted=0")
 public class HumanResourceEmployeeNextOfKeen extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
