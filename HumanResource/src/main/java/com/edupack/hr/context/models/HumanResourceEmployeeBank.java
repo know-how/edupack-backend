@@ -5,6 +5,7 @@ import com.edupack.hr.context.services.Create.CreateEmployeeBankDetailes;
 import com.edupack.parameters.bank.context.Bank;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 
@@ -18,6 +19,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @Entity
+@Where(clause = "deleted=0")
 public class HumanResourceEmployeeBank extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 

@@ -5,6 +5,7 @@ import com.edupack.hr.context.services.Create.CreateSection;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 
@@ -17,6 +18,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @Entity
+@Where(clause = "deleted=0")
 public class HumanResourceSection extends BaseEntity {
     /* Created by knowhow on 5/11/2022 */
 

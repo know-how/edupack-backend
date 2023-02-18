@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -18,6 +19,7 @@ import java.util.Date;
 @Getter
 @Setter
 @Entity
+@Where(clause = "deleted=0")
 public class HumanResorceEmploymentHistory extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
