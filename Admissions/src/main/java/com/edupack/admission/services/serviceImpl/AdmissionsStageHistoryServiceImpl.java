@@ -1,0 +1,81 @@
+package com.edupack.admission.services.serviceImpl;
+
+import com.edupack.admission.Models.AdmissionStageHistory;
+import com.edupack.admission.Repositories.AdmissionStageHistoryRepository;
+import com.edupack.admission.Repositories.AdmissionStageRepository;
+import com.edupack.admission.Repositories.AdmissionStudentRepository;
+import com.edupack.commons.service.DomainServiceImpl;
+import com.edupack.hr.context.repositories.HumanResourceEmployeeRepository;
+import com.edupack.admission.services.commands.CreateStageHistory;
+import com.edupack.admission.services.AdmissionStageHistoryService;
+import lombok.val;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+import static com.edupack.commons.validations.Validations.validate;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.hr.com.edupack.settings.Services.ServiceImpl
+ * @Date 11/11/2022
+ */
+@Service
+public class AdmissionsStageHistoryServiceImpl extends DomainServiceImpl<AdmissionStageHistory, CreateStageHistory, CreateStageHistory>
+implements AdmissionStageHistoryService {
+
+    private final AdmissionStageHistoryRepository admissionStageHistoryRepository;
+    private final AdmissionStageRepository admissionStageRepository;
+    private final AdmissionStudentRepository admissionStudentRepository;
+    private final HumanResourceEmployeeRepository humanResourceEmployeeRepository;
+
+    public AdmissionsStageHistoryServiceImpl(AdmissionStageHistoryRepository admissionStageHistoryRepository,
+                                             AdmissionStageRepository admissionStageRepository,
+                                             AdmissionStudentRepository admissionStudentRepository,
+                                             HumanResourceEmployeeRepository humanResourceEmployeeRepository)
+    {
+        super(admissionStageHistoryRepository);
+        this.admissionStageHistoryRepository = admissionStageHistoryRepository;
+        this.admissionStageRepository = admissionStageRepository;
+        this.admissionStudentRepository = admissionStudentRepository;
+        this.humanResourceEmployeeRepository = humanResourceEmployeeRepository;
+    }
+
+    @Override
+    public AdmissionStageHistory create(CreateStageHistory createStageHistory) {
+        validate(createStageHistory);
+
+        var stage = admissionStageRepository.getReferenceById(createStageHistory.getStage());
+        var student = admissionStudentRepository.getReferenceById(createStageHistory.getStudent());
+        var employee = humanResourceEmployeeRepository.getReferenceById(createStageHistory.getEmployee());
+
+        val history = AdmissionStageHistory.fromCommand(createStageHistory);
+
+        history.setStage(stage);
+        history.setStudent(student);
+        history.setEmployee(employee);
+
+        admissionStageHistoryRepository.save(history);
+        return history;
+    }
+
+    @Override
+    public AdmissionStageHistory update(CreateStageHistory createStageHistory) {
+        return null;
+    }
+
+    @Override
+    protected Class<AdmissionStageHistory> getEntityClass() {
+        return null;
+    }
+
+    @Override
+    public Optional<AdmissionStageHistory> findByStudent(long studentId) {
+        val history = admissionStageHistoryRepository.findByStudent(studentId);
+        return history;
+    }
+    /* Created by knowhow on 11/11/2022 */
+
+}
+ 

@@ -1,0 +1,58 @@
+{
+  "properties": [
+    {
+      "name": "edupack.payments.pending-payments-cron-job",
+      "type": "java.lang.String",
+      "description": "Description for edupack.payments.pending-payments-cron-job."
+    },
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "description": "Description for jwt.secret."
+    },
+    {
+      "name": "eureka-server.username",
+      "type": "java.lang.String",
+      "description": "Description for eureka-server.username."
+    },
+    {
+      "name": "eureka-server.password",
+      "type": "java.lang.String",
+      "description": "Description for eureka-server.password."
+    },
+    {
+      "name": "database-host",
+      "type": "java.lang.String",
+      "description": "Description for database-host."
+    },
+    {
+      "name": "notifications-service.url",
+      "type": "java.lang.String",
+      "description": "Description for notifications-service.url."
+    },
+    {
+      "name": "edupack.zetdc.esolutions.api-url",
+      "type": "java.lang.String",
+      "description": "Description for edupack.zetdc.esolutions.api-url."
+    },
+    {
+      "name": "edupack.base-url",
+      "type": "java.lang.String",
+      "description": "Description for edupack.base-url."
+    },
+    {
+      "name": "edupack.zetdc.balance-warning.email-recipient",
+      "type": "java.lang.String",
+      "description": "Description for edupack.zetdc.balance-warning.email-recipient."
+    },
+    {
+      "name": "emails.from.name",
+      "type": "java.lang.String",
+      "description": "Description for emails.from.name."
+    },
+    {
+      "name": "system.name",
+      "type": "java.lang.String",
+      "description": "Description for system.name."
+    }
+  ] }

@@ -1,0 +1,34 @@
+package com.edupack.admission.services.commands;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
+
+import javax.validation.constraints.NotBlank;
+import java.util.Date;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.hr.com.edupack.settings.Services.commands
+ * @Date 12/11/2022
+ */
+@Data
+public class CreateAcademicYear {
+    /* Created by knowhow on 12/11/2022 */
+
+    @JsonIgnore
+    private Long id;
+
+    @NotBlank(message = "Academic year should be provided")
+    private Date year;
+
+    @NotBlank(message = "Please Select semester")
+    private long semester;
+
+    @NotBlank(message = "Please Select when semester start")
+    private Date semester_start;
+
+    @NotBlank(message = "Please Select when semester ends")
+    private Date semester_end;
+}
+ 

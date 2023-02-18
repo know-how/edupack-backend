@@ -1,0 +1,68 @@
+package com.edupack.Recruitment.context.services.serviceImpl;
+
+import com.edupack.Recruitment.context.models.RecruitmentJobCategory;
+import com.edupack.Recruitment.context.repositories.RecruitmentJobCategoryRepository;
+import com.edupack.Recruitment.context.services.commands.CreateJobCategory;
+import com.edupack.commons.exceptions.InvalidRequestException;
+import com.edupack.commons.service.DomainServiceImpl;
+import com.edupack.hr.context.models.HumanResourceDepartment;
+import lombok.extern.slf4j.Slf4j;
+import lombok.val;
+
+import static com.edupack.commons.validations.Validations.validate;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.Recruitment.context.services.serviceImpl
+ * @Date 15/11/2022
+ */
+@Slf4j
+public class RecruitmentJobCategoryServiceImpl extends DomainServiceImpl<RecruitmentJobCategory, CreateJobCategory, CreateJobCategory> {
+    /* Created by knowhow on 15/11/2022 */
+    private final RecruitmentJobCategoryRepository recruitmentJobCategoryRepository;
+
+    public RecruitmentJobCategoryServiceImpl(RecruitmentJobCategoryRepository recruitmentJobCategoryRepository) {
+        super(recruitmentJobCategoryRepository);
+        this.recruitmentJobCategoryRepository = recruitmentJobCategoryRepository;
+    }
+
+    @Override
+    public RecruitmentJobCategory create(CreateJobCategory createJobCategory) {
+        try {
+            validate(createJobCategory);
+            if(recruitmentJobCategoryRepository.existsByCategory(createJobCategory.getCategory())){
+                throw new InvalidRequestException("Category already exits");
+            }
+            val job_category = RecruitmentJobCategory.fromCommand(createJobCategory);
+            return recruitmentJobCategoryRepository.save(job_category);
+        }catch (Exception ex) {
+            log.error("### Error message : {}", ex.getMessage());
+            log.error("### Error : ", ex);
+            throw new InvalidRequestException("Error creating record");
+        }
+    }
+
+    @Override
+    public RecruitmentJobCategory update(CreateJobCategory updateJobCategory) {
+        try {
+            validate(updateJobCategory);
+            if(recruitmentJobCategoryRepository.existsByCategoryAndIdIsNot(updateJobCategory.getCategory(), updateJobCategory.getId())){
+                throw new InvalidRequestException("Department already exits");
+            }
+            val jobCategory = findById(updateJobCategory.getId());
+            jobCategory.update(updateJobCategory);
+            return recruitmentJobCategoryRepository.save(jobCategory);
+        }catch (Exception ex) {
+            log.error("### Error message : {}", ex.getMessage());
+            log.error("### Error : ", ex);
+            throw new InvalidRequestException("Error updating record");
+        }
+    }
+
+    @Override
+    protected Class<RecruitmentJobCategory> getEntityClass() {
+        return null;
+    }
+}
+

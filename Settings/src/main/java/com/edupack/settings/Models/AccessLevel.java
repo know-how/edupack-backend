@@ -1,0 +1,35 @@
+package com.edupack.settings.Models;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToMany;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.hr.com.edupack.settings.Models
+ * @Date 6/11/2022
+ */
+@Entity
+public class AccessLevel extends BaseEntity {
+    /* Created by knowhow on 6/11/2022 */
+    private String module;
+    private String mode;
+
+    @OneToMany
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @Id
+    private Long id;
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getId() {
+        return id;
+    }
+}
+ 
