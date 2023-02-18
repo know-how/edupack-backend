@@ -32,10 +32,6 @@ public class SectionController {
     private final HumanResourceSubDepartmentService humanResourceSubDepartmentService;
     private final HumanResourceSectionService humanResourceSectionService;
 
-    public SubDepartmentController(
-            ) {
-
-    }
 
     public SectionController(HumanResourceSubDepartmentService humanResourceSubDepartmentService, HumanResourceSectionService humanResourceSectionService) {
         this.humanResourceSubDepartmentService = humanResourceSubDepartmentService;
@@ -50,9 +46,9 @@ public class SectionController {
 
     @PostMapping("/update-section/{subSectionId}")
     @ApiOperation("Update Section")
-    public HumanResourceSection updateSection(@RequestBody CreateSection updateSectionContext, @PathVariable long subSectionId) {
-        updateDepartContext.setId(subDepartmentId);
-        return humanResourceSubDepartmentService.update(updateDepartContext);
+    public HumanResourceSection updateSection(@RequestBody CreateSection updateSectionContext, @PathVariable long sectionId) {
+        updateSectionContext.setId(sectionId);
+        return humanResourceSectionService.update(updateSectionContext);
     }
 
     @GetMapping("/all-sections")
@@ -61,22 +57,22 @@ public class SectionController {
         return humanResourceSectionService.findAll();
     }
 
-    @GetMapping("/get-by_id-sub_department/{subDepartmentId}")
-    @ApiOperation("Get Sub Department by id")
+    @GetMapping("/get-by_id-sesction/{sectionId}")
+    @ApiOperation("Get Section by id")
     public HumanResourceSubDepartment getDepartment(@PathVariable long subDepartmentId) {
         return humanResourceSubDepartmentService.findById(subDepartmentId);
     }
 
-    @GetMapping("/get-all-sub_department-by_departmet-id/{departmentId}")
-    @ApiOperation("Get all Sub Departments in a department")
-    public HumanResourceDepartment getSubInDepartment(@PathVariable long departmentId) {
-        return humanResourceDepartmentService.findById(departmentId);
+    @GetMapping("/get-all-section-by_departmet-id/{subDepartmentId}")
+    @ApiOperation("Get all Sections in a sub department")
+    public HumanResourceSection getSubInDepartment(@PathVariable long subDepartmentId) {
+        return humanResourceSectionService.findById(subDepartmentId);
     }
 
-    @DeleteMapping("/delete-sub_department/{subDepartmentId}")
+    @DeleteMapping("/delete-section/{sectionId}")
     @ApiOperation("Delete Department")
-    public HumanResourceSubDepartment delete(@PathVariable long subDepartmentId) {
-        humanResourceSubDepartmentService.delete(subDepartmentId);
+    public HumanResourceSection delete(@PathVariable long sectionId) {
+        humanResourceSectionService.delete(sectionId);
         return null;
     }
 }
