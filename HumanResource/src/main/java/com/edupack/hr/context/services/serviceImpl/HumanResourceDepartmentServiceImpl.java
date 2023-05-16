@@ -10,8 +10,6 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
-import static com.edupack.commons.validations.Validations.validate;
-
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -33,7 +31,7 @@ public class HumanResourceDepartmentServiceImpl extends DomainServiceImpl<HumanR
         try {
 //            validate(createDepartment);
             if(humanResourceDepartmentRepository.existsByName(createDepartment.getName()) || humanResourceDepartmentRepository.existsByCode(createDepartment.getCode())){
-                throw new InvalidRequestException("Department already exits");
+                throw new InvalidRequestException("Department already exists");
             }
             val department = HumanResourceDepartment.fromCommand(createDepartment);
             return humanResourceDepartmentRepository.save(department);
@@ -49,7 +47,7 @@ public class HumanResourceDepartmentServiceImpl extends DomainServiceImpl<HumanR
         try {
 //            validate(updateDepartment);
             if(humanResourceDepartmentRepository.existsByCodeAndIdIsNot(updateDepartment.getCode(), updateDepartment.getId())){
-                throw new InvalidRequestException("Department already exits");
+                throw new InvalidRequestException("Department already exists");
             }
             val department = findById(updateDepartment.getId());
             department.update(updateDepartment);

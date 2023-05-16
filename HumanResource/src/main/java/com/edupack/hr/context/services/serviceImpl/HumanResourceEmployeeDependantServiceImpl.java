@@ -1,7 +1,6 @@
 package com.edupack.hr.context.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
-import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.hr.context.models.HumanResourceEmployee;
 import com.edupack.hr.context.models.HumanResourceEmployeeDependant;
@@ -44,7 +43,7 @@ implements HumanResourceEmployeeDependantService {
             validate(createEmployeeDependant);
             val employee = humanResourceEmployeeService.findById(createEmployeeDependant.getEmployee());
             if(humanResourceEmployeeDependantRepository.existsByFullnameAndNationalId(createEmployeeDependant.getFullname(), createEmployeeDependant.getNationalId())){
-                throw new InvalidRequestException("Employee dependant details already exits");
+                throw new InvalidRequestException("Employee dependant details already exists");
             }
             val dependant = HumanResourceEmployeeDependant.fromCommand(createEmployeeDependant);
             dependant.setEmployee(employee);
@@ -61,7 +60,7 @@ implements HumanResourceEmployeeDependantService {
         try {
             validate(updateEmployeeDependant);
             if(humanResourceEmployeeDependantRepository.existsByFullnameAndIdIsNot(updateEmployeeDependant.getFullname(), updateEmployeeDependant.getId())){
-                throw new InvalidRequestException("Employee dependant already exits");
+                throw new InvalidRequestException("Employee dependant already exists");
             }
             val dependant = findById(updateEmployeeDependant.getId());
             dependant.update(updateEmployeeDependant);

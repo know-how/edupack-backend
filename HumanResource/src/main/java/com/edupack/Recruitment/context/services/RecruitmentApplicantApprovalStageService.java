@@ -1,0 +1,27 @@
+package com.edupack.Recruitment.context.services;
+
+import com.edupack.Recruitment.context.models.RecruitmentApplicantApprovalStage;
+import com.edupack.commons.jpa.commands.CreateStage;
+import com.edupack.commons.service.DomainService;
+import org.springframework.stereotype.Service;
+
+import java.util.Arrays;
+import java.util.List;
+
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.Recruitment.context.services
+ * @Date 5/3/2023
+ */
+@Service
+public interface RecruitmentApplicantApprovalStageService extends DomainService<RecruitmentApplicantApprovalStage, CreateStage, CreateStage> {
+    Integer findMinimum();
+
+    RecruitmentApplicantApprovalStage findByPriority(int priority);
+
+    Integer findMax();
+
+    RecruitmentApplicantApprovalStage setPriorities(List<Arrays> priority);
+}

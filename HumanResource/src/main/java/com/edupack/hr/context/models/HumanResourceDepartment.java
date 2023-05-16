@@ -18,7 +18,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Where(clause="deleted=0")
+//@Where(clause="deleted=0")
 public class HumanResourceDepartment extends BaseEntity
 {
     /* Created by knowhow on 14/11/2022 */

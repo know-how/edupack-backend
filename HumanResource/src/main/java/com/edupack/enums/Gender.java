@@ -1,4 +1,4 @@
-package com.edupack.hr.context.models;
+package com.edupack.enums;
 
 /**
  * @author knowhow

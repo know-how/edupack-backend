@@ -14,7 +14,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface HumanResourceSectionRepository extends BaseDao<HumanResourceSection> {
 
-    boolean existsByNameAndCodeAndSubDepartment(String name, String code, long subDepartment);
+    boolean existsByNameAndCode(String name, String code);
 
     boolean existsByNameAndIdIsNot(String name, long id);
 }

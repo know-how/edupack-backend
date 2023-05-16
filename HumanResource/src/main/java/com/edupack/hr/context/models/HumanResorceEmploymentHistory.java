@@ -19,7 +19,7 @@ import java.util.Date;
 @Getter
 @Setter
 @Entity
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 public class HumanResorceEmploymentHistory extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 

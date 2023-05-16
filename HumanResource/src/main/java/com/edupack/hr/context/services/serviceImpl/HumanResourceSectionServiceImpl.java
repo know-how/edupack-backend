@@ -39,7 +39,7 @@ implements HumanResourceSectionService {
         try {
 //            validate(createSection);
             val subDepartment = humanResourceSubDepartmentService.findById(createSection.getSubDepartment());
-            if(humanResourceSectionRepository.existsByNameAndCodeAndSubDepartment(createSection.getName(),createSection.getCode(), createSection.getSubDepartment())){
+            if(humanResourceSectionRepository.existsByNameAndCode(createSection.getName(),createSection.getCode())){
                 throw new InvalidRequestException("Section with the same name already exists");
             };
             val section = HumanResourceSection.fromCommand(createSection);

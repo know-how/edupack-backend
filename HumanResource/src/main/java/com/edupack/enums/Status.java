@@ -1,4 +1,4 @@
-package com.edupack.Recruitment.context.models.enums;
+package com.edupack.enums;
 
 /**
  * @author knowhow

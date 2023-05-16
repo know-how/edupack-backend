@@ -1,12 +1,16 @@
 package com.edupack.hr.context.models;
 
+import com.edupack.Recruitment.context.models.RecruitmentApplicantDetail;
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.enums.Employee;
+import com.edupack.enums.Gender;
+import com.edupack.enums.MaritalStatus;
+import com.edupack.enums.Title;
 import com.edupack.hr.context.services.Create.CreateEmployeeCommand;
 import com.edupack.hr.context.services.Update.UpdateEmployeeCommand;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.Where;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import javax.persistence.*;
@@ -22,7 +26,7 @@ import java.util.Date;
 @Setter
 @Entity
 @EntityListeners(AuditingEntityListener.class)
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 //@Table(uniqueConstraints={@UniqueConstraint(columnNames = {"username" , "email","national_id","employee_number"})})
 public class HumanResourceEmployee extends BaseEntity {
     @Id
@@ -34,7 +38,9 @@ public class HumanResourceEmployee extends BaseEntity {
 
     private String middlename;
 
-    private String title;
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private Title title;
 
     @Column(nullable = false)
     private String lastname;
@@ -52,11 +58,10 @@ public class HumanResourceEmployee extends BaseEntity {
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date  dateOfBirth;
+    private Date  date_of_birth;
 
     @Enumerated(EnumType.STRING)
     private Gender gender;
-
 
     private String address;
 
@@ -65,7 +70,12 @@ public class HumanResourceEmployee extends BaseEntity {
     private Date joiningDate;
 
     private String nationality;
-    private String maritalStatus;
+
+    @Enumerated(EnumType.STRING)
+    private MaritalStatus maritalStatus;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    private RecruitmentApplicantDetail applicant;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private HumanResourceSubDepartment subDepartment;
@@ -77,9 +87,8 @@ public class HumanResourceEmployee extends BaseEntity {
     private HumanResourceDesignation position;
 
 
-//    @ManyToOne
-//    @JoinColumn(name = "section_id")
-//    private HumanResourceSection section;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private HumanResourceSection section;
 
     @Enumerated(EnumType.STRING)
     private Employee status;
@@ -113,7 +122,7 @@ public class HumanResourceEmployee extends BaseEntity {
         this.setGender(employeeCommand.getGender());
         this.setLastname(employeeCommand.getLastName());
         this.setNationalId(employeeCommand.getNationalId());
-        this.setDateOfBirth(employeeCommand.getDateOfBirth());
+        this.setDate_of_birth(employeeCommand.getDateOfBirth());
         this.setAddress(employeeCommand.getAddress());
         this.setNationality(employeeCommand.getNationality());
         this.setPhoneNumber(employeeCommand.getPhoneNumber());

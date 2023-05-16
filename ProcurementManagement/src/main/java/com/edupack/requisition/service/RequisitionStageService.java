@@ -1,12 +1,9 @@
 package com.edupack.requisition.service;
 
 import com.edupack.commons.service.DomainService;
-import com.edupack.common.commands.CreateStage;
+import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.requisition.models.ProcurementRequisitionStage;
 import org.springframework.stereotype.Service;
-
-import java.math.BigDecimal;
-import java.util.Optional;
 
 /**
  * @author knowhow

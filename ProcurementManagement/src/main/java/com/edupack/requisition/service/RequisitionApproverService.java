@@ -1,6 +1,6 @@
 package com.edupack.requisition.service;
 
-import com.edupack.common.commands.CreateApprover;
+import com.edupack.commons.jpa.commands.CreateApprover;
 import com.edupack.commons.service.DomainService;
 import com.edupack.requisition.models.ProcurementRequisitionApprover;
 import org.springframework.stereotype.Service;

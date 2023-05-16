@@ -1,6 +1,6 @@
 package com.edupack.orders.service;
 
-import com.edupack.common.commands.CreateStage;
+import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.service.DomainService;
 import com.edupack.orders.models.ProcurementOrderStage;
 import org.springframework.stereotype.Service;

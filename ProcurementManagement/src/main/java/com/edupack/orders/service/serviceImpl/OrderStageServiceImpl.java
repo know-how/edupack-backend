@@ -1,6 +1,6 @@
 package com.edupack.orders.service.serviceImpl;
 
-import com.edupack.common.commands.CreateStage;
+import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.orders.models.ProcurementOrderStage;
@@ -35,7 +35,7 @@ public class OrderStageServiceImpl extends DomainServiceImpl<ProcurementOrderSta
         try {
             validate(createStage);
             if(orderStageRepository.existsByName(createStage.getName())){
-                throw new InvalidRequestException("Stage already exits");
+                throw new InvalidRequestException("Stage already exists");
             }
             val stage = ProcurementOrderStage.fromCommand(createStage);
             orderStageRepository.save(stage);
@@ -52,7 +52,7 @@ public class OrderStageServiceImpl extends DomainServiceImpl<ProcurementOrderSta
         try {
             validate(updateStage);
             if(orderStageRepository.existsByNameAndIdIsNot(updateStage.getName(), updateStage.getId())){
-                throw new InvalidRequestException("Department already exits");
+                throw new InvalidRequestException("Department already exists");
             }
             val stage = findById(updateStage.getId());
             stage.update(updateStage);

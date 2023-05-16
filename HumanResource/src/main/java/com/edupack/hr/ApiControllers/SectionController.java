@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.persistence.EntityListeners;
 import java.util.Collection;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -53,8 +54,9 @@ public class SectionController {
 
     @GetMapping("/all-sections")
     @ApiOperation("Get all Section")
-    public Collection<HumanResourceSection> getAllSections (){
-        return humanResourceSectionService.findAll();
+    public List<HumanResourceSection> getAllSections (){
+
+        return (List<HumanResourceSection>) humanResourceSectionService.findAll();
     }
 
     @GetMapping("/get-by_id-sesction/{sectionId}")
@@ -69,10 +71,17 @@ public class SectionController {
         return humanResourceSectionService.findById(subDepartmentId);
     }
 
+    @DeleteMapping("/soft-delete-section/{sectionId}")
+    @ApiOperation("Delete Department")
+    public HumanResourceSection softDelete(@PathVariable long sectionId) {
+        humanResourceSectionService.pseudoDelete(sectionId);
+        return null;
+    }
+
     @DeleteMapping("/delete-section/{sectionId}")
     @ApiOperation("Delete Department")
     public HumanResourceSection delete(@PathVariable long sectionId) {
-        humanResourceSectionService.pseudoDelete(sectionId);
+        humanResourceSectionService.delete(sectionId);
         return null;
     }
 }

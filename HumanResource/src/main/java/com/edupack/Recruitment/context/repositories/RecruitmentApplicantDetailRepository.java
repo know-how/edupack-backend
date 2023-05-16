@@ -12,5 +12,6 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface RecruitmentApplicantDetailRepository extends BaseDao<RecruitmentApplicantDetail> {
-    boolean existsByEmail(String email);
+    boolean existsByEmailAndVacantId(String email, long vacantId);
+    boolean existsByEmailAndIdIsNot(String email, long vacantId);
 }

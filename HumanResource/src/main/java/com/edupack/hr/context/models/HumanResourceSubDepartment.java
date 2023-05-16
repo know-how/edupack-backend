@@ -20,7 +20,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 //@Table(uniqueConstraints={@UniqueConstraint(columnNames = {"id_1" , "id_2"})})
 public class HumanResourceSubDepartment extends BaseEntity {
     /* Created by knowhow on 5/11/2022 */
@@ -38,8 +38,8 @@ public class HumanResourceSubDepartment extends BaseEntity {
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceDepartment department;
 
-    @OneToMany(mappedBy = "subDepartment")
-    List<HumanResourceEmployee> employee;
+//    @OneToMany(mappedBy = "subDepartment")
+//    List<HumanResourceEmployee> employee;
 
     private String description;
 

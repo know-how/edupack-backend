@@ -16,6 +16,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -51,8 +52,8 @@ public class AdmissionStageController {
 
     @GetMapping("/v1/admission-stage/all")
     @ApiOperation("Get All  stages")
-    public Collection<AdmissionStage> getAll() {
-        return admissionStageService.findAll();
+    public List<AdmissionStage> getAll() {
+        return (List<AdmissionStage>) admissionStageService.findAll();
     }
 
     @PostMapping("/v1/admissition-create-stage")

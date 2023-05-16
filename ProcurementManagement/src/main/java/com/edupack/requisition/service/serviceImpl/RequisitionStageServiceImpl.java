@@ -1,6 +1,6 @@
 package com.edupack.requisition.service.serviceImpl;
 
-import com.edupack.common.commands.CreateStage;
+import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.requisition.models.ProcurementRequisitionStage;
@@ -9,9 +9,6 @@ import com.edupack.requisition.service.RequisitionStageService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
-
-import java.math.BigDecimal;
-import java.util.Optional;
 
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -39,7 +36,7 @@ public class RequisitionStageServiceImpl extends DomainServiceImpl<ProcurementRe
         try {
             validate(createStage);
             if(requisitionStageRepository.existsByName(createStage.getName())){
-                throw new InvalidRequestException("Stage already exits");
+                throw new InvalidRequestException("Stage already exists");
             }
             val stage = ProcurementRequisitionStage.fromCommand(createStage);
             requisitionStageRepository.save(stage);
@@ -56,7 +53,7 @@ public class RequisitionStageServiceImpl extends DomainServiceImpl<ProcurementRe
         try {
             validate(updateStage);
             if(requisitionStageRepository.existsByNameAndIdIsNot(updateStage.getName(), updateStage.getId())){
-                throw new InvalidRequestException("Department already exits");
+                throw new InvalidRequestException("Department already exists");
             }
             val stage = findById(updateStage.getId());
             stage.update(updateStage);

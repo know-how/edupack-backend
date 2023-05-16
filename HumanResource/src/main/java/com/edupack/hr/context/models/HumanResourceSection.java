@@ -18,7 +18,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @Entity
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 public class HumanResourceSection extends BaseEntity {
     /* Created by knowhow on 5/11/2022 */
 

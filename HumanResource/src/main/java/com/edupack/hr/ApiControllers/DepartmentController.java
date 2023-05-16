@@ -8,7 +8,6 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
-import java.util.List;
 
 /**
  * @author knowhow
@@ -43,8 +42,8 @@ public class DepartmentController {
 
     @GetMapping("/all-department")
     @ApiOperation("Get all department")
-    public List<HumanResourceDepartment> getAlldepartment (){
-        return (List<HumanResourceDepartment>) humanResourceDepartmentService.findAll();
+    public Collection<HumanResourceDepartment> getAllDepartment (){
+        return humanResourceDepartmentService.findAll();
     }
 
 

@@ -1,6 +1,6 @@
 package com.edupack.comparative.service.serviceImpl;
 
-import com.edupack.common.commands.CreateApprover;
+import com.edupack.commons.jpa.commands.CreateApprover;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.comparative.models.ProcurementComparativeApprover;

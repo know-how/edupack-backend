@@ -19,7 +19,7 @@ public class BaseEntity implements Serializable {
 
     @CreatedBy
     @Column
-    private String createdBy;
+    private Long createdBy;
 
     @LastModifiedBy
     @Column
