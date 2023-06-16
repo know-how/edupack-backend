@@ -1,7 +1,6 @@
 package com.edupack.billing.Model;
 
-import com.edupack.commons.jpa.BaseDao;
-import com.edupack.financial.Model.FinancialVotes;
+import com.edupack.billing.services.commands.CreateBillingService;
 import com.edupack.commons.jpa.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;

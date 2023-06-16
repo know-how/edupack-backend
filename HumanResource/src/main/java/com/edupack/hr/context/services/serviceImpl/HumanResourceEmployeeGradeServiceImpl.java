@@ -34,17 +34,17 @@ implements HumanResourceEmployeeGradeService {
     @Override
     public HumanResourceEmployeeGrade create(CreateGrade createGrade) {
         try {
-                validate(createGrade);
-                if(humanResourceEmployeeGradeRepository.existsByGrade(createGrade.getGrade())){
-                    throw new InvalidRequestException("Grade exist in the system");
-                }
-                val grade = HumanResourceEmployeeGrade.fromCommand(createGrade);
-                return humanResourceEmployeeGradeRepository.save(grade);
-            }catch (Exception ex) {
-                log.error("### Error message : {}", ex.getMessage());
-                log.error("### Error : ", ex);
-                throw new InvalidRequestException("Error creating record");
+//                validate(createGrade);
+            if(humanResourceEmployeeGradeRepository.existsByGrade(createGrade.getGrade())){
+                throw new InvalidRequestException("Grade exist in the system");
             }
+            val grade = HumanResourceEmployeeGrade.fromCommand(createGrade);
+            return humanResourceEmployeeGradeRepository.save(grade);
+        }catch (Exception ex) {
+            log.error("### Error message : {}", ex.getMessage());
+            log.error("### Error : ", ex);
+            throw new InvalidRequestException("Error creating record");
+        }
     }
 
     @Override

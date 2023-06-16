@@ -21,6 +21,9 @@ public class CreateDesignation {
     @NotBlank(message = "Title is required")
     private String title;
 
+    @NotBlank(message = "Grade is required")
+    private Long grade;
+
     private String description;
 }
  

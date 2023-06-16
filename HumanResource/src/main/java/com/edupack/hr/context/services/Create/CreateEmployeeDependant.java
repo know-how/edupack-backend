@@ -1,11 +1,9 @@
 package com.edupack.hr.context.services.Create;
 
-import com.edupack.hr.context.models.Gender;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.enums.Gender;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
 
 /**

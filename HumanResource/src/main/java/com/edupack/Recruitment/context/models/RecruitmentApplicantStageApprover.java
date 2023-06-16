@@ -1,0 +1,28 @@
+package com.edupack.Recruitment.context.models;
+
+import com.edupack.commons.Entity.Approver;
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.persistence.*;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.Recruitment.context.models
+ * @Date 5/3/2023
+ */
+@Entity
+@Getter
+@Setter
+public class RecruitmentApplicantStageApprover extends Approver {
+    /* Created by knowhow on 5/3/2023 */
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    private RecruitmentApplicantApprovalStage stage;
+}
+ 

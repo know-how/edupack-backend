@@ -45,7 +45,7 @@ implements HumanResourceEmployeeBankService {
             val employee = humanResourceEmployeeService.findById(createEmployeeBankDetailes.getEmployee());
             val bank = bankService.findById(createEmployeeBankDetailes.getBank());
             if(humanResourceEmployeeBankRepository.existsByAccountNumberAndAccountName( createEmployeeBankDetailes.getAccountNumber(), createEmployeeBankDetailes.getAccountName())){
-                throw new InvalidRequestException("Employee Bank details already exits");
+                throw new InvalidRequestException("Employee Bank details already exists");
             }
             val employee_bank = HumanResourceEmployeeBank.fromCommand(createEmployeeBankDetailes);
             employee_bank.setBank(bank);
@@ -63,7 +63,7 @@ implements HumanResourceEmployeeBankService {
         try {
             validate(updateEmployeeBankDetailes);
             if(humanResourceEmployeeBankRepository.existsByAccountNumberAndIdIsNot(updateEmployeeBankDetailes.getAccountNumber(),updateEmployeeBankDetailes.getId())){
-                throw new InvalidRequestException("Bank account already exits");
+                throw new InvalidRequestException("Bank account already exists");
             }
             val bank = findById(updateEmployeeBankDetailes.getId());
             bank.update(updateEmployeeBankDetailes);

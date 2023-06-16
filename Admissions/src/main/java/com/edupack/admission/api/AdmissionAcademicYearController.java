@@ -8,6 +8,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -34,8 +35,8 @@ public class AdmissionAcademicYearController {
 
     @GetMapping("/v1/admission-academic-year/all")
     @ApiOperation("Get all  academic year")
-    public Collection<AdmissionAcademicYear> getAll() {
-        return admissionAcademicYearService.findAll();
+    public List<AdmissionAcademicYear> getAll() {
+        return (List<AdmissionAcademicYear>) admissionAcademicYearService.findAll();
     }
 
     @PostMapping("/v1/admission-update-semester/{semesterId}")

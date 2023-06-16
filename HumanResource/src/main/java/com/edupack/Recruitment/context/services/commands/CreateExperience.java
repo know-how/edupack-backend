@@ -1,0 +1,53 @@
+package com.edupack.Recruitment.context.services.commands;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
+
+import javax.persistence.Column;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.constraints.NotBlank;
+import java.util.Date;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.Recruitment.context.services.commands
+ * @Date 5/3/2023
+ */
+@Data
+public class CreateExperience {
+    /* Created by knowhow on 5/3/2023 */
+
+    @JsonIgnore
+    private Long id;
+
+    @NotBlank(message = "Company should be provided")
+    private String company;
+
+    @NotBlank(message = "Title/Designation should be provided")
+    private String title;
+
+    @NotBlank(message = "Duties should be provided")
+    private String duties;
+
+    @CreationTimestamp
+    @Column
+    @Temporal(TemporalType.TIMESTAMP)
+    @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+    @NotBlank(message = "Start date should be provided")
+    private Date startDate;
+
+    @CreationTimestamp
+    @Column
+    @Temporal(TemporalType.TIMESTAMP)
+    @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+    @NotBlank(message = "End date should be provided")
+    private Date endDate;
+
+    private Boolean current;
+    private long applicant;
+}
+ 

@@ -16,7 +16,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @Entity
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 public class HumanResourceEmployeeDocument {
     /* Created by knowhow on 8/11/2022 */
 

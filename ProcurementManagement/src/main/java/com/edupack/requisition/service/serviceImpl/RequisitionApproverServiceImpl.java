@@ -1,9 +1,8 @@
 package com.edupack.requisition.service.serviceImpl;
 
-import com.edupack.common.commands.CreateApprover;
+import com.edupack.commons.jpa.commands.CreateApprover;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.comparative.models.ProcurementComparativeApprover;
 import com.edupack.hr.context.models.HumanResourceEmployee;
 import com.edupack.hr.context.services.HumanResourceEmployeeService;
 import com.edupack.requisition.models.ProcurementRequisitionApprover;

@@ -18,7 +18,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @Entity
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 public class HumanResourceSection extends BaseEntity {
     /* Created by knowhow on 5/11/2022 */
 
@@ -35,7 +35,7 @@ public class HumanResourceSection extends BaseEntity {
     @Column(nullable = false)
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceSubDepartment subDepartment;
 

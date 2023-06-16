@@ -1,13 +1,15 @@
 database-host: localhost
 
 #server:
-#  port: 9000
+#  port: 8081
 
 security:
   basic:
     enabled: false
 
 spring:
+  application:
+    name: "EDUPACK"
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
@@ -26,7 +28,7 @@ spring:
     username: root
     password: ""
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://${database-host}:3307/edupack-dev?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://${database-host}:3307/edupack-dev1?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
     #&serverTimezone=CAT
     initialization-mode: always
 

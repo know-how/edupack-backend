@@ -19,7 +19,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 public class HumanResourceEmployeeGrade extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
@@ -29,8 +29,8 @@ public class HumanResourceEmployeeGrade extends BaseEntity {
 
     private String grade;
 
-    @OneToMany(mappedBy = "grade")
-    List<HumanResourceDesignation> employee;
+//    @OneToMany(mappedBy = "grade")
+//    List<HumanResourceDesignation> designation;
 
     public static HumanResourceEmployeeGrade fromCommand(CreateGrade createGrade){
         if (createGrade == null) {

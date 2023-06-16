@@ -12,5 +12,6 @@ import org.springframework.stereotype.Service;
  * @Date 15/11/2022
  */
 @Service
-public interface RecruitementApplicantDetailService extends DomainService<RecruitmentApplicantDetail, CreateApplicant, CreateApplicant> {
+public interface RecruitmentApplicantDetailService extends DomainService<RecruitmentApplicantDetail, CreateApplicant, CreateApplicant> {
+    RecruitmentApplicantDetail applyForManagerVacant(long applicantId,long vacantId);
 }

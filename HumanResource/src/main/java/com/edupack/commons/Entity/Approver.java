@@ -1,0 +1,26 @@
+package com.edupack.commons.Entity;
+
+import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.hr.context.models.HumanResourceEmployee;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import javax.persistence.MappedSuperclass;
+import javax.persistence.OneToOne;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.commons
+ * @Date 5/3/2023
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+@MappedSuperclass
+public class Approver extends BaseEntity {
+    /* Created by knowhow on 5/3/2023 */
+
+    @OneToOne(orphanRemoval=true)
+    private HumanResourceEmployee approver;
+}
+ 

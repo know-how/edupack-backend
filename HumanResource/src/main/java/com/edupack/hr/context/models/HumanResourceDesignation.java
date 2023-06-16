@@ -2,12 +2,11 @@ package com.edupack.hr.context.models;
 
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.hr.context.services.Create.CreateDesignation;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
-import java.util.List;
 
 /**
  * @author knowhow
@@ -18,24 +17,26 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Where(clause = "deleted=0")
+//@Where(clause = "deleted=0")
 public class HumanResourceDesignation extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable=false)
     private String title;
 
+    @Column(nullable=false)
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceEmployeeGrade grade;
 
-    @OneToMany(mappedBy = "position")
-    List<HumanResourceEmployee> employee;
+//    @OneToMany(mappedBy = "position")
+//    List<HumanResourceEmployee> employee;
 
     public static HumanResourceDesignation fromCommand(CreateDesignation createDesignation){
         if (createDesignation == null) {

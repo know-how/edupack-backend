@@ -11,6 +11,5 @@ import org.springframework.stereotype.Service;
  * @Package com.edupack.Recruitment.context.services
  * @Date 15/11/2022
  */
-@Service
 public interface RecruitmentJobCategoryService extends DomainService<RecruitmentJobCategory, CreateJobCategory, CreateJobCategory> {
 }

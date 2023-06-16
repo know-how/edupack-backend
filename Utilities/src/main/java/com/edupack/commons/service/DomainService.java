@@ -19,6 +19,8 @@ public interface DomainService<T, C, U> {
 
     Collection<T> findAll();
 
+//    C convertToDto(T t);
+
     void pseudoDelete(long id);
 
 }

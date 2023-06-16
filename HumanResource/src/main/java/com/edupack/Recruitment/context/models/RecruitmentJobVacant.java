@@ -2,11 +2,12 @@ package com.edupack.Recruitment.context.models;
 
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.hr.context.models.HumanResourceDesignation;
 import com.edupack.hr.context.models.HumanResourceSubDepartment;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
-import org.w3c.dom.Text;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -27,22 +28,40 @@ public class RecruitmentJobVacant extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @OneToOne
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
+    private HumanResourceDesignation designation;
+
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceSubDepartment subDepartment;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private RecruitmentJobCategory category;
 
     @Temporal(TemporalType.DATE)
+    @Column(nullable=false)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date openning_date;
+    private Date opening_date;
 
     @Temporal(TemporalType.DATE)
+    @Column(nullable=false)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private Date closing_date;
+//
+    @Column(nullable=false)
+    private Integer required;
 
-    private String title;
+    @Column(nullable=false)
     private String description;
+
+    @Column(nullable=false)
+    private Boolean depart_request;
+
+//    @OneToMany(mappedBy="vacant")
+//    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
+//    private List<RecruitmentApplicantDetail> applicants;
 
     public static RecruitmentJobVacant fromCommand(CreateVacant createVacant){
         if (createVacant == null) {
@@ -54,10 +73,11 @@ public class RecruitmentJobVacant extends BaseEntity {
     }
 
     public void update(CreateVacant updateVacant) {
-        this.setTitle(updateVacant.getTitle());
         this.setDescription(updateVacant.getDescription());
+        this.setRequired(updateVacant.getRequired());
         this.setClosing_date(updateVacant.getClosing_date());
-        this.setOpenning_date(updateVacant.getOpenning_date());
+        this.setOpening_date(updateVacant.getOpening_date());
+        this.setDepart_request(updateVacant.getDepart_request());
     }
 
 

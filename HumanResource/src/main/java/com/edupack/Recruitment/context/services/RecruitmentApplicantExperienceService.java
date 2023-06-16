@@ -1,0 +1,16 @@
+package com.edupack.Recruitment.context.services;
+
+import com.edupack.Recruitment.context.models.RecruitmentApplicantExperience;
+import com.edupack.Recruitment.context.services.commands.CreateExperience;
+import com.edupack.commons.service.DomainService;
+import org.springframework.stereotype.Service;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.Recruitment.context.services
+ * @Date 5/3/2023
+ */
+@Service
+public interface RecruitmentApplicantExperienceService extends DomainService<RecruitmentApplicantExperience, CreateExperience, CreateExperience> {
+}

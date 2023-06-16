@@ -2,6 +2,8 @@ package com.edupack.Recruitment.context.repositories;
 
 import com.edupack.Recruitment.context.models.RecruitmentJobVacant;
 import com.edupack.commons.jpa.BaseDao;
+import com.edupack.hr.context.models.HumanResourceDesignation;
+import com.edupack.hr.context.models.HumanResourceSubDepartment;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -12,6 +14,6 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface RecruitmentJobVacantRepository extends BaseDao<RecruitmentJobVacant> {
-    boolean existsByTitleAndSubDepartment(String title, long subDepartment);
-    boolean existsByTitleAndIdIsNot(String title, long id);
+    boolean existsByDesignationAndSubDepartment(HumanResourceDesignation designation, HumanResourceSubDepartment subDepartment);
+    boolean existsByDesignationAndIdIsNot(long designation, long id);
 }

@@ -1,4 +1,4 @@
-package com.edupack.common.commands;
+package com.edupack.commons.jpa.commands;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;

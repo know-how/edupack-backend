@@ -1,12 +1,13 @@
 package com.edupack.Recruitment.context.services.commands;
 
-import com.edupack.Recruitment.context.models.RecruitmentJobVacant;
-import com.edupack.Recruitment.context.models.enums.Status;
-import com.edupack.hr.context.models.Gender;
+import com.edupack.enums.Gender;
+import com.edupack.enums.MaritalStatus;
+import com.edupack.enums.Status;
+import com.edupack.enums.Title;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.persistence.*;
+import javax.persistence.Column;
 import javax.validation.constraints.NotBlank;
 
 /**
@@ -25,6 +26,11 @@ public class CreateApplicant {
     @NotBlank(message = "Firstname should be provided")
     private String firstname;
 
+    private String middlename;
+
+    @NotBlank(message = "Title should be provided")
+    private Title title;
+
     @NotBlank(message = "Lastname should be provided")
     private String lastname;
 
@@ -37,16 +43,25 @@ public class CreateApplicant {
     @NotBlank(message = "Email should be provided")
     private String email;
 
+    @NotBlank(message = "Email should be provided")
+    private String address;
+
     @NotBlank(message = "Contact should be provided")
     private String contact;
 
     @NotBlank(message = "Vacant should be provided")
     private long vacant;
 
+    @NotBlank(message = "Vacant should be provided")
+    private long stage;
+
     @NotBlank(message = "Resume should be provided pdf with qualifications")
     private String resume;
 
     private Status status;
+
+    @NotBlank(message = "Marital status should be provided")
+    private MaritalStatus maritalStatus;
 
     @NotBlank(message = "Gender should be provided")
     private Gender gender;

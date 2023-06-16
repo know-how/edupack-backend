@@ -1,7 +1,7 @@
 package com.edupack.requisition.models;
 
 import com.edupack.commons.jpa.Stages;
-import com.edupack.common.commands.CreateStage;
+import com.edupack.commons.jpa.commands.CreateStage;
 import lombok.Getter;
 import lombok.Setter;
 

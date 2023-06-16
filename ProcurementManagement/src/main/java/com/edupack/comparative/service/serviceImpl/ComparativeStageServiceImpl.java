@@ -1,6 +1,6 @@
 package com.edupack.comparative.service.serviceImpl;
 
-import com.edupack.common.commands.CreateStage;
+import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.comparative.models.ProcurementComparativeStage;
@@ -36,7 +36,7 @@ public class ComparativeStageServiceImpl extends DomainServiceImpl<ProcurementCo
         try {
             validate(createStage);
             if(comparativeStageRepository.existsByName(createStage.getName())){
-                throw new InvalidRequestException("Stage already exits");
+                throw new InvalidRequestException("Stage already exists");
             }
             val stage = ProcurementComparativeStage.fromCommand(createStage);
             comparativeStageRepository.save(stage);
@@ -53,7 +53,7 @@ public class ComparativeStageServiceImpl extends DomainServiceImpl<ProcurementCo
         try {
             validate(updateStage);
             if(comparativeStageRepository.existsByNameAndIdIsNot(updateStage.getName(), updateStage.getId())){
-                throw new InvalidRequestException("Satge already exits");
+                throw new InvalidRequestException("Satge already exists");
             }
             val stage = findById(updateStage.getId());
             stage.update(updateStage);

@@ -1,17 +1,15 @@
 package com.edupack.hr.context.services.Create;
 
-import com.edupack.hr.context.models.Employee;
-import com.edupack.hr.context.models.Gender;
+import com.edupack.enums.Employee;
+import com.edupack.enums.Gender;
+import com.edupack.enums.MaritalStatus;
+import com.edupack.enums.Title;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
-
 import java.util.Date;
 
 /**
@@ -37,13 +35,16 @@ public class CreateEmployeeCommand {
     private String middlename;
 
     @NotBlank(message = "title should be provided either Mr/Mrs/Miss")
-    private String title;
+    private Title title;
 
     @NotBlank(message = "Gender should be provided")
     private Gender gender;
 
-    @NotBlank(message = "Gender should be provided")
+    @NotBlank(message = "Employment status should be provided")
     private Employee status;
+
+    @NotBlank(message = "Martial status should be provided")
+    private MaritalStatus maritalStatus;
 
 
     @NotBlank(message = "Email should be provided")
@@ -71,11 +72,17 @@ public class CreateEmployeeCommand {
     @NotBlank(message = "Nationality should be provided")
     private String nationality;
 
-    @NotBlank(message = "Marital status should be provided")
-    private String maritalStatus;
-
     @NotBlank(message = "Department should be provided")
     private long department;
+
+    @NotBlank(message = "Sub Department should be provided")
+    private long subDepartment;
+
+    @NotBlank(message = "Section should be provided")
+    private long section;
+
+    @NotBlank(message = "Designation should be provided")
+    private long position;
 
     private String religion;
 
