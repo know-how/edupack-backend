@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.api
+ * @Package com.edupack.Recruitment.com.edupack.projects.api
  * @Date 6/3/2023
  */
 @RestController

@@ -1,9 +1,8 @@
 package com.edupack.admission.Models;
 
 import com.edupack.admission.Models.Enums.StudyMode;
-import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceSection;
 import com.edupack.admission.services.commands.CreateProgramCommand;
+import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.hr.context.models.HumanResourceSubDepartment;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
@@ -15,7 +14,7 @@ import java.util.Date;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.com.edupack.settings.Models
+ * @Package com.edupack.hr.com.edupack.settings.com.edupack.projects.Models
  * @Date 9/11/2022
  */
 @Getter

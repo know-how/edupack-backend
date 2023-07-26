@@ -16,7 +16,7 @@ import java.util.Collection;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.parameters.institute.api
+ * @Package com.edupack.parameters.institute.com.edupack.projects.api
  * @Date 9/11/2022
  */
 @RestController

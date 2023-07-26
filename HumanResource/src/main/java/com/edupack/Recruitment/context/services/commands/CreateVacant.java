@@ -9,7 +9,7 @@ import java.util.Date;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.context.services.commands
+ * @Package com.edupack.Recruitment.context.com.edupack.projects.services.commands
  * @Date 15/11/2022
  */
 @Data

@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.com.edupack.settings.Models.Commons
+ * @Package com.edupack.hr.com.edupack.settings.com.edupack.projects.Models.Commons
  * @Date 9/11/2022
  */
 @EqualsAndHashCode(callSuper = true)

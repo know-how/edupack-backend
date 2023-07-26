@@ -12,7 +12,7 @@ import static javax.persistence.GenerationType.AUTO;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.com.edupack.settings.Models
+ * @Package com.edupack.hr.com.edupack.settings.com.edupack.projects.Models
  * @Date 5/11/2022
  */
 

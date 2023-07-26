@@ -16,7 +16,7 @@ import java.util.Arrays;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.context.services.serviceImpl
+ * @Package com.edupack.Recruitment.context.com.edupack.projects.services.serviceImpl
  * @Date 15/11/2022
  */
 @Slf4j

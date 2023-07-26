@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.admission.com.edupack.settings.Models
+ * @Package com.edupack.admission.com.edupack.settings.com.edupack.projects.Models
  * @Date 12/11/2022
  */
 @Entity

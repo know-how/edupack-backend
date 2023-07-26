@@ -1,0 +1,67 @@
+package com.edupack.curriculummanagement.Models;
+
+import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.hr.context.models.HumanResourceEmployee;
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.persistence.*;
+import java.util.List;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.curriculummanagement.Models
+ * @Date 23/7/2023
+ */
+@Entity
+@Getter
+@Setter
+public class CurriculumCourse extends BaseEntity {
+    /* Created by knowhow on 23/7/2023 */
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(optional = false)
+    private CurriculumProgram curriculumProgram;
+
+    @OneToOne
+    private CurriculumOutcome curriculumOutcome;
+
+//    @ManyToMany
+//    private List<HumanResourceEmployee> employee;
+
+    @ManyToOne
+    @JoinColumn(name = "instructor_id")
+    private HumanResourceEmployee instructor;
+
+    String title;
+
+    @Column(unique = true)
+    String code;
+
+    String description;
+    String syllabus;
+
+    public static CurriculumCourse fromCommand(CreateCourseCommand createCourseCommand){
+        if (createProgramCommand == null) {
+            return null;
+        }
+
+        CurriculumCourse curriculumCourses = new CurriculumCourse();
+        curriculumCourses.update(createCourseCommand);
+
+        return curriculumCourses;
+    }
+
+    public void update(CreateCourseCommand updateCourseCommand) {
+        this.setTitle(updateCourseCommand.getTitle());
+        this.setCode(updateCourseCommand.getCode());
+        this.setDescription(updateCourseCommand.getDescription());
+        this.setSyllabus(updateCourseCommand.getSyllabus());
+    }
+
+}
+ 

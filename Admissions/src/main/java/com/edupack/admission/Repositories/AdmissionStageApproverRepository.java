@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.admission.com.edupack.settings.Repositories
+ * @Package com.edupack.admission.com.edupack.settings.com.edupac.Repositories
  * @Date 10/11/2022
  */
 @Repository

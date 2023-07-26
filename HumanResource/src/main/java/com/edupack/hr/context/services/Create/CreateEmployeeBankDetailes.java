@@ -13,7 +13,7 @@ import javax.validation.constraints.NotBlank;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.context.services.Create
+ * @Package com.edupack.hr.context.com.edupack.projects.services.Create
  * @Date 15/11/2022
  */
 @Data

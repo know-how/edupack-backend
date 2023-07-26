@@ -22,6 +22,11 @@
             <artifactId>Admissions</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>CurriculumManagement</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
 <!--        <dependency>-->
 <!--            <groupId>com.edupack</groupId>-->
 <!--            <artifactId>Billing</artifactId>-->

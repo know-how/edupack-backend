@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.context.services.serviceImpl
+ * @Package com.edupack.Recruitment.context.com.edupack.projects.services.serviceImpl
  * @Date 5/3/2023
  */
 @Slf4j
