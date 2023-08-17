@@ -1,0 +1,43 @@
+package com.edupack.supplier.Services.commands;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import javax.persistence.Column;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.constraints.NotBlank;
+import java.util.Date;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.supplier.Services.commands
+ * @Date 16/8/2023
+ */
+@Data
+public class CreateSupplierDocument {
+    /* Created by knowhow on 16/8/2023 */
+
+    @JsonIgnore
+    private Long id;
+
+    @NotBlank(message = "Document should be provided")
+    private String docUrl;
+
+    @UpdateTimestamp
+    @Column
+    @Temporal(TemporalType.TIMESTAMP)
+    @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+    @NotBlank(message = "Document validity be provided")
+    private Date validUntil;
+
+    @NotBlank(message = "Document type be provided")
+    private Long documentType;
+
+    @NotBlank(message = "Supplier should be provided")
+    private Long supplier;
+}
+ 

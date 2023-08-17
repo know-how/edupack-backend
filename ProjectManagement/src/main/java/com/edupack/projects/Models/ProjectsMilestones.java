@@ -25,6 +25,7 @@ public class ProjectsMilestones extends BaseEntity {
     @OneToOne
     private ProjectsDetails project;
 
+    @ElementCollection
     private List<String> milestones;
 }
  

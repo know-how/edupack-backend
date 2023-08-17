@@ -1,5 +1,6 @@
 package com.edupack.financial.Model;
 
+import com.edupack.commons.jpa.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,7 +18,7 @@ import javax.persistence.Id;
 @Entity
 @Getter
 @Setter
-public class FinancialVendors extends BaseEntity{
+public class FinancialVendors extends BaseEntity {
     /* Created by knowhow on 24/7/2023 */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

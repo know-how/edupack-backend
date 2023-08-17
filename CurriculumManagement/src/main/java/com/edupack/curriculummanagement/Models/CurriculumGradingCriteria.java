@@ -1,11 +1,10 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
+import lombok.*;
 
-import javax.persistence.Column;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -13,6 +12,9 @@ import javax.persistence.Id;
  * @Package com.edupack.curriculummanagement.Models
  * @Date 23/7/2023
  */
+@Entity
+@Getter
+@Setter
 public class CurriculumGradingCriteria extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
@@ -20,9 +22,9 @@ public class CurriculumGradingCriteria extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    private Long id;
 
     @Column(nullable = false)
     private String title;
@@ -34,6 +36,6 @@ public class CurriculumGradingCriteria extends BaseEntity {
     private int weight;
 
     @OneToMany(mappedBy = "gradingCriteria")
-    private List<Rubric> rubrics;
+    private List<CurriculumRubic> rubrics;
 }
  

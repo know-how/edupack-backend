@@ -1,7 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
+import com.edupack.curriculummanagement.services.commands.CreateCourseSectionCommand;
 import com.edupack.hr.context.models.HumanResourceEmployee;
 import lombok.Getter;
 import lombok.Setter;
@@ -34,13 +34,13 @@ public class CurriculumCoursesSection extends BaseEntity {
     @ManyToMany
     private List<HumanResourceEmployee> employee;
 
-    String title;
+    private String title;
 
     @Column(unique = true)
-    String code;
+    private String code;
 
     public static CurriculumCoursesSection fromCommand(CreateCourseSectionCommand createCourseSectionCommand){
-        if (createProgramCommand == null) {
+        if (createCourseSectionCommand == null) {
             return null;
         }
 

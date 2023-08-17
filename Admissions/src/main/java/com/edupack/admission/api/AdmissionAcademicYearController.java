@@ -1,13 +1,12 @@
 package com.edupack.admission.api;
 
-import com.edupack.admission.services.AdmissionAcademicYearService;
 import com.edupack.admission.Models.AdmissionAcademicYear;
+import com.edupack.admission.services.AdmissionAcademicYearService;
 import com.edupack.admission.services.commands.CreateAcademicYear;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collection;
 import java.util.List;
 
 /**
@@ -27,19 +26,19 @@ public class AdmissionAcademicYearController {
         this.admissionAcademicYearService = admissionAcademicYearService;
     }
 
-    @PostMapping("/v1/admission-create-academic-year")
+    @PostMapping("/admission-create-academic-year")
     @ApiOperation("Create  academic year")
     public AdmissionAcademicYear create(@RequestBody CreateAcademicYear createAcademicYear) {
         return admissionAcademicYearService.create(createAcademicYear);
     }
 
-    @GetMapping("/v1/admission-academic-year/all")
+    @GetMapping("/admission-academic-year/all")
     @ApiOperation("Get all  academic year")
     public List<AdmissionAcademicYear> getAll() {
         return (List<AdmissionAcademicYear>) admissionAcademicYearService.findAll();
     }
 
-    @PostMapping("/v1/admission-update-semester/{semesterId}")
+    @PostMapping("/admission-update-semester/{semesterId}")
     @ApiOperation("Update  academic year")
     public AdmissionAcademicYear update(@RequestBody CreateAcademicYear updateAcademicYear, @PathVariable long yearId) {
         updateAcademicYear.setId(yearId);

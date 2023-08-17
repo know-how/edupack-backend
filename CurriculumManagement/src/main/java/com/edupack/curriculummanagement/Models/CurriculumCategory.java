@@ -1,7 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
+import com.edupack.curriculummanagement.services.commands.CreateCategoryCommand;
 import lombok.Getter;
 import lombok.Setter;
 

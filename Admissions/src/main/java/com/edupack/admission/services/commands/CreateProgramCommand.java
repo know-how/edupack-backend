@@ -1,0 +1,39 @@
+package com.edupack.admission.services.commands;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
+
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.constraints.NotBlank;
+import java.util.Date;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.admission.services.commands
+ * @Date 17/8/2023
+ */
+@Data
+public class CreateProgramCommand {
+    /* Created by knowhow on 17/8/2023 */
+
+    @JsonIgnore
+    private Long id;
+
+
+    @Temporal(TemporalType.DATE)
+    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    @NotBlank(message = "Opening date for applications should be provided")
+    private Date applicationStartDate;
+
+    @Temporal(TemporalType.DATE)
+    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    @NotBlank(message = "Closing date for applications should be provided")
+    private Date applicationClosingDate;
+
+    @NotBlank(message = "Admission programme should be provided")
+    private Long program;
+}
+ 

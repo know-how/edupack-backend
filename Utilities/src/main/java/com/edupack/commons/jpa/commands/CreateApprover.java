@@ -8,7 +8,7 @@ import javax.validation.constraints.NotBlank;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.common.commands
+ * @Package com.edupack.procurement.common.commands
  * @Date 16/11/2022
  */
 @Data
@@ -21,7 +21,7 @@ public class CreateApprover {
     @NotBlank(message = "Approver should be provided")
     private long approver;
 
-    @NotBlank(message = "Approver should be provided")
+    @NotBlank(message = "Stage should be provided")
     private long stage;
 }
  

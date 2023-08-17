@@ -1,7 +1,7 @@
 database-host: localhost
 
-#server:
-#  port: 8081
+server:
+  port: 8181
 
 security:
   basic:

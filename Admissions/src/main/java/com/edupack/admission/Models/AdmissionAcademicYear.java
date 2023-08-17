@@ -31,7 +31,7 @@ public class AdmissionAcademicYear  extends BaseEntity {
     @JsonFormat(pattern = "yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private Date year;
 
-    @OneToMany
+    @OneToMany(fetch=FetchType.EAGER)
     private List<AdmissionSemester> semester;
 
     @Column(nullable = false)

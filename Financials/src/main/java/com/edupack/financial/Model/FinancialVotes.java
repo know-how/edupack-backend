@@ -4,7 +4,6 @@ import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.hr.context.models.HumanResourceDepartment;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import javax.persistence.*;
 
@@ -28,7 +27,7 @@ public class FinancialVotes extends BaseEntity {
 
     private String promun_vote_code;
 
-    @DefaultValue("active")
+//    @DefaultValue("active")
     private String status;
 
     @ManyToOne

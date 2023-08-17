@@ -14,7 +14,7 @@ public class ExamDetailes extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
     private String code;
-    private ;
+//    private ;
     private Date start_time;
     private Date end_time;
     private Date date;

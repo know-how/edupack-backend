@@ -108,9 +108,24 @@
 		</dependency>
 		<dependency>
 			<groupId>io.springfox</groupId>
+			<artifactId>springfox-boot-starter</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>io.springfox</groupId>
 			<artifactId>springfox-swagger2</artifactId>
 			<version>3.0.0</version>
 		</dependency>
+		<dependency>
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger-ui</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+<!--		<dependency>-->
+<!--			<groupId>io.springfox</groupId>-->
+<!--			<artifactId>springfox-boot-starter</artifactId>-->
+<!--			<version>3.0.0</version>-->
+<!--		</dependency>-->
 <!--		<dependency>-->
 <!--			<groupId>org.springdoc</groupId>-->
 <!--			<artifactId>springdoc-openapi-ui</artifactId>-->
@@ -183,6 +198,7 @@
 		<module>Billing</module>
 		<module>ExamManagement</module>
 		<module>FeesManagement</module>
+		<module>FileManagement</module>
 		<module>Financials</module>
 		<module>FleetManagement</module>
 		<module>HostelManagement</module>
@@ -199,6 +215,8 @@
 		<module>StudentPortal</module>
 		<module>UserManager</module>
 		<module>SupplierPortal</module>
+		<module>VehicleDailyLogs</module>
+		<module>VehicleRequest</module>
 		<module>VoucherManagement</module>
 <!--		<module>Settings</module>-->
 		<module>Security</module>

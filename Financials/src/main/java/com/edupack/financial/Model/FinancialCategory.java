@@ -24,7 +24,7 @@ public class FinancialCategory extends BaseEntity {
 
     private String name;
 
-    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
-    private List<FinancialTransaction> transactions;
+//    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
+//    private List<FinancialTransaction> transactions;
 }
  

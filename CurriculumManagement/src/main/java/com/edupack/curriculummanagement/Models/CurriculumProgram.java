@@ -4,12 +4,10 @@ import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.curriculummanagement.Models.Enums.StudyMode;
 import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
 import com.edupack.hr.context.models.HumanResourceSubDepartment;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
 import javax.persistence.*;
-import java.util.Date;
 
 /**
  * @author knowhow
@@ -36,14 +34,6 @@ public class CurriculumProgram extends BaseEntity {
 
     private String duration;
 
-    @Temporal(TemporalType.DATE)
-    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date applicationStartDate;
-
-    @Temporal(TemporalType.DATE)
-    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date applicationClosingDate;
-
     @ManyToOne(optional = false)
     private HumanResourceSubDepartment subDepartment;
 
@@ -67,8 +57,6 @@ public class CurriculumProgram extends BaseEntity {
         this.setName(updateProgramCommand.getName());
         this.setCode(updateProgramCommand.getCode());
         this.setDuration(updateProgramCommand.getDuration());
-        this.setApplicationStartDate(updateProgramCommand.getApplicationStartDate());
-        this.setApplicationClosingDate(updateProgramCommand.getApplicationClosingDate());
         this.setDescription(updateProgramCommand.getDescription());
     }
 

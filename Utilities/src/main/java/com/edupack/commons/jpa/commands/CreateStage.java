@@ -8,7 +8,7 @@ import javax.validation.constraints.NotBlank;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.requisition.service.commads
+ * @Package com.edupack.procurement.requisition.service.commads
  * @Date 15/11/2022
  */
 @Data

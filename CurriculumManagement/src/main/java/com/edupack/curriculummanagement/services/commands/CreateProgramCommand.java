@@ -41,14 +41,5 @@ public class CreateProgramCommand {
     @NotBlank(message = "Program description should be provided")
     private String description;
 
-    @NotBlank(message = "Program start date for applications should be provided")
-    @Temporal(TemporalType.DATE)
-    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date applicationStartDate;
-
-    @NotBlank(message = "Program closing date for applications should be provided")
-    @Temporal(TemporalType.DATE)
-    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date applicationClosingDate;
 }
  

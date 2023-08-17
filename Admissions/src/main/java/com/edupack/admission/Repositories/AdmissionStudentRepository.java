@@ -4,9 +4,6 @@ import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-import java.util.Optional;
-
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -16,10 +13,10 @@ import java.util.Optional;
 @Repository
 public interface AdmissionStudentRepository extends BaseDao<AdmissionStudent> {
 
-    Optional<AdmissionStudent> findByEmail(String email);
-
-    Optional<AdmissionStudent> findByContact(String contact);
-    List<AdmissionStudent> findByNationalId(String nationalId);
+//    Optional<AdmissionStudent> findByEmail(String email);
+//
+//    Optional<AdmissionStudent> findByContact(String contact);
+//    List<AdmissionStudent> findByNationalId(String nationalId);
 
     boolean existsByEmailOrNationalId(String email,String nationalId);
 }

@@ -1,6 +1,7 @@
 package com.edupack.receipting.Models;
 
 import com.edupack.admission.Models.AdmissionStudent;
+import com.edupack.commons.jpa.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,7 +17,7 @@ import java.math.BigDecimal;
 @Entity
 @Getter
 @Setter
-public class ReceiptingPayment  extends BaseEntity{
+public class ReceiptingPayment  extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

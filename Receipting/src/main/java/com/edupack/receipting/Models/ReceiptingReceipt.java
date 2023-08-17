@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 import javax.persistence.*;
-import java.math.BigDecimal;
 
 /**
  * @author knowhow
@@ -29,8 +28,9 @@ public class ReceiptingReceipt extends BaseEntity {
     private Double totalAmount;
 
     @Column(nullable = false)
-    private BigDecimal amount;
+    private Double amount;
 
-    @ManyToOne
-    @JoinColumn()
-    private R
+//    @ManyToOne
+//    @JoinColumn()
+//    private R
+}

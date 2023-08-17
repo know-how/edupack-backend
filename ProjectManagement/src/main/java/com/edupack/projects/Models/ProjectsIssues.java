@@ -25,6 +25,7 @@ public class ProjectsIssues extends BaseEntity {
     @OneToOne
     private ProjectsDetails project;
 
+    @ElementCollection
     private List<String> issue;
 }
  

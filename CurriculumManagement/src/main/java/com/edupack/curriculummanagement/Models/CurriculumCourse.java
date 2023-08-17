@@ -1,12 +1,12 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.curriculummanagement.services.commands.CreateCourseCommand;
 import com.edupack.hr.context.models.HumanResourceEmployee;
 import lombok.Getter;
 import lombok.Setter;
 
 import javax.persistence.*;
-import java.util.List;
 
 /**
  * @author knowhow
@@ -46,7 +46,7 @@ public class CurriculumCourse extends BaseEntity {
     String syllabus;
 
     public static CurriculumCourse fromCommand(CreateCourseCommand createCourseCommand){
-        if (createProgramCommand == null) {
+        if (createCourseCommand == null) {
             return null;
         }
 

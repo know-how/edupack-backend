@@ -1,5 +1,6 @@
 package com.edupack.financial.Model;
 
+import com.edupack.admission.Models.AdmissionProgram;
 import com.edupack.commons.jpa.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;

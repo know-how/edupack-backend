@@ -1,12 +1,11 @@
 package com.edupack.financial.Model;
 
+import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.commons.jpa.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
-import org.bouncycastle.asn1.isismtt.x509.Admissions;
 
 import javax.persistence.*;
-import java.math.BigDecimal;
 
 /**
  * @author knowhow
@@ -28,15 +27,15 @@ public class FinancialAccount extends BaseEntity {
 
     private String accountType;
 
-    private BigDecimal balance;
+    private Double balance;
 
     @ManyToOne
-    private Admissions student;
+    private AdmissionStudent student;
 
     @ManyToOne
-    private Vendor vendor;
+    private FinancialVendors vendor;
 
-    @OneToMany(mappedBy = "account", cascade = CascadeType.ALL)
-    private List<Transaction> transactions;
+//    @OneToMany(mappedBy = "account", cascade = CascadeType.ALL)
+//    private List<Transaction> transactions;
 }
  
