@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.api
+ * @Package com.edupack.Recruitment.com.edupack.projects.api
  * @Date 5/3/2023
  */
 @RestController

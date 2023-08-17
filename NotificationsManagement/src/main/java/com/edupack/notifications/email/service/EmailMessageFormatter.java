@@ -2,6 +2,8 @@ package com.edupack.notifications.email.service;
 
 import lombok.*;
 
+import javax.persistence.FetchType;
+import javax.persistence.OneToMany;
 import java.util.*;
 
 import static java.util.Objects.isNull;
@@ -14,6 +16,7 @@ public class EmailMessageFormatter {
 
     private String greeting;
 
+    @OneToMany(fetch= FetchType.EAGER)
     private List<String> paragraphs;
 
     private String salutation;

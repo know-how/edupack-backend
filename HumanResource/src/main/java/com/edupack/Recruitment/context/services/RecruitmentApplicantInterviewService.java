@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.context.services
+ * @Package com.edupack.Recruitment.context.com.edupack.projects.services
  * @Date 5/3/2023
  */
 @Service

@@ -1,54 +1,39 @@
 package com.edupack.admission.services.commands;
 
-import com.edupack.admission.Models.Enums.StudyMode;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.persistence.*;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 import javax.validation.constraints.NotBlank;
 import java.util.Date;
 
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.com.edupack.settings.Services.commands.create
- * @Date 10/11/2022
+ * @Package com.edupack.admission.services.commands
+ * @Date 17/8/2023
  */
 @Data
 public class CreateProgramCommand {
-    /* Created by knowhow on 10/11/2022 */
+    /* Created by knowhow on 17/8/2023 */
 
     @JsonIgnore
-    private long id;
-
-    @NotBlank(message = "Program name should be provided")
-    private String name;
-
-    @NotBlank(message = "Program name should be provided")
-    private String code;
+    private Long id;
 
 
-    @NotBlank(message = "Program duration should be provided")
-    private String duration;
-
-    @NotBlank(message = "Program school should be provided")
-    private long subDepartment;
-
-    @NotBlank(message = "Program study should be provided")
-    private StudyMode studyMode;
-
-    @NotBlank(message = "Program description should be provided")
-    private String description;
-
-    @NotBlank(message = "Program start date for applications should be provided")
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    @NotBlank(message = "Opening date for applications should be provided")
     private Date applicationStartDate;
 
-    @NotBlank(message = "Program closing date for applications should be provided")
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    @NotBlank(message = "Closing date for applications should be provided")
     private Date applicationClosingDate;
+
+    @NotBlank(message = "Admission programme should be provided")
+    private Long program;
 }
  

@@ -14,7 +14,7 @@ import java.util.Date;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.context.services.serviceImpl
+ * @Package com.edupack.Recruitment.context.com.edupack.projects.services.serviceImpl
  * @Date 6/3/2023
  */
 @Service

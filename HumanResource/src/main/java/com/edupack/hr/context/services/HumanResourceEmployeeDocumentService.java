@@ -11,7 +11,7 @@ import java.util.Collection;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.context.services
+ * @Package com.edupack.hr.context.com.edupack.projects.services
  * @Date 15/11/2022
  */
 @Service

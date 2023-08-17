@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.admission.com.edupack.settings.Models
+ * @Package com.edupack.admission.com.edupack.settings.com.edupack.projects.Models
  * @Date 12/11/2022
  */
 @Getter
@@ -31,7 +31,7 @@ public class AdmissionAcademicYear  extends BaseEntity {
     @JsonFormat(pattern = "yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private Date year;
 
-    @OneToMany
+    @OneToMany(fetch=FetchType.EAGER)
     private List<AdmissionSemester> semester;
 
     @Column(nullable = false)

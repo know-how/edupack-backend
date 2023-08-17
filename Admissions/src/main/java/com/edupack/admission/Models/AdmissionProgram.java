@@ -1,10 +1,8 @@
 package com.edupack.admission.Models;
 
-import com.edupack.admission.Models.Enums.StudyMode;
-import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceSection;
 import com.edupack.admission.services.commands.CreateProgramCommand;
-import com.edupack.hr.context.models.HumanResourceSubDepartment;
+import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.curriculummanagement.Models.CurriculumProgram;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +13,7 @@ import java.util.Date;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.com.edupack.settings.Models
+ * @Package com.edupack.hr.com.edupack.settings.com.edupack.projects.Models
  * @Date 9/11/2022
  */
 @Getter
@@ -28,13 +26,6 @@ public class AdmissionProgram  extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique=true, nullable = false)
-    private String name;
-
-    @Column(unique=true, nullable = false)
-    private String code;
-
-    private String duration;
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
@@ -44,13 +35,8 @@ public class AdmissionProgram  extends BaseEntity {
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private Date applicationClosingDate;
 
-    @ManyToOne(optional = false)
-    private HumanResourceSubDepartment subDepartment;
-
-    @Enumerated(EnumType.STRING)
-    private StudyMode studyMode;
-
-    private String description;
+    @OneToOne
+    private CurriculumProgram program;
 
     public static AdmissionProgram fromCommand(CreateProgramCommand createProgramCommand){
         if (createProgramCommand == null) {
@@ -64,12 +50,8 @@ public class AdmissionProgram  extends BaseEntity {
     }
 
     public void update(CreateProgramCommand updateProgramCommand) {
-        this.setName(updateProgramCommand.getName());
-        this.setCode(updateProgramCommand.getCode());
-        this.setDuration(updateProgramCommand.getDuration());
         this.setApplicationStartDate(updateProgramCommand.getApplicationStartDate());
         this.setApplicationClosingDate(updateProgramCommand.getApplicationClosingDate());
-        this.setDescription(updateProgramCommand.getDescription());
     }
 }
  

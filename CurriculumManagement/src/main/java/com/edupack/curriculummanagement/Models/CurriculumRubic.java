@@ -1,0 +1,38 @@
+package com.edupack.curriculummanagement.Models;
+
+import com.edupack.commons.jpa.BaseEntity;
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.persistence.*;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.curriculummanagement.Models
+ * @Date 23/7/2023
+ */
+@Entity
+@Getter
+@Setter
+public class CurriculumRubic extends BaseEntity {
+    /* Created by knowhow on 23/7/2023 */
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String title;
+
+    @Column(nullable = false)
+    private String description;
+
+    @Column(nullable = false)
+    private int level;
+
+    @ManyToOne
+    @JoinColumn(name = "grading_criteria_id")
+    private CurriculumGradingCriteria gradingCriteria;
+}
+ 

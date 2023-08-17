@@ -9,7 +9,7 @@ import javax.validation.constraints.NotBlank;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.context.services.commands
+ * @Package com.edupack.Recruitment.context.com.edupack.projects.services.commands
  * @Date 5/3/2023
  */
 @Data

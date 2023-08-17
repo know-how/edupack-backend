@@ -57,7 +57,7 @@ public class AdmissionAcademicYearServiceImpl extends DomainServiceImpl<Admissio
             throw new InvalidRequestException("Academic year with same semester exists");
         }
 
-        val academicYear = AdmissionAcademicYear.fromCommand(createAcademicYear);
+        val academicYear = findById(createAcademicYear.getId());
 
         academicYear.setSemester((List<AdmissionSemester>) semester);
 

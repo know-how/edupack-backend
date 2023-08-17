@@ -52,7 +52,7 @@ rongeka:
   payments:
     pending-payments-cron-job: 0 0/10 * * * *
     default-currency: ZWL
-  base-url: https://api.rongeka.com/bgw
+  base-url: https://com.edupack.projects.api.rongeka.com/bgw
   zetdc:
     esolutions:
       api-url: https://mobile.esolutions.co.zw:86/billpayments/vend
@@ -69,7 +69,7 @@ rongeka:
   econet-airtime:
     api-url: http://10.10.11.90:7001/xmlrpc
     middleware:
-      url: https://api.rongeka.com/api/econet-airtime-middleware
+      url: https://com.edupack.projects.api.rongeka.com/com.edupack.projects.api/econet-airtime-middleware
   esolutions-airtime:
     api-url:
     minimum-purchase-amount: 45
@@ -84,7 +84,7 @@ rongeka:
       tuition: ZWL
 
   netone-evd:
-    api-url: http://pinlessevd.netone.co.zw/api/v1/
+    api-url: http://pinlessevd.netone.co.zw/com.edupack.projects.api/v1/
 
   tuition:
     minimum-payment-amount: 10.00
@@ -94,7 +94,7 @@ rongeka:
 
 esolutions:
   sms-gateway:
-    endpoint: https://mobile.esolutions.co.zw/bmg/api/single
+    endpoint: https://mobile.esolutions.co.zw/bmg/com.edupack.projects.api/single
 
 notifications-service:
   url: http://notifications-server.codevirtus.com
@@ -106,4 +106,4 @@ system:
   name: Rongeka
 
 pesepay:
-  base-url: https://api.pesepay.com
+  base-url: https://com.edupack.projects.api.pesepay.com

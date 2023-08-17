@@ -12,7 +12,7 @@ import java.util.Collection;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.api
+ * @Package com.edupack.Recruitment.com.edupack.projects.api
  * @Date 14/11/2022
  */
 @RestController

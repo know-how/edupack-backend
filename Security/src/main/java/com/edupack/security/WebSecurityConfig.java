@@ -11,14 +11,15 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 @EnableWebSecurity
 @Configuration
+@EnableWebMvc
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
@@ -61,8 +62,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     public void configure(WebSecurity web) {
         web.ignoring().antMatchers(HttpMethod.OPTIONS, "/**");
-        web.ignoring().antMatchers("/v2/api-docs", "/configuration/**",
-                "/swagger-resources/**", "/swagger-ui.html", "/webjars/**", "/api-docs/**");
+        web.ignoring().antMatchers("/v2/com.edupack.projects.api-docs", "/configuration/**",
+                "/swagger-resources/**", "/swagger-ui.html", "/webjars/**", "/com.edupack.projects.api-docs/**");
     }
 
     @Override
@@ -99,7 +100,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 //                .antMatchers("/v1/donation-receiver-account/{receiverId}").permitAll()
 //                .antMatchers("/v1/institutions/{institutionId}/institution-fee-types").permitAll()
 //                .antMatchers("/v1/institutions/{institutionId}").permitAll()
-                .antMatchers("/swagger-ui.html", "/swagger-resources/**", "/v2/api-docs/**", "/v2/api-docs").permitAll();
+                .antMatchers("/swagger-ui.html", "/swagger-resources/**", "/v2/com.edupack.projects.api-docs/**", "/v2/com.edupack.projects.api-docs").permitAll();
 //                .anyRequest()
 //                .authenticated();
 //                .and()

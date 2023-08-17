@@ -12,7 +12,7 @@ import javax.persistence.*;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.com.edupack.settings.Models
+ * @Package com.edupack.hr.com.edupack.settings.com.edupack.projects.Models
  * @Date 8/11/2022
  */
 

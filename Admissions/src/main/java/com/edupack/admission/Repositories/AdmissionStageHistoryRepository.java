@@ -9,7 +9,7 @@ import java.util.Optional;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.admission.com.edupack.settings.Repositories
+ * @Package com.edupack.admission.com.edupack.settings.com.edupac.Repositories
  * @Date 11/11/2022
  */
 

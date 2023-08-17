@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
- * @Package com.edupack.hr.com.edupack.settings.Repositories
+ * @Package com.edupack.hr.com.edupack.settings.com.edupac.Repositories
  * @Date 6/11/2022
  */
 public interface UserRepository extends JpaRepository<User, Long> {
