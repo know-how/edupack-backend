@@ -28,7 +28,7 @@ spring:
     username: root
     password: ""
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://${database-host}:3307/edupack-dev1?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://${database-host}:3306/edupack-dev1?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
     #&serverTimezone=CAT
     initialization-mode: always
 
