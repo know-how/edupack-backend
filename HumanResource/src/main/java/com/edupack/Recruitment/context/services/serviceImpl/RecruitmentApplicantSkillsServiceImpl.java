@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantSkills;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantSkillsRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkills;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantSkillsRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantSkillsService;
 import com.edupack.Recruitment.context.services.commands.CreateSkills;

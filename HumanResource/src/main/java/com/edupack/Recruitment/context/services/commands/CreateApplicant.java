@@ -4,11 +4,15 @@ import com.edupack.enums.Gender;
 import com.edupack.enums.MaritalStatus;
 import com.edupack.enums.Status;
 import com.edupack.enums.Title;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import javax.persistence.Column;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 import javax.validation.constraints.NotBlank;
+import java.util.Date;
 
 /**
  * @author knowhow
@@ -35,10 +39,15 @@ public class CreateApplicant {
     private String lastname;
 
     @NotBlank(message = "Date of birth should be provided")
-    private String date_of_birth;
+    @Temporal(TemporalType.DATE)
+    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    private Date dateOfBirth;
 
     @NotBlank(message = "Nationality should be provided")
     private String nationality;
+
+    @NotBlank(message = "National Id should be provided")
+    private String nationalId;
 
     @NotBlank(message = "Email should be provided")
     private String email;

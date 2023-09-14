@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantCertificates;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantCertificates;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantCertificatesService;
 import com.edupack.Recruitment.context.services.commands.CreateApplicantCertificates;
 import io.swagger.annotations.Api;

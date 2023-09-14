@@ -1,11 +1,11 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantDetail;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
 import com.edupack.Recruitment.context.services.RecruitmentEmployeeFromApplicantService;
 import com.edupack.commons.exceptions.InvalidRequestException;
-import com.edupack.hr.context.models.HumanResourceEmployee;
-import com.edupack.hr.context.services.Create.CreateEmployeeCommand;
-import com.edupack.hr.context.services.HumanResourceEmployeeService;
+import com.edupack.Hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
+import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -37,14 +37,14 @@ public class RecruitmentEmployeeFromApplicantServiceImpl implements RecruitmentE
     public CreateEmployeeCommand convertToDto(RecruitmentApplicantDetail recruitmentApplicantDetail) {
         try{
             CreateEmployeeCommand createEmployeeCommand = new CreateEmployeeCommand();
-            createEmployeeCommand.setFirstName(recruitmentApplicantDetail.getFirstname());
-            createEmployeeCommand.setLastName(recruitmentApplicantDetail.getLastname());
+            createEmployeeCommand.setFirstname(recruitmentApplicantDetail.getFirstname());
+            createEmployeeCommand.setLastname(recruitmentApplicantDetail.getLastname());
             createEmployeeCommand.setTitle(recruitmentApplicantDetail.getTitle());
             createEmployeeCommand.setEmail(recruitmentApplicantDetail.getEmail());
-            createEmployeeCommand.setDateOfBirth(new Date(recruitmentApplicantDetail.getDate_of_birth()));
+            createEmployeeCommand.setDateOfBirth(recruitmentApplicantDetail.getDateOfBirth());
             createEmployeeCommand.setGender(recruitmentApplicantDetail.getGender());
             createEmployeeCommand.setAddress(recruitmentApplicantDetail.getAddress());
-            createEmployeeCommand.setPhoneNumber(recruitmentApplicantDetail.getContact());
+            createEmployeeCommand.setPhoneNumber(recruitmentApplicantDetail.getPhoneNumber());
             createEmployeeCommand.setMaritalStatus(recruitmentApplicantDetail.getMaritalStatus());
             createEmployeeCommand.setPosition(recruitmentApplicantDetail.getId());
             return createEmployeeCommand;

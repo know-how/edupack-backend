@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantDetail;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
 import com.edupack.enums.Status;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;

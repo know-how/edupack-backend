@@ -7,7 +7,6 @@ package com.edupack.enums;
  * @Date 5/11/2022
  */
 public enum Employee {
-    FullTime,
-    OnLeave,
-    Contract
+    PERMENANT,
+    CONTRACTED
 }

@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantSkills;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkills;
 import com.edupack.Recruitment.context.services.commands.CreateSkills;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;

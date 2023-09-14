@@ -1,14 +1,14 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentJobVacant;
-import com.edupack.Recruitment.context.repositories.RecruitmentJobVacantRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentJobVacant;
+import com.edupack.Recruitment.context.Repositories.RecruitmentJobVacantRepository;
 import com.edupack.Recruitment.context.services.RecruitmentJobCategoryService;
 import com.edupack.Recruitment.context.services.RecruitmentJobVacantService;
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.hr.context.services.HumanResourceDesignationService;
-import com.edupack.hr.context.services.HumanResourceSubDepartmentService;
+import com.edupack.Hr.context.services.HumanResourceDesignationService;
+import com.edupack.Hr.context.services.HumanResourceSubDepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;

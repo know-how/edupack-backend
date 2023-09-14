@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentJobCategory;
+import com.edupack.Recruitment.context.Models.RecruitmentJobCategory;
 import com.edupack.Recruitment.context.services.RecruitmentJobCategoryService;
 import com.edupack.Recruitment.context.services.commands.CreateJobCategory;
 import io.swagger.annotations.Api;

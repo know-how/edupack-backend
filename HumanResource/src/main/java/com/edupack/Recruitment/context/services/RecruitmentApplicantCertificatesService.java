@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantCertificates;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantCertificates;
 import com.edupack.Recruitment.context.services.commands.CreateApplicantCertificates;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;

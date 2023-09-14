@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantExperience;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantExperience;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantExperienceService;
 import com.edupack.Recruitment.context.services.commands.CreateExperience;
 import io.swagger.annotations.Api;

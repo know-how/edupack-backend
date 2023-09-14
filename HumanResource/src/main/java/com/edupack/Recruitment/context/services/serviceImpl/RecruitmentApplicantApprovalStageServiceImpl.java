@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantApprovalStage;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantApprovalStageRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantApprovalStageRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantApprovalStageService;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.jpa.commands.CreateStage;

@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantExperience;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantExperienceRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantExperience;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantExperienceRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantExperienceService;
 import com.edupack.Recruitment.context.services.commands.CreateExperience;
