@@ -26,8 +26,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-public
-class RecruitmentApplicantDetail extends BaseEntity {
+public class RecruitmentApplicantDetail extends BaseEntity {
     /* Created by knowhow on 15/11/2022 */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -78,7 +77,7 @@ class RecruitmentApplicantDetail extends BaseEntity {
             inverseJoinColumns={@JoinColumn(name="VACANT_ID", referencedColumnName="ID")})
     private List<RecruitmentJobVacant> vacant = new ArrayList<>();
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private RecruitmentApplicantApprovalStage stage;
 

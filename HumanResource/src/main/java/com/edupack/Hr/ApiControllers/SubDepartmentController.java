@@ -1,7 +1,7 @@
 package com.edupack.Hr.ApiControllers;
 
-import com.edupack.Hr.context.models.HumanResourceDepartment;
-import com.edupack.Hr.context.models.HumanResourceSubDepartment;
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
+import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import com.edupack.Hr.context.services.commands.SubDepartmentCommand;
 import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import com.edupack.Hr.context.services.HumanResourceSubDepartmentService;

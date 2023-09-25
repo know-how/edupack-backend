@@ -1,6 +1,6 @@
 package com.edupack.Hr.ApiControllers;
 
-import com.edupack.Hr.context.models.HumanResourceDepartment;
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
 import com.edupack.Hr.context.services.commands.CreateDepartment;
 import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import io.swagger.annotations.Api;

@@ -1,8 +1,8 @@
 package com.edupack.Hr.context.services;
 
 import com.edupack.commons.service.DomainService;
-import com.edupack.Hr.context.models.HumanResourceEmployee;
-import com.edupack.Hr.context.models.HumanResourceEmployeeDocument;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployeeDocument;
 import com.edupack.Hr.context.services.commands.CreateDocument;
 import org.springframework.stereotype.Service;
 

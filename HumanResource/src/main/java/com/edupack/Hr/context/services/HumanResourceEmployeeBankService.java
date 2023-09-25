@@ -1,7 +1,7 @@
 package com.edupack.Hr.context.services;
 
 import com.edupack.commons.service.DomainService;
-import com.edupack.Hr.context.models.HumanResourceEmployeeBank;
+import com.edupack.Hr.context.Models.HumanResourceEmployeeBank;
 import com.edupack.Hr.context.services.commands.CreateEmployeeBankDetailes;
 import org.springframework.stereotype.Service;
 

@@ -2,7 +2,7 @@ package com.edupack.Recruitment.api;
 
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.RecruitmentEmployeeFromApplicantService;
-import com.edupack.Hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.val;

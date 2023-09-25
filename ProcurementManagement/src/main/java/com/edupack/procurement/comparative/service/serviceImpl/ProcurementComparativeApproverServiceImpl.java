@@ -7,8 +7,8 @@ import com.edupack.procurement.comparative.models.ProcurementComparativeApprover
 import com.edupack.procurement.comparative.repositories.ProcurementComparativeApproverRepository;
 import com.edupack.procurement.comparative.service.ProcurementComparativeApproverService;
 import com.edupack.procurement.comparative.service.ProcurementComparativeStageService;
-import com.edupack.hr.context.models.HumanResourceEmployee;
-import com.edupack.hr.context.services.HumanResourceEmployeeService;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 

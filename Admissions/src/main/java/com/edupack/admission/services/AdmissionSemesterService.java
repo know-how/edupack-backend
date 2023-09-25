@@ -11,6 +11,6 @@ import org.springframework.stereotype.Service;
  * @Package com.edupack.hr.com.edupack.settings.Services
  * @Date 12/11/2022
  */
-@Service
+
 public interface AdmissionSemesterService extends DomainService<AdmissionSemester,CreateSemester, CreateSemester> {
 }

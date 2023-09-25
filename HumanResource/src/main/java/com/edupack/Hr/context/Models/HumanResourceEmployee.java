@@ -1,0 +1,155 @@
+package com.edupack.Hr.context.Models;
+
+import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
+import com.edupack.Payroll.context.Models.HumanResourcePayrollDeductions;
+import com.edupack.Payroll.context.Models.HumanResourcePayrollEarnings;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
+import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.enums.*;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import javax.persistence.*;
+import java.util.Date;
+import java.util.List;
+
+/**
+ * @author knowhow
+ * @Project IntelliJ IDEA
+ * @Package com.edupack.hr.com.edupack.settings.com.edupack.projects.Models
+ * @Date 5/11/2022
+ */
+@Getter
+@Setter
+@Entity
+@EntityListeners(AuditingEntityListener.class)
+//@Where(clause = "deleted=0")
+//@Table(uniqueConstraints={@UniqueConstraint(columnNames = {"username" , "email","national_id","employee_number"})})
+public class HumanResourceEmployee extends BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String firstname;
+
+    private String middlename;
+
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private Title title;
+
+    @Column(nullable = false)
+    private String lastname;
+
+    private Boolean enabled;
+
+    @Column(unique = true, nullable = false)
+    private String email;
+
+    @Column(unique = true, nullable = false)
+    private String nationalId;
+
+    @Column(unique = true, nullable = false)
+    private String ecnumber;
+
+    @Temporal(TemporalType.DATE)
+    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    private Date  dateOfBirth;
+
+    @Enumerated(EnumType.STRING)
+    private Gender gender;
+
+    private String address;
+
+    @Temporal(TemporalType.DATE)
+    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    private Date joiningDate;
+
+    private String nationality;
+
+    @Enumerated(EnumType.STRING)
+    private MaritalStatus maritalStatus;
+
+    @ManyToMany
+    @JoinTable(name = "employee_earnings",
+            joinColumns = @JoinColumn(name = "employee_id"),
+            inverseJoinColumns = @JoinColumn(name = "earning_id"))
+    private List<HumanResourcePayrollEarnings> earnings;
+
+    @ManyToMany
+    @JoinTable(name = "employee_deductions",
+            joinColumns = @JoinColumn(name = "employee_id"),
+            inverseJoinColumns = @JoinColumn(name = "deduction_id"))
+    private List<HumanResourcePayrollDeductions> deductions;
+
+//    @OneToOne(mappedBy = "employee", cascade = CascadeType.ALL)
+//    private HumanResourceLeaveAccrual leaveAccrual;
+
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private RecruitmentApplicantDetail applicant;
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private HumanResourceSubDepartment subDepartment;
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private HumanResourceDepartment department;
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private HumanResourceDesignation position;
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private HumanResourceSection section;
+
+    @Enumerated(EnumType.STRING)
+    private Status status;
+
+    @Enumerated(EnumType.STRING)
+    private EmploymentType type;
+
+    private String religion;
+
+    private String phoneNumber;
+
+    @Column(nullable = true)
+    private String driverLicenseNumber;
+
+    public static HumanResourceEmployee fromCommand(CreateEmployeeCommand employeeCommand) {
+
+        if (employeeCommand == null) {
+            return null;
+        }
+        HumanResourceEmployee humanResourceEmployee = new HumanResourceEmployee();
+        humanResourceEmployee.update(employeeCommand);
+
+        return humanResourceEmployee;
+    }
+
+    public void update(CreateEmployeeCommand employeeCommand) {
+//        this.setUsername(employeeCommand.getUsername());
+        this.setFirstname(employeeCommand.getFirstname());
+        this.setLastname(employeeCommand.getLastname());
+        this.setEcnumber(employeeCommand.getEcnumber());
+        this.setMiddlename(employeeCommand.getMiddlename());
+        this.setTitle(employeeCommand.getTitle());
+        this.setGender(employeeCommand.getGender());
+        this.setType(employeeCommand.getType());
+        this.setStatus(employeeCommand.getStatus());
+        this.setMaritalStatus(employeeCommand.getMaritalStatus());
+        this.setEmail(employeeCommand.getEmail());
+        this.setNationalId(employeeCommand.getNationalId());
+        this.setDateOfBirth(employeeCommand.getDateOfBirth());
+        this.setPhoneNumber(employeeCommand.getPhoneNumber());
+        this.setAddress(employeeCommand.getAddress());
+        this.setJoiningDate(employeeCommand.getJoiningDate());
+        this.setNationality(employeeCommand.getNationality());
+        this.setReligion(employeeCommand.getReligion());
+        this.setEnabled(true);
+        this.setDriverLicenseNumber(employeeCommand.getDriverLicenseNumber());
+
+    }
+
+}
+ 

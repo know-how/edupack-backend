@@ -1,0 +1,46 @@
+package com.edupack.Leave.context.Models;
+
+import com.edupack.Leave.context.services.commands.CreateLeaveCalendar;
+import com.edupack.commons.jpa.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.persistence.*;
+import java.util.Date;
+
+/**
+ * @author knowhow
+ * @Project edupack-backend
+ * @Package com.edupack.Leave.context.Models
+ * @Date 15/09/2023
+ */
+@Entity
+@Getter
+@Setter
+public class HumanResourceLeaveCalendar extends BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    @Temporal(TemporalType.DATE)
+    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    private Date leaveDate;
+
+    @OneToOne
+    private HumanResourceLeaveType leaveType;
+
+    public static HumanResourceLeaveCalendar fromCommand(CreateLeaveCalendar createLeaveCalendar){
+        if(createLeaveCalendar == null){
+            return null;
+        }
+        HumanResourceLeaveCalendar humanResourceLeaveCalendar =new HumanResourceLeaveCalendar();
+        humanResourceLeaveCalendar.update(createLeaveCalendar);
+        return humanResourceLeaveCalendar;
+    }
+
+    public void update(CreateLeaveCalendar updateLeaveCalendar){
+        this.setLeaveDate(updateLeaveCalendar.getLeaveDate());
+    }
+}

@@ -2,9 +2,9 @@ package com.edupack.Hr.context.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.Hr.context.models.HumanResourceEmployee;
-import com.edupack.Hr.context.models.HumanResourceEmployeeDependant;
-import com.edupack.Hr.context.repositories.HumanResourceEmployeeDependantRepository;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployeeDependant;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeDependantRepository;
 import com.edupack.Hr.context.services.commands.CreateEmployeeDependant;
 import com.edupack.Hr.context.services.HumanResourceEmployeeDependantService;
 import com.edupack.Hr.context.services.HumanResourceEmployeeService;

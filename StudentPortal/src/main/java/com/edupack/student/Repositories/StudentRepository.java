@@ -1,4 +1,4 @@
-package com.edupack.studentcontex.Repositories;
+package com.edupack.student.Repositories;
 
 import com.edupack.admission.Repositories.AdmissionStudentRepository;
 

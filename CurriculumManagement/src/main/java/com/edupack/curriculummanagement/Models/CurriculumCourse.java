@@ -2,7 +2,7 @@ package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.curriculummanagement.services.commands.CreateCourseCommand;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import lombok.Getter;
 import lombok.Setter;
 

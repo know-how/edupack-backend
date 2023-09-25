@@ -1,10 +1,17 @@
 package com.edupack.Leave.context.services.commands;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveAccrual;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
 
+/**
+ * @author knowhow
+ * @Project edupack-backend
+ * @Package com.edupack.Leave.context.Models
+ * @Date 15/09/2023
+ */
 @Data
 public class CreateLeaveType {
     @JsonIgnore
@@ -23,7 +30,7 @@ public class CreateLeaveType {
     private Integer duration;
 
     @NotBlank(message = "Accrual rate should be provided")
-    private String accrualRate;
+    private HumanResourceLeaveAccrual accrualRate;
 
     @NotBlank(message = "Maximum accumulation should be provided")
     private Integer maximumAccumulation;
@@ -32,7 +39,7 @@ public class CreateLeaveType {
 
     private String approvalProcess;
 
-    private boolean carryoverAllowed;
+    private Boolean carryoverAllowed;
 
     private String usageRestrictions;
 

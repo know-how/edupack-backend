@@ -10,6 +10,12 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
+/**
+ * @author knowhow
+ * @Project edupack-backend
+ * @Package com.edupack.Leave.context.Models
+ * @Date 15/09/2023
+ */
 @Entity
 @Getter
 @Setter
@@ -25,17 +31,17 @@ public class HumanResourceLeaveType extends BaseEntity {
 
     private String eligibilityCriteria;
 
-    private int duration;
+    private Integer duration;
 
     private String accrualRate;
 
-    private int maximumAccumulation;
+    private Integer maximumAccumulation;
 
     private String documentationRequirements;
 
     private String approvalProcess;
 
-    private boolean carryoverAllowed;
+    private Boolean carryoverAllowed;
 
     private String usageRestrictions;
 
@@ -51,6 +57,13 @@ public class HumanResourceLeaveType extends BaseEntity {
     }
 
     public void update(CreateLeaveType updateLeaveType){
-
+            this.setName(updateLeaveType.getName());
+            this.setDescription(updateLeaveType.getDescription());
+            this.setEligibilityCriteria(updateLeaveType.getEligibilityCriteria());
+            this.setDuration(updateLeaveType.getDuration());
+            this.setMaximumAccumulation(updateLeaveType.getMaximumAccumulation());
+            this.setDocumentationRequirements(updateLeaveType.getDocumentationRequirements());
+            this.setCarryoverAllowed(updateLeaveType.getCarryoverAllowed());
+            this.setUsageRestrictions(updateLeaveType.getUsageRestrictions());
     }
 }

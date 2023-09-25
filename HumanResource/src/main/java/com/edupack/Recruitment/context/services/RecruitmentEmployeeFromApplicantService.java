@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services;
 
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
-import com.edupack.Hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
 import org.springframework.stereotype.Service;
 

@@ -18,7 +18,7 @@ import java.util.List;
  */
 @RestController
 @Api(tags = "Admission semester Management")
-@RequestMapping("/v1/admission-semester-management")
+@RequestMapping("/v1/admission")
 public class AdmissionSemesterController {
     /* Created by knowhow on 12/11/2022 */
     private final AdmissionSemesterService admissionSemesterService;

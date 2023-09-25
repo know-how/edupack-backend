@@ -1,4 +1,4 @@
-package com.edupack.studentcontex.Models;
+package com.edupack.student.Models;
 
 /**
  * @author knowhow

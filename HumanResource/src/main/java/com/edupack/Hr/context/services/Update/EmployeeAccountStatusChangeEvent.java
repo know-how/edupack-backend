@@ -1,6 +1,6 @@
 package com.edupack.Hr.context.services.Update;
 
-import com.edupack.Hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import org.springframework.context.ApplicationEvent;
 
 /**

@@ -20,6 +20,7 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Date 9/11/2022
  */
 @Slf4j
+@Service
 public class AdmissionStudentServiceImpl extends DomainServiceImpl<AdmissionStudent, CreateStudentCommand, CreateStudentCommand>
 implements AdmissionStudentService {
     /* Created by knowhow on 9/11/2022 */

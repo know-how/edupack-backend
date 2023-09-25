@@ -2,8 +2,8 @@ package com.edupack.Hr.context.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.Hr.context.models.HumanResourceEmployeeGrade;
-import com.edupack.Hr.context.repositories.HumanResourceEmployeeGradeRepository;
+import com.edupack.Hr.context.Models.HumanResourceEmployeeGrade;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeGradeRepository;
 import com.edupack.Hr.context.services.commands.CreateGrade;
 import com.edupack.Hr.context.services.HumanResourceEmployeeGradeService;
 import lombok.extern.slf4j.Slf4j;

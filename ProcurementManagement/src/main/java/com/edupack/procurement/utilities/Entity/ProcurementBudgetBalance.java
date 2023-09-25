@@ -2,7 +2,7 @@ package com.edupack.procurement.utilities.Entity;
 
 import com.edupack.procurement.utilities.commands.CreateBudgetBalance;
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceDepartment;
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
 
 import javax.persistence.*;
 import java.math.BigDecimal;

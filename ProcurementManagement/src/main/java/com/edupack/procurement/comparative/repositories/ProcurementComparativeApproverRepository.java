@@ -3,7 +3,7 @@ package com.edupack.procurement.comparative.repositories;
 import com.edupack.commons.jpa.BaseDao;
 import com.edupack.procurement.comparative.models.ProcurementComparativeApprover;
 import com.edupack.procurement.comparative.models.ProcurementComparativeStage;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import org.springframework.stereotype.Repository;
 
 /**

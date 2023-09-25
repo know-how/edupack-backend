@@ -1,6 +1,6 @@
 package com.edupack.Hr.ApiControllers;
 
-import com.edupack.Hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
 import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import com.edupack.commons.exceptions.AccessDeniedException;

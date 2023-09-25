@@ -12,7 +12,7 @@ spring:
     name: "EDUPACK"
   mvc:
     pathmatch:
-      matching-strategy: ant_path_matcher
+      matching-strategy: ant-path-matcher
   jmx:
     default-domain: ${spring.application.name}
   jpa:

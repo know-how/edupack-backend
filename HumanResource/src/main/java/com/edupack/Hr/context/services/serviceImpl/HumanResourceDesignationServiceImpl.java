@@ -2,8 +2,8 @@ package com.edupack.Hr.context.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.Hr.context.models.HumanResourceDesignation;
-import com.edupack.Hr.context.repositories.HumanResourceDesignationRepository;
+import com.edupack.Hr.context.Models.HumanResourceDesignation;
+import com.edupack.Hr.context.Repositories.HumanResourceDesignationRepository;
 import com.edupack.Hr.context.services.commands.CreateDesignation;
 import com.edupack.Hr.context.services.HumanResourceDesignationService;
 import com.edupack.Hr.context.services.HumanResourceEmployeeGradeService;

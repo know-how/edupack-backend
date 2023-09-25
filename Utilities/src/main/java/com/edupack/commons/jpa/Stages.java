@@ -19,10 +19,10 @@ public class Stages extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
     private String name;
-    private boolean enabled;
+    private Boolean enabled;
 
     @Column(nullable = false)
-    private int priority;
+    private Integer priority;
 
 }
  

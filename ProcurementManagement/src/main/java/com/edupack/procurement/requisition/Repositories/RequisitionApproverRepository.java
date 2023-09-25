@@ -1,7 +1,7 @@
 package com.edupack.procurement.requisition.Repositories;
 
 import com.edupack.commons.jpa.BaseDao;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.procurement.requisition.Models.ProcurementRequisitionApprover;
 import com.edupack.procurement.requisition.Models.ProcurementRequisitionStage;
 import org.springframework.stereotype.Repository;

@@ -68,8 +68,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity httpSecurity) throws Exception {
-
-        httpSecurity.csrf().disable();
         httpSecurity.csrf().disable()
                 .authorizeRequests()
                 .antMatchers("/authenticate").permitAll()
@@ -77,6 +75,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 //                .antMatchers("/v1/product-payment").permitAll()
                 .antMatchers("/v1/users/forgot-password").permitAll()
                 .antMatchers("/v1/users/reset-password").permitAll()
+                .antMatchers("/v1/admission").permitAll()
                 .antMatchers("/v1/hr/department").permitAll()
 //                .antMatchers("/v1/hr/department/all-department").permitAll()
                 .antMatchers("/v1/hr/employee)").permitAll()

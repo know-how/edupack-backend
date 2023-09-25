@@ -1,4 +1,4 @@
-package com.edupack.hr.context.services;
+package com.edupack.Hr.context.services;
 
 import com.edupack.admission.Repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;

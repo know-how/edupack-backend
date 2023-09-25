@@ -2,8 +2,8 @@ package com.edupack.Hr.context.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.Hr.context.models.HumanResourceSection;
-import com.edupack.Hr.context.repositories.HumanResourceSectionRepository;
+import com.edupack.Hr.context.Models.HumanResourceSection;
+import com.edupack.Hr.context.Repositories.HumanResourceSectionRepository;
 import com.edupack.Hr.context.services.commands.CreateSection;
 import com.edupack.Hr.context.services.HumanResourceSectionService;
 import com.edupack.Hr.context.services.HumanResourceSubDepartmentService;

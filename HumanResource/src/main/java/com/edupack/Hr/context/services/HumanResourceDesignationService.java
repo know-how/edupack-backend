@@ -1,7 +1,7 @@
 package com.edupack.Hr.context.services;
 
 import com.edupack.commons.service.DomainService;
-import com.edupack.Hr.context.models.HumanResourceDesignation;
+import com.edupack.Hr.context.Models.HumanResourceDesignation;
 import com.edupack.Hr.context.services.commands.CreateDesignation;
 import org.springframework.stereotype.Service;
 

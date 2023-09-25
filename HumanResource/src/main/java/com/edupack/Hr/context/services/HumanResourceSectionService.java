@@ -1,7 +1,7 @@
 package com.edupack.Hr.context.services;
 
 import com.edupack.commons.service.DomainService;
-import com.edupack.Hr.context.models.HumanResourceSection;
+import com.edupack.Hr.context.Models.HumanResourceSection;
 import com.edupack.Hr.context.services.commands.CreateSection;
 import org.springframework.stereotype.Service;
 

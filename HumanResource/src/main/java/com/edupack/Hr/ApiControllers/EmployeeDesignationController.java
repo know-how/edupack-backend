@@ -1,7 +1,7 @@
 package com.edupack.Hr.ApiControllers;
 
-import com.edupack.Hr.context.models.HumanResourceDesignation;
-import com.edupack.Hr.context.models.HumanResourceEmployeeGrade;
+import com.edupack.Hr.context.Models.HumanResourceDesignation;
+import com.edupack.Hr.context.Models.HumanResourceEmployeeGrade;
 import com.edupack.Hr.context.services.commands.CreateDesignation;
 import com.edupack.Hr.context.services.HumanResourceDesignationService;
 import io.swagger.annotations.Api;

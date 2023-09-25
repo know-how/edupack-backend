@@ -1,6 +1,6 @@
 package com.edupack.Leave.context.Models;
 
-import com.edupack.Hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.commons.jpa.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;

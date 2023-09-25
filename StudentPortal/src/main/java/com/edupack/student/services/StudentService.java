@@ -1,4 +1,4 @@
-package com.edupack.hr.context.services;
+package com.edupack.student.services;
 
 import com.edupack.admission.services.AdmissionStudentService;
 
@@ -8,5 +8,5 @@ import com.edupack.admission.services.AdmissionStudentService;
  * @Package com.edupack.hr.com.edupack.settings.Services
  * @Date 12/11/2022
  */
-public interface StudentService extends AdmissionStudentService {
+public interface StudentService {
 }

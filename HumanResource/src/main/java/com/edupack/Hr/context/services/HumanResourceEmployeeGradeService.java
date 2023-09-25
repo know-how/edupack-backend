@@ -1,7 +1,7 @@
 package com.edupack.Hr.context.services;
 
 import com.edupack.commons.service.DomainService;
-import com.edupack.Hr.context.models.HumanResourceEmployeeGrade;
+import com.edupack.Hr.context.Models.HumanResourceEmployeeGrade;
 import com.edupack.Hr.context.services.commands.CreateGrade;
 import org.springframework.stereotype.Service;
 

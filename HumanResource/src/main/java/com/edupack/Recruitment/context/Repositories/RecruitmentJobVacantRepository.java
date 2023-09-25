@@ -2,8 +2,8 @@ package com.edupack.Recruitment.context.Repositories;
 
 import com.edupack.Recruitment.context.Models.RecruitmentJobVacant;
 import com.edupack.commons.jpa.BaseDao;
-import com.edupack.Hr.context.models.HumanResourceDesignation;
-import com.edupack.Hr.context.models.HumanResourceSubDepartment;
+import com.edupack.Hr.context.Models.HumanResourceDesignation;
+import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import org.springframework.stereotype.Repository;
 
 /**

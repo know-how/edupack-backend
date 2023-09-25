@@ -2,8 +2,8 @@ package com.edupack.Hr.context.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.Hr.context.models.HumanResourceDepartment;
-import com.edupack.Hr.context.repositories.HumanResourceDepartmentRepository;
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
+import com.edupack.Hr.context.Repositories.HumanResourceDepartmentRepository;
 import com.edupack.Hr.context.services.commands.CreateDepartment;
 import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import lombok.extern.slf4j.Slf4j;

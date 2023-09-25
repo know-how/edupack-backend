@@ -2,8 +2,8 @@ package com.edupack.Recruitment.context.Models;
 
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.Hr.context.models.HumanResourceDesignation;
-import com.edupack.Hr.context.models.HumanResourceSubDepartment;
+import com.edupack.Hr.context.Models.HumanResourceDesignation;
+import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;

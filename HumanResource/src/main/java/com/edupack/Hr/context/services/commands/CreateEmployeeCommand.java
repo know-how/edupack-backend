@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import javax.validation.constraints.Email;
-import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
 import java.util.Date;
 
@@ -42,7 +41,7 @@ public class CreateEmployeeCommand {
     private Gender gender;
 
     @NotBlank(message = "Employment type should be provided")
-    private Employee type;
+    private EmploymentType type;
 
     @NotBlank(message = "Employment status should be provided")
     private Status status;

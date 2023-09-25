@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
  */
 @Slf4j
 @Service
-public class RecruitmentApplicantStageApproverServiceImpl<HumanResourceResourceService> extends DomainServiceImpl<RecruitmentApplicantStageApprover, CreateRecruitmentStageApprover, CreateRecruitmentStageApprover>
+public class RecruitmentApplicantStageApproverServiceImpl extends DomainServiceImpl<RecruitmentApplicantStageApprover, CreateRecruitmentStageApprover, CreateRecruitmentStageApprover>
 implements RecruitmentApplicantStageApproverService {
     /* Created by knowhow on 5/3/2023 */
 

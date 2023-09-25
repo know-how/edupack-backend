@@ -1,7 +1,7 @@
 package com.edupack.Hr.ApiControllers;
 
-import com.edupack.Hr.context.models.HumanResourceEmployee;
-import com.edupack.Hr.context.models.HumanResourceEmployeeDocument;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployeeDocument;
 import com.edupack.Hr.context.services.commands.CreateDocument;
 import com.edupack.Hr.context.services.HumanResourceEmployeeDocumentService;
 import io.swagger.annotations.Api;
