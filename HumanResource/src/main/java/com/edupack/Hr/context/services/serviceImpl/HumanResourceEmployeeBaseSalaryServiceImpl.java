@@ -1,10 +1,8 @@
 package com.edupack.Hr.context.services.serviceImpl;
 
-import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Hr.context.Models.HumanResourceEmployeeBaseSalary;
 import com.edupack.Hr.context.Repositories.HumanResourceEmployeeBaseSalaryRepository;
 import com.edupack.Hr.context.services.HumanResourceEmployeeBaseSalaryService;
-import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import com.edupack.Hr.context.services.commands.CreateBaseSalary;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
@@ -23,23 +21,20 @@ import org.springframework.stereotype.Service;
 public class HumanResourceEmployeeBaseSalaryServiceImpl extends DomainServiceImpl<HumanResourceEmployeeBaseSalary, CreateBaseSalary,CreateBaseSalary> implements
         HumanResourceEmployeeBaseSalaryService {
     private final HumanResourceEmployeeBaseSalaryRepository humanResourceEmployeeBaseSalaryRepository;
-    private final HumanResourceEmployeeService humanResourceEmployeeService;
 
-    public HumanResourceEmployeeBaseSalaryServiceImpl(HumanResourceEmployeeBaseSalaryRepository humanResourceEmployeeBaseSalaryRepository, HumanResourceEmployeeService humanResourceEmployeeService) {
+
+    public HumanResourceEmployeeBaseSalaryServiceImpl(HumanResourceEmployeeBaseSalaryRepository humanResourceEmployeeBaseSalaryRepository ) {
         super(humanResourceEmployeeBaseSalaryRepository);
         this.humanResourceEmployeeBaseSalaryRepository = humanResourceEmployeeBaseSalaryRepository;
-        this.humanResourceEmployeeService = humanResourceEmployeeService;
     }
 
     @Override
     public HumanResourceEmployeeBaseSalary create(CreateBaseSalary createBaseSalary) {
         try{
-            val employee = humanResourceEmployeeService.findById(createBaseSalary.getId());
-            if (humanResourceEmployeeBaseSalaryRepository.findByEmployee(employee).isPresent()){
-                throw new InvalidRequestException("Employee salary already added");
+            if (humanResourceEmployeeBaseSalaryRepository.existsByName(createBaseSalary.getName())){
+                throw new InvalidRequestException("Base salary with that name already exist");
             }
             val salary = HumanResourceEmployeeBaseSalary.fromCommand(createBaseSalary);
-            salary.setEmployee(employee);
             return humanResourceEmployeeBaseSalaryRepository.save(salary);
         }catch (Exception ex){
             log.error("### Error message : {}", ex.getMessage());
@@ -51,6 +46,9 @@ public class HumanResourceEmployeeBaseSalaryServiceImpl extends DomainServiceImp
     @Override
     public HumanResourceEmployeeBaseSalary update(CreateBaseSalary createBaseSalary) {
         try{
+            if (humanResourceEmployeeBaseSalaryRepository.existsByNameAndIdIsNot(createBaseSalary.getName(), createBaseSalary.getId())){
+                throw new InvalidRequestException("Base salary with that name already exist");
+            }
             val salary = findById(createBaseSalary.getId());
             salary.update(createBaseSalary);
             return humanResourceEmployeeBaseSalaryRepository.save(salary);
@@ -65,4 +63,5 @@ public class HumanResourceEmployeeBaseSalaryServiceImpl extends DomainServiceImp
     protected Class<HumanResourceEmployeeBaseSalary> getEntityClass() {
         return null;
     }
+
 }

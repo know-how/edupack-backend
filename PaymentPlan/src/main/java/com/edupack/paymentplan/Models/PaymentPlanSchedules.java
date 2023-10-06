@@ -32,7 +32,7 @@ public class PaymentPlanSchedules extends BaseEntity {
     private PaymentPlantFrequency frequency;
 
     private Double amount;
-    private int duration;
+    private Integer duration;
     private Double late_fees;
 }
  

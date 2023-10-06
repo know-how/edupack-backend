@@ -1,8 +1,11 @@
 package com.edupack.Payroll.context.Repositories;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployeeBaseSalary;
 import com.edupack.Payroll.context.Models.HumanResourcePayroll;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
+
+import java.util.Date;
 
 /**
  * @author knowhow
@@ -12,4 +15,5 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface HumanResourcePayrollRepository extends BaseDao<HumanResourcePayroll> {
+    boolean existsByBaseSalaryAndCreatedDate(HumanResourceEmployeeBaseSalary baseSalary, Date createdDate);
 }

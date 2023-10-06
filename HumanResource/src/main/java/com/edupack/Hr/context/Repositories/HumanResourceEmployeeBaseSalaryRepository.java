@@ -15,5 +15,6 @@ import java.util.Optional;
  */
 @Repository
 public interface HumanResourceEmployeeBaseSalaryRepository extends BaseDao<HumanResourceEmployeeBaseSalary> {
-    Optional<HumanResourceEmployeeBaseSalary> findByEmployee(HumanResourceEmployee employee);
+    boolean existsByName(String name);
+    boolean existsByNameAndIdIsNot(String name, Long id);
 }

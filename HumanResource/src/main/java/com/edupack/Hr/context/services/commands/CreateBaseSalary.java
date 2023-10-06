@@ -16,8 +16,8 @@ public class CreateBaseSalary {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Employee should be provided")
-    private Long employee;
+    @NotBlank(message = "Description name for employees with this base salary should be provided")
+    private String name;
 
     @NotBlank(message = "Base Salary should be provided")
     private Double salary;

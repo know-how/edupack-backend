@@ -1,8 +1,8 @@
 package com.edupack.Hr.context.Models;
 
 import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
-import com.edupack.Payroll.context.Models.HumanResourcePayrollDeductions;
-import com.edupack.Payroll.context.Models.HumanResourcePayrollEarnings;
+import com.edupack.Payroll.context.Models.HumanResourcePayrollDeduction;
+import com.edupack.Payroll.context.Models.HumanResourcePayrollEarning;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.enums.*;
@@ -14,6 +14,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import javax.persistence.*;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 /**
  * @author knowhow
@@ -73,17 +74,22 @@ public class HumanResourceEmployee extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private MaritalStatus maritalStatus;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "employee_earnings",
             joinColumns = @JoinColumn(name = "employee_id"),
-            inverseJoinColumns = @JoinColumn(name = "earning_id"))
-    private List<HumanResourcePayrollEarnings> earnings;
+            inverseJoinColumns = @JoinColumn(name = "earning_id")
+    )
+    private List<HumanResourcePayrollEarning> earnings;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "employee_deductions",
             joinColumns = @JoinColumn(name = "employee_id"),
-            inverseJoinColumns = @JoinColumn(name = "deduction_id"))
-    private List<HumanResourcePayrollDeductions> deductions;
+            inverseJoinColumns = @JoinColumn(name = "deduction_id")
+    )
+    private Set<HumanResourcePayrollDeduction> deductions;
+
+    @ManyToOne
+    private HumanResourceEmployeeBaseSalary baseSalary;
 
 //    @OneToOne(mappedBy = "employee", cascade = CascadeType.ALL)
 //    private HumanResourceLeaveAccrual leaveAccrual;

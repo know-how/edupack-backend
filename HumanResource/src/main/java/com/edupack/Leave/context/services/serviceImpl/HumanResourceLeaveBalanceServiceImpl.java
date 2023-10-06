@@ -30,7 +30,7 @@ public class HumanResourceLeaveBalanceServiceImpl extends DomainServiceImpl<Huma
     @Override
     public HumanResourceLeaveBalance create(CreateLeaveBalance createLeaveBalance) {
         try{
-
+            return null;
         }catch (Exception ex){
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);

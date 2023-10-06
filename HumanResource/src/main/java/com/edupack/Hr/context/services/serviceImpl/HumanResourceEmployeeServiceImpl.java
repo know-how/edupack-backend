@@ -1,6 +1,9 @@
 package com.edupack.Hr.context.services.serviceImpl;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployeeBaseSalary;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeBaseSalaryRepository;
 import com.edupack.Hr.context.services.*;
+import com.edupack.Hr.context.services.commands.CreateBaseSalary;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
@@ -14,6 +17,8 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 import static com.edupack.commons.validations.Validations.validate;
 import static java.util.Objects.nonNull;
@@ -38,10 +43,19 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
     private final RecruitmentApplicantDetailService recruitmentApplicantDetailService;
     private final ApplicationEventPublisher applicationEventPublisher;
 
+    private final  HumanResourceEmployeeBaseSalaryService humanResourceEmployeeBaseSalaryService;
+
+//    private final HumanResourceEmployeeBaseSalaryRepository humanResourceEmployeeBaseSalaryRepository;
 
     public HumanResourceEmployeeServiceImpl(HumanResourceEmployeeRepository humanResourceEmployeeRepository,
                                             HumanResourceDesignationService humanResourceDesignationService,
-                                            HumanResourceDepartmentService humanResourceDepartmentService, HumanResourceSubDepartmentService humanResourceSubDepartmentService, HumanResourceSectionService humanResourceSectionService, RecruitmentApplicantDetailService recruitmentApplicantDetailService, ApplicationEventPublisher applicationEventPublisher){
+                                            HumanResourceDepartmentService humanResourceDepartmentService,
+                                            HumanResourceSubDepartmentService humanResourceSubDepartmentService,
+                                            HumanResourceSectionService humanResourceSectionService,
+                                            RecruitmentApplicantDetailService recruitmentApplicantDetailService,
+                                            ApplicationEventPublisher applicationEventPublisher,
+                                            HumanResourceEmployeeBaseSalaryService humanResourceEmployeeBaseSalaryService,
+                                            HumanResourceEmployeeBaseSalaryRepository humanResourceEmployeeBaseSalaryRepository){
         super(humanResourceEmployeeRepository);
         this.humanResourceEmployeeRepository= humanResourceEmployeeRepository;
         this.humanResourceDesignationService = humanResourceDesignationService;
@@ -50,6 +64,8 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
         this.humanResourceSectionService = humanResourceSectionService;
         this.recruitmentApplicantDetailService = recruitmentApplicantDetailService;
         this.applicationEventPublisher = applicationEventPublisher;
+        this.humanResourceEmployeeBaseSalaryService = humanResourceEmployeeBaseSalaryService;
+//        this.humanResourceEmployeeBaseSalaryRepository = humanResourceEmployeeBaseSalaryRepository;
     }
     
 
@@ -80,6 +96,7 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
 
     @Override
     @PreAuthorize("hasAnyAuthority('CREATE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @Transactional
     public HumanResourceEmployee create(CreateEmployeeCommand createEmployeeCommand) {
 //        validate(createEmployeeCommand);
         try{
@@ -101,6 +118,7 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
 
             System.out.println(createEmployeeCommand);
             val employee = HumanResourceEmployee.fromCommand(createEmployeeCommand);
+            val baseSalary = humanResourceEmployeeBaseSalaryService.findById(createEmployeeCommand.getBaseSalary());
 
             if(department == null){
                 throw new InvalidRequestException("Either given department does not exist in the system");
@@ -111,6 +129,12 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
                 throw new InvalidRequestException("Either given department does not exist in the system");
             }else {
                 employee.setApplicant(recruitmentDetails);
+            }
+
+            if(baseSalary == null){
+                throw new InvalidRequestException("Either given department does not exist in the system");
+            }else {
+                employee.setBaseSalary(baseSalary);
             }
 
             employee.setSubDepartment(subDepartment);

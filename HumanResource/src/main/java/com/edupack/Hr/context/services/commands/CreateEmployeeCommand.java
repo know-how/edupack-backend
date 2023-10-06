@@ -77,6 +77,9 @@ public class CreateEmployeeCommand {
     @NotBlank(message = "Department should be provided")
     private Long department;
 
+    @NotBlank(message = "Base salary should be provided")
+    private Long baseSalary;
+
     @NotBlank(message = "Sub Department should be provided")
     private Long subDepartment;
 

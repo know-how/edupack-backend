@@ -1,13 +1,11 @@
 package com.edupack.paymentplan.Models;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.commons.jpa.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 
 /**
  * @author knowhow
@@ -24,5 +22,14 @@ public class PaymentPlanHistory extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne
+    private PaymentPlan paymentPlan;
+
+    @OneToOne
+    private HumanResourceEmployee employee;
+
+    private String comment;
+    private String outcome;
 }
  

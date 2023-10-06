@@ -21,8 +21,11 @@ public class CreatePayroll {
     @NotBlank(message = "Payroll status should be provided")
     private PayrollStatus status;
 
-    @NotBlank(message = "Employee should be provided")
+    @NotBlank(message = "Employee base salary should be provided")
     private Long baseSalary;
+
+    @NotBlank(message = "Employee should be provided")
+    private Long employee;
 
     @NotBlank(message = "Salary should be provided")
     private Double netSalary;

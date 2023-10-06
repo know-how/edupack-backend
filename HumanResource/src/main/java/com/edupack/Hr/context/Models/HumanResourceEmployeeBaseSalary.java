@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import javax.persistence.*;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -21,8 +22,7 @@ public class HumanResourceEmployeeBaseSalary extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
-    private HumanResourceEmployee employee;
+    private String name;
 
     private Double salary;
 
@@ -35,7 +35,8 @@ public class HumanResourceEmployeeBaseSalary extends BaseEntity {
         return humanResourceEmployeeBaseSalary;
     }
 
-    public void update(CreateBaseSalary updateBAseSalary){
-        this.setSalary(updateBAseSalary.getSalary());
+    public void update(CreateBaseSalary updateBaseSalary){
+        this.setName(updateBaseSalary.getName());
+        this.setSalary(updateBaseSalary.getSalary());
     }
 }

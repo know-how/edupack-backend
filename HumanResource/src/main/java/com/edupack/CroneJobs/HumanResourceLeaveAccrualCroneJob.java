@@ -35,10 +35,10 @@ public class HumanResourceLeaveAccrualCroneJob {
 
 //    @Scheduled(cron = "0 0 8 * * ?" ,zone = ) // Runs every day at 8:00 AM
 //    @Scheduled(cron = "30 9 15 * ?",zone = "") ///At 6 p.m. on the last day of every month:
-    @Scheduled(cron = "* * * * * *") //Every five minutes starting at 1 p.m. and ending at 1:55 p.m. and then starting at 6 p.m. and ending at 6:55 p.m., every day:
+//    @Scheduled(cron = "* * * * * *") //Every five minutes starting at 1 p.m. and ending at 1:55 p.m. and then starting at 6 p.m. and ending at 6:55 p.m., every day:
     public void IncrementEmployeeLeaveDays() {
         Collection<HumanResourceEmployee> employees = humanResourceEmployeeService.findAll();
-        employees.forEach(employee->{
+        employees.stream().toList().forEach(employee->{
             HumanResourceEmployee humanResourceEmployee = employee;
 //            humanResourceEmployeeRepository.save(humanResourceEmployee);
             CreateLeaveAccrual createLeaveAccrual = new CreateLeaveAccrual();
