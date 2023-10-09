@@ -49,7 +49,7 @@ public class HumanResourcePayrollServiceImpl extends DomainServiceImpl<HumanReso
            val employee = humanResourceEmployeeService.findById(createPayroll.getEmployee());
            val earnings = humanResourcePayrollEarningService.getEarningsByIds(createPayroll.getEarnings());
            val deductions = humanResourcePayrollDeductionsService.getDeductionsByIds(createPayroll.getDeductions());
-            if (humanResourcePayrollRepository.existsByBaseSalaryAndCreatedDate(baseSalary,new Date())){
+            if (humanResourcePayrollRepository.existsByBaseSalaryAndEmployeeAndCreatedDate(baseSalary,employee,new Date())){
                 throw new InvalidRequestException("Record already exists");
             }
             val payroll = HumanResourcePayroll.fromCommand(createPayroll);

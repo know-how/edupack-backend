@@ -1,5 +1,6 @@
 package com.edupack.Payroll.context.Repositories;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Hr.context.Models.HumanResourceEmployeeBaseSalary;
 import com.edupack.Payroll.context.Models.HumanResourcePayroll;
 import com.edupack.commons.jpa.BaseDao;
@@ -15,5 +16,5 @@ import java.util.Date;
  */
 @Repository
 public interface HumanResourcePayrollRepository extends BaseDao<HumanResourcePayroll> {
-    boolean existsByBaseSalaryAndCreatedDate(HumanResourceEmployeeBaseSalary baseSalary, Date createdDate);
+    boolean existsByBaseSalaryAndEmployeeAndCreatedDate(HumanResourceEmployeeBaseSalary baseSalary, HumanResourceEmployee employee, Date createdDate);
 }
