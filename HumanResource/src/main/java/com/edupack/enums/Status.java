@@ -10,5 +10,6 @@ public enum Status {
     NEW_APPLICANT,
     PROCESSED_TO_INTERVIEW,
     ACCEPTED,
-    DECLINED
+    DECLINED,
+    ONLEAVE,
 }

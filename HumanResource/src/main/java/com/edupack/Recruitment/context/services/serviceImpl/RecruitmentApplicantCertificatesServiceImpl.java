@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantCertificates;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantCertificatesRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantCertificates;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantCertificatesRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantCertificatesService;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.commands.CreateApplicantCertificates;

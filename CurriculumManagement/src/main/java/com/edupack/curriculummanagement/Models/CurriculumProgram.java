@@ -3,7 +3,7 @@ package com.edupack.curriculummanagement.Models;
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.curriculummanagement.Models.Enums.StudyMode;
 import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
-import com.edupack.hr.context.models.HumanResourceSubDepartment;
+import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -5,9 +5,10 @@ import com.edupack.admission.Repositories.AdmissionStageHistoryRepository;
 import com.edupack.admission.Repositories.AdmissionStageRepository;
 import com.edupack.admission.Repositories.AdmissionStudentRepository;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.hr.context.repositories.HumanResourceEmployeeRepository;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.admission.services.commands.CreateStageHistory;
 import com.edupack.admission.services.AdmissionStageHistoryService;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
@@ -21,10 +22,10 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Package com.edupack.hr.com.edupack.settings.Services.ServiceImpl
  * @Date 11/11/2022
  */
+@Slf4j
 @Service
 public class AdmissionsStageHistoryServiceImpl extends DomainServiceImpl<AdmissionStageHistory, CreateStageHistory, CreateStageHistory>
 implements AdmissionStageHistoryService {
-
     private final AdmissionStageHistoryRepository admissionStageHistoryRepository;
     private final AdmissionStageRepository admissionStageRepository;
     private final AdmissionStudentRepository admissionStudentRepository;
@@ -71,7 +72,7 @@ implements AdmissionStageHistoryService {
     }
 
     @Override
-    public Optional<AdmissionStageHistory> findByStudent(long studentId) {
+    public Optional<AdmissionStageHistory> findByStudent(Long studentId) {
         val history = admissionStageHistoryRepository.findByStudent(studentId);
         return history;
     }

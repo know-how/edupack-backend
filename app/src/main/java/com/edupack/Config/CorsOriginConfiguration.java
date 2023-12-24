@@ -20,7 +20,7 @@ public class CorsOriginConfiguration {
         val source = new UrlBasedCorsConfigurationSource();
         val config = new CorsConfiguration();
         config.setAllowCredentials(true);
-//        config.addAllowedOrigin("*");
+        config.addAllowedOrigin("*");
         config.addAllowedOriginPattern("*");
         config.addAllowedHeader("*");
         Stream.of(HttpMethod.values()).forEach(config::addAllowedMethod);

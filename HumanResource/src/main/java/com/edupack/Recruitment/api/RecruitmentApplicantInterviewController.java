@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantExperience;
-import com.edupack.Recruitment.context.models.RecruitmentApplicantInterview;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantExperience;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantInterview;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantInterviewService;
 import com.edupack.Recruitment.context.services.commands.CreateInterview;
 import io.swagger.annotations.Api;

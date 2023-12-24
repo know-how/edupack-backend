@@ -1,9 +1,9 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentJobVacant;
+import com.edupack.Recruitment.context.Models.RecruitmentJobVacant;
 import com.edupack.Recruitment.context.services.RecruitmentJobVacantService;
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
-import com.edupack.hr.context.services.HumanResourceDesignationService;
+import com.edupack.Hr.context.services.HumanResourceDesignationService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;

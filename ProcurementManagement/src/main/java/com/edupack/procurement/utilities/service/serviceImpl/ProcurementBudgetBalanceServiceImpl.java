@@ -6,7 +6,7 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.procurement.utilities.repository.ProcurementBudgetBalanceRepository;
 import com.edupack.procurement.utilities.service.ProcurementBudgetBalanceService;
-import com.edupack.hr.context.services.HumanResourceDepartmentService;
+import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 

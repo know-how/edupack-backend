@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantDetail;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;
@@ -14,4 +14,5 @@ import org.springframework.stereotype.Service;
 @Service
 public interface RecruitmentApplicantDetailService extends DomainService<RecruitmentApplicantDetail, CreateApplicant, CreateApplicant> {
     RecruitmentApplicantDetail applyForManagerVacant(long applicantId,long vacantId);
+    RecruitmentApplicantDetail findByNationalId(String applicantId);
 }

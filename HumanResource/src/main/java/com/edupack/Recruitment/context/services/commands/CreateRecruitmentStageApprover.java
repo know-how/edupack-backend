@@ -3,6 +3,8 @@ package com.edupack.Recruitment.context.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -16,8 +18,10 @@ public class CreateRecruitmentStageApprover {
     @JsonIgnore
     private Long id;
 
-    private long approver;
+    @NotBlank(message = "Approver Should be provided")
+    private Long approver;
 
-    private long stage;
+    @NotBlank(message = "Stage should be provided")
+    private Long stage;
 }
  

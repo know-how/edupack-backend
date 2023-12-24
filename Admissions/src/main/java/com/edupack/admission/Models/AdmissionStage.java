@@ -16,7 +16,6 @@ import javax.persistence.*;
  */
 @Getter
 @Setter
-@EntityListeners(AuditingEntityListener.class)
 @Entity
 public class AdmissionStage  extends Stages {
     /* Created by knowhow on 9/11/2022 */
@@ -39,7 +38,7 @@ public class AdmissionStage  extends Stages {
     public void update(CreateStageCommand updateStageCommand) {
         this.setName(updateStageCommand.getName());
         this.setPriority(updateStageCommand.getPriority());
-        this.setEnabled(updateStageCommand.getEnabled());
+        this.setEnabled(false);
     }
 }
  

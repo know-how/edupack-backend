@@ -1,0 +1,38 @@
+package com.edupack.inventorymanagement.services.commands;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
+
+import javax.validation.constraints.NotBlank;
+import java.util.Date;
+import java.util.List;
+
+/**
+ * @author knowhow
+ * @Project edupack-backend
+ * @Package com.edupack.inventorymanagement.services.commands
+ * @Date 09/10/2023
+ */
+@Data
+public class CreatePurchaseOrder {
+    @JsonIgnore
+    private Long id;
+
+    @NotBlank(message = "Purchase order number should be provided")
+    private String purchaseOrderNumber;
+
+    @NotBlank(message = "Product supplier should be provided")
+    private String supplierCode;
+
+    @NotBlank(message = "Date order should be provided")
+    private Date orderDate;
+
+    @NotBlank(message = "Expected deliver  should be provided")
+    private Date expectedDeliveryDate;
+
+    @NotBlank(message = "Order status should be provided")
+    private String status;
+
+    @NotBlank(message = "items should be provided")
+    private List<Long> orderedItems;
+}

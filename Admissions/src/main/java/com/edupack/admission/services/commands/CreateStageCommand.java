@@ -3,6 +3,7 @@ package com.edupack.admission.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
+import javax.persistence.Column;
 import javax.validation.constraints.NotBlank;
 
 /**
@@ -16,14 +17,13 @@ public class CreateStageCommand {
     /* Created by knowhow on 10/11/2022 */
 
     @JsonIgnore
-    private long id;
+    private Long id;
 
     @NotBlank(message = "Stage name should be provided")
     private String name;
 
-    @NotBlank(message = "Stage status should be provided")
     private Boolean  enabled;
 
-    private final int priority;
+    private Integer priority;
 }
  

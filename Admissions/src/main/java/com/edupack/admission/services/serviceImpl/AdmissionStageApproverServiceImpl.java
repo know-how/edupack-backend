@@ -1,7 +1,7 @@
 package com.edupack.admission.services.serviceImpl;
 
-import com.edupack.hr.context.models.HumanResourceEmployee;
-import com.edupack.hr.context.repositories.HumanResourceEmployeeRepository;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.admission.services.AdmissionStageApproverService;
 import com.edupack.admission.services.commands.CreateStageApprover;
 import com.edupack.admission.Models.AdmissionStageApprover;
@@ -23,7 +23,6 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Package com.edupack.hr.com.edupack.settings.Services.ServiceImpl
  * @Date 11/11/2022
  */
-
 @Service
 @Slf4j
 public class AdmissionStageApproverServiceImpl extends DomainServiceImpl<AdmissionStageApprover, CreateStageApprover,CreateStageApprover>

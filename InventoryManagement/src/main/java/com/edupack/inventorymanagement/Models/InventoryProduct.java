@@ -1,0 +1,57 @@
+package com.edupack.inventorymanagement.Models;
+
+import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.inventorymanagement.services.commands.CreateProduct;
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+
+/**
+ * @author knowhow
+ * @Project edupack-backend
+ * @Package com.edupack.inventorymanagement.Models
+ * @Date 09/10/2023
+ */
+@Entity
+@Getter
+@Setter
+public class InventoryProduct extends BaseEntity{
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String itemName;
+
+    private String description;
+
+//    Unit of Measure
+//    Cost Price
+//    Selling Price
+//    Reorder Level/Point
+//    Lead Time
+//    Supplier/Manufacturer
+
+    private Integer reorderLevel;
+
+    private Double costPrice;
+
+    public static InventoryProduct fromCommand(CreateProduct createProduct){
+        if (createProduct == null){
+            return null;
+        }
+        InventoryProduct inventoryProduct = new InventoryProduct();
+        inventoryProduct.update(createProduct);
+        return inventoryProduct;
+    }
+
+    public void update(CreateProduct updateProduct){
+        this.setDescription(updateProduct.getDescription());
+        this.setCostPrice(updateProduct.getCostPrice());
+        this.setItemName(updateProduct.getItemName());
+        this.setReorderLevel(updateProduct.getReorderLevel());
+    }
+}

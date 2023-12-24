@@ -1,14 +1,13 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantStageApprover;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantStageApprover;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantStageApproverService;
 import com.edupack.Recruitment.context.services.commands.CreateRecruitmentStageApprover;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * @author knowhow
@@ -33,5 +32,11 @@ public class RecruitmentApplicantStageApproverController {
     public RecruitmentApplicantStageApprover addStageApprover(@RequestBody CreateRecruitmentStageApprover createStageApprover) {
         return recruitmentApplicantStageApproverService.create(createStageApprover);
     }
+
+//    @PostMapping("/remove-recruitment-stage-approver")
+//    @ApiOperation("Add recruitment stage approver")
+//    public RecruitmentApplicantStageApprover removeStageApprover(@PathVariable long stageId, @RequestBody List<Long> approver) {
+//        return recruitmentApplicantStageApproverService.delete(stageId);
+//    }
 }
  

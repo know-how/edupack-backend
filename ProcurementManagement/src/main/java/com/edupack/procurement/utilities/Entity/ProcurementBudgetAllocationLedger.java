@@ -2,8 +2,8 @@ package com.edupack.procurement.utilities.Entity;
 
 import com.edupack.procurement.utilities.commands.CreateAllocationLedger;
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceDepartment;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.parameters.currency.context.Currency;
 import com.edupack.procurement.requisition.Models.ProcurementRequisition;
 import lombok.Getter;

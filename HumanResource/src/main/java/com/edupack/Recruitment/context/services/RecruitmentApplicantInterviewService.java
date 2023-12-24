@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantInterview;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantInterview;
 import com.edupack.Recruitment.context.services.commands.CreateInterview;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;

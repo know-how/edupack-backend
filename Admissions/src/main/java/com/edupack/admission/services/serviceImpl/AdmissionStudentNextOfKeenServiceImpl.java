@@ -7,6 +7,7 @@ import com.edupack.admission.Repositories.AdmissionStudentNextOfKeenRepository;
 import com.edupack.admission.Repositories.AdmissionStudentRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,7 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Package com.edupack.hr.com.edupack.settings.Services.ServiceImpl
  * @Date 12/11/2022
  */
+@Slf4j
 @Service
 public class AdmissionStudentNextOfKeenServiceImpl extends DomainServiceImpl<AdmissionStudentNextOfKeen, CreateStudentNextOfKeen,CreateStudentNextOfKeen> implements AdmissionStudentNextOfKeenService {
     /* Created by knowhow on 12/11/2022 */

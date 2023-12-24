@@ -1,0 +1,69 @@
+package com.edupack.Leave.context.Models;
+
+import com.edupack.Leave.context.services.commands.CreateLeaveType;
+import com.edupack.commons.jpa.BaseEntity;
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+
+/**
+ * @author knowhow
+ * @Project edupack-backend
+ * @Package com.edupack.Leave.context.Models
+ * @Date 15/09/2023
+ */
+@Entity
+@Getter
+@Setter
+public class HumanResourceLeaveType extends BaseEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    private String description;
+
+    private String eligibilityCriteria;
+
+    private Integer duration;
+
+    private String accrualRate;
+
+    private Integer maximumAccumulation;
+
+    private String documentationRequirements;
+
+    private String approvalProcess;
+
+    private Boolean carryoverAllowed;
+
+    private String usageRestrictions;
+
+
+    public static HumanResourceLeaveType fromCommand(CreateLeaveType createLeaveType){
+        if(createLeaveType == null){
+            return null;
+        }
+
+        HumanResourceLeaveType humanResourceLeaveType = new HumanResourceLeaveType();
+        humanResourceLeaveType.update(createLeaveType);
+        return humanResourceLeaveType;
+    }
+
+    public void update(CreateLeaveType updateLeaveType){
+            this.setName(updateLeaveType.getName());
+            this.setDescription(updateLeaveType.getDescription());
+            this.setEligibilityCriteria(updateLeaveType.getEligibilityCriteria());
+            this.setDuration(updateLeaveType.getDuration());
+            this.setMaximumAccumulation(updateLeaveType.getMaximumAccumulation());
+            this.setDocumentationRequirements(updateLeaveType.getDocumentationRequirements());
+            this.setCarryoverAllowed(updateLeaveType.getCarryoverAllowed());
+            this.setUsageRestrictions(updateLeaveType.getUsageRestrictions());
+    }
+}

@@ -8,6 +8,7 @@ import com.edupack.admission.Repositories.AdmissionSemesterRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.admission.services.AdmissionAcademicYearService;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,7 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Package com.edupack.hr.com.edupack.settings.Services.ServiceImpl
  * @Date 12/11/2022
  */
+@Slf4j
 @Service
 public class AdmissionAcademicYearServiceImpl extends DomainServiceImpl<AdmissionAcademicYear, CreateAcademicYear,CreateAcademicYear> implements
         AdmissionAcademicYearService {

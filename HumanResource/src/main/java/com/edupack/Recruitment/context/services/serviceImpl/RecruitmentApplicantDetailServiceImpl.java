@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantDetail;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantDetailRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantDetailRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.RecruitmentJobVacantService;
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;
@@ -91,6 +91,17 @@ implements RecruitmentApplicantDetailService {
             log.error("### Error : ", ex);
             throw new InvalidRequestException("Error updating record");
 
+        }
+    }
+
+    @Override
+    public RecruitmentApplicantDetail findByNationalId(String nationalId) {
+        try {
+            return recruitmentApplicantDetailRepository.findByNationalId(nationalId);
+        }catch (Exception ex){
+            log.error("### Error message : {}", ex.getMessage());
+            log.error("### Error : ", ex);
+            throw new InvalidRequestException("Error getting record");
         }
     }
 }

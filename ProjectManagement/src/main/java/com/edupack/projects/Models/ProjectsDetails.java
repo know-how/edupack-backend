@@ -1,7 +1,7 @@
 package com.edupack.projects.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;

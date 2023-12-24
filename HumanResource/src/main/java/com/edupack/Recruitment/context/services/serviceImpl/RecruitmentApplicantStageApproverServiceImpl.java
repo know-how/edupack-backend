@@ -1,13 +1,13 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantStageApprover;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantStageApproverRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantStageApprover;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantStageApproverRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantApprovalStageService;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantStageApproverService;
 import com.edupack.Recruitment.context.services.commands.CreateRecruitmentStageApprover;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.hr.context.services.HumanResourceEmployeeService;
+import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
  */
 @Slf4j
 @Service
-public class RecruitmentApplicantStageApproverServiceImpl<HumanResourceResourceService> extends DomainServiceImpl<RecruitmentApplicantStageApprover, CreateRecruitmentStageApprover, CreateRecruitmentStageApprover>
+public class RecruitmentApplicantStageApproverServiceImpl extends DomainServiceImpl<RecruitmentApplicantStageApprover, CreateRecruitmentStageApprover, CreateRecruitmentStageApprover>
 implements RecruitmentApplicantStageApproverService {
     /* Created by knowhow on 5/3/2023 */
 
@@ -44,17 +44,15 @@ implements RecruitmentApplicantStageApproverService {
         try{
             val approver = humanResourceEmployeeService.findById(createRecruitmentStageApprover.getApprover());
             val stage = recruitmentApplicantApprovalStageService.findById(createRecruitmentStageApprover.getStage());
-//            if(recruitmentApplicantCertificatesRepository.exitsByName(createApplicantCertificates.getName())){
-//                throw new InvalidRequestException("Application already exits");
-//            }
             RecruitmentApplicantStageApprover recruitmentApplicantStageApprover =new RecruitmentApplicantStageApprover();
             recruitmentApplicantStageApprover.setApprover(approver);
             recruitmentApplicantStageApprover.setStage(stage);
+            System.out.println(recruitmentApplicantStageApprover);
             return recruitmentApplicantStageApproverRepository.save(recruitmentApplicantStageApprover);
         }catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);
-            throw new InvalidRequestException("Error updating record");
+            throw new InvalidRequestException("Error creating record "+ ex);
         }
     }
 

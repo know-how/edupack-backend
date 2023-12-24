@@ -2,7 +2,7 @@ package com.edupack.procurement.rfq.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.hr.context.services.HumanResourceEmployeeService;
+import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import com.edupack.parameters.currency.context.CurrencyService;
 import com.edupack.procurement.requisition.service.ProcurementRequisitionHistoryService;
 import com.edupack.procurement.requisition.service.ProcurementRequisitionService;

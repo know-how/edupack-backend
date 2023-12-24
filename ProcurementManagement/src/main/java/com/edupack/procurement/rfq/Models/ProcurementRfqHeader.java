@@ -1,7 +1,7 @@
 package com.edupack.procurement.rfq.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.parameters.currency.context.Currency;
 import com.edupack.procurement.rfq.Models.Enums.RfqStatus;
 import com.edupack.procurement.rfq.services.commands.CreateRfqHeader;

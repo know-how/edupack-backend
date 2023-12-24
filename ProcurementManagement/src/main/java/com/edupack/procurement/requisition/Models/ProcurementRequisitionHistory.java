@@ -1,7 +1,7 @@
 package com.edupack.procurement.requisition.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceEmployee;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.procurement.requisition.service.commads.CreateRequisitionHistory;
 import lombok.Getter;
 import lombok.Setter;

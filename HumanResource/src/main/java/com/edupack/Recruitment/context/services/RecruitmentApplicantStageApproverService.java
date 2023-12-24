@@ -1,6 +1,7 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantStageApprover;
+import com.edupack.Leave.context.services.commands.CreateLeaveStageApprover;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantStageApprover;
 import com.edupack.Recruitment.context.services.commands.CreateRecruitmentStageApprover;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;
@@ -13,4 +14,5 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public interface RecruitmentApplicantStageApproverService extends DomainService<RecruitmentApplicantStageApprover, CreateRecruitmentStageApprover, CreateRecruitmentStageApprover> {
+
 }

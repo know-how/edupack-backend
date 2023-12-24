@@ -8,7 +8,7 @@ import com.edupack.procurement.utilities.service.ProcurementCategoryService;
 import com.edupack.procurement.utilities.service.ProcurementUnitService;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.hr.context.services.HumanResourceDepartmentService;
+import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import com.edupack.parameters.currency.context.CurrencyService;
 import com.edupack.procurement.requisition.Models.ProcurementRequisition;
 import com.edupack.procurement.requisition.Repositories.ProcurementRequisitionRepository;

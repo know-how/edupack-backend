@@ -16,7 +16,6 @@ import java.util.Date;
 
 public class BaseEntity implements Serializable {
 
-
     @CreatedBy
     @Column
     private Long createdBy;

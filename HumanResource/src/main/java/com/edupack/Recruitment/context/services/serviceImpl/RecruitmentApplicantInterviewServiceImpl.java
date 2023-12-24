@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantInterview;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantInterviewRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantInterview;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantInterviewRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantInterviewService;
 import com.edupack.Recruitment.context.services.commands.CreateInterview;

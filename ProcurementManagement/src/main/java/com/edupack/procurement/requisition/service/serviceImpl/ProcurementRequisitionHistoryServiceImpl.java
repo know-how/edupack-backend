@@ -2,7 +2,7 @@ package com.edupack.procurement.requisition.service.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.hr.context.services.HumanResourceEmployeeService;
+import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import com.edupack.procurement.requisition.Models.ProcurementRequisitionHistory;
 import com.edupack.procurement.requisition.Repositories.ProcurementRequisitionHistoryRepository;
 import com.edupack.procurement.requisition.service.ProcurementRequisitionHistoryService;

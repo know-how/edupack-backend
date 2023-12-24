@@ -6,7 +6,7 @@ import com.edupack.curriculummanagement.Models.CurriculumProgram;
 import com.edupack.curriculummanagement.Repositories.CurriculumProgramRepository;
 import com.edupack.curriculummanagement.services.CurriculumProgramService;
 import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
-import com.edupack.hr.context.services.HumanResourceSubDepartmentService;
+import com.edupack.Hr.context.services.HumanResourceSubDepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;

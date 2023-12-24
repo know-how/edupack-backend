@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantSkills;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkills;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantSkillsService;
 import com.edupack.Recruitment.context.services.commands.CreateSkills;
 import io.swagger.annotations.Api;

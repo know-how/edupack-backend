@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantApprovalStage;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
 import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;

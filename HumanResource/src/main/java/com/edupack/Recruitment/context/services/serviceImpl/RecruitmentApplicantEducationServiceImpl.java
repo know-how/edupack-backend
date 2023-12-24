@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantEducation;
-import com.edupack.Recruitment.context.repositories.RecruitmentApplicantEducationRepository;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantEducation;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantEducationRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantEducationService;
 import com.edupack.Recruitment.context.services.commands.CreateEducation;
@@ -36,7 +36,7 @@ public class RecruitmentApplicantEducationServiceImpl extends DomainServiceImpl<
     @Override
     public RecruitmentApplicantEducation create(CreateEducation createEducation) {
         try {
-            val application = recruitmentApplicantDetailService.findById(createEducation.getId());
+            val application = recruitmentApplicantDetailService.findById(createEducation.getApplicant());
             if(recruitmentApplicantEducationRepository.existsBySchoolAndApplicantId(createEducation.getSchool(), createEducation.getApplicant())){
                 throw new InvalidRequestException("Education already exists");
             }

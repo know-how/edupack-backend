@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentApplicantExperience;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantExperience;
 import com.edupack.Recruitment.context.services.commands.CreateExperience;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;

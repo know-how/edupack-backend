@@ -5,7 +5,7 @@ import com.edupack.procurement.utilities.Enum.RequestStatus;
 import com.edupack.procurement.utilities.Enum.RequestType;
 import com.edupack.procurement.utilities.Entity.ProcurementUnit;
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.hr.context.models.HumanResourceDepartment;
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
 import com.edupack.parameters.currency.context.Currency;
 import com.edupack.procurement.requisition.service.commads.CreateRequisition;
 import lombok.Getter;

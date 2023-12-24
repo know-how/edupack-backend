@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.models.RecruitmentJobVacant;
+import com.edupack.Recruitment.context.Models.RecruitmentJobVacant;
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;

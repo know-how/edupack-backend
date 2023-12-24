@@ -13,7 +13,7 @@ import java.util.Optional;
  * @Package com.edupack.hr.com.edupack.settings.Services
  * @Date 11/11/2022
  */
-@Service
+
 public interface AdmissionStageHistoryService extends DomainService<AdmissionStageHistory, CreateStageHistory,CreateStageHistory> {
-    Optional<AdmissionStageHistory> findByStudent(long studentId);
+    Optional<AdmissionStageHistory> findByStudent(Long studentId);
 }

@@ -8,7 +8,6 @@ import com.edupack.admission.services.commands.CreateStageCommand;
 import com.edupack.admission.services.AdmissionStageService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import static com.edupack.commons.validations.Validations.validate;
@@ -19,13 +18,10 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Package com.edupack.hr.com.edupack.settings.Services
  * @Date 10/11/2022
  */
-
 @Service
 @Slf4j
 public class AdmissionStageServiceImpl extends DomainServiceImpl<AdmissionStage, CreateStageCommand,CreateStageCommand>
         implements AdmissionStageService {
-
-    @Autowired
     private final AdmissionStageRepository admissionStageRepository;
 
     public AdmissionStageServiceImpl(AdmissionStageRepository admissionStageRepository){
@@ -35,33 +31,40 @@ public class AdmissionStageServiceImpl extends DomainServiceImpl<AdmissionStage,
 
     @Override
     public AdmissionStage create(CreateStageCommand createStageCommand) {
-        validate(createStageCommand);
-
-        val stage = AdmissionStage.fromCommand(createStageCommand);
-
-        return admissionStageRepository.save(stage);
+        try{
+//            validate(createStageCommand);
+            if(admissionStageRepository.existsByName(createStageCommand.getName())){
+                throw new InvalidRequestException("Admission already exists");
+            }
+            val stage = AdmissionStage.fromCommand(createStageCommand);
+            return admissionStageRepository.save(stage);
+        }catch (Exception ex){
+            log.error("### Error message : {}", ex.getMessage());
+            log.error("### Error : ", ex);
+            throw new InvalidRequestException("Error creating record "+ ex);
+        }
     }
 
-//    @Override
-//    public AdmissionStage update(CreateStageCommand createStageCommand) {
-//        return null;
-//    }
 
     @Override
     public AdmissionStage update(CreateStageCommand updateStageCommand) {
-        validate(updateStageCommand);
+        try{
+//            validate(updateStageCommand);
 
-        val stageExists = admissionStageRepository.existsByNameAndIdIsNot(updateStageCommand.getName(), updateStageCommand.getId());
+            val stageExists = admissionStageRepository.existsByNameAndIdIsNot(updateStageCommand.getName(), updateStageCommand.getId());
 
-        if (stageExists) {
-            throw new InvalidRequestException("Another stage with same name already exists");
+            if (stageExists) {
+                throw new InvalidRequestException("Another stage with same name already exists");
+            }
+            val stage = findById(updateStageCommand.getId());
+
+            stage.update(updateStageCommand);
+            return admissionStageRepository.save(stage);
+        }catch (Exception ex){
+            log.error("### Error message : {}", ex.getMessage());
+            log.error("### Error : ", ex);
+            throw new InvalidRequestException("Error updating record "+ ex);
         }
-
-        val stage = findById(updateStageCommand.getId());
-
-        stage.update(updateStageCommand);
-
-        return stage;
     }
 
     @Override

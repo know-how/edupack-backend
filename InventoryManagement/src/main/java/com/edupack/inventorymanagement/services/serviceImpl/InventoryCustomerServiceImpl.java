@@ -1,0 +1,46 @@
+package com.edupack.inventorymanagement.services.serviceImpl;
+
+import com.edupack.commons.exceptions.InvalidRequestException;
+import com.edupack.commons.service.DomainServiceImpl;
+import com.edupack.inventorymanagement.Models.InventoryCustomer;
+import com.edupack.inventorymanagement.Repositories.InventoryCustomerRepository;
+import com.edupack.inventorymanagement.services.InventoryCustomerService;
+import com.edupack.inventorymanagement.services.commands.CreateCustomer;
+import lombok.val;
+
+/**
+ * @author knowhow
+ * @Project edupack-backend
+ * @Package com.edupack.inventorymanagement.services.serviceImpl
+ * @Date 09/10/2023
+ */
+public class InventoryCustomerServiceImpl extends DomainServiceImpl<InventoryCustomer, CreateCustomer,CreateCustomer> implements
+        InventoryCustomerService {
+
+    private final InventoryCustomerRepository inventoryCustomerRepository;
+
+    public InventoryCustomerServiceImpl(InventoryCustomerRepository inventoryCustomerRepository) {
+        super(inventoryCustomerRepository);
+        this.inventoryCustomerRepository = inventoryCustomerRepository;
+    }
+
+    @Override
+    public InventoryCustomer create(CreateCustomer createCustomer) {
+        try{
+            val customer = InventoryCustomer.fromCommand(createCustomer);
+            return inventoryCustomerRepository.save(customer);
+        }catch (Exception ex){
+            throw new InvalidRequestException("Error creating record");
+        }
+    }
+
+    @Override
+    public InventoryCustomer update(CreateCustomer createCustomer) {
+        return null;
+    }
+
+    @Override
+    protected Class<InventoryCustomer> getEntityClass() {
+        return null;
+    }
+}
