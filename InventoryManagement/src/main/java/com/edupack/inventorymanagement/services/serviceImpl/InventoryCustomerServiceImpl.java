@@ -7,6 +7,7 @@ import com.edupack.inventorymanagement.Repositories.InventoryCustomerRepository;
 import com.edupack.inventorymanagement.services.InventoryCustomerService;
 import com.edupack.inventorymanagement.services.commands.CreateCustomer;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 /**
  * @author knowhow
@@ -14,6 +15,7 @@ import lombok.val;
  * @Package com.edupack.inventorymanagement.services.serviceImpl
  * @Date 09/10/2023
  */
+@Service
 public class InventoryCustomerServiceImpl extends DomainServiceImpl<InventoryCustomer, CreateCustomer,CreateCustomer> implements
         InventoryCustomerService {
 

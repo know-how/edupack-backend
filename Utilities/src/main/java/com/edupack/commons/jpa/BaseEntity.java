@@ -7,13 +7,12 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.LastModifiedBy;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 
 @MappedSuperclass
 @Data
-
 public class BaseEntity implements Serializable {
 
     @CreatedBy
@@ -22,7 +21,7 @@ public class BaseEntity implements Serializable {
 
     @LastModifiedBy
     @Column
-    private String lastModifiedBy;
+    private Long lastModifiedBy;
 
     @UpdateTimestamp
     @Column
@@ -42,8 +41,11 @@ public class BaseEntity implements Serializable {
     @Column(columnDefinition = "TINYINT default 0")
     private boolean deleted;
 
-    public void pseudoDelete() {
-        this.deleted = true;
-    }
+    @Column(columnDefinition = "TINYINT default 1")
+    private boolean active;
 
+
+    public BaseEntity() {
+        this.active = true;
+    }
 }

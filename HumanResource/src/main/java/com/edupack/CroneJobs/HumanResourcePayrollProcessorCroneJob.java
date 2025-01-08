@@ -35,7 +35,7 @@ public class HumanResourcePayrollProcessorCroneJob {
         this.humanResourcePayrollRepository = humanResourcePayrollRepository;
     }
 
-    @Scheduled(cron = "* * * * * *") //Every five minutes starting at 1 p.m. and ending at 1:55 p.m. and then starting at 6 p.m. and ending at 6:55 p.m., every day:
+    //@Scheduled(cron = "* * * * * *") //Every five minutes starting at 1 p.m. and ending at 1:55 p.m. and then starting at 6 p.m. and ending at 6:55 p.m., every day:
     public void EmployeePayrollProcessing() {
         try{
             val employees =humanResourceEmployeeService.findAll();
@@ -63,7 +63,7 @@ public class HumanResourcePayrollProcessorCroneJob {
                 System.out.println(baseSalary);
                 if(employee.getBaseSalary() != null) {
                      val employe=humanResourceEmployeeService.findById(employee.getId());
-                     val salary = h
+//                     val salary = h
                     if (humanResourcePayrollRepository.existsByBaseSalaryAndEmployeeAndCreatedDate(employee.getBaseSalary(),employe,new Date())){
                         System.out.println("Already exists");
                     }
@@ -81,7 +81,7 @@ public class HumanResourcePayrollProcessorCroneJob {
 
                     System.out.println(createPayroll);
                 }else {
-                    System.out.println("Cannot create payroll for employee :"+ employee.getFirstname()+" "+employee.getLastname()+", because no baseSalary have been set. skipped to next employee");
+//                    System.out.println("Cannot create payroll for employee :"+ employee.getFirstname()+" "+employee.getLastname()+", because no baseSalary have been set. skipped to next employee");
                 }
             });
         }catch (Exception ex){

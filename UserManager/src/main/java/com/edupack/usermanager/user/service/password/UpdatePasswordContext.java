@@ -3,7 +3,7 @@ package com.edupack.usermanager.user.service.password;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 @Data
 public class UpdatePasswordContext {

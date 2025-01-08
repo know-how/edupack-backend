@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import com.edupack.projects.services.commands.CreateProject;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 
 /**

@@ -4,6 +4,7 @@ import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollDeduction;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollEarning;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
+import com.edupack.commons.enums.Gender;
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.enums.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -11,7 +12,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -94,19 +95,19 @@ public class HumanResourceEmployee extends BaseEntity {
 //    @OneToOne(mappedBy = "employee", cascade = CascadeType.ALL)
 //    private HumanResourceLeaveAccrual leaveAccrual;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToOne()
     private RecruitmentApplicantDetail applicant;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @ManyToOne()
     private HumanResourceSubDepartment subDepartment;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @ManyToOne()
     private HumanResourceDepartment department;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @ManyToOne()
     private HumanResourceDesignation position;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @ManyToOne()
     private HumanResourceSection section;
 
     @Enumerated(EnumType.STRING)

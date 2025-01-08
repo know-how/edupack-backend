@@ -10,6 +10,7 @@ import com.edupack.procurement.requisition.service.ProcurementRequisitionService
 import com.edupack.procurement.requisition.service.commads.CreateRequisitionHistory;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -20,6 +21,7 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Date 17/11/2022
  */
 @Slf4j
+@Service
 public class ProcurementRequisitionHistoryServiceImpl extends DomainServiceImpl<ProcurementRequisitionHistory, CreateRequisitionHistory, CreateRequisitionHistory> implements ProcurementRequisitionHistoryService {
     /* Created by knowhow on 17/11/2022 */
 

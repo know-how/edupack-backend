@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services.commands;
 
-import com.edupack.enums.Gender;
+import com.edupack.commons.enums.Gender;
 import com.edupack.enums.MaritalStatus;
 import com.edupack.enums.Status;
 import com.edupack.enums.Title;
@@ -8,10 +8,10 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.persistence.Column;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.validation.constraints.NotBlank;
+import jakarta.persistence.Column;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.NotBlank;
 import java.util.Date;
 
 /**

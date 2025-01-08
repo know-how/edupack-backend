@@ -4,6 +4,8 @@ import com.edupack.commons.jpa.BaseDao;
 import com.edupack.Hr.context.Models.HumanResourceDesignation;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -14,4 +16,6 @@ import org.springframework.stereotype.Repository;
 public interface HumanResourceDesignationRepository extends BaseDao<HumanResourceDesignation> {
     boolean existsByTitle(String title);
     boolean existsByTitleAndIdIsNot(String title, long id);
+
+    Optional<HumanResourceDesignation> findByTitle(String title);
 }

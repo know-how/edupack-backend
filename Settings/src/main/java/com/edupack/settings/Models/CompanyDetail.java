@@ -2,7 +2,7 @@ package com.edupack.admission.Models;
 
 import com.edupack.Model.AbstractEntity;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 /**
  * @author knowhow

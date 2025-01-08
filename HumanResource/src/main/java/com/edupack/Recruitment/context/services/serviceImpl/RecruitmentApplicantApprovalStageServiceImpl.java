@@ -4,6 +4,7 @@ import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
 import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantApprovalStageRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantApprovalStageService;
 import com.edupack.commons.exceptions.InvalidRequestException;
+import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
@@ -78,7 +79,8 @@ implements RecruitmentApplicantApprovalStageService {
 
     @Override
     public RecruitmentApplicantApprovalStage findByPriority(int priority) {
-        return recruitmentApplicantApprovalStageRepository.findByPriority(priority);
+        return recruitmentApplicantApprovalStageRepository.findByPriority(priority)
+                .orElseThrow(()->new RecordNotFoundException("Record not found"));
     }
 
     @Override

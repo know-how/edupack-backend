@@ -3,8 +3,8 @@ package com.edupack.parameters.institute.context;
 import com.edupack.parameters.institute.enums.SchoolType;
 import lombok.Data;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * @author knowhow

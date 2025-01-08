@@ -40,7 +40,7 @@ public class AdmissionAcademicYearServiceImpl extends DomainServiceImpl<Admissio
     public AdmissionAcademicYear create(CreateAcademicYear createAcademicYear) {
         validate(createAcademicYear);
         val semester = admissionSemesterRepository.getReferenceById(createAcademicYear.getSemester());
-        if(admissionAcademicYearRepository.yearAndSemester(createAcademicYear.getYear(),createAcademicYear.getSemester())){
+        if(admissionAcademicYearRepository.existsByYearAndSemester_Id(createAcademicYear.getYear(),createAcademicYear.getSemester())){
             throw new InvalidRequestException("Academic year with same semester exists");
         }
 
@@ -55,7 +55,7 @@ public class AdmissionAcademicYearServiceImpl extends DomainServiceImpl<Admissio
     public AdmissionAcademicYear update(CreateAcademicYear createAcademicYear) {
         validate(createAcademicYear);
         val semester = admissionSemesterRepository.getReferenceById(createAcademicYear.getSemester());
-        if(admissionAcademicYearRepository.yearAndSemester(createAcademicYear.getYear(),createAcademicYear.getSemester())){
+        if(admissionAcademicYearRepository.existsByYearAndSemester_Id(createAcademicYear.getYear(),createAcademicYear.getSemester())){
             throw new InvalidRequestException("Academic year with same semester exists");
         }
 

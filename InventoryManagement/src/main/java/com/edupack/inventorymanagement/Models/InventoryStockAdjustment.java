@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 
 /**
@@ -48,5 +48,6 @@ public class InventoryStockAdjustment extends BaseEntity {
     public void update(CreateStockAdjustment updateStockAdjustment){
         this.setReason(updateStockAdjustment.getReason());
         this.setQuantityAdjustment(updateStockAdjustment.getQuantityAdjustment());
+        this.setAdjustmentType(updateStockAdjustment.getAdjustmentType());
     }
 }

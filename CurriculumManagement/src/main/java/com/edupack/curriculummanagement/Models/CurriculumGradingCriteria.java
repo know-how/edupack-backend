@@ -3,7 +3,7 @@ package com.edupack.curriculummanagement.Models;
 import com.edupack.commons.jpa.BaseEntity;
 import lombok.*;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.List;
 
 /**

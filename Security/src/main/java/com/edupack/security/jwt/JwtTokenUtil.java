@@ -1,17 +1,19 @@
 package com.edupack.security.jwt;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.JWTVerifier;
+import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.auth0.jwt.interfaces.DecodedJWT;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 
 @Component
 public class JwtTokenUtil implements Serializable {
@@ -20,45 +22,64 @@ public class JwtTokenUtil implements Serializable {
 
     private static final long JWT_TOKEN_VALIDITY = 24 * 60 * 60L;
 
+    private static final long REFRESH_TOKEN_VALIDITY =  7 * 24 * 60 * 60L;
+
     @Value("${jwt.secret}")
     private String jwtSecret;
 
-    String getUsernameFromToken(String token) {
-        return getClaimFromToken(token, Claims::getSubject);
+    public String generateToken(UserDetails userDetails){
+        return generateToken(new HashMap<>(), userDetails);
     }
 
-    private Date getExpirationDateFromToken(String token) {
-        return getClaimFromToken(token, Claims::getExpiration);
+    public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
+        return JWT.create()
+                .withPayload(extraClaims)
+                .withSubject(userDetails.getUsername())
+                .withIssuedAt(new Date(System.currentTimeMillis()))
+                .withExpiresAt(new Date(System.currentTimeMillis() + JWT_TOKEN_VALIDITY * 1000))
+                .sign(getAlgorithm());
     }
 
-    private <T> T getClaimFromToken(String token, Function<Claims, T> claimsResolver) {
-        final Claims claims = getAllClaimsFromToken(token);
-        return claimsResolver.apply(claims);
+    public String generateRefreshToken(UserDetails userDetails){
+        return JWT.create()
+                .withSubject(userDetails.getUsername())
+                .withIssuedAt(new Date(System.currentTimeMillis()))
+                .withExpiresAt(new Date(System.currentTimeMillis() + REFRESH_TOKEN_VALIDITY * 1000))
+                .sign(getAlgorithm());
     }
 
-    private Claims getAllClaimsFromToken(String token) {
-        return Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token).getBody();
+    public String extractUsername(String token) {
+        DecodedJWT decodedJWT = decodeToken(token);
+        return decodedJWT.getSubject();
     }
 
-    private Boolean isTokenExpired(String token) {
-        final Date expiration = getExpirationDateFromToken(token);
-        return expiration.before(new Date());
-    }
-
-    public String generateToken(UserDetails userDetails) {
-        Map<String, Object> claims = new HashMap<>();
-        return doGenerateToken(claims, userDetails.getUsername());
-    }
-
-    private String doGenerateToken(Map<String, Object> claims, String subject) {
-        return Jwts.builder().setClaims(claims).setSubject(subject).setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + JWT_TOKEN_VALIDITY * 1000))
-                .signWith(SignatureAlgorithm.HS512, jwtSecret).compact();
-    }
-
-    Boolean validateToken(String token, UserDetails userDetails) {
-        final String username = getUsernameFromToken(token);
+    public boolean isTokenValid(String token, UserDetails userDetails) {
+        final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
+    }
+
+
+    private boolean isTokenExpired(String token) {
+        return extractExpiration(token).before(new Date());
+    }
+
+    private Date extractExpiration(String token){
+        DecodedJWT decodedJWT = decodeToken(token);
+        return decodedJWT.getExpiresAt();
+    }
+
+    private DecodedJWT decodeToken(String token) {
+        JWTVerifier verifier = JWT.require(getAlgorithm()).build();
+        try{
+            return verifier.verify(token);
+        }catch(JWTVerificationException ex){
+            throw new JWTVerificationException("JWT is invalid!");
+        }
+    }
+
+
+    private Algorithm getAlgorithm(){
+        return Algorithm.HMAC256(jwtSecret);
     }
 
 }

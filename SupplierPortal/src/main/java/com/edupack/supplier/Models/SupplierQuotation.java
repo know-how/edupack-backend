@@ -1,13 +1,11 @@
 package com.edupack.supplier.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.supplier.Services.commands.CreateSupplierQuotation;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow
@@ -25,5 +23,57 @@ public class SupplierQuotation extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long header;
+
+    private Double amountQuoted;
+    private String quoteValidity;
+
+    @OneToOne
+    private Supplier supplier;
+
+    @Enumerated(EnumType.STRING)
+    private SupplierPaymentTerms paymentTerms;
+
+    private String deliveryPeriod;
+    private Boolean meetsRequirements;
+    private Boolean hasTax;
+    private Boolean hasPraz;
+    private Boolean hasVat;
+    private Boolean hasLegalDocuments;
+    private Double score;
+
+    public static SupplierQuotation fromCommand(CreateSupplierQuotation createSupplierQuotation){
+        if (createSupplierQuotation == null){
+            return null;
+        }
+        SupplierQuotation supplierQuotation = new SupplierQuotation();
+        supplierQuotation.update(createSupplierQuotation);
+        return supplierQuotation;
+    }
+
+    public void update(CreateSupplierQuotation updateSupplierQuotation){
+        this.setHeader(updateSupplierQuotation.getHeader());
+        this.setAmountQuoted(updateSupplierQuotation.getAmountQuoted());
+        this.setDeliveryPeriod(updateSupplierQuotation.getDeliveryPeriod());
+        this.setHasTax(updateSupplierQuotation.getHasTax());
+        this.setHasPraz(updateSupplierQuotation.getHasPraz());
+        this.setHasVat(updateSupplierQuotation.getHasVat());
+        this.setMeetsRequirements(updateSupplierQuotation.getMeetsRequirements());
+        this.setPaymentTerms(updateSupplierQuotation.getPaymentTerms());
+        this.setQuoteValidity(updateSupplierQuotation.getQuoteValidity());
+//        this.setHasLegalDocuments();
+    }
+
+    public boolean meetsRequirements() {
+        return meetsRequirements;
+    }
+
+    public boolean hasLegalDocuments() {
+        return hasLegalDocuments;
+    }
+
+    public void setScore(double score) {
+        this.score = score;
+    }
 }
  

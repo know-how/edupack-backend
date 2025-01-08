@@ -5,10 +5,10 @@ import com.edupack.inventorymanagement.services.commands.CreateProduct;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 /**
  * @author knowhow
@@ -25,6 +25,7 @@ public class InventoryProduct extends BaseEntity{
     private Long id;
 
     private String itemName;
+    private String itemCode;
 
     private String description;
 
@@ -52,6 +53,7 @@ public class InventoryProduct extends BaseEntity{
         this.setDescription(updateProduct.getDescription());
         this.setCostPrice(updateProduct.getCostPrice());
         this.setItemName(updateProduct.getItemName());
+        this.setItemCode(updateProduct.getItemCode());
         this.setReorderLevel(updateProduct.getReorderLevel());
     }
 }

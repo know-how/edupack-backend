@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow
@@ -34,9 +34,6 @@ public class HumanResourceSubDepartment extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceDepartment department;
-
-//    @OneToMany(mappedBy = "subDepartment")
-//    List<HumanResourceEmployee> employee;
 
     private String description;
 

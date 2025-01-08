@@ -3,10 +3,10 @@ package com.edupack.commons.validations;
 import lombok.Data;
 import lombok.val;
 
-import javax.persistence.Column;
-import javax.persistence.Embeddable;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import java.util.Collection;
 
 import static java.util.stream.Collectors.toSet;

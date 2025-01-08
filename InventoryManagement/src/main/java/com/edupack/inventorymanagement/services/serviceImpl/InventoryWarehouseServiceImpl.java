@@ -45,7 +45,7 @@ public class InventoryWarehouseServiceImpl extends DomainServiceImpl<InventoryWa
     @Override
     public InventoryWarehouse update(CreateWarehouse createWarehouse) {
         try{
-            if (inventoryWarehouseRepository.existByCodeAndIdIsNot(createWarehouse.getCode(), createWarehouse.getId())){
+            if (inventoryWarehouseRepository.existsByCodeAndIdIsNot(createWarehouse.getCode(), createWarehouse.getId())){
                 throw new InvalidRequestException("Warehouse already existx");
             }
             val warehouse = findById(createWarehouse.getId());

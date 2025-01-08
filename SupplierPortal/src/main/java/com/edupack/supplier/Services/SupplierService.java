@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
  * @Package com.edupack.supplier.Services
  * @Date 16/8/2023
  */
-@Service
+
 public interface SupplierService extends DomainService<Supplier, CreateSupplier,CreateSupplier> {
 
 }

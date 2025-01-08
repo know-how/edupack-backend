@@ -1,21 +1,22 @@
 package com.edupack.usermanager.group.api;
 
-import com.edupack.usermanager.group.model.Group;
+import com.edupack.usermanager.group.model.UserGroup;
 import com.edupack.usermanager.group.service.CreateGroupCommand;
 import com.edupack.usermanager.group.service.GroupService;
 import com.edupack.usermanager.group.service.UpdateGroupCommand;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
 @RestController
 @RequestMapping("/v1/groups")
-@Api(tags = "Groups")
+@Tag(name = "User Manager")
 public class GroupRestController {
 
     private final GroupService groupService;
@@ -24,47 +25,57 @@ public class GroupRestController {
         this.groupService = groupService;
     }
 
-    @ApiOperation("Get All Groups")
+    @Operation(summary = "Get All Groups")
     @GetMapping("/all")
-    public Collection<Group> getAllGroupCredentials() {
-        return groupService.findAll();
+    public Collection<UserGroup> getAllGroupCredentials() {
+        return groupService.findAllAndDeletedIsFalse();
     }
 
-    @ApiOperation("Get Paginated Groups")
+    @Operation(summary = "Get Paginated Groups")
     @GetMapping
-    public Page<Group> getPaginatedGroupCredentials(
+    public Page<UserGroup> getPaginatedGroupCredentials(
             @PageableDefault(size = 20, sort = "name") Pageable pageable,
             @RequestParam(value = "search", required = false) String search) {
         return groupService.findAll(pageable, search);
     }
 
-    @ApiOperation("Get Group")
-    @GetMapping("/{groupId}")
-    public Group getPaginatedGroupCredentials(
+    @Operation(summary = "Get Group")
+    @GetMapping("/get-group-by-id/{groupId}")
+    public UserGroup getPaginatedGroupCredentials(
             @PathVariable("groupId") Long groupId) {
         return groupService.findById(groupId);
     }
 
-    @ApiOperation("Create Group")
-    @PostMapping
-    public Group create(
-            @RequestBody CreateGroupCommand createGroupCommand) {
+    @Operation(summary = "Create Group")
+    @PostMapping("/create-group")
+    public UserGroup create(
+            @RequestBody CreateGroupCommand createGroupCommand,
+            Authentication authentication
+            ) {
         return groupService.create(createGroupCommand);
     }
 
-    @ApiOperation("Update Group")
-    @PutMapping("/{groupId}")
-    public Group update(
+    @Operation(summary = "Update Group")
+    @PutMapping("/update-group/{groupId}")
+    public UserGroup update(
             @PathVariable("groupId") Long groupId,
             @RequestBody UpdateGroupCommand updateGroupCommand) {
         updateGroupCommand.setId(groupId);
         return groupService.update(updateGroupCommand);
     }
 
-    @ApiOperation("Delete Group")
-    @DeleteMapping("/{groupId}")
+    @Operation(summary = "Activate/Deactivate Group")
+    @GetMapping("/activate-group/{groupId}/{status}")
+    public UserGroup activateGroup(
+            @PathVariable("groupId") Long groupId,
+            @PathVariable("status") boolean status) {
+        return groupService.activateOrDeactivate(groupId, status);
+    }
+
+    @Operation(summary = "Delete Group")
+    @DeleteMapping("/delete-group/{groupId}")
     public void delete(@PathVariable("groupId") Long groupId) {
-        groupService.delete(groupId);
+        groupService.pseudoDelete(groupId);
     }
 
 }

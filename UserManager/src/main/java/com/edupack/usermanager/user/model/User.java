@@ -3,7 +3,7 @@ package com.edupack.usermanager.user.model;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.usermanager.group.model.Group;
+import com.edupack.usermanager.group.model.UserGroup;
 import com.edupack.usermanager.user.service.create.CreateUserCommand;
 import lombok.Data;
 
@@ -12,7 +12,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.*;
 
 @Data
@@ -35,13 +35,16 @@ public class User extends BaseEntity implements UserDetails {
     private boolean enabled;
 
     @ManyToOne(optional = false)
-    private Group group;
+    private UserGroup userGroup;
 
     @OneToOne(optional = false)
     private HumanResourceEmployee employee;
 
     @Column(nullable = false, unique = true)
     private String email;
+
+//    @ManyToMany(fetch = FetchType.EAGER)
+//    private List<>
 
     @Transient
     private Set<GrantedAuthority> authorities;

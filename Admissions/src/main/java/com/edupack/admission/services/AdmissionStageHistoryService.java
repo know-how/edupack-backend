@@ -15,5 +15,5 @@ import java.util.Optional;
  */
 
 public interface AdmissionStageHistoryService extends DomainService<AdmissionStageHistory, CreateStageHistory,CreateStageHistory> {
-    Optional<AdmissionStageHistory> findByStudent(Long studentId);
+    AdmissionStageHistory findByStudent(Long studentId);
 }

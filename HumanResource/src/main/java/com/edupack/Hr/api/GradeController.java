@@ -5,6 +5,8 @@ import com.edupack.Hr.context.services.commands.CreateGrade;
 import com.edupack.Hr.context.services.HumanResourceEmployeeGradeService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -16,8 +18,8 @@ import java.util.Collection;
  * @Date 15/11/2022
  */
 @RestController
-@Api(tags="Human Resource Grades Management")
-@RequestMapping("/v1/hr/employee")
+@Tag(name = "Human Resource HR")
+@RequestMapping("/v1/hr")
 public class GradeController {
     /* Created by knowhow on 15/11/2022 */
 
@@ -27,23 +29,31 @@ public class GradeController {
         this.humanResourceEmployeeGradeService = humanResourceEmployeeGradeService;
     }
 
-    @PostMapping("/grade/create")
+    @PostMapping("/create-grade")
     @ApiOperation("Create gardes")
     public HumanResourceEmployeeGrade createGrade(@RequestBody CreateGrade createGrade) {
         return humanResourceEmployeeGradeService.create(createGrade);
     }
 
     @PostMapping("/update-grade/{gradeId}")
-    @ApiOperation("Update Grade")
+    @Operation(summary = "Update Grade")
     public HumanResourceEmployeeGrade updateGrade(@RequestBody CreateGrade updateGradeContext, @PathVariable long gradeId) {
         updateGradeContext.setId(gradeId);
         return humanResourceEmployeeGradeService.update(updateGradeContext);
     }
 
+    @Operation(summary = "Activate/Deactivate Grade")
+    @GetMapping("/activate-garde/{gradeId}/{status}")
+    public HumanResourceEmployeeGrade activateGrade(
+            @PathVariable("gradeId") Long gradeId,
+            @PathVariable("status") boolean status) {
+        return humanResourceEmployeeGradeService.activateOrDeactivate(gradeId, status);
+    }
+
     @GetMapping("/all-grades")
-    @ApiOperation("Get all grades")
+    @Operation(summary = "Get all grades")
     public Collection<HumanResourceEmployeeGrade> getAllGrades (){
-        return humanResourceEmployeeGradeService.findAll();
+        return humanResourceEmployeeGradeService.findAllAndDeletedIsFalse();
     }
 
     @GetMapping("/get-by_id-grade/{gradeId}")
@@ -53,14 +63,14 @@ public class GradeController {
     }
 
     @DeleteMapping("/delete-grade/{gradeId}")
-    @ApiOperation("Delete grade")
+    @Operation(summary = "Delete grade")
     public HumanResourceEmployeeGrade delete(@PathVariable long gradeId) {
         humanResourceEmployeeGradeService.delete(gradeId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-grade/{gradeId}")
-    @ApiOperation("Delete grade")
+    @Operation(summary = "Delete grade")
     public HumanResourceEmployeeGrade softDelete(@PathVariable long gradeId) {
         humanResourceEmployeeGradeService.pseudoDelete(gradeId);
         return null;

@@ -6,8 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 
-//import javax.validation.*;
-import javax.validation.*;
+//import jakarta.validation.*;
+import jakarta.validation.*;
 import java.lang.reflect.Field;
 import java.util.*;
 import java.util.function.Supplier;

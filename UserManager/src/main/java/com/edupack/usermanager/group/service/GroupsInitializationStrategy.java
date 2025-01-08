@@ -1,7 +1,7 @@
 package com.edupack.usermanager.group.service;
 
 import com.edupack.usermanager.group.dao.GroupDao;
-import com.edupack.usermanager.group.model.Group;
+import com.edupack.usermanager.group.model.UserGroup;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 
@@ -22,7 +22,7 @@ public abstract class GroupsInitializationStrategy {
             if (exists) {
                 return;
             }
-            val authority = new Group();
+            val authority = new UserGroup();
             authority.setName(groupName);
             groupDao.save(authority);
             log.debug("### Group created : {}", groupName);

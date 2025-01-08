@@ -5,9 +5,8 @@ import com.edupack.usermanager.accesscontrol.groupauthorities.model.GroupAuthori
 import com.edupack.usermanager.accesscontrol.groupauthorities.service.GroupAuthorityService;
 import com.edupack.usermanager.accesscontrol.userauthorities.model.UserAuthority;
 import com.edupack.usermanager.accesscontrol.userauthorities.service.UserAuthorityService;
-import com.edupack.usermanager.user.dao.UserDao;
+import com.edupack.usermanager.user.repository.UserRepository;
 import lombok.val;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -17,15 +16,15 @@ import org.springframework.stereotype.Service;
 @Service("jwtUserDetailsService")
 public class JwtUserDetailsService implements UserDetailsService {
 
-    private final UserDao userDao;
+    private final UserRepository userRepository;
 
     private final GroupAuthorityService groupAuthorityService;
 
     private final UserAuthorityService userAuthorityService;
 
-    public JwtUserDetailsService(UserDao userDao, GroupAuthorityService groupAuthorityService,
+    public JwtUserDetailsService(UserRepository userRepository, GroupAuthorityService groupAuthorityService,
                                  UserAuthorityService userAuthorityService) {
-        this.userDao = userDao;
+        this.userRepository = userRepository;
         this.groupAuthorityService = groupAuthorityService;
         this.userAuthorityService = userAuthorityService;
     }
@@ -33,13 +32,13 @@ public class JwtUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-        val userOptional = userDao.findByUsername(username);
+        val userOptional = userRepository.findByUsername(username);
 
         if (userOptional.isPresent()) {
 
             val user = userOptional.get();
 
-            val groupAuthorities = groupAuthorityService.findByGroup(user.getGroup().getId());
+            val groupAuthorities = groupAuthorityService.findByGroup(user.getUserGroup().getId());
             groupAuthorities.stream().map(GroupAuthority::getAuthority)
                     .map(Authority::getName)
                     .map(SimpleGrantedAuthority::new)

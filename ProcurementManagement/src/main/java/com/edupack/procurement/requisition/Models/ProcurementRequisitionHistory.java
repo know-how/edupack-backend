@@ -6,7 +6,7 @@ import com.edupack.procurement.requisition.service.commads.CreateRequisitionHist
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

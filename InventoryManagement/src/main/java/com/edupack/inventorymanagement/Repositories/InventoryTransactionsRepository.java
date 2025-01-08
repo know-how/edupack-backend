@@ -1,7 +1,7 @@
 package com.edupack.inventorymanagement.Repositories;
 
 import com.edupack.commons.jpa.BaseDao;
-import com.edupack.inventorymanagement.Models.InventoryTransactions;
+import com.edupack.inventorymanagement.Models.InventoryTransaction;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -11,5 +11,5 @@ import org.springframework.stereotype.Repository;
  * @Date 09/10/2023
  */
 @Repository
-public interface InventoryTransactionsRepository extends BaseDao<InventoryTransactions> {
+public interface InventoryTransactionsRepository extends BaseDao<InventoryTransaction> {
 }

@@ -5,7 +5,7 @@ import com.edupack.inventorymanagement.services.commands.CreateInventoryValuatio
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 
 /**

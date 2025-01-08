@@ -8,6 +8,7 @@ import com.edupack.supplier.Services.SupplierService;
 import com.edupack.supplier.Services.commands.CreateSupplier;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -18,6 +19,7 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Date 16/8/2023
  */
 @Slf4j
+@Service
 public class SupplierServiceImpl extends DomainServiceImpl<Supplier, CreateSupplier,CreateSupplier> implements
         SupplierService {
     /* Created by knowhow on 16/8/2023 */

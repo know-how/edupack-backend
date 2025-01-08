@@ -11,6 +11,5 @@ import org.springframework.stereotype.Service;
  * @Package com.edupack.Leave.context.services.serviceImpl
  * @Date 15/09/2023
  */
-@Service
 public interface HumanResourceLeaveApprovalStageService extends DomainService<HumanResourceLeaveApprovalStage, CreateStage,CreateStage> {
 }

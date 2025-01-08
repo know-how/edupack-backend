@@ -2,7 +2,7 @@ package com.edupack.procurement.comparative.service;
 
 import com.edupack.commons.jpa.commands.CreateApprover;
 import com.edupack.commons.service.DomainService;
-import com.edupack.procurement.comparative.models.ProcurementComparativeApprover;
+import com.edupack.procurement.comparative.Models.ProcurementComparativeApprover;
 import org.springframework.stereotype.Service;
 
 /**

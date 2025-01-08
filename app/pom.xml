@@ -33,11 +33,11 @@
 <!--            <artifactId>Billing</artifactId>-->
 <!--            <version>1.0.0.RELEASE</version>-->
 <!--        </dependency>-->
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>Encryption</artifactId>
-            <version>1.0.0.RELEASE</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.edupack</groupId>-->
+<!--            <artifactId>Encryption</artifactId>-->
+<!--            <version>1.0.0.RELEASE</version>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>ExamManagement</artifactId>
@@ -93,11 +93,11 @@
             <artifactId>PaymentPlan</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>ProcurementManagement</artifactId>
-            <version>1.0.0.RELEASE</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.edupack</groupId>-->
+<!--            <artifactId>ProcurementManagement</artifactId>-->
+<!--            <version>1.0.0.RELEASE</version>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>ProjectManagement</artifactId>

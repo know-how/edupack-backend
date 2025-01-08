@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
@@ -33,8 +33,6 @@ public class Currency extends BaseEntity {
 
     @Column(nullable = false)
     private double rateToDefault;
-
-    private boolean active;
 
     public static Currency fromCommand(CreateCurrencyCommand createCurrencyCommand) {
 

@@ -1,5 +1,7 @@
 package com.edupack.admission.Repositories;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.admission.Models.AdmissionStageApprover;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
@@ -13,5 +15,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface AdmissionStageApproverRepository extends BaseDao<AdmissionStageApprover> {
 
-    boolean idAndEmployee(Long id, long employee);
+    boolean existsByIdAndEmployee(Long id, HumanResourceEmployee employee);
 }

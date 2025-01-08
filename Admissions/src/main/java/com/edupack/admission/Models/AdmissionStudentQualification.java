@@ -2,7 +2,7 @@ package com.edupack.admission.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

@@ -1,7 +1,7 @@
 package com.edupack.usermanager.user.service.update;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
-import com.edupack.usermanager.user.dao.UserDao;
+import com.edupack.usermanager.user.repository.UserRepository;
 import com.edupack.usermanager.user.model.User;
 import com.edupack.usermanager.user.service.UserReaderService;
 import lombok.extern.slf4j.Slf4j;
@@ -18,15 +18,15 @@ import static com.edupack.commons.validations.Validations.validate;
 @Transactional
 public class UpdateUserService {
 
-    private final UserDao userDao;
+    private final UserRepository userRepository;
 
     private final UserReaderService userReaderService;
 
     private final ApplicationEventPublisher applicationEventPublisher;
 
-    public UpdateUserService(UserDao userDao, UserReaderService userReaderService,
+    public UpdateUserService(UserRepository userRepository, UserReaderService userReaderService,
                              ApplicationEventPublisher applicationEventPublisher) {
-        this.userDao = userDao;
+        this.userRepository = userRepository;
         this.userReaderService = userReaderService;
         this.applicationEventPublisher = applicationEventPublisher;
     }
@@ -45,7 +45,7 @@ public class UpdateUserService {
 
         user.setEnabled(status);
 
-        val updatedUser = userDao.save(user);
+        val updatedUser = userRepository.save(user);
 
         val userAccountStatusChangeEvent = new UserAccountStatusChangeEvent(updatedUser);
 
@@ -64,7 +64,7 @@ public class UpdateUserService {
 
         validate(updateUserCommand);
 
-        userDao.findByEmail(updateUserCommand.getEmail())
+        userRepository.findByEmail(updateUserCommand.getEmail())
                 .filter(user ->
                         !user.getUsername().equals(updateUserCommand.getUsername()) || (user.getId() != updateUserCommand.getId()))
                 .ifPresent(user -> {
@@ -75,6 +75,6 @@ public class UpdateUserService {
 
         user.setEmail(updateUserCommand.getEmail());
 
-        return userDao.save(user);
+        return userRepository.save(user);
     }
 }

@@ -6,6 +6,7 @@ import com.edupack.admission.Models.AdmissionStudentNextOfKeen;
 import com.edupack.admission.Repositories.AdmissionStudentNextOfKeenRepository;
 import com.edupack.admission.Repositories.AdmissionStudentRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
+import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
@@ -41,21 +42,26 @@ public class AdmissionStudentNextOfKeenServiceImpl extends DomainServiceImpl<Adm
 
     @Override
     public AdmissionStudentNextOfKeen create(CreateStudentNextOfKeen createStudentNextOfKeen) {
-        validate(createStudentNextOfKeen);
+        try{
+            validate(createStudentNextOfKeen);
+//            val student = admissionStudentRepository.getReferenceById(createStudentNextOfKeen.getStudent());
+            val student = admissionStudentRepository.findById(createStudentNextOfKeen.getStudent())
+                    .orElseThrow(()-> new RecordNotFoundException("Student not found"));
+            if(admissionStudentNextOfKeenRepository.existsByStudentAndFullname(student, createStudentNextOfKeen.getFullname())){
+                throw new InvalidRequestException("Next of keen with same Data exists");
+            }
 
-        if(admissionStudentNextOfKeenRepository.existsByStudentAndFullname(createStudentNextOfKeen.getStudent(), createStudentNextOfKeen.getFullname())){
-            throw new InvalidRequestException("Next of keen with same Data exists");
+
+            val nextOfKeen = AdmissionStudentNextOfKeen.fromCommand(createStudentNextOfKeen);
+
+            nextOfKeen.setStudent(student);
+
+            admissionStudentNextOfKeenRepository.save(nextOfKeen);
+
+            return nextOfKeen;
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
         }
-
-        val student = admissionStudentRepository.getReferenceById(createStudentNextOfKeen.getStudent());
-
-        val nextOfKeen = AdmissionStudentNextOfKeen.fromCommand(createStudentNextOfKeen);
-
-        nextOfKeen.setStudent(student);
-
-        admissionStudentNextOfKeenRepository.save(nextOfKeen);
-
-        return nextOfKeen;
     }
 
     @Override

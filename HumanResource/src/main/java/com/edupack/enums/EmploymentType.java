@@ -8,5 +8,8 @@ package com.edupack.enums;
  */
 public enum EmploymentType {
     PERMENANT,
-    CONTRACTED
+    CONTRACT,
+    TEMPORARY,
+    INTERN,
+    GRADUATE_TRAINEE,
 }

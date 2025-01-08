@@ -19,6 +19,10 @@ public interface DomainService<T, C, U> {
 
     Collection<T> findAll();
 
+    Collection<T> findAllAndDeletedIsFalse();
+
+    T activateOrDeactivate(long id, boolean status);
+
 //    C convertToDto(T t);
 
     void pseudoDelete(long id);

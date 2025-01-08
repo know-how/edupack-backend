@@ -8,6 +8,8 @@ security:
     enabled: false
 
 spring:
+  main:
+    allow-circular-references:true
   application:
     name: "EDUPACK"
   mvc:
@@ -34,6 +36,8 @@ spring:
 
 jwt:
   secret: "#nNnw@f2q2O(LC%Lgs@GXk80n!gWBlyM"
+
+
 
 #eureka:
 #  instance:

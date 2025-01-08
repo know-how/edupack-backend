@@ -8,6 +8,7 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -18,6 +19,7 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Date 17/11/2022
  */
 @Slf4j
+@Service
 public class ProcurementUnitServiceImpl extends DomainServiceImpl<ProcurementUnit, CreateUnit, CreateUnit>
 implements ProcurementUnitService {
     /* Created by knowhow on 17/11/2022 */

@@ -6,7 +6,7 @@ import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.usermanager.accesscontrol.authorities.dao.AuthorityDao;
 import com.edupack.usermanager.accesscontrol.userauthorities.dao.UserAuthorityDao;
 import com.edupack.usermanager.accesscontrol.userauthorities.model.UserAuthority;
-import com.edupack.usermanager.user.dao.UserDao;
+import com.edupack.usermanager.user.repository.UserRepository;
 import lombok.val;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,14 +26,14 @@ public class UserAuthorityService extends DomainServiceImpl<UserAuthority, Creat
 
     private final AuthorityDao authorityDao;
 
-    private final UserDao userDao;
+    private final UserRepository userRepository;
 
     private final UserAuthorityDao userAuthorityDao;
 
-    public UserAuthorityService(UserAuthorityDao userAuthorityDao, AuthorityDao authorityDao, UserDao userDao) {
+    public UserAuthorityService(UserAuthorityDao userAuthorityDao, AuthorityDao authorityDao, UserRepository userRepository) {
         super(userAuthorityDao);
         this.authorityDao = authorityDao;
-        this.userDao = userDao;
+        this.userRepository = userRepository;
         this.userAuthorityDao = userAuthorityDao;
     }
 
@@ -43,7 +43,7 @@ public class UserAuthorityService extends DomainServiceImpl<UserAuthority, Creat
 
         validate(createDto);
 
-        val user = userDao.findById(createDto.getUserId())
+        val user = userRepository.findById(createDto.getUserId())
                 .orElseThrow(() -> new RecordNotFoundException("User record was not found"));
 
         val authority = authorityDao.findById(createDto.getAuthorityId())
@@ -87,7 +87,7 @@ public class UserAuthorityService extends DomainServiceImpl<UserAuthority, Creat
 
         validate(createUserAuthorityCommand);
 
-        val user = userDao.findById(createUserAuthorityCommand.getUserId())
+        val user = userRepository.findById(createUserAuthorityCommand.getUserId())
                 .orElseThrow(() -> new RecordNotFoundException("User record was not found"));
 
         val userAuthorities = new HashSet<UserAuthority>();

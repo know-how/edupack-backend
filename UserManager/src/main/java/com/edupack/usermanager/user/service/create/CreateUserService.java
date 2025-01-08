@@ -3,7 +3,7 @@ package com.edupack.usermanager.user.service.create;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.SingleResponsibilityActioningService;
 import com.edupack.usermanager.group.service.GroupService;
-import com.edupack.usermanager.user.dao.UserDao;
+import com.edupack.usermanager.user.repository.UserRepository;
 import com.edupack.usermanager.user.model.User;
 import com.edupack.usermanager.user.service.password.PasswordGenerator;
 import lombok.val;
@@ -23,7 +23,7 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
 
     private final PasswordGenerator passwordGenerator;
 
-    private final UserDao userDao;
+    private final UserRepository userRepository;
 
     private final ApplicationEventPublisher applicationEventPublisher;
 
@@ -31,11 +31,11 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
 
     public CreateUserService(PasswordEncoder passwordEncoder,
                              PasswordGenerator passwordGenerator,
-                             UserDao userDao, ApplicationEventPublisher applicationEventPublisher,
+                             UserRepository userRepository, ApplicationEventPublisher applicationEventPublisher,
                              GroupService groupService) {
         this.passwordEncoder = passwordEncoder;
         this.passwordGenerator = passwordGenerator;
-        this.userDao = userDao;
+        this.userRepository = userRepository;
         this.applicationEventPublisher = applicationEventPublisher;
         this.groupService = groupService;
     }
@@ -46,12 +46,12 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
 
         validate(createUserCommand);
 
-        if (userDao.existsByUsername(createUserCommand.getUsername())) {
+        if (userRepository.existsByUsername(createUserCommand.getUsername())) {
             throw new InvalidRequestException("User with the same username [" + createUserCommand.getUsername() + "] " +
                     "already exist");
         }
 
-        if (userDao.existsByEmail(createUserCommand.getEmail())) {
+        if (userRepository.existsByEmail(createUserCommand.getEmail())) {
             throw new InvalidRequestException("User with the same email [" + createUserCommand.getEmail() + "] " +
                     "already exist");
         }
@@ -64,9 +64,9 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
 
         user.setPassword(passwordEncoder.encode(password));
 
-        user.setGroup(group);
+        user.setUserGroup(group);
 
-        val persistedUser = userDao.save(user);
+        val persistedUser = userRepository.save(user);
 
         val newUserEvent = new NewUserEvent( persistedUser, password);
 

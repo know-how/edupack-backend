@@ -1,12 +1,13 @@
 package com.edupack.Hr.context.services.commands;
 
+import com.edupack.commons.enums.Gender;
 import com.edupack.enums.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import java.util.Date;
 
 /**

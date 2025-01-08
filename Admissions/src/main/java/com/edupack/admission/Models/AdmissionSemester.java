@@ -5,7 +5,7 @@ import com.edupack.admission.services.commands.CreateSemester;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

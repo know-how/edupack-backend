@@ -5,8 +5,8 @@ import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import javax.persistence.MappedSuperclass;
-import javax.persistence.OneToOne;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.OneToOne;
 
 /**
  * @author knowhow

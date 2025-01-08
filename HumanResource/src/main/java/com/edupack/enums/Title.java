@@ -10,5 +10,7 @@ public enum Title {
     MR,
     MS,
     MRS,
-    MISS
+    MISS,
+    PROF,
+    DR
 }

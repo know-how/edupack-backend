@@ -10,6 +10,7 @@ import com.edupack.admission.Models.AdmissionStageApprover;
 import com.edupack.admission.Models.AdmissionStageHistory;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -26,7 +27,7 @@ import java.util.Optional;
  */
 
 @RestController
-@Api(tags = "Admission Approval Stages Management")
+@Tag(name = "Admission")
 @RequestMapping("/v1/admission")
 public class AdmissionStageController {
     /* Created by knowhow on 11/11/2022 */
@@ -45,7 +46,6 @@ public class AdmissionStageController {
     @PostMapping("/admission-create-stage")
     @ApiOperation("Create  admission approval stage Account")
     public AdmissionStage createStage(@RequestBody CreateStageCommand createStageContext) {
-        System.out.println("createStageContext");
         return admissionStageService.create(createStageContext);
     }
 
@@ -97,7 +97,7 @@ public class AdmissionStageController {
 
     @GetMapping("/admission-get-student-history/{studentId}")
     @ApiOperation("Get student history")
-    public Optional<AdmissionStageHistory> getStageHistory(@PathVariable long studentId){
+    public AdmissionStageHistory getStageHistory(@PathVariable long studentId){
         return admissionStageHistoryService.findByStudent(studentId);
     }
 

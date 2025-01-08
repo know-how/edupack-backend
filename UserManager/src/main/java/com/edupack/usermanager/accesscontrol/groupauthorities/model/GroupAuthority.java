@@ -2,12 +2,12 @@ package com.edupack.usermanager.accesscontrol.groupauthorities.model;
 
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.usermanager.accesscontrol.authorities.model.Authority;
-import com.edupack.usermanager.group.model.Group;
+import com.edupack.usermanager.group.model.UserGroup;
 import lombok.Data;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
@@ -21,7 +21,7 @@ public class GroupAuthority extends BaseEntity {
     private long id;
 
     @ManyToOne(optional = false)
-    private Group group;
+    private UserGroup userGroup;
 
     @ManyToOne(optional = false)
     private Authority authority;
@@ -33,12 +33,12 @@ public class GroupAuthority extends BaseEntity {
         if (!super.equals(o)) return false;
         GroupAuthority that = (GroupAuthority) o;
         return getId() == that.getId() &&
-                getGroup().equals(that.getGroup()) &&
+                getUserGroup().equals(that.getUserGroup()) &&
                 getAuthority().equals(that.getAuthority());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), getId(), getGroup(), getAuthority());
+        return Objects.hash(super.hashCode(), getId(), getUserGroup(), getAuthority());
     }
 }

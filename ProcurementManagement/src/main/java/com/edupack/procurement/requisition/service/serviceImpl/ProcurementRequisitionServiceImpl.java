@@ -1,6 +1,10 @@
 package com.edupack.procurement.requisition.service.serviceImpl;
 
+import com.edupack.Hr.context.services.HumanResourceEmployeeService;
+import com.edupack.procurement.requisition.Models.ProcurementRequisitionHistory;
+import com.edupack.procurement.requisition.Repositories.ProcurementRequisitionHistoryRepository;
 import com.edupack.procurement.requisition.service.ProcurementRequisitionService;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.edupack.procurement.utilities.service.ProcurementBudgetBalanceService;
@@ -12,7 +16,6 @@ import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import com.edupack.parameters.currency.context.CurrencyService;
 import com.edupack.procurement.requisition.Models.ProcurementRequisition;
 import com.edupack.procurement.requisition.Repositories.ProcurementRequisitionRepository;
-import com.edupack.procurement.requisition.service.ProcurementRequisitionHistoryService;
 import com.edupack.procurement.requisition.service.RequisitionStageService;
 import com.edupack.procurement.requisition.service.commads.CreateRequisition;
 import com.edupack.procurement.requisition.service.commads.CreateRequisitionHistory;
@@ -31,6 +34,7 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Date 17/11/2022
  */
 @Slf4j
+@Service
 @Transactional
 public class ProcurementRequisitionServiceImpl extends DomainServiceImpl<ProcurementRequisition, CreateRequisition, CreateRequisition>
 implements ProcurementRequisitionService {
@@ -38,30 +42,33 @@ implements ProcurementRequisitionService {
 
     private final ProcurementRequisitionRepository procurementRequisitionRepository;
     private final RequisitionStageService requisitionStageService;
-    private final ProcurementRequisitionHistoryService requisitionHistoryService;
+    private final ProcurementRequisitionHistoryRepository procurementRequisitionHistoryRepository;
     private final ProcurementCategoryService requisitionCategoryService;
     private final ProcurementUnitService procurementUnitService;
     private final CurrencyService currencyService;
     private final ProcurementBudgetBalanceService procurementBudgetBalanceService;
     private final HumanResourceDepartmentService humanResourceDepartmentService;
+    private final HumanResourceEmployeeService humanResourceEmployeeService;
 
     public ProcurementRequisitionServiceImpl(ProcurementRequisitionRepository procurementRequisitionRepository,
                                              RequisitionStageService requisitionStageService,
+                                             ProcurementRequisitionHistoryRepository procurementRequisitionHistoryRepository,
                                              ProcurementCategoryService requisitionCategoryService,
                                              ProcurementUnitService procurementUnitService,
                                              CurrencyService currencyService,
                                              ProcurementBudgetBalanceService procurementBudgetBalanceService,
-                                             ProcurementRequisitionHistoryService requisitionHistoryService,
-                                             HumanResourceDepartmentService humanResourceDepartmentService) {
+                                             HumanResourceDepartmentService humanResourceDepartmentService,
+                                             HumanResourceEmployeeService humanResourceEmployeeService) {
         super(procurementRequisitionRepository);
         this.procurementRequisitionRepository = procurementRequisitionRepository;
         this.requisitionStageService = requisitionStageService;
+        this.procurementRequisitionHistoryRepository = procurementRequisitionHistoryRepository;
         this.requisitionCategoryService = requisitionCategoryService;
         this.procurementUnitService = procurementUnitService;
         this.currencyService = currencyService;
         this.procurementBudgetBalanceService = procurementBudgetBalanceService;
-        this.requisitionHistoryService = requisitionHistoryService;
         this.humanResourceDepartmentService=humanResourceDepartmentService;
+        this.humanResourceEmployeeService = humanResourceEmployeeService;
     }
 
     @Override
@@ -73,6 +80,7 @@ implements ProcurementRequisitionService {
             val exist = procurementRequisitionRepository.existsByNameAndCategoryAndUnit(createRequisition.getName(), category, unit);
             val department = humanResourceDepartmentService.findById(createRequisition.getDepartment());
             val budget_balance = procurementBudgetBalanceService.findByDepartment(createRequisition.getDepartment());
+            val approver = humanResourceEmployeeService.findById(createRequisition.getEmployee());
             if (exist) {
                 throw new InvalidRequestException("Request already sent");
             }
@@ -97,7 +105,10 @@ implements ProcurementRequisitionService {
                 historyCommand.setComment("Requisition Initiated");
                 historyCommand.setOutcome("Initiated");
 
-                requisitionHistoryService.create(historyCommand);
+                val history = ProcurementRequisitionHistory.fromCommand(historyCommand);
+                history.setRequisition(requisition);
+                history.setEmployee(approver);
+                procurementRequisitionHistoryRepository.save(history);
                 return procurementRequisitionRepository.save(requisition);
             }
         }catch (Exception ex){
@@ -115,6 +126,7 @@ implements ProcurementRequisitionService {
             val category = requisitionCategoryService.findById(createRequisition.getCategory());
             val exist = procurementRequisitionRepository.existsByNameAndCategoryAndUnit(createRequisition.getName(), category, unit);
             val budget_balance = procurementBudgetBalanceService.findByDepartment(createRequisition.getDepartment());
+            val approver = humanResourceEmployeeService.findById(createRequisition.getEmployee());
             if (exist) {
                 throw new InvalidRequestException("Request already sent");
             }
@@ -138,7 +150,10 @@ implements ProcurementRequisitionService {
                 historyCommand.setComment("Requisition Updated");
                 historyCommand.setOutcome("Intitiated");
 
-                requisitionHistoryService.create(historyCommand);
+                val history = ProcurementRequisitionHistory.fromCommand(historyCommand);
+                history.setRequisition(requisition);
+                history.setEmployee(approver);
+                procurementRequisitionHistoryRepository.save(history);
 
                 return procurementRequisitionRepository.save(requisition);
             }

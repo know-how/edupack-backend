@@ -1,11 +1,13 @@
 package com.edupack.usermanager.accesscontrol.authorities.model;
 
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.usermanager.accesscontrol.accessRoutes.model.Route;
 import lombok.Data;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
+import java.util.List;
 
 @Entity
 @EntityListeners(AuditingEntityListener.class)
@@ -19,6 +21,7 @@ public class Authority extends BaseEntity {
     @Column(nullable = false, unique = true)
     private String name;
 
-    private String description;
+    @OneToMany
+    private List<Route> route;
 
 }

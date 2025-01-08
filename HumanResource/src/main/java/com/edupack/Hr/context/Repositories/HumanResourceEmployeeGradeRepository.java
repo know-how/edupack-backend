@@ -4,6 +4,8 @@ import com.edupack.commons.jpa.BaseDao;
 import com.edupack.Hr.context.Models.HumanResourceEmployeeGrade;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -15,4 +17,6 @@ public interface HumanResourceEmployeeGradeRepository extends BaseDao<HumanResou
     boolean existsByGrade(String grade);
 
     boolean existsByGradeAndIdIsNot(String grade, long id);
+
+    Optional<HumanResourceEmployeeGrade> findByGrade(String grade);
 }

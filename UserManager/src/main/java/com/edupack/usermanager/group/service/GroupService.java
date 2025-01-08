@@ -3,10 +3,9 @@ package com.edupack.usermanager.group.service;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.usermanager.group.dao.GroupDao;
-import com.edupack.usermanager.group.model.Group;
+import com.edupack.usermanager.group.model.UserGroup;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,7 +14,7 @@ import static com.edupack.commons.validations.Validations.validate;
 @Service
 @Transactional
 @Slf4j
-public class GroupService extends DomainServiceImpl<Group, CreateGroupCommand, UpdateGroupCommand> {
+public class GroupService extends DomainServiceImpl<UserGroup, CreateGroupCommand, UpdateGroupCommand> {
 
     private final GroupDao groupDao;
 
@@ -25,28 +24,27 @@ public class GroupService extends DomainServiceImpl<Group, CreateGroupCommand, U
     }
 
     @Override
-    @PreAuthorize("hasAuthority('CREATE_GROUP')")
-    public Group create(CreateGroupCommand createDto) {
+//    @PreAuthorize("hasAuthority('CREATE_GROUP')")
+    public UserGroup create(CreateGroupCommand createDto) {
 
-        validate(createDto);
+//        validate(createDto);
 
         if (groupDao.existsByName(createDto.getName())) {
             throw new InvalidRequestException("Group with same already exist");
         }
 
-        val group = new Group();
+        val group =  UserGroup.fromCommand(createDto);
 
-        group.setName(createDto.getName());
-
+        System.out.println(group);
         return groupDao.save(group);
 
     }
 
     @Override
-    @PreAuthorize("hasAuthority('UPDATE_GROUP')")
-    public Group update(UpdateGroupCommand updateDto) {
+//    @PreAuthorize("hasAuthority('UPDATE_GROUP')")
+    public UserGroup update(UpdateGroupCommand updateDto) {
 
-        validate(updateDto);
+//        validate(updateDto);
 
         groupDao.findByName(updateDto.getName())
                 .filter(group -> group.getId() != updateDto.getId())
@@ -62,13 +60,13 @@ public class GroupService extends DomainServiceImpl<Group, CreateGroupCommand, U
     }
 
     @Override
-    @PreAuthorize("hasAuthority('DELETE_GROUP')")
+//    @PreAuthorize("hasAuthority('DELETE_GROUP')")
     public void delete(long id) {
         super.delete(id);
     }
 
     @Override
-    protected Class<Group> getEntityClass() {
-        return Group.class;
+    protected Class<UserGroup> getEntityClass() {
+        return UserGroup.class;
     }
 }

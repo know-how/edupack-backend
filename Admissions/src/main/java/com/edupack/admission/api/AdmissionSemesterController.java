@@ -5,6 +5,7 @@ import com.edupack.admission.services.commands.CreateSemester;
 import com.edupack.admission.services.AdmissionSemesterService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -17,7 +18,7 @@ import java.util.List;
  * @Date 12/11/2022
  */
 @RestController
-@Api(tags = "Admission semester Management")
+@Tag(name = "Admission")
 @RequestMapping("/v1/admission")
 public class AdmissionSemesterController {
     /* Created by knowhow on 12/11/2022 */
@@ -27,19 +28,20 @@ public class AdmissionSemesterController {
         this.admissionSemesterService = admissionSemesterService;
     }
 
-    @PostMapping("/v1/admission-create-semester")
+    @PostMapping("/admission-create-semester")
     @ApiOperation("Create  semester")
     public AdmissionSemester create(@RequestBody CreateSemester createSemester) {
+        System.out.println(createSemester);
         return admissionSemesterService.create(createSemester);
     }
 
-    @GetMapping("/v1/admission-semester/all")
+    @GetMapping("/admission-semester/all")
     @ApiOperation("Get all  semesters")
     public List<AdmissionSemester> getAll() {
         return (List<AdmissionSemester>) admissionSemesterService.findAll();
     }
 
-    @PostMapping("/v1/admission-update-semester/{semesterId}")
+    @PostMapping("/admission-update-semester/{semesterId}")
     @ApiOperation("Update  semester")
     public AdmissionSemester update(@RequestBody CreateSemester updateSemester,@PathVariable long semesterId) {
         updateSemester.setId(semesterId);

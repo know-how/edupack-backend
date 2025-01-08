@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

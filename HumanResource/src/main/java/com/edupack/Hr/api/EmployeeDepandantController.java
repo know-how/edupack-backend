@@ -4,8 +4,9 @@ import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Hr.context.Models.HumanResourceEmployeeDependant;
 import com.edupack.Hr.context.services.commands.CreateEmployeeDependant;
 import com.edupack.Hr.context.services.HumanResourceEmployeeDependantService;
-import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -17,8 +18,8 @@ import java.util.Collection;
  * @Date 15/11/2022
  */
 @RestController
-@Api(tags = "Human Resource employee depandant details")
-@RequestMapping("/v1/hr/employee")
+@Tag(name = "Human Resource employee depandant details")
+@RequestMapping("/v1/hr")
 public class EmployeeDepandantController {
     /* Created by knowhow on 15/11/2022 */
     private final HumanResourceEmployeeDependantService humanResourceEmployeeDependantService;
@@ -28,7 +29,7 @@ public class EmployeeDepandantController {
     }
 
     @PostMapping("/employee-dependant/create")
-    @ApiOperation("Create Employee dependant details")
+    @Operation(summary = "Create Employee dependant details")
     public HumanResourceEmployeeDependant createDependant(@RequestBody CreateEmployeeDependant createEmployeeDependant) {
         return humanResourceEmployeeDependantService.create(createEmployeeDependant);
     }
@@ -41,7 +42,7 @@ public class EmployeeDepandantController {
     }
 
     @GetMapping("/all-employee-dependant/{employeeId}")
-    @ApiOperation("Get all Employee Dependencies details")
+    @Operation(summary="Get all Employee Dependencies details")
     public Collection<HumanResourceEmployeeDependant> getAllEmployeesDependancies (@PathVariable HumanResourceEmployee employeeId){
         return humanResourceEmployeeDependantService.findEmployeeDependencies(employeeId);
     }

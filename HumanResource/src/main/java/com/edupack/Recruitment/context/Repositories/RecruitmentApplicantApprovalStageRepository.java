@@ -5,6 +5,8 @@ import com.edupack.commons.jpa.BaseDao;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -16,11 +18,11 @@ public interface RecruitmentApplicantApprovalStageRepository extends BaseDao<Rec
     boolean existsByName(String name);
     boolean existsByNameAndIdIsNot(String name, long id);
 
-    RecruitmentApplicantApprovalStage findByPriority(int priority);
+    Optional<RecruitmentApplicantApprovalStage> findByPriority(int priority);
 
-    @Query(value = "Select min(priority) FROM ProcurementRequisitionStage")
+    @Query(value = "Select min(priority) FROM RecruitmentApplicantApprovalStage")
     public Integer min();
 
-    @Query(value = "Select max(priority) FROM ProcurementRequisitionStage")
+    @Query(value = "Select max(priority) FROM RecruitmentApplicantApprovalStage")
     public Integer max();
 }

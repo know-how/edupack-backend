@@ -3,11 +3,12 @@ package com.edupack.procurement.comparative.service.serviceImpl;
 import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.procurement.comparative.models.ProcurementComparativeStage;
-import com.edupack.procurement.comparative.repositories.ProcurementComparativeStageRepository;
+import com.edupack.procurement.comparative.Models.ProcurementComparativeStage;
+import com.edupack.procurement.comparative.Repositories.ProcurementComparativeStageRepository;
 import com.edupack.procurement.comparative.service.ProcurementComparativeStageService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -19,6 +20,7 @@ import static com.edupack.commons.validations.Validations.validate;
  */
 
 @Slf4j
+@Service
 public class ProcurementComparativeStageServiceImpl extends DomainServiceImpl<ProcurementComparativeStage, CreateStage, CreateStage> implements
         ProcurementComparativeStageService {
     /* Created by knowhow on 16/11/2022 */
@@ -68,6 +70,21 @@ public class ProcurementComparativeStageServiceImpl extends DomainServiceImpl<Pr
     @Override
     protected Class<ProcurementComparativeStage> getEntityClass() {
         return null;
+    }
+
+    @Override
+    public Integer findMinimum() {
+        return procurementComparativeStageRepository.min();
+    }
+
+    @Override
+    public ProcurementComparativeStage findByPriority(Integer priority) {
+        return procurementComparativeStageRepository.findByPriority(priority);
+    }
+
+    @Override
+    public Integer findMax() {
+        return procurementComparativeStageRepository.max();
     }
 }
  

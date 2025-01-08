@@ -13,5 +13,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface InventoryWarehouseRepository extends BaseDao<InventoryWarehouse> {
     boolean existsByCode(String code);
-    boolean existByCodeAndIdIsNot(String code,Long id);
+    boolean existsByCodeAndIdIsNot(String code,Long id);
 }

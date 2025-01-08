@@ -2,8 +2,8 @@ package com.edupack.usermanager.user.service.password;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
-import com.edupack.usermanager.user.dao.TokenDao;
-import com.edupack.usermanager.user.dao.UserDao;
+import com.edupack.usermanager.user.repository.TokenRepository;
+import com.edupack.usermanager.user.repository.UserRepository;
 import com.edupack.usermanager.user.model.Token;
 import com.edupack.usermanager.user.service.UserReaderService;
 import lombok.extern.slf4j.Slf4j;
@@ -28,24 +28,24 @@ public class UserPasswordService {
 
     private final ApplicationEventPublisher applicationEventPublisher;
 
-    private final TokenDao tokenDao;
+    private final TokenRepository tokenRepository;
 
     private final PasswordGenerator passwordGenerator;
 
     private final PasswordEncoder passwordEncoder;
 
-    private final UserDao userDao;
+    private final UserRepository userRepository;
 
     public UserPasswordService(UserReaderService userReaderService,
                                ApplicationEventPublisher applicationEventPublisher,
-                               TokenDao tokenDao,
-                               PasswordGenerator passwordGenerator, PasswordEncoder passwordEncoder, UserDao userDao) {
+                               TokenRepository tokenRepository,
+                               PasswordGenerator passwordGenerator, PasswordEncoder passwordEncoder, UserRepository userRepository) {
         this.userReaderService = userReaderService;
         this.applicationEventPublisher = applicationEventPublisher;
-        this.tokenDao = tokenDao;
+        this.tokenRepository = tokenRepository;
         this.passwordGenerator = passwordGenerator;
         this.passwordEncoder = passwordEncoder;
-        this.userDao = userDao;
+        this.userRepository = userRepository;
     }
 
     public void forgotPassword(ForgotPasswordContext forgotPasswordContext) {
@@ -53,7 +53,7 @@ public class UserPasswordService {
         val user = userReaderService.findUser(0, forgotPasswordContext.getUsername(),
                 forgotPasswordContext.getEmail());
 
-        val token = tokenDao.findByUser_Id(user.getId())
+        val token = tokenRepository.findByUser_Id(user.getId())
                 .orElse(new Token());
 
         token.setExpiryDate(Timestamp.valueOf(LocalDateTime.now().plusHours(6)));
@@ -61,7 +61,7 @@ public class UserPasswordService {
 
         String tokenValue = passwordGenerator.generate();
 
-        while (tokenDao.existsByValue(tokenValue)) {
+        while (tokenRepository.existsByValue(tokenValue)) {
 
             tokenValue = passwordGenerator.generate();
 
@@ -69,7 +69,7 @@ public class UserPasswordService {
 
         token.setValue(tokenValue);
 
-        val persistedToken = tokenDao.save(token);
+        val persistedToken = tokenRepository.save(token);
 
         val forgotPasswordEvent = new ForgotPasswordEvent(persistedToken);
 
@@ -87,20 +87,20 @@ public class UserPasswordService {
 
         val tokenValue = resetPasswordContext.getToken();
 
-        val token = tokenDao.findByValue(tokenValue)
+        val token = tokenRepository.findByValue(tokenValue)
                 .orElseThrow(() -> new RecordNotFoundException("Token record was not found"));
 
         val user = token.getUser();
 
         user.setPassword(passwordEncoder.encode(resetPasswordContext.getPassword()));
 
-        userDao.save(user);
+        userRepository.save(user);
 
         token.setExpiryDate(new Date());
 
         token.setExpired(true);
 
-        tokenDao.save(token);
+        tokenRepository.save(token);
 
     }
 
@@ -122,7 +122,7 @@ public class UserPasswordService {
 
         user.setPassword(passwordEncoder.encode(updatePasswordContext.getPassword()));
 
-        userDao.save(user);
+        userRepository.save(user);
 
     }
 

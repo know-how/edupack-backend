@@ -1,5 +1,6 @@
 package com.edupack.admission.Repositories;
 
+import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.admission.Models.AdmissionStudentNextOfKeen;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
@@ -12,8 +13,7 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface AdmissionStudentNextOfKeenRepository extends BaseDao<AdmissionStudentNextOfKeen> {
-    /* Created by knowhow on 12/11/2022 */
-    boolean existsByStudentAndFullname(long student,String fullname);
+    boolean existsByStudentAndFullname(AdmissionStudent student, String fullname);
     boolean existsById(long id);
 }
  

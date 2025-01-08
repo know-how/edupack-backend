@@ -23,7 +23,7 @@ public abstract class AuthoritiesInitializationStrategy {
                         return;
                     }
                     val authority = new Authority();
-                    authority.setDescription(authorityName);
+//                    authority.setDescription(authorityName);
                     authority.setName(authorityName);
                     authorityDao.save(authority);
                     log.debug("### Authority created : {}", authorityName);

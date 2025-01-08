@@ -47,7 +47,7 @@ implements AdmissionStageApproverService {
         val stage = admissionStageRepository.getReferenceById(createStageApprover.getStage());
         val employee = employeeRepository.getReferenceById(createStageApprover.getStage());
 
-        if(admissionStageApproverRepository.idAndEmployee(createStageApprover.getStage(),createStageApprover.getEmployee())){
+        if(admissionStageApproverRepository.existsByIdAndEmployee(createStageApprover.getStage(),employee)){
             throw new InvalidRequestException("Approver already exist");
         }
 

@@ -67,10 +67,11 @@ implements RecruitmentJobVacantService {
     public RecruitmentJobVacant update(CreateVacant updateVacant) {
         try {
 //            validate(updateVacant);
-            if(recruitmentJobVacantRepository.existsByDesignationAndIdIsNot(updateVacant.getDesignation(), updateVacant.getId())){
+            val jobVacant = findById(updateVacant.getId());
+            if(recruitmentJobVacantRepository.existsByDesignationAndIdIsNot(jobVacant.getDesignation(), updateVacant.getId())){
                 throw new InvalidRequestException("Vacant already exists");
             }
-            val jobVacant = findById(updateVacant.getId());
+
             jobVacant.update(updateVacant);
             return recruitmentJobVacantRepository.save(jobVacant);
         }catch (Exception ex) {

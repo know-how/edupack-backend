@@ -4,7 +4,7 @@ import com.edupack.procurement.utilities.commands.CreateBudgetBalance;
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.Hr.context.Models.HumanResourceDepartment;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 /**

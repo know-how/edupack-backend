@@ -5,8 +5,8 @@ import com.edupack.inventorymanagement.Models.enums.InventoryTransactionType;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.persistence.OneToOne;
-import javax.validation.constraints.NotBlank;
+import jakarta.persistence.OneToOne;
+import jakarta.validation.constraints.NotBlank;
 import java.util.Date;
 
 /**
@@ -32,10 +32,8 @@ public class CreateStockTransaction {
     @NotBlank(message = "Warehouse should be provided")
     private Long warehouse;
 
-    private Long supplier;
-
-    @NotBlank(message = "Customer should be provided")
-    private InventoryCustomer customer;
+    @NotBlank(message = "Warehouse should be provided")
+    private Long destWarehouse;
 
     @NotBlank(message = "Purchase order should be provided")
     private Long purchaseOrderReference;

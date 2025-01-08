@@ -5,6 +5,8 @@ import com.edupack.Hr.context.services.commands.CreateEmployeeBankDetailes;
 import com.edupack.Hr.context.services.HumanResourceEmployeeBankService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -16,8 +18,8 @@ import java.util.Collection;
  * @Date 15/11/2022
  */
 @RestController
-@Api(tags = "Human Resource employee bank details")
-@RequestMapping("/v1/hr/employee")
+@Tag(name = "Human Resource employee bank details")
+@RequestMapping("/v1/hr")
 public class EmployeeBankDetails {
     /* Created by knowhow on 15/11/2022 */
 
@@ -28,7 +30,7 @@ public class EmployeeBankDetails {
     }
 
     @PostMapping("/employee-bank/create")
-    @ApiOperation("Create Employee Bank details")
+    @Operation(summary = "Create Employee Bank details")
     public HumanResourceEmployeeBank createBank(@RequestBody CreateEmployeeBankDetailes createEmployeeBankDetailes) {
         return humanResourceEmployeeBankService.create(createEmployeeBankDetailes);
     }
@@ -40,7 +42,7 @@ public class EmployeeBankDetails {
         return humanResourceEmployeeBankService.update(updateBankContext);
     }
 
-    @GetMapping("/all-employee-details")
+    @GetMapping("/all-employee-bank-details")
     @ApiOperation("Get all Employees Bank details")
     public Collection<HumanResourceEmployeeBank> getAllEmployeesBankDetails (){
         return humanResourceEmployeeBankService.findAll();

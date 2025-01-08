@@ -6,7 +6,7 @@ import com.edupack.inventorymanagement.services.commands.CreateSalesOrder;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 import java.util.List;
 
@@ -52,5 +52,6 @@ public class InventorySalesOrder extends BaseEntity {
         this.setSalesOrderNumber(updateSalesOrder.getSalesOrderNumber());
         this.setExpectedShippingDate(updateSalesOrder.getExpectedShippingDate());
         this.setOrderDate(updateSalesOrder.getOrderDate());
+        this.setStatus(updateSalesOrder.getStatus());
     }
 }

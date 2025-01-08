@@ -1,8 +1,8 @@
 package com.edupack.Recruitment.context.Models;
 
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;
+import com.edupack.commons.enums.Gender;
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.enums.Gender;
 import com.edupack.enums.MaritalStatus;
 import com.edupack.enums.Status;
 import com.edupack.enums.Title;
@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;

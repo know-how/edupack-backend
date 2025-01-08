@@ -15,5 +15,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface RecruitmentJobVacantRepository extends BaseDao<RecruitmentJobVacant> {
     boolean existsByDesignationAndSubDepartment(HumanResourceDesignation designation, HumanResourceSubDepartment subDepartment);
-    boolean existsByDesignationAndIdIsNot(long designation, long id);
+    boolean existsByDesignationAndIdIsNot(HumanResourceDesignation designation, Long id);
 }

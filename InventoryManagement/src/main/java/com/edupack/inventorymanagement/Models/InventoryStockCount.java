@@ -5,7 +5,7 @@ import com.edupack.inventorymanagement.services.commands.CreateStockCount;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 
 /**
@@ -28,7 +28,7 @@ public class InventoryStockCount extends BaseEntity {
     private InventoryWarehouse warehouse;
 
     @OneToOne
-    private InventoryWarehouse product;
+    private InventoryProduct product;
 
     private Integer physicalCountQuantity;
     private Integer systemCountQuantity;

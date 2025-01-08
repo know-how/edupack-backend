@@ -5,7 +5,7 @@ import com.edupack.Hr.context.services.commands.CreateDepartment;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow
@@ -45,10 +45,10 @@ public class HumanResourceDepartment extends BaseEntity
         return humanResourceDepartment;
     }
 
-    public void update(CreateDepartment updateSchool) {
-        this.setName(updateSchool.getName());
-        this.setCode(updateSchool.getCode());
-        this.setDescription(updateSchool.getDescription());
+    public void update(CreateDepartment createDepartment) {
+        this.setName(createDepartment.getName());
+        this.setCode(createDepartment.getCode());
+        this.setDescription(createDepartment.getDescription());
     }
 }
  

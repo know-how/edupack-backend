@@ -2,9 +2,9 @@ package com.edupack.commons.transactions;
 
 import lombok.*;
 
-import javax.persistence.Embeddable;
-import javax.validation.constraints.Email;
-//import javax.validation.constraints.Email;
+import jakarta.persistence.Embeddable;
+import jakarta.validation.constraints.Email;
+//import jakarta.validation.constraints.Email;
 import java.io.Serializable;
 
 /**

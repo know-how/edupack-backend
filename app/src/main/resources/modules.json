@@ -1,0 +1,36 @@
+{
+  "modules": [
+    { "name": "app", "route": [
+      {"name" :  "Create app", "path": "/crete"}
+    ] },
+    { "name": "Parameters", "route": [] },
+    { "name": "Admissions", "route": [] },
+    { "name": "Curriculum Management", "route": [] },
+    { "name": "Event Management", "route": [] },
+    { "name": "Billing", "route": [] },
+    { "name": "Exam Management", "route": [] },
+    { "name": "Fees Management", "route": [] },
+    { "name": "File Management", "route": [] },
+    { "name": "Financials", "route": [] },
+    { "name": "Governance Risk And Complience", "route": [] },
+    { "name": "Fleet Management", "route": [] },
+    { "name": "Hostel Management", "route": [] },
+    { "name": "Human Resource", "route": [] },
+    { "name": "Internal Audit", "route": [] },
+    { "name": "Inventory Management", "route": [] },
+    { "name": "Lecturer Portal", "route": [] },
+    { "name": "Library Management", "route": [] },
+    { "name": "Payment Gateway", "route": [] },
+    { "name": "Payment Plan", "route": [] },
+    { "name": "Project Management", "route": [] },
+    { "name": "Receipting", "route": [] },
+    { "name": "Student Portal", "route": [] },
+    { "name": "User Manager", "route": [] },
+    { "name": "Supplier Portal", "route": [] },
+    { "name": "Vehicle Daily Logs", "route": [] },
+    { "name": "Vehicle Request", "route": [] },
+    { "name": "Voucher Management", "route": [] },
+    { "name": "Security", "route": [] },
+    { "name": "Utilities", "route": [] }
+  ]
+}

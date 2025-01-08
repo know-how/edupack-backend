@@ -4,6 +4,7 @@ import com.edupack.admission.Models.AdmissionStageHistory;
 import com.edupack.admission.Repositories.AdmissionStageHistoryRepository;
 import com.edupack.admission.Repositories.AdmissionStageRepository;
 import com.edupack.admission.Repositories.AdmissionStudentRepository;
+import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.admission.services.commands.CreateStageHistory;
@@ -72,11 +73,12 @@ implements AdmissionStageHistoryService {
     }
 
     @Override
-    public Optional<AdmissionStageHistory> findByStudent(Long studentId) {
-        val history = admissionStageHistoryRepository.findByStudent(studentId);
-        return history;
+    public AdmissionStageHistory findByStudent(Long studentId) {
+        val student = admissionStudentRepository.findById(studentId)
+                .orElseThrow(()-> new RecordNotFoundException("Student not found"));
+        return admissionStageHistoryRepository.findByStudent(student)
+                .orElseThrow(()->new RecordNotFoundException(""));
     }
-    /* Created by knowhow on 11/11/2022 */
 
 }
  

@@ -2,10 +2,15 @@ package com.edupack.Hr.api;
 
 import com.edupack.Hr.context.Models.HumanResourceDesignation;
 import com.edupack.Hr.context.Models.HumanResourceEmployeeGrade;
+import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import com.edupack.Hr.context.services.commands.CreateDesignation;
 import com.edupack.Hr.context.services.HumanResourceDesignationService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.persistence.EntityListeners;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,8 +22,9 @@ import java.util.List;
  * @Date 14/11/2022
  */
 @RestController
-@Api(value = "Human Resource Employee Designation")
-@RequestMapping("/v1/hr/employee")
+@Tag(name = "Human Resource HR")
+@RequestMapping("/v1/hr")
+@EntityListeners(AuditingEntityListener.class)
 public class EmployeeDesignationController {
     /* Created by knowhow on 14/11/2022 */
 
@@ -28,8 +34,8 @@ public class EmployeeDesignationController {
         this.humanResourceDesignationService = humanResourceDesignationService;
     }
 
-    @PostMapping("/designation/create")
-    @ApiOperation("Create designation")
+    @PostMapping("/create-designation")
+    @Operation(summary="Create designation")
     public HumanResourceDesignation createDesignation(@RequestBody CreateDesignation createDesignation) {
         return humanResourceDesignationService.create(createDesignation);
     }
@@ -47,7 +53,15 @@ public class EmployeeDesignationController {
         return (List<HumanResourceDesignation>) humanResourceDesignationService.findAll();
     }
 
-    @GetMapping("/get-by_id-designation/{designationId}")
+    @Operation(summary = "Activate/Deactivate Designation")
+    @GetMapping("/activate-designation/{designationId}/{status}")
+    public HumanResourceDesignation activateDesignation(
+            @PathVariable("designationId") long designationId,
+            @PathVariable("status") boolean status) {
+        return humanResourceDesignationService.activateOrDeactivate(designationId, status);
+    }
+
+    @GetMapping("/get-by-id-designation/{designationId}")
     @ApiOperation("Get designation by id")
     public HumanResourceDesignation getDesignation(@PathVariable long designationId) {
         return humanResourceDesignationService.findById(designationId);

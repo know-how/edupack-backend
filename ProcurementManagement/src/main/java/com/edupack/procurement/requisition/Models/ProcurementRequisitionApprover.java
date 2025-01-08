@@ -5,7 +5,7 @@ import com.edupack.procurement.utilities.Entity.Approver;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

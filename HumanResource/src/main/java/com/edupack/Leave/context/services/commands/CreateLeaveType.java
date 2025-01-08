@@ -4,7 +4,7 @@ import com.edupack.Leave.context.Models.HumanResourceLeaveAccrual;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * @author knowhow

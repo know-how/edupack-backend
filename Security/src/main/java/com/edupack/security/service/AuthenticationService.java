@@ -2,6 +2,9 @@ package com.edupack.security.service;
 
 import com.edupack.security.jwt.JwtTokenUtil;
 import com.edupack.security.jwt.JwtUserDetailsService;
+import com.edupack.security.jwt.TokenBlacklistService;
+import com.edupack.usermanager.user.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
@@ -9,17 +12,25 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
 @Service
 public class AuthenticationService {
 
+    private final TokenBlacklistService tokenBlacklistService;
     private final AuthenticationManager authenticationManager;
 
     private final JwtTokenUtil jwtTokenUtil;
 
     private final JwtUserDetailsService userDetailsService;
 
-    public AuthenticationService(AuthenticationManager authenticationManager, JwtTokenUtil jwtTokenUtil,
-                                 JwtUserDetailsService userDetailsService) {
+    @Autowired
+    public AuthenticationService(TokenBlacklistService tokenBlacklistService, AuthenticationManager authenticationManager,
+                                 JwtTokenUtil jwtTokenUtil,
+                                 JwtUserDetailsService userDetailsService
+    ) {
+        this.tokenBlacklistService = tokenBlacklistService;
         this.authenticationManager = authenticationManager;
         this.jwtTokenUtil = jwtTokenUtil;
         this.userDetailsService = userDetailsService;
@@ -33,9 +44,43 @@ public class AuthenticationService {
                 .loadUserByUsername(authenticationRequest.getUsername());
 
         final String token = jwtTokenUtil.generateToken(userDetails);
+        final String refreshToken = jwtTokenUtil.generateRefreshToken(userDetails);
 
-        return new AuthenticationResponse(token);
+        return AuthenticationResponse.builder()
+                .jwtToken(token)
+                .refreshToken(refreshToken)
+                .tokenType("Bearer ")
+                .build();
 
+    }
+
+    public AuthenticationResponse refreshToken(String refreshToken) {
+        try {
+            final String username = jwtTokenUtil.extractUsername(refreshToken);
+            final UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+
+            //Check if the token is blacklisted
+            if(tokenBlacklistService.isBlacklisted(refreshToken)) {
+                throw new RuntimeException("Refresh token is blacklisted");
+            }
+
+            if(jwtTokenUtil.isTokenValid(refreshToken, userDetails)) {
+                final String jwtToken = jwtTokenUtil.generateToken(userDetails);
+                final String refresh_token = jwtTokenUtil.generateRefreshToken(userDetails);
+
+                //Blacklist the current refresh token
+                tokenBlacklistService.blacklistToken(refreshToken,Instant.now().plus(3, ChronoUnit.DAYS));
+
+                return AuthenticationResponse.builder()
+                        .jwtToken(jwtToken)
+                        .refreshToken(refresh_token)
+                        .tokenType("Bearer ")
+                        .build();
+            }
+            throw new RuntimeException("Invalid token");
+        }catch(Exception ex){
+            throw new RuntimeException(ex.getMessage());
+        }
     }
 
     private void authenticate(String username, String password) throws Exception {
@@ -46,11 +91,11 @@ public class AuthenticationService {
 
         } catch (DisabledException e) {
 
-            throw new Exception("USER_DISABLED", e);
+            throw new Exception("USER DISABLED", e);
 
         } catch (BadCredentialsException e) {
 
-            throw new Exception("INVALID_CREDENTIALS", e);
+            throw new Exception("INVALID CREDENTIALS", e);
 
         }
     }

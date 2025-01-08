@@ -5,7 +5,7 @@ import com.edupack.commons.jpa.commands.CreateStage;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

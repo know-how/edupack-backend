@@ -8,6 +8,7 @@ import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.admission.Models.AdmissionStudentNextOfKeen;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -22,7 +23,7 @@ import java.util.Collection;
  * @Date 9/11/2022
  */
 @RestController
-@Api(tags = "Admission Student Management")
+@Tag(name = "Admission")
 @RequestMapping("/v1/admission")
 public class AdmissionStudentController {
     /* Created by knowhow on 9/11/2022 */

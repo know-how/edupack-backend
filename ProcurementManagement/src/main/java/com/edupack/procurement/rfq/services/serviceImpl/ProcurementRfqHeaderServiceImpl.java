@@ -16,6 +16,8 @@ import com.edupack.procurement.rfq.services.commands.CreateRfqLine;
 import com.edupack.procurement.utilities.service.ProcurementCategoryService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * @author knowhow
@@ -23,6 +25,8 @@ import lombok.val;
  * @Package com.edupack.procurement.rfq.services.serviceImpl
  * @Date 30/7/2023
  */
+@Service
+@Transactional
 @Slf4j
 public class ProcurementRfqHeaderServiceImpl extends DomainServiceImpl<ProcurementRfqHeader, CreateRfqHeader,CreateRfqHeader> implements
         ProcurementRfqHeaderService {
@@ -30,18 +34,16 @@ public class ProcurementRfqHeaderServiceImpl extends DomainServiceImpl<Procureme
 
     private final ProcurementRfqHeaderRepository procurementRfqHeaderRepository;
     private final ProcurementRfqLineService procurementRfqLineService;
-    private final CreateRfqLine createRfqLine;
     private final HumanResourceEmployeeService humanResourceEmployeeService;
     private final ProcurementCategoryService procurementCategoryService;
     private final CurrencyService currencyService;
     private final ProcurementRequisitionService procurementRequisitionService;
     private final ProcurementRequisitionHistoryService procurementRequisitionHistoryService;
 
-    public ProcurementRfqHeaderServiceImpl(ProcurementRfqHeaderRepository procurementRfqHeaderRepository, ProcurementRfqLineService procurementRfqLineService, CreateRfqLine createRfqLine, HumanResourceEmployeeService humanResourceEmployeeService, ProcurementCategoryService procurementCategoryService, CurrencyService currencyService, ProcurementRequisitionService procurementRequisitionService, ProcurementRequisitionHistoryService procurementRequisitionHistoryService) {
+    public ProcurementRfqHeaderServiceImpl(ProcurementRfqHeaderRepository procurementRfqHeaderRepository, ProcurementRfqLineService procurementRfqLineService, HumanResourceEmployeeService humanResourceEmployeeService, ProcurementCategoryService procurementCategoryService, CurrencyService currencyService, ProcurementRequisitionService procurementRequisitionService, ProcurementRequisitionHistoryService procurementRequisitionHistoryService) {
         super(procurementRfqHeaderRepository);
         this.procurementRfqHeaderRepository = procurementRfqHeaderRepository;
         this.procurementRfqLineService = procurementRfqLineService;
-        this.createRfqLine = createRfqLine;
         this.humanResourceEmployeeService = humanResourceEmployeeService;
         this.procurementCategoryService = procurementCategoryService;
         this.currencyService = currencyService;
@@ -60,6 +62,7 @@ public class ProcurementRfqHeaderServiceImpl extends DomainServiceImpl<Procureme
             val category = procurementCategoryService.findById(createRfqHeader.getCategory());
             val currency = currencyService.findById(createRfqHeader.getCurrency());
             val historyCommand = new CreateRequisitionHistory();
+            val createRfqLine = new CreateRfqLine();
             if(createRfqHeader.getRequisitions().isEmpty()){
                 throw new InvalidRequestException("No requisition items selected ");
             }else {

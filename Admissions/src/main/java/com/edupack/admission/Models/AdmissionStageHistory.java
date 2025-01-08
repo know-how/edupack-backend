@@ -5,7 +5,7 @@ import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.admission.services.commands.CreateStageHistory;
 import lombok.Getter;
 import lombok.Setter;
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

@@ -49,7 +49,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
         val authority = authorityDao.findById(createGroupAuthorityCommand.getAuthorityId())
                 .orElseThrow(() -> new RecordNotFoundException("Authority record was not found"));
 
-        if (groupAuthorityDao.existsByAuthorityAndGroup(authority, group)) {
+        if (groupAuthorityDao.existsByAuthorityAndUserGroup(authority, group)) {
             throw new InvalidRequestException("Authority already assigned to the group");
         }
 
@@ -57,7 +57,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
 
         groupAuthority.setAuthority(authority);
 
-        groupAuthority.setGroup(group);
+        groupAuthority.setUserGroup(group);
 
         return groupAuthorityDao.save(groupAuthority);
     }
@@ -74,7 +74,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
     }
 
     public Collection<GroupAuthority> findByGroup(long groupId) {
-        return groupAuthorityDao.findByGroup_Id(groupId);
+        return groupAuthorityDao.findByUserGroup_Id(groupId);
     }
 
     @Override
@@ -83,7 +83,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
     }
 
     public Page<GroupAuthority> findByGroup(long groupId, Pageable pageable) {
-        return groupAuthorityDao.findByGroup_Id(groupId, pageable);
+        return groupAuthorityDao.findByUserGroup_Id(groupId, pageable);
     }
 
     public Collection<GroupAuthority> createAuthorities(CreateGroupAuthorityCommand createGroupAuthorityCommand) {
@@ -100,7 +100,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
             val authority = authorityDao.findById(id)
                     .orElseThrow(() -> new RecordNotFoundException("Authority record was not found for id " + id));
 
-            if (groupAuthorityDao.existsByAuthorityAndGroup(authority, group)) {
+            if (groupAuthorityDao.existsByAuthorityAndUserGroup(authority, group)) {
                 return;
             }
 
@@ -108,7 +108,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
 
             groupAuthority.setAuthority(authority);
 
-            groupAuthority.setGroup(group);
+            groupAuthority.setUserGroup(group);
 
             val persistedGroupAuthority = groupAuthorityDao.save(groupAuthority);
 

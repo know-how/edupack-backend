@@ -4,6 +4,7 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.inventorymanagement.Models.InventoryValuation;
 import com.edupack.inventorymanagement.Repositories.InventoryValuationRepository;
+import com.edupack.inventorymanagement.services.InventoryProductService;
 import com.edupack.inventorymanagement.services.InventoryValuationService;
 import com.edupack.inventorymanagement.services.commands.CreateInventoryValuation;
 import lombok.val;
@@ -20,16 +21,21 @@ public class InventoryValuationServiceImpl extends DomainServiceImpl<InventoryVa
         InventoryValuationService {
 
     private final InventoryValuationRepository inventoryValuationRepository;
+    private final InventoryProductService inventoryProductService;
 
-    public InventoryValuationServiceImpl(InventoryValuationRepository inventoryValuationRepository) {
+    public InventoryValuationServiceImpl(InventoryValuationRepository inventoryValuationRepository, InventoryProductService inventoryProductService) {
         super(inventoryValuationRepository);
         this.inventoryValuationRepository = inventoryValuationRepository;
+        this.inventoryProductService = inventoryProductService;
     }
 
     @Override
     public InventoryValuation create(CreateInventoryValuation createInventoryValuation) {
         try{
-            val product =
+            val product =inventoryProductService.findById(createInventoryValuation.getProduct());
+            val valuation = InventoryValuation.fromCommand(createInventoryValuation);
+            valuation.setProduct(product);
+            return inventoryValuationRepository.save(valuation);
         }catch (Exception ex){
             throw new InvalidRequestException("Error creating record "+ex);
         }

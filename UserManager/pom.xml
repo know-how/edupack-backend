@@ -22,12 +22,6 @@
         </dependency>
         <dependency>
             <groupId>com.edupack</groupId>
-            <artifactId>NotificationsManagement</artifactId>
-            <version>1.0.0.RELEASE</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.edupack</groupId>
             <artifactId>HumanResource</artifactId>
             <version>1.0.0.RELEASE</version>
             <scope>compile</scope>

@@ -6,8 +6,8 @@ import com.edupack.hostelmanagement.services.commands.CreateHostelComment;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
-import javax.validation.constraints.NotBlank;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * @author knowhow

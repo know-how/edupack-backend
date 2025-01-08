@@ -12,4 +12,6 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface InventorySalesOrderRepository extends BaseDao<InventorySalesOrder> {
+    boolean existsBySalesOrderNumber(String salesOrderNumber);
+    boolean existsBySalesOrderNumberAndIdIsNot(String salesOrderNumber,Long id);
 }

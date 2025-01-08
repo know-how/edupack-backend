@@ -12,14 +12,14 @@ import java.io.IOException;
 
 import static java.util.Objects.isNull;
 
-public class GroupDeserializer extends StdDeserializer<Group> {
+public class GroupDeserializer extends StdDeserializer<UserGroup> {
 
     public GroupDeserializer() {
-        super(Group.class);
+        super(UserGroup.class);
     }
 
     @Override
-    public Group deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JsonProcessingException {
+    public UserGroup deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JsonProcessingException {
 
         val groupId = jsonParser.readValueAs(Long.class);
 

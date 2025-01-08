@@ -7,7 +7,7 @@ import com.edupack.supplier.Models.Supplier;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

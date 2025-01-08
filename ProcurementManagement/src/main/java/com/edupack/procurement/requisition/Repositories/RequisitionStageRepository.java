@@ -15,7 +15,7 @@ import org.springframework.stereotype.Repository;
 public interface RequisitionStageRepository extends BaseDao<ProcurementRequisitionStage> {
     boolean existsByName(String name);
 
-    ProcurementRequisitionStage findByPriority(int priority);
+    ProcurementRequisitionStage findByPriority(Integer priority);
 
     @Query(value = "Select min(priority) FROM ProcurementRequisitionStage")
     public Integer min();
@@ -23,5 +23,5 @@ public interface RequisitionStageRepository extends BaseDao<ProcurementRequisiti
     @Query(value = "Select max(priority) FROM ProcurementRequisitionStage")
     public Integer max();
 
-    boolean existsByNameAndIdIsNot(String name, long id);
+    boolean existsByNameAndIdIsNot(String name, Long id);
 }

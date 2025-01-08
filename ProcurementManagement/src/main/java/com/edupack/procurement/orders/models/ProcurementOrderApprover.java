@@ -2,7 +2,7 @@ package com.edupack.procurement.orders.models;
 
 import com.edupack.procurement.utilities.Entity.Approver;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author knowhow

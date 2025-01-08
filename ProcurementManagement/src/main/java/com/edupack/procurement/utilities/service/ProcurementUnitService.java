@@ -11,6 +11,5 @@ import org.springframework.stereotype.Service;
  * @Package com.edupack.procurement.common.service
  * @Date 17/11/2022
  */
-@Service
 public interface ProcurementUnitService extends DomainService<ProcurementUnit, CreateUnit, CreateUnit> {
 }

@@ -1,5 +1,7 @@
 package com.edupack.procurement.utilities.service.serviceImpl;
 
+import com.edupack.Hr.context.Repositories.HumanResourceDepartmentRepository;
+import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.procurement.utilities.Entity.ProcurementBudgetBalance;
 import com.edupack.procurement.utilities.commands.CreateBudgetBalance;
 import com.edupack.commons.exceptions.InvalidRequestException;
@@ -9,6 +11,7 @@ import com.edupack.procurement.utilities.service.ProcurementBudgetBalanceService
 import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -19,24 +22,27 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Date 17/11/2022
  */
 @Slf4j
+@Service
 public class ProcurementBudgetBalanceServiceImpl extends DomainServiceImpl<ProcurementBudgetBalance, CreateBudgetBalance, CreateBudgetBalance>
 implements ProcurementBudgetBalanceService {
     /* Created by knowhow on 17/11/2022 */
 
     private final ProcurementBudgetBalanceRepository procurementBudgetAllocationRepository;
-    private final HumanResourceDepartmentService humanResourceDepartmentService;
+    private final HumanResourceDepartmentRepository humanResourceDepartmentRepository;
 
-    public ProcurementBudgetBalanceServiceImpl(ProcurementBudgetBalanceRepository procurementBudgetAllocationRepository, HumanResourceDepartmentService humanResourceDepartmentService) {
+    public ProcurementBudgetBalanceServiceImpl(ProcurementBudgetBalanceRepository procurementBudgetAllocationRepository,
+                                               HumanResourceDepartmentRepository humanResourceDepartmentRepository) {
         super(procurementBudgetAllocationRepository);
         this.procurementBudgetAllocationRepository = procurementBudgetAllocationRepository;
-        this.humanResourceDepartmentService = humanResourceDepartmentService;
+        this.humanResourceDepartmentRepository = humanResourceDepartmentRepository;
     }
 
     @Override
     public ProcurementBudgetBalance create(CreateBudgetBalance createBudgetBalance) {
         try {
             validate(createBudgetBalance);
-            val department = humanResourceDepartmentService.findById(createBudgetBalance.getDepartment());
+            val department = humanResourceDepartmentRepository.findById(createBudgetBalance.getDepartment())
+                    .orElseThrow(() -> new RecordNotFoundException("Department not found"));
             val balance = ProcurementBudgetBalance.fromCommand(createBudgetBalance);
             balance.setDepartment(department);
             return procurementBudgetAllocationRepository.save(balance);
@@ -71,7 +77,9 @@ implements ProcurementBudgetBalanceService {
     }
 
     @Override
-    public ProcurementBudgetBalance findByDepartment(long department) {
+    public ProcurementBudgetBalance findByDepartment(long departmentId) {
+        val department = humanResourceDepartmentRepository.findById(departmentId)
+                .orElseThrow(()->new RecordNotFoundException("Department not found"));
         return procurementBudgetAllocationRepository.findByDepartment(department);
     }
 }

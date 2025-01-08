@@ -5,14 +5,15 @@ import com.edupack.security.service.AuthenticationResponse;
 import com.edupack.security.service.AuthenticationService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @CrossOrigin
-@Api(tags = "Authentication/Login")
+@Tag(name = "Authentication")
+@RequestMapping("/auth")
 public class AuthenticationRestController {
 
     private final AuthenticationService authenticationService;
@@ -22,9 +23,16 @@ public class AuthenticationRestController {
     }
 
     @PostMapping(value = "/authenticate")
-    @ApiOperation("Create an Authentication token or Login")
+    @Operation(summary = "Create an Authentication token or Login")
     public AuthenticationResponse createAuthenticationToken(@RequestBody AuthenticationRequest authenticationRequest) throws Exception {
         return authenticationService.authenticate(authenticationRequest);
+    }
+
+    @PostMapping(value = "/token/refresh")
+    @Operation(summary = "Refresh authentication token")
+    public ResponseEntity<AuthenticationResponse> refreshToken(@RequestBody String refresh_token) throws Exception {
+        AuthenticationResponse response = authenticationService.refreshToken(refresh_token);
+        return ResponseEntity.ok(response);
     }
 
 }

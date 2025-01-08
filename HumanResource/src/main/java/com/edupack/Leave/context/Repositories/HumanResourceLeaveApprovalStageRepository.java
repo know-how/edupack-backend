@@ -6,6 +6,8 @@ import com.edupack.commons.jpa.BaseDao;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 /**
  * @author knowhow
  * @Project edupack-backend
@@ -17,11 +19,11 @@ public interface HumanResourceLeaveApprovalStageRepository extends BaseDao<Human
     boolean existsByName(String name);
     boolean existsByNameAndIdIsNot(String name, long id);
 
-    HumanResourceLeaveApprovalStage findByPriority(int priority);
+    Optional<HumanResourceLeaveApprovalStage> findByPriority(int priority);
 
-    @Query(value = "Select min(priority) FROM ProcurementRequisitionStage")
+    @Query(value = "Select min(priority) FROM HumanResourceLeaveApprovalStage ")
     public Integer min();
 
-    @Query(value = "Select max(priority) FROM ProcurementRequisitionStage")
+    @Query(value = "Select max(priority) FROM HumanResourceLeaveApprovalStage")
     public Integer max();
 }

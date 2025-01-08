@@ -1,15 +1,15 @@
 package com.edupack.admission.services.commands;
 
 import com.edupack.admission.Models.Enums.ApplictionProgress;
-import com.edupack.admission.Models.Enums.Gender;
+import com.edupack.commons.enums.Gender;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import java.util.Date;
 
 /**

@@ -3,7 +3,7 @@ package com.edupack.inventorymanagement.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * @author knowhow
@@ -18,6 +18,9 @@ public class CreateProduct {
 
     @NotBlank(message = "Product name should be provided")
     private String itemName;
+
+    @NotBlank(message = "Product code should be provided")
+    private String itemCode;
 
     @NotBlank(message = "Product description should be provided")
     private String description;
