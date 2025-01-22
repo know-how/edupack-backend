@@ -2,13 +2,11 @@ package com.edupack.Recruitment.context.Models;
 
 import com.edupack.commons.jpa.Stages;
 import com.edupack.commons.jpa.commands.CreateStage;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -26,6 +24,9 @@ public class RecruitmentApplicantApprovalStage extends Stages {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @OneToMany(mappedBy = "stage")
+    private List<RecruitmentApplicantStageApprover> approvers;
+
     public static RecruitmentApplicantApprovalStage fromCommand(CreateStage createStage){
         if(createStage == null){
             return null;
@@ -37,7 +38,6 @@ public class RecruitmentApplicantApprovalStage extends Stages {
 
     public void update(CreateStage updateStage){
         this.setName(updateStage.getName());
-        this.setEnabled(true);
         this.setPriority(0);
     }
 }

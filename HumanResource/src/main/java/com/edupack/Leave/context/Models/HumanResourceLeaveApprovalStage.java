@@ -37,7 +37,6 @@ public class HumanResourceLeaveApprovalStage extends Stages {
 
     public void update(CreateStage updateStage){
         this.setName(updateStage.getName());
-        this.setEnabled(true);
         this.setPriority(0);
     }
 }

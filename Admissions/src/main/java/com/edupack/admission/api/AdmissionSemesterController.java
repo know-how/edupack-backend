@@ -1,10 +1,12 @@
 package com.edupack.admission.api;
 
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
 import com.edupack.admission.Models.AdmissionSemester;
 import com.edupack.admission.services.commands.CreateSemester;
 import com.edupack.admission.services.AdmissionSemesterService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,23 +31,51 @@ public class AdmissionSemesterController {
     }
 
     @PostMapping("/admission-create-semester")
-    @ApiOperation("Create  semester")
+    @Operation(summary="Create  semester")
     public AdmissionSemester create(@RequestBody CreateSemester createSemester) {
         System.out.println(createSemester);
         return admissionSemesterService.create(createSemester);
     }
 
-    @GetMapping("/admission-semester/all")
-    @ApiOperation("Get all  semesters")
-    public List<AdmissionSemester> getAll() {
-        return (List<AdmissionSemester>) admissionSemesterService.findAll();
+    @GetMapping("/all-admission-semester")
+    @Operation(summary="Get all  semesters")
+    public Collection<AdmissionSemester> getAllSemesters() {
+        return admissionSemesterService.findAllAndDeletedIsFalse();
     }
 
-    @PostMapping("/admission-update-semester/{semesterId}")
-    @ApiOperation("Update  semester")
+    @PutMapping("/admission-update-semester/{semesterId}")
+    @Operation(summary="Update  semester")
     public AdmissionSemester update(@RequestBody CreateSemester updateSemester,@PathVariable long semesterId) {
         updateSemester.setId(semesterId);
         return admissionSemesterService.update(updateSemester);
+    }
+
+    @Operation(summary = "Activate/Deactivate Semester")
+    @GetMapping("/activate-semester/{semesterId}/{status}")
+    public AdmissionSemester activateSemester(
+            @PathVariable("semesterId") Long semesterId,
+            @PathVariable("status") boolean status) {
+        return admissionSemesterService.activateOrDeactivate(semesterId, status);
+    }
+
+    @GetMapping("/get-semester-by-id/{semesterId}")
+    @Operation(summary = "Get semester by id")
+    public AdmissionSemester getSemesterById(@PathVariable long semesterId) {
+        return admissionSemesterService.findById(semesterId);
+    }
+
+    @DeleteMapping("/delete-semester/{semesterId}")
+    @Operation(summary = "Permanently Delete semester")
+    public AdmissionSemester delete(@PathVariable long semesterId) {
+        admissionSemesterService.delete(semesterId);
+        return null;
+    }
+
+    @DeleteMapping("/soft-delete-semester/{semesterId}")
+    @Operation(summary = "Delete semester")
+    public AdmissionSemester softDelete(@PathVariable long semesterId) {
+        admissionSemesterService.pseudoDelete(semesterId);
+        return null;
     }
 }
  

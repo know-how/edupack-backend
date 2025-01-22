@@ -5,7 +5,7 @@ import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.curriculummanagement.Models.CurriculumProgram;
 import com.edupack.curriculummanagement.Repositories.CurriculumProgramRepository;
 import com.edupack.curriculummanagement.services.CurriculumProgramService;
-import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumProgram;
 import com.edupack.Hr.context.services.HumanResourceSubDepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
@@ -21,7 +21,7 @@ import static com.edupack.commons.validations.Validations.validate;
  */
 @Service
 @Slf4j
-public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumProgram, CreateProgramCommand,CreateProgramCommand> implements CurriculumProgramService {
+public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumProgram, CreateCurriculumProgram, CreateCurriculumProgram> implements CurriculumProgramService {
     /* Created by knowhow on 10/11/2022 */
 
 //    @Autowired
@@ -37,22 +37,17 @@ public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumPr
     }
 
     @Override
-    public CurriculumProgram create(CreateProgramCommand createProgramCommand){
+    public CurriculumProgram create(CreateCurriculumProgram createCurriculumProgram){
         try{
-            validate(createProgramCommand);
-            if (curriculumProgramRepository.existsByNameOrCode(createProgramCommand.getName(), createProgramCommand.getCode())) {
-                throw new InvalidRequestException("Programe with the same name [" + createProgramCommand.getName() +  "] " +
+//            validate(createCurriculumProgram);
+            if (curriculumProgramRepository.existsByNameOrCode(createCurriculumProgram.getName(), createCurriculumProgram.getCode())) {
+                throw new InvalidRequestException("Program   with the same name [" + createCurriculumProgram.getName() +  "] " +
                         "already exist");
             }
 
-//        if (userDao.existsByEmail(createUserCommand.getEmail())) {
-//            throw new InvalidRequestException("User with the same email [" + createUserCommand.getEmail() + "] " +
-//                    "already exist");
-//        }
+            val sub_department = humanResourceSubDepartmentService.findById(createCurriculumProgram.getSubDepartment());
 
-            val sub_department = humanResourceSubDepartmentService.findById(createProgramCommand.getSubDepartment());
-
-            val program = CurriculumProgram.fromCommand(createProgramCommand);
+            val program = CurriculumProgram.fromCommand(createCurriculumProgram);
 
             program.setSubDepartment(sub_department);
 
@@ -67,7 +62,7 @@ public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumPr
 
 
     @Override
-    public CurriculumProgram update(CreateProgramCommand updateProgramCommand){
+    public CurriculumProgram update(CreateCurriculumProgram updateProgramCommand){
         try{
             validate(updateProgramCommand);
 

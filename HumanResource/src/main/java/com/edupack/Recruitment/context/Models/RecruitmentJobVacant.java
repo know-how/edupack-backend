@@ -10,6 +10,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 import java.util.Date;
 
 /**
@@ -43,12 +45,12 @@ public class RecruitmentJobVacant extends BaseEntity {
     @Temporal(TemporalType.DATE)
     @Column(nullable=false)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date opening_date;
+    private LocalDate openingDate;
 
     @Temporal(TemporalType.DATE)
     @Column(nullable=false)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date closing_date;
+    private LocalDate closingDate;
 //
     @Column(nullable=false)
     private Integer required;
@@ -57,7 +59,7 @@ public class RecruitmentJobVacant extends BaseEntity {
     private String description;
 
     @Column(nullable=false)
-    private Boolean depart_request;
+    private Boolean departmentRequest;
 
 //    @OneToMany(mappedBy="vacant")
 //    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
@@ -75,9 +77,9 @@ public class RecruitmentJobVacant extends BaseEntity {
     public void update(CreateVacant updateVacant) {
         this.setDescription(updateVacant.getDescription());
         this.setRequired(updateVacant.getRequired());
-        this.setClosing_date(updateVacant.getClosing_date());
-        this.setOpening_date(updateVacant.getOpening_date());
-        this.setDepart_request(updateVacant.getDepart_request());
+        this.setClosingDate(updateVacant.getClosingDate());
+        this.setOpeningDate(updateVacant.getOpeningDate());
+        this.setDepartmentRequest(updateVacant.getDepartmentRequest());
     }
 
 

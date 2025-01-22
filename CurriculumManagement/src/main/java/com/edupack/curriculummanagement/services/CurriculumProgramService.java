@@ -2,8 +2,7 @@ package com.edupack.curriculummanagement.services;
 
 import com.edupack.commons.service.DomainService;
 import com.edupack.curriculummanagement.Models.CurriculumProgram;
-import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
-import org.springframework.stereotype.Service;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumProgram;
 
 /**
  * @author knowhow
@@ -12,5 +11,5 @@ import org.springframework.stereotype.Service;
  * @Date 11/11/2022
  */
 
-public interface CurriculumProgramService extends DomainService<CurriculumProgram, CreateProgramCommand,CreateProgramCommand> {
+public interface CurriculumProgramService extends DomainService<CurriculumProgram, CreateCurriculumProgram, CreateCurriculumProgram> {
 }

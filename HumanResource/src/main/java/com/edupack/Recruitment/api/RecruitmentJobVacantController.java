@@ -1,11 +1,14 @@
 package com.edupack.Recruitment.api;
 
+import com.edupack.Recruitment.context.Models.RecruitmentJobCategory;
 import com.edupack.Recruitment.context.Models.RecruitmentJobVacant;
 import com.edupack.Recruitment.context.services.RecruitmentJobVacantService;
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
 import com.edupack.Hr.context.services.HumanResourceDesignationService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -18,8 +21,8 @@ import java.util.Collection;
  * @Date 20/2/2023
  */
 @RestController
-@Api("Human Resource Recruitment")
-@RequestMapping("/v1/hr/recruitment")
+@Tag(name = "Human Resource Recruitment")
+@RequestMapping("/v1/hr")
 public class RecruitmentJobVacantController {
     /* Created by knowhow on 20/2/2023 */
     private final RecruitmentJobVacantService recruitmentJobVacantService;
@@ -31,10 +34,9 @@ public class RecruitmentJobVacantController {
     }
 
     @PostMapping("/create-job-vacant")
-    @ApiOperation("Create Job vacant")
+    @Operation(summary = "Create Job vacant")
     public RecruitmentJobVacant createJobVacant(@RequestBody CreateVacant createVacant) {
-//    public RecruitmentJobVacant createJobVacant(@ModelAttribute CreateVacant createVacant) {
-        createVacant.setDepart_request(false);
+        createVacant.setDepartmentRequest(false);
         return recruitmentJobVacantService.create(createVacant);
     }
 
@@ -45,21 +47,29 @@ public class RecruitmentJobVacantController {
         return recruitmentJobVacantService.update(updateVacantContext);
     }
 
-    @GetMapping("/all-job-vacant")
-    @ApiOperation("Get all job vacant")
+    @GetMapping("/all-job-vacancies")
+    @Operation(summary = "Get all job vacant")
     public Collection<RecruitmentJobVacant> getAllVacancies(){
-        return recruitmentJobVacantService.findAll();
+        return recruitmentJobVacantService.findAllAndDeletedIsFalse();
+    }
+
+    @Operation(summary = "Activate/Deactivate Job Vacant")
+    @GetMapping("/activate-job-vacant/{jobVacantId}/{status}")
+    public RecruitmentJobVacant activateJobVacant(
+            @PathVariable("jobVacantId") Long jobVacantId,
+            @PathVariable("status") boolean status) {
+        return recruitmentJobVacantService.activateOrDeactivate(jobVacantId, status);
     }
 
     @DeleteMapping("/soft-delete-vacant/{vacantId}")
-    @ApiOperation("Delete vacant")
+    @Operation(summary = "Delete vacant")
     public RecruitmentJobVacant softDelete(@PathVariable long vacantId) {
         recruitmentJobVacantService.pseudoDelete(vacantId);
         return null;
     }
 
     @DeleteMapping("/delete-vacant/{vacantId}")
-    @ApiOperation("Permanently Delete vacant")
+    @Operation(summary = "Permanently Delete vacant")
     public RecruitmentJobVacant delete(@PathVariable long vacantId) {
         recruitmentJobVacantService.delete(vacantId);
         return null;

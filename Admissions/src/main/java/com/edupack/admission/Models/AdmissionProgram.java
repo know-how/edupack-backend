@@ -1,6 +1,6 @@
 package com.edupack.admission.Models;
 
-import com.edupack.admission.services.commands.CreateProgramCommand;
+import com.edupack.admission.services.commands.CreateAdmissionProgram;
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.curriculummanagement.Models.CurriculumProgram;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -38,18 +38,18 @@ public class AdmissionProgram  extends BaseEntity {
     @OneToOne
     private CurriculumProgram program;
 
-    public static AdmissionProgram fromCommand(CreateProgramCommand createProgramCommand){
-        if (createProgramCommand == null) {
+    public static AdmissionProgram fromCommand(CreateAdmissionProgram createAdmissionProgram){
+        if (createAdmissionProgram == null) {
             return null;
         }
 
         AdmissionProgram admissionProgram = new AdmissionProgram();
-        admissionProgram.update(createProgramCommand);
+        admissionProgram.update(createAdmissionProgram);
 
         return admissionProgram;
     }
 
-    public void update(CreateProgramCommand updateProgramCommand) {
+    public void update(CreateAdmissionProgram updateProgramCommand) {
         this.setApplicationStartDate(updateProgramCommand.getApplicationStartDate());
         this.setApplicationClosingDate(updateProgramCommand.getApplicationClosingDate());
     }

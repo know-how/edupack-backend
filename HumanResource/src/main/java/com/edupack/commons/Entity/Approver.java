@@ -20,7 +20,7 @@ import jakarta.persistence.OneToOne;
 public class Approver extends BaseEntity {
     /* Created by knowhow on 5/3/2023 */
 
-    @OneToOne(orphanRemoval=true)
+    @OneToOne()
     private HumanResourceEmployee approver;
 }
  

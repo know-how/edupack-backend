@@ -4,6 +4,8 @@ import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
 import com.edupack.Hr.context.services.HumanResourceEmployeeService;
 import com.edupack.commons.exceptions.AccessDeniedException;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.val;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -24,8 +26,8 @@ import static java.util.Objects.isNull;
  * @Date 8/11/2022
  */
 @RestController
-@Api(tags = "Human Resource Employee")
-@RequestMapping("/v1/hr/employee")
+@Tag(name = "Human Resource HR")
+@RequestMapping("/v1/hr")
 public class HumanResorceController {
     /* Created by knowhow on 8/11/2022 */
 
@@ -36,27 +38,27 @@ public class HumanResorceController {
         this.humanResourceEmployeeService = humanResourceEmployeeService;
     }
 
-    @PostMapping("/create")
-    @ApiOperation("Create Employee")
+    @PostMapping("/create-employee")
+    @Operation(summary = "Create Employee")
     public HumanResourceEmployee createEmployee(@RequestBody CreateEmployeeCommand createEmployeeCommand) {
         return humanResourceEmployeeService.create(createEmployeeCommand);
     }
 
     @PutMapping("/update/{employeeId}")
-    @ApiOperation("Update Employee Admin")
+    @Operation(summary = "Update Employee Admin")
     public HumanResourceEmployee updateEmployee(@RequestBody CreateEmployeeCommand updateEmployeeCommand, @PathVariable long employeeId) {
         updateEmployeeCommand.setId(employeeId);
         return humanResourceEmployeeService.update(updateEmployeeCommand);
     }
 
     @PatchMapping("/employee/{employeeId}")
-    @ApiOperation("Disable or Enable Employee")
+    @Operation(summary = "Disable or Enable Employee")
     public HumanResourceEmployee changeEmployeeStatus(@RequestParam boolean status, @PathVariable long employeeId) {
         return humanResourceEmployeeService.changeEmployeeStatus(employeeId, status);
     }
 
     @PostMapping("/my-account")
-    @ApiOperation("Update My Employee Account")
+    @Operation(summary = "Update My Employee Account")
     public HumanResourceEmployee updateMyEmployeeAccount(@RequestBody CreateEmployeeCommand updateEmployeeCommand, Principal principal) {
         if (isNull(principal)) {
             throw new AccessDeniedException("Only logged in person can perform this task");
@@ -65,20 +67,20 @@ public class HumanResorceController {
         return humanResourceEmployeeService.updateMyAccount(updateEmployeeCommand);
     }
 
-    @GetMapping("/all")
-    @ApiOperation("Get All Employees")
-    public Collection getAllEmployees() {
-        return humanResourceEmployeeService.findAll();
+    @GetMapping("/get-all-employees")
+    @Operation(summary = "Get All Employees")
+    public Collection<HumanResourceEmployee> getAllEmployees() {
+        return humanResourceEmployeeService.findAllAndDeletedIsFalse();
     }
 
-    @GetMapping("/{employeeId}")
-    @ApiOperation("Get one Employee")
-    public HumanResourceEmployee getOneById(@PathVariable long employeeId) {
-        return (HumanResourceEmployee) humanResourceEmployeeService.findById(employeeId);
+    @GetMapping("/get-employee-by-id/{employeeId}")
+    @Operation(summary = "Get one Employee")
+    public HumanResourceEmployee getEmployeeById(@PathVariable long employeeId) {
+        return humanResourceEmployeeService.findById(employeeId);
     }
 
-    @GetMapping("/employees")
-    @ApiOperation("Get All Paginated Employees")
+    @GetMapping("/employeesby-pagenation")
+    @Operation(summary = "Get All Paginated Employees")
     public Page getAllPaginatedEmployees(
             @RequestParam(value = "sort", required = false, defaultValue = "lastname") String sort,
             @RequestParam(value = "page", required = false, defaultValue = "0") Integer page,
@@ -92,7 +94,7 @@ public class HumanResorceController {
     }
 
     @GetMapping("/profile")
-    @ApiOperation("Get Employee Profile")
+    @Operation(summary = "Get Employee Profile")
     public HumanResourceEmployee getProfile(Principal principal) {
         return humanResourceEmployeeService.findEmployee(0, principal.getName(), null);
     }

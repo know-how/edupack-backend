@@ -1,6 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumRubic;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -34,5 +35,18 @@ public class CurriculumRubic extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "grading_criteria_id")
     private CurriculumGradingCriteria gradingCriteria;
+
+    public static CurriculumRubic fromCommand(CreateCurriculumRubic createCurriculumRubic){
+        if (createCurriculumRubic == null){
+            return null;
+        }
+        CurriculumRubic curriculumRubic = new CurriculumRubic();
+        curriculumRubic.update(createCurriculumRubic);
+        return curriculumRubic;
+    }
+
+    public void update(CreateCurriculumRubic createCurriculumRubic){
+        this.setTitle(createCurriculumRubic.getTitle());
+    }
 }
  

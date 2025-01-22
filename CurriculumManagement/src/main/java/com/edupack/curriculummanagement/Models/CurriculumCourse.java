@@ -1,7 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.curriculummanagement.services.commands.CreateCourseCommand;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumCourse;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import lombok.Getter;
 import lombok.Setter;
@@ -37,26 +37,26 @@ public class CurriculumCourse extends BaseEntity {
     @JoinColumn(name = "instructor_id")
     private HumanResourceEmployee instructor;
 
-    String title;
+    private String title;
 
     @Column(unique = true)
-    String code;
+    private String code;
 
-    String description;
-    String syllabus;
+    private String description;
+    private String syllabus;
 
-    public static CurriculumCourse fromCommand(CreateCourseCommand createCourseCommand){
-        if (createCourseCommand == null) {
+    public static CurriculumCourse fromCommand(CreateCurriculumCourse createCurriculumCourse){
+        if (createCurriculumCourse == null) {
             return null;
         }
 
         CurriculumCourse curriculumCourses = new CurriculumCourse();
-        curriculumCourses.update(createCourseCommand);
+        curriculumCourses.update(createCurriculumCourse);
 
         return curriculumCourses;
     }
 
-    public void update(CreateCourseCommand updateCourseCommand) {
+    public void update(CreateCurriculumCourse updateCourseCommand) {
         this.setTitle(updateCourseCommand.getTitle());
         this.setCode(updateCourseCommand.getCode());
         this.setDescription(updateCourseCommand.getDescription());

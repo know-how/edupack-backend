@@ -1,7 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.curriculummanagement.services.commands.CreateCategoryCommand;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumCategory;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -28,18 +28,18 @@ public class CurriculumCategory extends BaseEntity {
     private String category;
     private String description;
 
-    public static CurriculumCategory fromCommand(CreateCategoryCommand createCategoryCommand){
-        if (createCategoryCommand == null) {
+    public static CurriculumCategory fromCommand(CreateCurriculumCategory createCurriculumCategory){
+        if (createCurriculumCategory == null) {
             return null;
         }
 
         CurriculumCategory curriculumCategory = new CurriculumCategory();
-        curriculumCategory.update(createCategoryCommand);
+        curriculumCategory.update(createCurriculumCategory);
 
         return curriculumCategory;
     }
 
-    public void update(CreateCategoryCommand updateCategoryCommand) {
+    public void update(CreateCurriculumCategory updateCategoryCommand) {
         this.setCategory(updateCategoryCommand.getCategory());
         this.setDescription(updateCategoryCommand.getDescription());
     }

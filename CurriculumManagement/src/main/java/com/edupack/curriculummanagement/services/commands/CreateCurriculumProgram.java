@@ -1,13 +1,10 @@
 package com.edupack.curriculummanagement.services.commands;
 
 import com.edupack.curriculummanagement.Models.Enums.StudyMode;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import java.util.Date;
 
 /**
  * @author knowhow
@@ -16,7 +13,7 @@ import java.util.Date;
  * @Date 10/11/2022
  */
 @Data
-public class CreateProgramCommand {
+public class CreateCurriculumProgram {
     /* Created by knowhow on 10/11/2022 */
 
     @JsonIgnore

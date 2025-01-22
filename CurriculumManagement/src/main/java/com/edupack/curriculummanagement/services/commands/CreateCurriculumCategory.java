@@ -12,7 +12,7 @@ import jakarta.validation.constraints.NotBlank;
  * @Date 17/8/2023
  */
 @Data
-public class CreateCategoryCommand {
+public class CreateCurriculumCategory {
     /* Created by knowhow on 17/8/2023 */
 
     @JsonIgnore

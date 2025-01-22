@@ -1,7 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.curriculummanagement.services.commands.CreateCourseSectionCommand;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumCourseSection;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,7 +18,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-public class CurriculumCoursesSection extends BaseEntity {
+public class CurriculumCourseSection extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
     @Id
@@ -39,18 +39,18 @@ public class CurriculumCoursesSection extends BaseEntity {
     @Column(unique = true)
     private String code;
 
-    public static CurriculumCoursesSection fromCommand(CreateCourseSectionCommand createCourseSectionCommand){
-        if (createCourseSectionCommand == null) {
+    public static CurriculumCourseSection fromCommand(CreateCurriculumCourseSection createCurriculumCourseSection){
+        if (createCurriculumCourseSection == null) {
             return null;
         }
 
-        CurriculumCoursesSection curriculumCoursesSection = new CurriculumCoursesSection();
-        curriculumCoursesSection.update(createCourseSectionCommand);
+        CurriculumCourseSection curriculumCourseSection = new CurriculumCourseSection();
+        curriculumCourseSection.update(createCurriculumCourseSection);
 
-        return curriculumCoursesSection;
+        return curriculumCourseSection;
     }
 
-    public void update(CreateCourseSectionCommand updateCourseSectionCommand) {
+    public void update(CreateCurriculumCourseSection updateCourseSectionCommand) {
         this.setTitle(updateCourseSectionCommand.getTitle());
         this.setCode(updateCourseSectionCommand.getCode());
     }

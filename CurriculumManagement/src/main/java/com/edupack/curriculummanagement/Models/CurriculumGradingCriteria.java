@@ -1,6 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumGradingCriteria;
 import lombok.*;
 
 import jakarta.persistence.*;
@@ -22,10 +23,6 @@ public class CurriculumGradingCriteria extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    private Long id;
-
     @Column(nullable = false)
     private String title;
 
@@ -33,9 +30,24 @@ public class CurriculumGradingCriteria extends BaseEntity {
     private String description;
 
     @Column(nullable = false)
-    private int weight;
+    private Integer weight;
 
     @OneToMany(mappedBy = "gradingCriteria")
     private List<CurriculumRubic> rubrics;
+
+    public static CurriculumGradingCriteria fromCommand(CreateCurriculumGradingCriteria createCurriculumGradingCriteria){
+        if (createCurriculumGradingCriteria == null){
+            return null;
+        }
+        CurriculumGradingCriteria curriculumGradingCriteria = new CurriculumGradingCriteria();
+        curriculumGradingCriteria.update(createCurriculumGradingCriteria);
+        return curriculumGradingCriteria;
+    }
+
+    public void update(CreateCurriculumGradingCriteria curriculumGradingCriteria){
+        this.setTitle(curriculumGradingCriteria.getTitle());
+        this.setDescription(curriculumGradingCriteria.getDescription());
+        this.setWeight(curriculumGradingCriteria.getWeight());
+    }
 }
  

@@ -38,7 +38,6 @@ public class AdmissionStage  extends Stages {
     public void update(CreateStageCommand updateStageCommand) {
         this.setName(updateStageCommand.getName());
         this.setPriority(updateStageCommand.getPriority());
-        this.setEnabled(false);
     }
 }
  

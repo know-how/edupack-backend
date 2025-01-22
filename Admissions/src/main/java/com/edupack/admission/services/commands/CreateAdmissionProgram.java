@@ -16,7 +16,7 @@ import java.util.Date;
  * @Date 17/8/2023
  */
 @Data
-public class CreateProgramCommand {
+public class CreateAdmissionProgram {
     /* Created by knowhow on 17/8/2023 */
 
     @JsonIgnore

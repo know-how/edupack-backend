@@ -2,7 +2,7 @@ package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.curriculummanagement.Models.Enums.StudyMode;
-import com.edupack.curriculummanagement.services.commands.CreateProgramCommand;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumProgram;
 import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import lombok.Getter;
 import lombok.Setter;
@@ -42,18 +42,18 @@ public class CurriculumProgram extends BaseEntity {
 
     private String description;
 
-    public static CurriculumProgram fromCommand(CreateProgramCommand createProgramCommand){
-        if (createProgramCommand == null) {
+    public static CurriculumProgram fromCommand(CreateCurriculumProgram createCurriculumProgram){
+        if (createCurriculumProgram == null) {
             return null;
         }
 
         CurriculumProgram curriculumPrograms = new CurriculumProgram();
-        curriculumPrograms.update(createProgramCommand);
+        curriculumPrograms.update(createCurriculumProgram);
 
         return curriculumPrograms;
     }
 
-    public void update(CreateProgramCommand updateProgramCommand) {
+    public void update(CreateCurriculumProgram updateProgramCommand) {
         this.setName(updateProgramCommand.getName());
         this.setCode(updateProgramCommand.getCode());
         this.setDuration(updateProgramCommand.getDuration());

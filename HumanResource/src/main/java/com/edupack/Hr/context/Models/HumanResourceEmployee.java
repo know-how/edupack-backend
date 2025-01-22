@@ -8,6 +8,7 @@ import com.edupack.commons.enums.Gender;
 import com.edupack.commons.jpa.BaseEntity;
 import com.edupack.enums.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -75,14 +76,16 @@ public class HumanResourceEmployee extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private MaritalStatus maritalStatus;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     @JoinTable(name = "employee_earnings",
             joinColumns = @JoinColumn(name = "employee_id"),
             inverseJoinColumns = @JoinColumn(name = "earning_id")
     )
     private List<HumanResourcePayrollEarning> earnings;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     @JoinTable(name = "employee_deductions",
             joinColumns = @JoinColumn(name = "employee_id"),
             inverseJoinColumns = @JoinColumn(name = "deduction_id")
@@ -98,16 +101,20 @@ public class HumanResourceEmployee extends BaseEntity {
     @OneToOne()
     private RecruitmentApplicantDetail applicant;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceSubDepartment subDepartment;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceDepartment department;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceDesignation position;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceSection section;
 
     @Enumerated(EnumType.STRING)

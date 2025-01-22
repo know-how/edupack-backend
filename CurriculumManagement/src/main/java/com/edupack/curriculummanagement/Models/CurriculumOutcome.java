@@ -1,6 +1,7 @@
 package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.curriculummanagement.services.commands.CreateCurriculumOutcome;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -22,15 +23,31 @@ public class CurriculumOutcome extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    String title;
-    String description;
-    String level;
-    String assessment_method;
+    private String title;
+    private String description;
+    private String level;
+    private String assessmentMethod;
 
     @OneToOne
-    CurriculumCategory category;
+    private CurriculumCategory category;
 
     @OneToOne
-    CurriculumGradingCriteria grading;
+    private CurriculumGradingCriteria grading;
+
+    public static CurriculumOutcome fromCommand(CreateCurriculumOutcome createCurriculumOutcome) {
+        if (createCurriculumOutcome == null) {
+            return null;
+        }
+        CurriculumOutcome curriculumOutcome = new CurriculumOutcome();
+        curriculumOutcome.update(createCurriculumOutcome);
+        return curriculumOutcome;
+    }
+
+    public void update(CreateCurriculumOutcome createCurriculumOutcome) {
+        this.setTitle(createCurriculumOutcome.getTitle());
+        this.setDescription(createCurriculumOutcome.getDescription());
+        this.setLevel(createCurriculumOutcome.getLevel());
+        this.setAssessmentMethod(createCurriculumOutcome.getAssessmentMethod());
+    }
 }
  

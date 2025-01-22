@@ -13,7 +13,7 @@ import java.util.List;
  * @Date 17/8/2023
  */
 @Data
-public class CreateCourseSectionCommand {
+public class CreateCurriculumCourseSection {
     /* Created by knowhow on 17/8/2023 */
 
     @JsonIgnore

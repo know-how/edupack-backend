@@ -33,14 +33,14 @@ public class DepartmentController {
 
     @PostMapping("/create-department")
     @Operation(summary = "Create Department")
-    @ListenForAction(value = "/v1/hr/department/create", module = "Human Resource Management",action = "Creating Department")
+    @ListenForAction(value = "/v1/hr/department/create-department", module = "Human Resource Management",action = "Creating Department")
     public HumanResourceDepartment createDepartment(@RequestBody CreateDepartment createDepartment) {
         return humanResourceDepartmentService.create(createDepartment);
     }
 
     @PutMapping("/update-department/{departmentId}")
     @Operation(summary = "Update Department")
-    @ListenForAction(value = "/v1/hr/department/update", module = "Human Resource Management",action = "Update Department")
+    @ListenForAction(value = "/v1/hr/department/update-department", module = "Human Resource Management",action = "Update Department")
     public HumanResourceDepartment updateDepartment(@RequestBody CreateDepartment updateDepartmentContext, @PathVariable long departmentId) {
         updateDepartmentContext.setId(departmentId);
         return humanResourceDepartmentService.update(updateDepartmentContext);

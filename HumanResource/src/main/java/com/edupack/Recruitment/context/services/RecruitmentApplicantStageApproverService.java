@@ -6,6 +6,8 @@ import com.edupack.Recruitment.context.services.commands.CreateRecruitmentStageA
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -14,5 +16,6 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public interface RecruitmentApplicantStageApproverService extends DomainService<RecruitmentApplicantStageApprover, CreateRecruitmentStageApprover, CreateRecruitmentStageApprover> {
-
+    List<RecruitmentApplicantStageApprover> batchCreate(List<CreateRecruitmentStageApprover> approvers);
+    String removeApprover(long stageId,long approver);
 }

@@ -1,6 +1,7 @@
 package com.edupack.Recruitment.context.Models;
 
 import com.edupack.commons.Entity.Approver;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,6 +24,7 @@ public class RecruitmentApplicantStageApprover extends Approver {
     private Long id;
 
     @ManyToOne
+    @JsonIgnore
     private RecruitmentApplicantApprovalStage stage;
 }
  

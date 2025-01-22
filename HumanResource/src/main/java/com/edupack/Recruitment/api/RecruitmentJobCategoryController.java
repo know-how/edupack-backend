@@ -1,10 +1,13 @@
 package com.edupack.Recruitment.api;
 
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
 import com.edupack.Recruitment.context.Models.RecruitmentJobCategory;
 import com.edupack.Recruitment.context.services.RecruitmentJobCategoryService;
 import com.edupack.Recruitment.context.services.commands.CreateJobCategory;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -16,8 +19,8 @@ import java.util.Collection;
  * @Date 14/11/2022
  */
 @RestController
-@Api("Human Resource Recruitment")
-@RequestMapping("/v1/hr/recruitment")
+@Tag(name = "Human Resource Recruitment")
+@RequestMapping("/v1/hr")
 public class RecruitmentJobCategoryController {
     /* Created by knowhow on 14/11/2022 */
 
@@ -29,35 +32,49 @@ public class RecruitmentJobCategoryController {
 
     /*Job Categories*/
     @PostMapping("/create-job-category")
-    @ApiOperation("Create Job Category")
+    @Operation(summary = "Create Job Category")
     public RecruitmentJobCategory createJobCategory(@RequestBody CreateJobCategory createJobCategory) {
         return recruitmentJobCategoryService.create(createJobCategory);
     }
 
     @PutMapping("/update-job-category/{categoryId}")
-    @ApiOperation("Update job category")
+    @Operation(summary="Update job category")
     public RecruitmentJobCategory updateJobCategory(@RequestBody CreateJobCategory updateJobContext, @PathVariable long categoryId) {
         updateJobContext.setId(categoryId);
         return recruitmentJobCategoryService.update(updateJobContext);
     }
 
     @GetMapping("/all-job-categories")
-    @ApiOperation("Get all job categories")
+    @Operation(summary="Get all job categories")
     public Collection<RecruitmentJobCategory> getAllCategories (){
-        return recruitmentJobCategoryService.findAll();
+        return recruitmentJobCategoryService.findAllAndDeletedIsFalse();
     }
 
-    @DeleteMapping("/delete-category/{departmentId}")
-    @ApiOperation("Permanently Delete category")
-    public RecruitmentJobCategory delete(@PathVariable long categoryId) {
-        recruitmentJobCategoryService.delete(categoryId);
+    @Operation(summary = "Activate/Deactivate Job Category")
+    @GetMapping("/activate-job-category/{jobCategoryId}/{status}")
+    public RecruitmentJobCategory activateJobCategory(
+            @PathVariable("jobCategoryId") Long jobCategoryId,
+            @PathVariable("status") boolean status) {
+        return recruitmentJobCategoryService.activateOrDeactivate(jobCategoryId, status);
+    }
+
+    @GetMapping("/get-job-category-by-id/{jobCategoryId}")
+    @Operation(summary = "Get Job category by id")
+    public RecruitmentJobCategory getDepartment(@PathVariable long jobCategoryId) {
+        return recruitmentJobCategoryService.findById(jobCategoryId);
+    }
+
+    @DeleteMapping("/delete-job-category/{jobCategoryId}")
+    @Operation(summary = "Permanently Delete category")
+    public RecruitmentJobCategory delete(@PathVariable long jobCategoryId) {
+        recruitmentJobCategoryService.delete(jobCategoryId);
         return null;
     }
 
-    @DeleteMapping("/soft-delete-category/{departmentId}")
-    @ApiOperation("Delete category")
-    public RecruitmentJobCategory softDelete(@PathVariable long categoryId) {
-        recruitmentJobCategoryService.pseudoDelete(categoryId);
+    @DeleteMapping("/soft-delete-job-category/{jobCategoryId}")
+    @Operation(summary = "Delete category")
+    public RecruitmentJobCategory softDelete(@PathVariable long jobCategoryId) {
+        recruitmentJobCategoryService.pseudoDelete(jobCategoryId);
         return null;
     }
     /*End job categories*/
