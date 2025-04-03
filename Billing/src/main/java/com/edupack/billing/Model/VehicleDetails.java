@@ -1,6 +1,6 @@
 package com.edupack.billing.Model;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;

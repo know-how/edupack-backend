@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services;
 
-import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkills;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkill;
 import com.edupack.Recruitment.context.services.commands.CreateSkills;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;
@@ -12,5 +12,5 @@ import org.springframework.stereotype.Service;
  * @Date 3/3/2023
  */
 @Service
-public interface RecruitmentApplicantSkillsService extends DomainService<RecruitmentApplicantSkills, CreateSkills, CreateSkills> {
+public interface RecruitmentApplicantSkillsService extends DomainService<RecruitmentApplicantSkill, CreateSkills, CreateSkills> {
 }

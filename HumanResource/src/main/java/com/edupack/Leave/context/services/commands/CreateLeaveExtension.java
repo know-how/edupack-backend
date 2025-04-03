@@ -1,6 +1,9 @@
 package com.edupack.Leave.context.services.commands;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveApplication;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.OneToOne;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 /**
@@ -13,4 +16,15 @@ import lombok.Data;
 public class CreateLeaveExtension {
     @JsonIgnore
     private Long id;
+
+    @NotBlank(message = "Original leave application required")
+    private Long originalLeaveId;
+
+    @NotBlank(message = "Reason for extension required required")
+    private String reason;
+
+    @NotBlank(message = "Requested days for extension required required")
+    private Integer extensionDays;
+
+    private String supportingDocumentation;
 }

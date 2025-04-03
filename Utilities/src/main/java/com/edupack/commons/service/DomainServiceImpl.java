@@ -2,7 +2,7 @@ package com.edupack.commons.service;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.jpa.BaseDao;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.commons.jpa.CustomSpecificationTemplateImplBuilder;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;

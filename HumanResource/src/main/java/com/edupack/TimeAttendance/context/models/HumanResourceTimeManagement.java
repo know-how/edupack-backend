@@ -1,12 +1,11 @@
 package com.edupack.TimeAttendance.context.models;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
-import java.util.Date;
 
 /**
  * @author knowhow

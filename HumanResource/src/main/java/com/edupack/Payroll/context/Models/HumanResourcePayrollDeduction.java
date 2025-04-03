@@ -2,12 +2,14 @@ package com.edupack.Payroll.context.Models;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Payroll.context.services.commands.CreatePayrollDeduction;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
-import java.util.List;
+
+import java.time.LocalDate;
+import java.util.Date;
 
 /**
  * @author knowhow
@@ -23,21 +25,35 @@ public class HumanResourcePayrollDeduction extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
+    @ManyToOne
+    @JoinColumn(name = "employee_id")
+    private HumanResourceEmployee employee;
 
-    private Double percentage;
+    @ManyToOne
+    @JoinColumn(name = "deduction_type_id")
+    private HumanResourcePayrollDeductionType deductionType;
 
-    public static HumanResourcePayrollDeduction fromCommand(CreatePayrollDeduction createPayrollDeduction){
-        if (createPayrollDeduction == null){
+    private LocalDate startDate;
+
+    private LocalDate endDate;
+
+    private Double amount;
+
+    private Boolean isRecurring;
+
+    public static HumanResourcePayrollDeduction fromCommand(CreatePayrollDeduction createDeduction){
+        if(createDeduction == null){
             return null;
         }
-        HumanResourcePayrollDeduction humanResourcePayrollDeduction = new HumanResourcePayrollDeduction();
-        humanResourcePayrollDeduction.update(createPayrollDeduction);
-        return humanResourcePayrollDeduction;
+        HumanResourcePayrollDeduction deduction = new HumanResourcePayrollDeduction();
+        deduction.update(createDeduction);
+        return deduction;
     }
 
-    public void update(CreatePayrollDeduction updateDeductions){
-        this.setName(updateDeductions.getName());
-        this.setPercentage(updateDeductions.getPercentage());
+    public void update(CreatePayrollDeduction createDeduction){
+        this.setStartDate(createDeduction.getStartDate());
+        this.setEndDate(createDeduction.getEndDate());
+        this.setAmount(createDeduction.getAmount());
+        this.setIsRecurring(createDeduction.getIsRecurring());
     }
 }

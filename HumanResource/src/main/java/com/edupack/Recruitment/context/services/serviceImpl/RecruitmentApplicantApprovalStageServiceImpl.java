@@ -93,6 +93,19 @@ implements RecruitmentApplicantApprovalStageService {
         return null;
     }
 
+    @Override
+    public RecruitmentApplicantApprovalStage getFinalStage() {
+        try{
+            val finalPriority = recruitmentApplicantApprovalStageRepository.max();
+
+            return recruitmentApplicantApprovalStageRepository.findByPriority(finalPriority)
+                    .orElseThrow(()->new RecordNotFoundException("Record not found"));
+        }catch (Exception ex) {
+            log.error("### Error message : {}", ex.getMessage());
+            throw new InvalidRequestException(ex.getMessage());
+        }
+    }
+
 //    @Override
 //    public RecruitmentApplicantApprovalStage setPriorities(List<String> priority) {
 //        try {

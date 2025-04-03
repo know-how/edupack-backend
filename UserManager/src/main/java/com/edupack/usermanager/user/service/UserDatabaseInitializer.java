@@ -4,7 +4,7 @@ import com.edupack.Hr.context.Repositories.*;
 import com.edupack.commons.enums.Gender;
 import com.edupack.enums.EmploymentType;
 import com.edupack.enums.MaritalStatus;
-import com.edupack.enums.Status;
+import com.edupack.enums.EmploymentStatus;
 import com.edupack.enums.Title;
 import com.edupack.usermanager.accesscontrol.accessRoutes.dao.ModuleRepository;
 import com.edupack.usermanager.accesscontrol.accessRoutes.model.ModuleList;
@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.stream.Stream;
 
 @Configuration
@@ -143,14 +143,14 @@ public class UserDatabaseInitializer implements InitializingBean {
                     employee1.setEnabled(true);
                     employee1.setEmail("knowhowkwaramba@gmail.com");
                     employee1.setEcnumber("admin");
-                    employee1.setDateOfBirth(new Date("16/12/1993"));
+                    employee1.setDateOfBirth(LocalDate.of(1993,12,16));
                     employee1.setGender(Gender.MALE);
                     employee1.setAddress("1486 Houghton Park");
-                    employee1.setJoiningDate(new Date("22/12/2024"));
+                    employee1.setJoiningDate(LocalDate.now());
                     employee1.setNationalId("63-1560898-L-15");
                     employee1.setNationality("Zimbabwean");
                     employee1.setPhoneNumber("0779710095");
-                    employee1.setStatus(Status.ACCEPTED);
+                    employee1.setEmploymentStatus(EmploymentStatus.ACCEPTED);
                     employee1.setType(EmploymentType.PERMENANT);
                     employee1.setMaritalStatus(MaritalStatus.MARRIED);
 
@@ -163,10 +163,6 @@ public class UserDatabaseInitializer implements InitializingBean {
                     return humanResourceEmployeeRepository.save(savedEmployee);
                 });
 
-
-//
-//
-//
         val user = new User();
         user.setPassword(passwordEncoder.encode("10Mazero!"));
         user.setUsername(employee.getEcnumber());

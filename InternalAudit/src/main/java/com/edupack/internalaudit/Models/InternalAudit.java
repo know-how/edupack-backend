@@ -1,6 +1,6 @@
 package com.edupack.internalaudit.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.internalaudit.services.commands.CreateInternalAudit;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,13 +1,15 @@
 package com.edupack.parameters.holidays.context;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDate;
+import java.util.Date;
 import java.util.Objects;
 
 /**
@@ -34,17 +36,4 @@ public class Holiday extends BaseEntity {
         this.date = date;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        Holiday holiday = (Holiday) o;
-        return Objects.equals(date, holiday.date);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(super.hashCode(), date);
-    }
 }

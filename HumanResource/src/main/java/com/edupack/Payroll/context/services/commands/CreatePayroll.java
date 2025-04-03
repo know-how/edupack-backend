@@ -2,9 +2,14 @@ package com.edupack.Payroll.context.services.commands;
 
 import com.edupack.enums.PayrollStatus;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -18,19 +23,11 @@ public class CreatePayroll {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Payroll status should be provided")
+    private Long payPeriod;
+    @NotBlank(message = "Payroll Date should be provided")
+    private LocalDate payrollDate;
+
+    @Enumerated(EnumType.STRING)
     private PayrollStatus status;
 
-    @NotBlank(message = "Employee base salary should be provided")
-    private Long baseSalary;
-
-    @NotBlank(message = "Employee should be provided")
-    private Long employee;
-
-    @NotBlank(message = "Salary should be provided")
-    private Double netSalary;
-
-    private List<Long> earnings;
-
-    private List<Long> deductions;
 }

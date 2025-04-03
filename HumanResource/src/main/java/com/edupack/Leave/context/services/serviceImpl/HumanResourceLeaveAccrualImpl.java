@@ -65,7 +65,7 @@ public class HumanResourceLeaveAccrualImpl extends DomainServiceImpl<HumanResour
             }
 
             val leaveAccrual = findById(updateLeaveAccrual.getId());
-            leaveAccrual.setAccrualAmount(leaveAccrual.getAccrualAmount() + updateLeaveAccrual.getAccrualAmount());
+            leaveAccrual.setAccrualDays(leaveAccrual.getAccrualDays() + updateLeaveAccrual.getAccrualDays());
             return humanResourceLeaveAccrualRepository.save(leaveAccrual);
         }catch (Exception ex){
             log.error("### Error message : {}", ex.getMessage());

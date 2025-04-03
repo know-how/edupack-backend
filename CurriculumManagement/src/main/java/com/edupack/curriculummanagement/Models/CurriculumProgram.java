@@ -1,6 +1,6 @@
 package com.edupack.curriculummanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.curriculummanagement.Models.Enums.StudyMode;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumProgram;
 import com.edupack.Hr.context.Models.HumanResourceSubDepartment;

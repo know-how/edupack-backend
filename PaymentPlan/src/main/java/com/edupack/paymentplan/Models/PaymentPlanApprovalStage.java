@@ -1,8 +1,7 @@
 package com.edupack.paymentplan.Models;
 
-import com.edupack.admission.Models.AdmissionStage;
 import com.edupack.admission.services.commands.CreateStageCommand;
-import com.edupack.commons.jpa.Stages;
+import com.edupack.commons.jpa.Models.Stages;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;

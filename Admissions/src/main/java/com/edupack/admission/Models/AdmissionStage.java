@@ -1,10 +1,9 @@
 package com.edupack.admission.Models;
 
-import com.edupack.commons.jpa.Stages;
+import com.edupack.commons.jpa.Models.Stages;
 import com.edupack.admission.services.commands.CreateStageCommand;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.*;
 

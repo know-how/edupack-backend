@@ -5,6 +5,7 @@ import com.edupack.security.jwt.JwtRequestFilter;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -53,7 +54,9 @@ public class WebSecurityConfig {
                         "/auth/**",
                         "/auth/authenticate",
                         "/v1/**",
-                        "/v1/access-routes/**"
+                        "/v1/access-routes/**",
+                        "/v1/hr/recruitment/all-job-vacancies",
+                        "/v1/hr/recruitment/create-applicant-details"
                 )
         )
                 .authorizeHttpRequests((auth) ->
@@ -67,7 +70,9 @@ public class WebSecurityConfig {
                                 "/api/monitor/**",
                                 "/auth/**",
                                 "/auth/authenticate",
-                                "/v1/access-routes/**"
+                                "/v1/access-routes/**",
+                                "/v1/hr/recruitment/all-job-vacancies",
+                                "/v1/hr/recruitment/create-applicant-details"
                         )
                                 .permitAll()
                                 .anyRequest().authenticated()

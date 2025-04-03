@@ -10,6 +10,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Optional;
@@ -43,8 +45,8 @@ public class HumanResourceLeaveAccrualCroneJob {
 //            humanResourceEmployeeRepository.save(humanResourceEmployee);
             CreateLeaveAccrual createLeaveAccrual = new CreateLeaveAccrual();
             createLeaveAccrual.setEmployee(employee.getId());
-            createLeaveAccrual.setAccrualDate(new Date());
-            createLeaveAccrual.setAccrualAmount(1.0);
+            createLeaveAccrual.setAccrualDate(LocalDate.now());
+            createLeaveAccrual.setAccrualDays(1.0);
             Optional<HumanResourceLeaveAccrual> leaveAccrual = humanResourceLeaveAccrualService.findByEmployeeId(employee.getId());
 //            val leaveAccrual = humanResourceLeaveAccrualService.findById(1);
 

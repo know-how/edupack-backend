@@ -1,13 +1,10 @@
 package com.edupack.Hr.context.services.serviceImpl;
 
-import com.edupack.Hr.context.Models.HumanResourceEmployeeBaseSalary;
-import com.edupack.Hr.context.Repositories.HumanResourceEmployeeBaseSalaryRepository;
+import com.edupack.Hr.context.Repositories.*;
 import com.edupack.Hr.context.services.*;
-import com.edupack.Hr.context.services.commands.CreateBaseSalary;
-import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
+import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantDetailRepository;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
-import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
@@ -17,8 +14,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 import static com.edupack.commons.validations.Validations.validate;
 import static java.util.Objects.nonNull;
@@ -36,38 +31,30 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
     /* Created by knowhow on 5/11/2022 */
 
     private final HumanResourceEmployeeRepository humanResourceEmployeeRepository;
-    private final HumanResourceDesignationService humanResourceDesignationService;
-    private final HumanResourceDepartmentService humanResourceDepartmentService;
-    private final HumanResourceSubDepartmentService humanResourceSubDepartmentService;
-    private final HumanResourceSectionService humanResourceSectionService;
-    private final RecruitmentApplicantDetailService recruitmentApplicantDetailService;
+    private final HumanResourceDesignationRepository humanResourceDesignationRepository;
+    private final HumanResourceDepartmentRepository humanResourceDepartmentRepository;
+    private final HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository;
+    private final HumanResourceSectionRepository humanResourceSectionRepository;
+    private final RecruitmentApplicantDetailRepository recruitmentApplicantDetailRepository;
     private final ApplicationEventPublisher applicationEventPublisher;
 
-    private final  HumanResourceEmployeeBaseSalaryService humanResourceEmployeeBaseSalaryService;
-
-//    private final HumanResourceEmployeeBaseSalaryRepository humanResourceEmployeeBaseSalaryRepository;
-
     public HumanResourceEmployeeServiceImpl(HumanResourceEmployeeRepository humanResourceEmployeeRepository,
-                                            HumanResourceDesignationService humanResourceDesignationService,
-                                            HumanResourceDepartmentService humanResourceDepartmentService,
-                                            HumanResourceSubDepartmentService humanResourceSubDepartmentService,
-                                            HumanResourceSectionService humanResourceSectionService,
-                                            RecruitmentApplicantDetailService recruitmentApplicantDetailService,
-                                            ApplicationEventPublisher applicationEventPublisher,
-                                            HumanResourceEmployeeBaseSalaryService humanResourceEmployeeBaseSalaryService,
-                                            HumanResourceEmployeeBaseSalaryRepository humanResourceEmployeeBaseSalaryRepository){
+                                            HumanResourceDesignationRepository humanResourceDesignationRepository,
+                                            HumanResourceDepartmentRepository humanResourceDepartmentRepository,
+                                            HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository,
+                                            HumanResourceSectionRepository humanResourceSectionRepository,
+                                            RecruitmentApplicantDetailRepository recruitmentApplicantDetailRepository,
+                                            ApplicationEventPublisher applicationEventPublisher
+    ){
         super(humanResourceEmployeeRepository);
         this.humanResourceEmployeeRepository= humanResourceEmployeeRepository;
-        this.humanResourceDesignationService = humanResourceDesignationService;
-        this.humanResourceDepartmentService = humanResourceDepartmentService;
-        this.humanResourceSubDepartmentService = humanResourceSubDepartmentService;
-        this.humanResourceSectionService = humanResourceSectionService;
-        this.recruitmentApplicantDetailService = recruitmentApplicantDetailService;
+        this.humanResourceDesignationRepository = humanResourceDesignationRepository;
+        this.humanResourceDepartmentRepository = humanResourceDepartmentRepository;
+        this.humanResourceSubDepartmentRepository = humanResourceSubDepartmentRepository;
+        this.humanResourceSectionRepository = humanResourceSectionRepository;
+        this.recruitmentApplicantDetailRepository = recruitmentApplicantDetailRepository;
         this.applicationEventPublisher = applicationEventPublisher;
-        this.humanResourceEmployeeBaseSalaryService = humanResourceEmployeeBaseSalaryService;
-//        this.humanResourceEmployeeBaseSalaryRepository = humanResourceEmployeeBaseSalaryRepository;
     }
-    
 
     @Override
     public HumanResourceEmployee findEmployee(long employeeId, String ecnumber, String email) {
@@ -93,22 +80,24 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
 
     }
 
-
     @Override
     @PreAuthorize("hasAnyAuthority('CREATE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
     @Transactional
     public HumanResourceEmployee create(CreateEmployeeCommand createEmployeeCommand) {
-//        validate(createEmployeeCommand);
         try{
             if (humanResourceEmployeeRepository.existsByEmail(createEmployeeCommand.getEmail())) {
                 throw new InvalidRequestException("User with the same email [" + createEmployeeCommand.getEmail() + "] " +
                         "already exist");
             }
-            val department = humanResourceDepartmentService.findById(createEmployeeCommand.getDepartment());
-            val subDepartment = humanResourceSubDepartmentService.findById(createEmployeeCommand.getSubDepartment());
-            val section = humanResourceSectionService.findById(createEmployeeCommand.getSection());
-            val recruitmentDetails= recruitmentApplicantDetailService.findById(createEmployeeCommand.getApplicant());
-            System.out.println(createEmployeeCommand);
+            val department = humanResourceDepartmentRepository.findById(createEmployeeCommand.getDepartment())
+                    .orElseThrow(()-> new RecordNotFoundException("Either given department does not exist in the system"));
+            val subDepartment = humanResourceSubDepartmentRepository.findById(createEmployeeCommand.getSubDepartment())
+                    .orElseThrow(()->new RecordNotFoundException("Either given sub department does not exist in the system"));
+            val section = humanResourceSectionRepository.findById(createEmployeeCommand.getSection())
+                    .orElseThrow(()->new RecordNotFoundException("Either given section does not exist in the system"));
+            val recruitmentDetails= recruitmentApplicantDetailRepository.findById(createEmployeeCommand.getApplicant())
+                    .orElseThrow(()->new RecordNotFoundException("Either given applicant does not exist in the system"));
+
 //        if (userDao.existsByEmail(createUserCommand.getEmail())) {
 //            throw new InvalidRequestException("User with the same email [" + createUserCommand.getEmail() + "] " +
 //                    "already exist");
@@ -118,25 +107,8 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
 
             System.out.println(createEmployeeCommand);
             val employee = HumanResourceEmployee.fromCommand(createEmployeeCommand);
-            val baseSalary = humanResourceEmployeeBaseSalaryService.findById(createEmployeeCommand.getBaseSalary());
-
-            if(department == null){
-                throw new InvalidRequestException("Either given department does not exist in the system");
-            }else {
-                employee.setDepartment(department);
-            }
-            if(recruitmentDetails == null){
-                throw new InvalidRequestException("Either given department does not exist in the system");
-            }else {
-                employee.setApplicant(recruitmentDetails);
-            }
-
-            if(baseSalary == null){
-                throw new InvalidRequestException("Either given department does not exist in the system");
-            }else {
-                employee.setBaseSalary(baseSalary);
-            }
-
+            employee.setDepartment(department);
+            employee.setApplicant(recruitmentDetails);
             employee.setSubDepartment(subDepartment);
             employee.setSection(section);
 //        val password = passwordGenerator.generate();
@@ -145,13 +117,12 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
 //
 //        user.setGroup(group);
 //
-            val persistedEmployee = humanResourceEmployeeRepository.save(employee);
-//
+            //
 //        val newUserEvent = new NewUserEvent( persistedUser, password);
 //
 //        applicationEventPublisher.publishEvent(newUserEvent);
 
-            return persistedEmployee;
+            return humanResourceEmployeeRepository.save(employee);
         }catch (Exception ex){
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);

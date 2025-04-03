@@ -7,7 +7,8 @@ import lombok.Data;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
-import java.util.Date;
+
+import java.time.LocalDate;
 
 /**
  * @author knowhow
@@ -30,8 +31,8 @@ public class CreateLeaveAccrual {
     @NotBlank(message = "Start Date should be provided")
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     @NotBlank(message = "Accrual date should be provided")
-    private Date accrualDate;
+    private LocalDate accrualDate;
 
     @NotBlank(message = "Accrual Amount should be provided")
-    private Double accrualAmount;
+    private Double accrualDays;
 }

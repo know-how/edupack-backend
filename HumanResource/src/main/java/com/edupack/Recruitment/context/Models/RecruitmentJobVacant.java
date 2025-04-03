@@ -1,7 +1,7 @@
 package com.edupack.Recruitment.context.Models;
 
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.Hr.context.Models.HumanResourceDesignation;
 import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -13,6 +13,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.Date;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -51,7 +52,7 @@ public class RecruitmentJobVacant extends BaseEntity {
     @Column(nullable=false)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate closingDate;
-//
+    //
     @Column(nullable=false)
     private Integer required;
 
@@ -61,9 +62,9 @@ public class RecruitmentJobVacant extends BaseEntity {
     @Column(nullable=false)
     private Boolean departmentRequest;
 
-//    @OneToMany(mappedBy="vacant")
-//    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
-//    private List<RecruitmentApplicantDetail> applicants;
+    @JsonIgnoreProperties(value = {"vacancies", "hibernateLazyInitializer"}) //changed to vacancies
+    @ManyToMany(mappedBy = "vacancies", fetch = FetchType.EAGER)
+    private List<RecruitmentApplicantDetail> applicants;
 
     public static RecruitmentJobVacant fromCommand(CreateVacant createVacant){
         if (createVacant == null) {
@@ -82,6 +83,4 @@ public class RecruitmentJobVacant extends BaseEntity {
         this.setDepartmentRequest(updateVacant.getDepartmentRequest());
     }
 
-
 }
- 

@@ -1,6 +1,9 @@
 package com.edupack.Recruitment.context.services.commands;
 
+import com.edupack.enums.EducationLevel;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
@@ -21,7 +24,8 @@ public class CreateEducation {
     private String school;
 
     @NotBlank(message = "Level should be provided")
-    private String level;
+    @Enumerated(EnumType.STRING)
+    private EducationLevel level;
 
     @NotBlank(message = "Applicant should be provided")
     private Long applicant;

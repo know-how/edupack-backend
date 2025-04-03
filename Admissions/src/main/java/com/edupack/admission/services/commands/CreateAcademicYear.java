@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -20,15 +23,15 @@ public class CreateAcademicYear {
     private Long id;
 
     @NotBlank(message = "Academic year should be provided")
-    private Date year;
+    private LocalDate year;
 
     @NotBlank(message = "Please Select semester")
     private long semester;
 
     @NotBlank(message = "Please Select when semester start")
-    private Date semester_start;
+    private LocalDate semester_start;
 
     @NotBlank(message = "Please Select when semester ends")
-    private Date semester_end;
+    private LocalDate semester_end;
 }
  

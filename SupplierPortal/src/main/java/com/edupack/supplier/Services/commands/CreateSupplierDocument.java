@@ -32,7 +32,7 @@ public class CreateSupplierDocument {
     @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     @NotBlank(message = "Document validity be provided")
-    private Date validUntil;
+    private LocalDate validUntil;
 
     @NotBlank(message = "Document type be provided")
     private Long documentType;

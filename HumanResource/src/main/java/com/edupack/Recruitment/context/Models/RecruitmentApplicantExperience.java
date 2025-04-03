@@ -1,8 +1,9 @@
 package com.edupack.Recruitment.context.Models;
 
 import com.edupack.Recruitment.context.services.commands.CreateExperience;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
@@ -10,6 +11,8 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 
@@ -39,21 +42,18 @@ public class RecruitmentApplicantExperience extends BaseEntity {
     private String duties;
 
     @CreationTimestamp
-    @Column
-    @Temporal(TemporalType.TIMESTAMP)
-    @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date startDate;
+//    @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDate startDate;
 
     @CreationTimestamp
-    @Column
-    @Temporal(TemporalType.TIMESTAMP)
-    @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date endDate;
+//    @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDate endDate;
 
     @Column
     private Boolean current;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne()
+    @JsonIgnore
     private RecruitmentApplicantDetail applicant;
 
     public static RecruitmentApplicantExperience fromCommands(CreateExperience createExperience){

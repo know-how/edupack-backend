@@ -1,11 +1,11 @@
 package com.edupack.Hr.context.Models;
 
 import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
+import com.edupack.Payroll.context.Models.HumanResourcePayrollContribution;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollDeduction;
-import com.edupack.Payroll.context.Models.HumanResourcePayrollEarning;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
 import com.edupack.commons.enums.Gender;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.enums.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -14,9 +14,9 @@ import lombok.Setter;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.*;
-import java.util.Date;
+
+import java.time.LocalDate;
 import java.util.List;
-import java.util.Set;
 
 /**
  * @author knowhow
@@ -60,7 +60,7 @@ public class HumanResourceEmployee extends BaseEntity {
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date  dateOfBirth;
+    private LocalDate dateOfBirth;
 
     @Enumerated(EnumType.STRING)
     private Gender gender;
@@ -69,7 +69,7 @@ public class HumanResourceEmployee extends BaseEntity {
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date joiningDate;
+    private LocalDate joiningDate;
 
     private String nationality;
 
@@ -78,11 +78,11 @@ public class HumanResourceEmployee extends BaseEntity {
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
-    @JoinTable(name = "employee_earnings",
+    @JoinTable(name = "employee_contributions",
             joinColumns = @JoinColumn(name = "employee_id"),
-            inverseJoinColumns = @JoinColumn(name = "earning_id")
+            inverseJoinColumns = @JoinColumn(name = "contribution_id")
     )
-    private List<HumanResourcePayrollEarning> earnings;
+    private List<HumanResourcePayrollContribution> contributions;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
@@ -90,10 +90,7 @@ public class HumanResourceEmployee extends BaseEntity {
             joinColumns = @JoinColumn(name = "employee_id"),
             inverseJoinColumns = @JoinColumn(name = "deduction_id")
     )
-    private Set<HumanResourcePayrollDeduction> deductions;
-
-    @ManyToOne
-    private HumanResourceEmployeeBaseSalary baseSalary;
+    private List<HumanResourcePayrollDeduction> deductions;
 
 //    @OneToOne(mappedBy = "employee", cascade = CascadeType.ALL)
 //    private HumanResourceLeaveAccrual leaveAccrual;
@@ -118,7 +115,7 @@ public class HumanResourceEmployee extends BaseEntity {
     private HumanResourceSection section;
 
     @Enumerated(EnumType.STRING)
-    private Status status;
+    private EmploymentStatus employmentStatus;
 
     @Enumerated(EnumType.STRING)
     private EmploymentType type;
@@ -129,6 +126,9 @@ public class HumanResourceEmployee extends BaseEntity {
 
     @Column(nullable = true)
     private String driverLicenseNumber;
+
+//    @OneToMany(mappedBy = "employee")
+//    private List<TimeAttendance> timeAttendances;
 
     public static HumanResourceEmployee fromCommand(CreateEmployeeCommand employeeCommand) {
 
@@ -150,7 +150,7 @@ public class HumanResourceEmployee extends BaseEntity {
         this.setTitle(employeeCommand.getTitle());
         this.setGender(employeeCommand.getGender());
         this.setType(employeeCommand.getType());
-        this.setStatus(employeeCommand.getStatus());
+        this.setEmploymentStatus(employeeCommand.getEmploymentStatus());
         this.setMaritalStatus(employeeCommand.getMaritalStatus());
         this.setEmail(employeeCommand.getEmail());
         this.setNationalId(employeeCommand.getNationalId());

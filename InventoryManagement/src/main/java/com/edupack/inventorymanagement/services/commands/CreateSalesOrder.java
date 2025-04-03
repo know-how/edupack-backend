@@ -9,6 +9,9 @@ import lombok.Data;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 import java.util.List;
 
@@ -30,10 +33,10 @@ public class CreateSalesOrder {
     private Long customer;
 
     @NotBlank(message = "Order date should be provided")
-    private Date orderDate;
+    private LocalDate orderDate;
 
     @NotBlank(message = "Shipping date should be provided")
-    private Date expectedShippingDate;
+    private LocalDate expectedShippingDate;
 
 
     private Status status;

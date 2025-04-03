@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.Models;
 
-import com.edupack.commons.jpa.Stages;
+import com.edupack.commons.jpa.Models.Stages;
 import com.edupack.commons.jpa.commands.CreateStage;
 import jakarta.persistence.*;
 import lombok.Getter;

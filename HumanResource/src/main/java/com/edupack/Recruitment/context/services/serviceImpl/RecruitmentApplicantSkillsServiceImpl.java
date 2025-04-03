@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
-import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkills;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkill;
 import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantSkillsRepository;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantSkillsService;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Service;
  */
 @Slf4j
 @Service
-public class RecruitmentApplicantSkillsServiceImpl extends DomainServiceImpl<RecruitmentApplicantSkills, CreateSkills, CreateSkills>
+public class RecruitmentApplicantSkillsServiceImpl extends DomainServiceImpl<RecruitmentApplicantSkill, CreateSkills, CreateSkills>
 implements RecruitmentApplicantSkillsService {
     /* Created by knowhow on 3/3/2023 */
 
@@ -33,13 +33,13 @@ implements RecruitmentApplicantSkillsService {
     }
 
     @Override
-    public RecruitmentApplicantSkills create(CreateSkills createSkills) {
+    public RecruitmentApplicantSkill create(CreateSkills createSkills) {
         try {
             val application = recruitmentApplicantDetailService.findById(createSkills.getApplicant());
             if(recruitmentApplicantSkillsRepository.existsBySkillAndApplicantId(createSkills.getSkill(), createSkills.getApplicant())){
-                throw new InvalidRequestException("Education already exists");
+                throw new InvalidRequestException("Skill already exists");
             }
-            val skill = RecruitmentApplicantSkills.fromCommand(createSkills);
+            val skill = RecruitmentApplicantSkill.fromCommand(createSkills);
             skill.setApplicant(application);
             return recruitmentApplicantSkillsRepository.save(skill);
         }catch (Exception ex) {
@@ -50,7 +50,7 @@ implements RecruitmentApplicantSkillsService {
     }
 
     @Override
-    public RecruitmentApplicantSkills update(CreateSkills updateSkills) {
+    public RecruitmentApplicantSkill update(CreateSkills updateSkills) {
         try {
 //            validate(updateApplicant);
             if(recruitmentApplicantSkillsRepository.existsBySkillAndIdIsNot(updateSkills.getSkill(), updateSkills.getId())){
@@ -67,7 +67,7 @@ implements RecruitmentApplicantSkillsService {
     }
 
     @Override
-    protected Class<RecruitmentApplicantSkills> getEntityClass() {
+    protected Class<RecruitmentApplicantSkill> getEntityClass() {
         return null;
     }
 }

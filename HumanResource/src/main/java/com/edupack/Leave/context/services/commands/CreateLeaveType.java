@@ -37,8 +37,6 @@ public class CreateLeaveType {
 
     private String documentationRequirements;
 
-    private String approvalProcess;
-
     private Boolean carryoverAllowed;
 
     private String usageRestrictions;

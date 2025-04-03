@@ -2,7 +2,8 @@ package com.edupack.Recruitment.context.Models;
 
 import com.edupack.enums.Priority;
 import com.edupack.Recruitment.context.services.commands.CreateInterview;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
@@ -41,7 +42,8 @@ public class RecruitmentApplicantInterview extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private Priority priority;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne()
+    @JsonIgnore
     private RecruitmentApplicantDetail applicant;
 
     public static RecruitmentApplicantInterview fromCommand(CreateInterview createInterview){

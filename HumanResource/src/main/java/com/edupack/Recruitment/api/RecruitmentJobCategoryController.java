@@ -20,7 +20,7 @@ import java.util.Collection;
  */
 @RestController
 @Tag(name = "Human Resource Recruitment")
-@RequestMapping("/v1/hr")
+@RequestMapping("/v1/hr/recruitment")
 public class RecruitmentJobCategoryController {
     /* Created by knowhow on 14/11/2022 */
 

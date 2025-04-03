@@ -1,0 +1,59 @@
+package com.edupack.Payroll.context.Models;
+
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Payroll.context.services.commands.CreateContribution;
+import com.edupack.commons.jpa.Models.BaseEntity;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDate;
+import java.util.Date;
+
+/**
+ * @Author : Knowleldge Kwaramba
+ * @Project : edupack-backend
+ * @Package : com.edupack.Payroll.context.Models
+ * @DATE : 01/22/2025
+ */
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Entity
+public class HumanResourcePayrollContribution extends BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "employee_id")
+    private HumanResourceEmployee employee;
+
+    @ManyToOne
+    @JoinColumn(name = "contribution_type_id")
+    private HumanResourcePayrollContributionType contributionType;
+
+    private LocalDate startDate;
+    private LocalDate endDate;
+    private Double employeeAmount;
+    private Double companyAmount;
+    private Boolean isRecurring;
+
+    public static HumanResourcePayrollContribution fromCommand(CreateContribution createContribution){
+        if (createContribution == null){
+            return null;
+        }
+        HumanResourcePayrollContribution contribution = new HumanResourcePayrollContribution();
+        contribution.update(createContribution);
+        return contribution;
+    }
+
+    public void update(CreateContribution createContribution) {
+        this.setStartDate(createContribution.getStartDate());
+        this.setEndDate(createContribution.getEndDate());
+        this.setEmployeeAmount(createContribution.getEmployeeAmount());
+        this.setCompanyAmount(createContribution.getCompanyAmount());
+        this.setIsRecurring(createContribution.getIsRecurring());
+    }
+}

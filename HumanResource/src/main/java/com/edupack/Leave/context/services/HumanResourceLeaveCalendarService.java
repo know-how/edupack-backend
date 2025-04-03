@@ -11,6 +11,6 @@ import org.springframework.stereotype.Service;
  * @Package com.edupack.Leave.context.services
  * @Date 20/09/2023
  */
-@Service
+
 public interface HumanResourceLeaveCalendarService extends DomainService<HumanResourceLeaveCalendar, CreateLeaveCalendar,CreateLeaveCalendar> {
 }

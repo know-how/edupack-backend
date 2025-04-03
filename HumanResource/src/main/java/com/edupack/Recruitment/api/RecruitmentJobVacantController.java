@@ -22,7 +22,7 @@ import java.util.Collection;
  */
 @RestController
 @Tag(name = "Human Resource Recruitment")
-@RequestMapping("/v1/hr")
+@RequestMapping("/v1/hr/recruitment")
 public class RecruitmentJobVacantController {
     /* Created by knowhow on 20/2/2023 */
     private final RecruitmentJobVacantService recruitmentJobVacantService;
@@ -48,8 +48,14 @@ public class RecruitmentJobVacantController {
     }
 
     @GetMapping("/all-job-vacancies")
-    @Operation(summary = "Get all job vacant")
+    @Operation(summary = "Get all job vacancies")
     public Collection<RecruitmentJobVacant> getAllVacancies(){
+        return recruitmentJobVacantService.findAllAndDeletedIsFalse();
+    }
+
+    @GetMapping("/all-job-vacant-applicant")
+    @Operation(summary = "Get all job vacant applicants")
+    public Collection<RecruitmentJobVacant> getAllVacantApplicants(){
         return recruitmentJobVacantService.findAllAndDeletedIsFalse();
     }
 
@@ -63,16 +69,14 @@ public class RecruitmentJobVacantController {
 
     @DeleteMapping("/soft-delete-vacant/{vacantId}")
     @Operation(summary = "Delete vacant")
-    public RecruitmentJobVacant softDelete(@PathVariable long vacantId) {
+    public void softDelete(@PathVariable long vacantId) {
         recruitmentJobVacantService.pseudoDelete(vacantId);
-        return null;
     }
 
     @DeleteMapping("/delete-vacant/{vacantId}")
     @Operation(summary = "Permanently Delete vacant")
-    public RecruitmentJobVacant delete(@PathVariable long vacantId) {
+    public void delete(@PathVariable long vacantId) {
         recruitmentJobVacantService.delete(vacantId);
-        return null;
     }
 }
  

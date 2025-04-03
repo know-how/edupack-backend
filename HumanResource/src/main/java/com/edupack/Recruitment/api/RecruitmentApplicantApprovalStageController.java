@@ -25,7 +25,7 @@ import java.util.List;
  */
 @RestController
 @Tag(name = "Human Resource Recruitment")
-@RequestMapping("/v1/hr")
+@RequestMapping("/v1/hr/recruitment")
 public class RecruitmentApplicantApprovalStageController {
     /* Created by knowhow on 5/3/2023 */
 
@@ -58,6 +58,12 @@ public class RecruitmentApplicantApprovalStageController {
     public Page<RecruitmentApplicantApprovalStage> getAll(@PageableDefault(sort = "priority") Pageable pageable,
                                        @RequestParam(required = false) String search) {
         return recruitmentApplicantApprovalStageService.findAll(pageable, search);
+    }
+
+    @GetMapping("/get-final-recruitment-stage-by-priority")
+    @Operation(summary = "Get Recruitment Approval Stages by priority stages")
+    public RecruitmentApplicantApprovalStage getFinalStage() {
+        return recruitmentApplicantApprovalStageService.getFinalStage();
     }
 
     @Operation(summary = "Activate/Deactivate Recruitment Approval stage")

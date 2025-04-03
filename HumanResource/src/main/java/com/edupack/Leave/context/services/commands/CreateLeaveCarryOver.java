@@ -7,6 +7,9 @@ import lombok.Data;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -30,7 +33,7 @@ public class CreateLeaveCarryOver {
     @NotBlank(message = "Start Date should be provided")
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     @NotBlank(message = "Carry over date should be provided")
-    private Date carrOverDate;
+    private LocalDate carrOverDate;
 
     @NotBlank(message = "Carry over amount should be provided")
     private Integer carryOverAmount;

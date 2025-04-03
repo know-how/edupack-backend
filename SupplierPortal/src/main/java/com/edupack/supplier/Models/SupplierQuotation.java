@@ -1,6 +1,6 @@
 package com.edupack.supplier.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.supplier.Services.commands.CreateSupplierQuotation;
 import lombok.Getter;
 import lombok.Setter;

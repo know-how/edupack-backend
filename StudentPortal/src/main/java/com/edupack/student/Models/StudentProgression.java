@@ -2,10 +2,9 @@ package com.edupack.student.Models;
 
 import com.edupack.admission.Models.AdmissionAcademicYear;
 import com.edupack.admission.Models.AdmissionStudent;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 
 import jakarta.persistence.*;
-import java.util.List;
 
 /**
  * @author knowhow

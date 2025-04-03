@@ -19,7 +19,7 @@ import java.util.List;
  */
 @RestController
 @Tag(name = "Human Resource Recruitment")
-@RequestMapping("/v1/hr")
+@RequestMapping("/v1/hr/recruitment")
 public class RecruitmentApplicantStageApproverController {
     /* Created by knowhow on 5/3/2023 */
 

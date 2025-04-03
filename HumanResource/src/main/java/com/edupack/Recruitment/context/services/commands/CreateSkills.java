@@ -22,6 +22,9 @@ public class CreateSkills {
     @NotBlank(message = "skill should be provided")
     private String skill;
 
+    @NotBlank(message = "skill should be provided")
+    private Integer years;
+
     @NotBlank(message = "Applicant should be provided")
     private Long applicant;
 }

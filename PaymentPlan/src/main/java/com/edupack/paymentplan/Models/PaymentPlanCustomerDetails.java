@@ -1,7 +1,7 @@
 package com.edupack.paymentplan.Models;
 
 import com.edupack.commons.enums.Gender;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.enums.Title;
 import lombok.Getter;
 import lombok.Setter;

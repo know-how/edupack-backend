@@ -2,13 +2,16 @@ package com.edupack.Leave.context.Models;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Leave.context.services.commands.CreateLeaveCarryOver;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -34,7 +37,7 @@ public class HumanResourceLeaveCarryOver extends BaseEntity {
     @Temporal(TemporalType.DATE)
     @NotBlank(message = "Start Date should be provided")
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date carryOverDate;
+    private LocalDate carryOverDate;
 
     private Integer carryOverAmount;
 

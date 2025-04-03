@@ -33,9 +33,6 @@ public class HumanResourcePayrollDeductionServiceImpl extends DomainServiceImpl<
     @Override
     public HumanResourcePayrollDeduction create(CreatePayrollDeduction createPayrollDeductions) {
         try {
-            if (humanResourcePayrollDeductionsRepository.existsByName(createPayrollDeductions.getName())){
-                throw  new InvalidRequestException("Payroll deduction already exists");
-            }
             val deduction = HumanResourcePayrollDeduction.fromCommand(createPayrollDeductions);
             return humanResourcePayrollDeductionsRepository.save(deduction);
         }catch (Exception ex){
@@ -46,9 +43,6 @@ public class HumanResourcePayrollDeductionServiceImpl extends DomainServiceImpl<
     @Override
     public HumanResourcePayrollDeduction update(CreatePayrollDeduction createPayrollDeductions) {
         try {
-            if (humanResourcePayrollDeductionsRepository.existsByNameAndIdIsNot(createPayrollDeductions.getName(), createPayrollDeductions.getId())){
-                throw  new InvalidRequestException("Payroll deduction already exists");
-            }
             val deduction= findById(createPayrollDeductions.getId());
             deduction.update(createPayrollDeductions);
             return humanResourcePayrollDeductionsRepository.save(deduction);

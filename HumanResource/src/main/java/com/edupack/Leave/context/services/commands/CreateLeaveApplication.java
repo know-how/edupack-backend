@@ -8,6 +8,9 @@ import lombok.Data;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -24,12 +27,12 @@ public class CreateLeaveApplication {
     @Temporal(TemporalType.DATE)
     @NotBlank(message = "Start Date should be provided")
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date startDate;
+    private LocalDate startDate;
 
     @Temporal(TemporalType.DATE)
     @NotBlank(message = "End Date should be provided")
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date endDate;
+    private LocalDate endDate;
 
     @NotBlank(message = "Employee should be provided")
     private Long employee;

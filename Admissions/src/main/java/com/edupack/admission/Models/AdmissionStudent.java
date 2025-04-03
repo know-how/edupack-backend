@@ -2,13 +2,16 @@ package com.edupack.admission.Models;
 
 import com.edupack.admission.Models.Enums.ApplictionProgress;
 import com.edupack.commons.enums.Gender;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.admission.services.commands.CreateStudentCommand;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -50,11 +53,11 @@ public class AdmissionStudent extends BaseEntity {
 
 //    @Temporal(TemporalType.DATE)
 //    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-//    private Date joining_date;
+//    private LocalDate joining_date;
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date applicationDate;
+    private LocalDate applicationDate;
 
     public static AdmissionStudent fromCommand(CreateStudentCommand createStudentCommand) {
 

@@ -5,6 +5,7 @@ import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
+import com.edupack.usermanager.user.model.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,11 @@ public class JwtTokenUtil implements Serializable {
     }
 
     public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
+
+        User user = (User) userDetails;
+        extraClaims.put("userId", user.getId());
+        extraClaims.put("firstname", user.getEmployee().getFirstname());
+        extraClaims.put("lastname", user.getEmployee().getLastname());
         return JWT.create()
                 .withPayload(extraClaims)
                 .withSubject(userDetails.getUsername())

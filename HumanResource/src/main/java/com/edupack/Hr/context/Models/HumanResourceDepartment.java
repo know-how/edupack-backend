@@ -1,6 +1,6 @@
 package com.edupack.Hr.context.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.Hr.context.services.commands.CreateDepartment;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,6 +30,10 @@ public class HumanResourceDepartment extends BaseEntity
 
     @Column(unique = true, nullable = false)
     private String code;
+
+    @ManyToOne
+    private HumanResourceEmployee departmentHead;
+
 
     private String description;
 

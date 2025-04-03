@@ -1,7 +1,7 @@
 package com.edupack.billing.Model;
 
 import com.edupack.billing.services.commands.CreateBillingService;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 

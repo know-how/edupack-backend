@@ -2,9 +2,9 @@ package com.edupack.Recruitment.context.Models;
 
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;
 import com.edupack.commons.enums.Gender;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.enums.MaritalStatus;
-import com.edupack.enums.Status;
+import com.edupack.enums.EmploymentStatus;
 import com.edupack.enums.Title;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -12,9 +12,9 @@ import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
-import java.util.ArrayList;
+
+import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -53,7 +53,7 @@ public class RecruitmentApplicantDetail extends BaseEntity {
     @Column(nullable = false)
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date dateOfBirth;
+    private LocalDate dateOfBirth;
 
     @Column(nullable = false)
     private String nationality;
@@ -63,29 +63,41 @@ public class RecruitmentApplicantDetail extends BaseEntity {
     @Column(unique = true)
     private String email;
 
-    @Column(unique = true)
     private String address;
 
     @Column(unique = true, nullable = false)
     private String phoneNumber;
 
-    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
-    @ManyToMany(fetch = FetchType.EAGER, cascade=CascadeType.ALL)
+    @OneToMany(mappedBy = "applicant")
+    private List<RecruitmentApplicantEducation> educations;
+
+    @OneToMany(mappedBy = "applicant")
+    private List<RecruitmentApplicantExperience> experiences;
+
+    @OneToMany(mappedBy = "applicant")
+    private List<RecruitmentApplicantSkill> skills;
+
+    @OneToMany(mappedBy = "applicant")
+    private List<RecruitmentApplicantInterview> interviews;
+
+    @JsonIgnoreProperties(value = {"applicants", "hibernateLazyInitializer"})
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
-            name="applicants_vacancies",
-            joinColumns={@JoinColumn(name="APPLICANT_ID", referencedColumnName="ID")},
-            inverseJoinColumns={@JoinColumn(name="VACANT_ID", referencedColumnName="ID")})
-    private List<RecruitmentJobVacant> vacant = new ArrayList<>();
+            name="recruitment_applicant_detail_vacancies", // This MUST match the actual table name
+            joinColumns={@JoinColumn(name="recruitment_applicant_detail_id", referencedColumnName="ID")}, // Correct join column
+            inverseJoinColumns={@JoinColumn(name="vacancies_id", referencedColumnName="ID")}) // Correct inverse join column
+    private List<RecruitmentJobVacant> vacancies;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
-    private RecruitmentApplicantApprovalStage stage;
+//    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+//    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
+//    private RecruitmentApplicantApprovalStage stage;
 
-    //    @Column(unique = true)
+
+
     private String resume;
 
     @Enumerated(EnumType.STRING)
-    private Status status;
+    private EmploymentStatus employmentStatus;
 
     public static RecruitmentApplicantDetail fromCommand(CreateApplicant createApplicant) {
         if (createApplicant == null) {
@@ -106,16 +118,15 @@ public class RecruitmentApplicantDetail extends BaseEntity {
         this.setAddress(updateApplicant.getAddress());
         this.setDateOfBirth(updateApplicant.getDateOfBirth());
         this.setGender(updateApplicant.getGender());
-        this.setPhoneNumber(updateApplicant.getContact());
+        this.setPhoneNumber(updateApplicant.getPhoneNumber());
         this.setNationality(updateApplicant.getNationality());
         this.setNationalId(updateApplicant.getNationalId());
-        this.setStatus(updateApplicant.getStatus());
+        this.setEmploymentStatus(updateApplicant.getEmploymentStatus());
         this.setMaritalStatus(updateApplicant.getMaritalStatus());
         this.setResume(updateApplicant.getResume());
     }
 
     public void updateVacant(RecruitmentJobVacant recruitmentJobVacant) {
-        this.setVacant(Arrays.asList(recruitmentJobVacant));
+        this.setVacancies(Arrays.asList(recruitmentJobVacant));
     }
 }
- 

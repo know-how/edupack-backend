@@ -24,4 +24,6 @@ public interface RecruitmentApplicantApprovalStageService extends DomainService<
     Integer findMax();
 
     RecruitmentApplicantApprovalStage setPriorities(List<Arrays> priority);
+
+    RecruitmentApplicantApprovalStage getFinalStage();
 }

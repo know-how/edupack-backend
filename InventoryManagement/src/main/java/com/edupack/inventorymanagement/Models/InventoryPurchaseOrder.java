@@ -1,11 +1,14 @@
 package com.edupack.inventorymanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.inventorymanagement.services.commands.CreatePurchaseOrder;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 import java.util.List;
 
@@ -26,8 +29,8 @@ public class InventoryPurchaseOrder extends BaseEntity{
     private String purchaseOrderNumber;
     private String supplierCode;
     private String supplierName;
-    private Date orderDate;
-    private Date expectedDeliveryDate;
+    private LocalDate orderDate;
+    private LocalDate expectedDeliveryDate;
     private String status;
 
     @OneToMany

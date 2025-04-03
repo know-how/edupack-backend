@@ -14,8 +14,6 @@ import java.util.List;
  */
 @Repository
 public interface HumanResourcePayrollDeductionRepository extends BaseDao<HumanResourcePayrollDeduction> {
-    boolean existsByName(String name);
-    boolean existsByNameAndIdIsNot(String name, Long id);
 
     List<HumanResourcePayrollDeduction> findByIdIn(List<Long> ids);
 }

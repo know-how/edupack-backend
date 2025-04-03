@@ -1,7 +1,10 @@
 package com.edupack.exammanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -15,8 +18,8 @@ public class ExamDetailes extends BaseEntity {
 
     private String code;
 //    private ;
-    private Date start_time;
-    private Date end_time;
-    private Date date;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+    private LocalDate date;
 }
  

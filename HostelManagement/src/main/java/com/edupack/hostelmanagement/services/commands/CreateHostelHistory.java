@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
 import java.util.Date;
 
 /**
@@ -20,10 +22,10 @@ public class CreateHostelHistory {
     private Long id;
 
     @NotBlank(message = "Check in date should be provided")
-    private Date check_in_date;
+    private LocalDate checkInDate;
 
     @NotBlank(message = "Check out date should be provided")
-    private Date check_out_date;
+    private LocalDate checkoutDate;
 
     @NotBlank(message = "Hostel room should be provided")
     private long room;

@@ -12,4 +12,6 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface HumanResourceLeaveTypeRepsoitory extends BaseDao<HumanResourceLeaveType> {
+    boolean existsByName(String name);
+    boolean existsByNameAndIdIsNot(String name, Long id);
 }

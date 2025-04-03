@@ -1,6 +1,6 @@
 package com.edupack.parameters.institute.context;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.parameters.institute.enums.SchoolType;
 import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;

@@ -2,12 +2,15 @@ package com.edupack.Leave.context.Models;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Leave.context.services.commands.CreateLeaveAccrual;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 
@@ -31,10 +34,10 @@ public class HumanResourceLeaveAccrual extends BaseEntity {
     @Column(nullable = false)
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date accrualDate;
+    private LocalDate accrualDate;
 
     @Column(nullable = false)
-    private Double accrualAmount;
+    private Double accrualDays;
 
     public static HumanResourceLeaveAccrual fromCommand(CreateLeaveAccrual createLeaveAccrual){
         if (createLeaveAccrual == null){
@@ -48,6 +51,6 @@ public class HumanResourceLeaveAccrual extends BaseEntity {
 
     public void update(CreateLeaveAccrual updateLeaveAccrual){
         this.setAccrualDate(updateLeaveAccrual.getAccrualDate());
-        this.setAccrualAmount(updateLeaveAccrual.getAccrualAmount());
+        this.setAccrualDays(updateLeaveAccrual.getAccrualDays());
     }
 }

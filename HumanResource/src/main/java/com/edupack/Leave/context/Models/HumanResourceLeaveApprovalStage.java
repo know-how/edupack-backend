@@ -1,8 +1,6 @@
 package com.edupack.Leave.context.Models;
 
-import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
-import com.edupack.commons.jpa.BaseEntity;
-import com.edupack.commons.jpa.Stages;
+import com.edupack.commons.jpa.Models.Stages;
 import com.edupack.commons.jpa.commands.CreateStage;
 import lombok.Getter;
 import lombok.Setter;

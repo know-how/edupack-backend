@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -17,7 +20,7 @@ public class CreateStockCount {
     @JsonIgnore
     private Long id;
 
-    private Date countDate;
+    private LocalDate countDate;
 
     @NotBlank(message = "Warehouse should be provided")
     private Long warehouse;

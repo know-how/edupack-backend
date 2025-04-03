@@ -1,6 +1,6 @@
 package com.edupack.admission.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.admission.services.commands.CreateSemester;
 import lombok.Getter;
 import lombok.Setter;

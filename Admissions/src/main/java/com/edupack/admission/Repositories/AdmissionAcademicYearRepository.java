@@ -5,6 +5,8 @@ import com.edupack.commons.jpa.BaseDao;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -15,9 +17,5 @@ import java.util.Date;
  */
 @Repository
 public interface AdmissionAcademicYearRepository extends BaseDao<AdmissionAcademicYear> {
-//    @Query("SELECT CASE WHEN COUNT(ay) > 0 THEN true ELSE false END " +
-//            "FROM AdmissionAcademicYear ay JOIN ay.semester s " +
-//            "WHERE ay.year = :academic_year AND s.id = :semesterId")
-//    boolean existsByYearAndSemesterId(Date academic_year, Long semesterId);
-    boolean existsByYearAndSemester_Id(Date academic_year, Long semester);
+    boolean existsByYearAndSemester_Id(LocalDate academic_year, Long semester);
 }

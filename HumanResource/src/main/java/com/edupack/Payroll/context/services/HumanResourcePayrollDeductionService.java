@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
 public interface HumanResourcePayrollDeductionService extends DomainService<HumanResourcePayrollDeduction, CreatePayrollDeduction, CreatePayrollDeduction> {
     List<HumanResourcePayrollDeduction> getDeductionsByIds(List<Long> id);
 }

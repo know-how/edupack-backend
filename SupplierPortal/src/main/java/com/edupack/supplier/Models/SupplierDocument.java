@@ -1,6 +1,6 @@
 package com.edupack.supplier.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.supplier.Services.commands.CreateSupplierDocument;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
@@ -32,7 +32,7 @@ public class SupplierDocument extends BaseEntity {
     @Column
     @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date validUntil;
+    private LocalDate validUntil;
 
     @OneToOne
     private SupplierDocumentType documentType;

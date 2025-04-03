@@ -1,6 +1,6 @@
 package com.edupack.commons.Entity;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

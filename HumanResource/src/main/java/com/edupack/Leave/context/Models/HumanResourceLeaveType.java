@@ -1,7 +1,7 @@
 package com.edupack.Leave.context.Models;
 
 import com.edupack.Leave.context.services.commands.CreateLeaveType;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,7 +20,7 @@ import jakarta.persistence.Id;
 @Getter
 @Setter
 public class HumanResourceLeaveType extends BaseEntity {
-
+// (e.g., Annual Leave, Sick Leave, Maternity Leave, Paternity Leave, Bereavement Leave, Study Leave).
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -33,13 +33,13 @@ public class HumanResourceLeaveType extends BaseEntity {
 
     private Integer duration;
 
-    private String accrualRate;
+     private Boolean isPaid;
+
+    private Double accrualRate;
 
     private Integer maximumAccumulation;
 
     private String documentationRequirements;
-
-    private String approvalProcess;
 
     private Boolean carryoverAllowed;
 

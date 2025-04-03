@@ -1,14 +1,33 @@
 package com.edupack.Recruitment.api;
 
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
-import com.edupack.enums.Status;
+import com.edupack.Recruitment.context.services.commands.CreateEducation;
+import com.edupack.Recruitment.context.services.commands.CreateExperience;
+import com.edupack.Recruitment.context.services.commands.CreateSkills;
+import com.edupack.commons.enums.Gender;
+import com.edupack.enums.MaritalStatus;
+import com.edupack.enums.EmploymentStatus;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailService;
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;
+import com.edupack.enums.Title;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.time.LocalDate;
 import java.util.Collection;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.UUID;
 
 /**
  * @author knowhow
@@ -22,48 +41,132 @@ import java.util.Collection;
 public class RecruitmentApplicantDetailController {
     /* Created by knowhow on 20/2/2023 */
 
-    private final RecruitmentApplicantDetailService recruitmentApplicantDetailService;
+    private final ObjectMapper objectMapper;
 
-    public RecruitmentApplicantDetailController(RecruitmentApplicantDetailService recruitmentApplicantDetailService) {
+    private final RecruitmentApplicantDetailService recruitmentApplicantDetailService;
+    @Value("${upload.directory}") // from application.properties
+    private String uploadDir;
+
+    public RecruitmentApplicantDetailController(ObjectMapper objectMapper, RecruitmentApplicantDetailService recruitmentApplicantDetailService) {
+        this.objectMapper = objectMapper;
         this.recruitmentApplicantDetailService = recruitmentApplicantDetailService;
     }
 
     /*Job Categories*/
-    @PostMapping("/create-applicant-details")
-    @ApiOperation("Create Job applicant details")
-    public RecruitmentApplicantDetail createApplicantDetails(@RequestBody CreateApplicant createApplicantDetails) {
-        createApplicantDetails.setStatus(Status.NEW_APPLICANT);
-        return recruitmentApplicantDetailService.create(createApplicantDetails);
+    @PostMapping(value = "/create-applicant-details", consumes = {"multipart/form-data"})
+    @Operation(summary = "Create Job applicant details")
+    public ResponseEntity<RecruitmentApplicantDetail> createApplicantDetails(
+            @RequestParam("title") String title,
+            @RequestParam("gender") String gender,
+            @RequestParam("maritalStatus") String maritalStatus,
+            @RequestParam("firstname") String firstname,
+            @RequestParam(value = "middlename", required = false) String middlename,
+            @RequestParam("lastname") String lastname,
+            @RequestParam("email") String email,
+            @RequestParam("phoneNumber") String phoneNumber,
+            @RequestParam("nationalId") String nationalId,
+            @RequestParam("nationality") String nationality,
+            @RequestParam("dateOfBirth") String dateOfBirth,
+            @RequestParam("address") String address,
+            @RequestParam(value = "educations", required = false) String educations,
+            @RequestParam(value = "skills", required = false) String skills,
+            @RequestParam(value = "experiences", required = false) String experiences,
+            @RequestParam(value = "vacant", required = true) Long vacant,
+            @RequestParam("resume") MultipartFile file
+    ) {
+
+        CreateApplicant createApplicantDetails = new CreateApplicant();
+        try {
+            createApplicantDetails.setTitle(Title.valueOf(title.split("\"")[1]));
+            createApplicantDetails.setGender(Gender.valueOf(gender.split("\"")[1]));
+            createApplicantDetails.setMaritalStatus(MaritalStatus.valueOf(maritalStatus.split("\"")[1]));
+            createApplicantDetails.setFirstname(firstname);
+            createApplicantDetails.setMiddlename(middlename);
+            createApplicantDetails.setLastname(lastname);
+            createApplicantDetails.setEmail(email);
+            createApplicantDetails.setPhoneNumber(phoneNumber);
+            createApplicantDetails.setNationalId(nationalId);
+            createApplicantDetails.setNationality(nationality);
+
+            createApplicantDetails.setDateOfBirth(LocalDate.parse(dateOfBirth.split(",")[0]));
+            createApplicantDetails.setAddress(address);
+            createApplicantDetails.setVacant(vacant);
+
+
+            if(educations != null){
+                createApplicantDetails.setEducations(objectMapper.readValue(educations,  objectMapper.getTypeFactory().constructCollectionType(List.class, CreateEducation.class)));
+            }
+            if(skills != null){
+                createApplicantDetails.setSkills(objectMapper.readValue(skills, objectMapper.getTypeFactory().constructCollectionType(List.class, CreateSkills.class)));
+            }
+            if(experiences != null){
+                createApplicantDetails.setExperiences(objectMapper.readValue(experiences, objectMapper.getTypeFactory().constructCollectionType(List.class, CreateExperience.class)));
+            }
+
+            createApplicantDetails.setEmploymentStatus(EmploymentStatus.NEW_APPLICANT);
+
+            if (file != null && !file.isEmpty()) {
+                try {
+                    String originalFilename = file.getOriginalFilename();
+                    String fileExtension = "";
+                    if(originalFilename != null && originalFilename.contains(".")){
+                        fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
+                    }
+                    String newFileName = UUID.randomUUID().toString() + fileExtension;
+                    Path  targetPath = Paths.get(uploadDir + File.separator + "resumes" + File.separator + newFileName);
+                    //Ensure directory exists
+                    Path targetDir = targetPath.getParent();
+                    if(Files.notExists(targetDir)){
+                        Files.createDirectories(targetDir);
+                    }
+
+                    Files.copy(file.getInputStream(), targetPath);
+                    createApplicantDetails.setResume(targetPath.toString());
+                } catch (IOException e) {
+                    return  new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+                }
+
+            }
+            return new ResponseEntity<>(recruitmentApplicantDetailService.create(createApplicantDetails), HttpStatus.CREATED);
+
+        } catch (Exception ex){
+            System.out.println(ex);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
     }
 
     @PutMapping("/update-applicant-details/{applicantId}")
-    @ApiOperation("Update job applicant details")
+    @Operation(summary ="Update job applicant details")
     public RecruitmentApplicantDetail updateApplicantDetails(@RequestBody CreateApplicant updateApplicant, @PathVariable long applicantId) {
         updateApplicant.setId(applicantId);
         return recruitmentApplicantDetailService.update(updateApplicant);
     }
 
     @GetMapping("/apply-for-vacant/{applicantId}/{vacantId}")
-    @ApiOperation("Apply for a job")
+    @Operation(summary = "Apply for a job")
     public RecruitmentApplicantDetail applyingForVacant(@PathVariable long applicantId, @PathVariable long vacantId) {
         return recruitmentApplicantDetailService.applyForManagerVacant(applicantId, vacantId);
     }
 
     @GetMapping("/all-applicant")
-    @ApiOperation("Get all applicant")
+    @Operation(summary = "Get all applicant")
     public Collection<RecruitmentApplicantDetail> getAllApplicant (){
-        return recruitmentApplicantDetailService.findAll();
+        System.out.println(recruitmentApplicantDetailService.findAllAndDeletedIsFalse().stream().findFirst().get().getExperiences());
+        return recruitmentApplicantDetailService.findAllAndDeletedIsFalse();
     }
 
+//    @PostMapping
+
     @DeleteMapping("/delete-applicant/{applicantId}")
-    @ApiOperation("Permanently Delete applicant")
+    @Operation(summary = "Permanently Delete applicant")
     public RecruitmentApplicantDetail delete(@PathVariable long applicantId) {
         recruitmentApplicantDetailService.delete(applicantId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-category/{applicantId}")
-    @ApiOperation("Delete applicant")
+    @Operation(summary = "Delete applicant")
     public RecruitmentApplicantDetail softDelete(@PathVariable long applicantId) {
         recruitmentApplicantDetailService.pseudoDelete(applicantId);
         return null;

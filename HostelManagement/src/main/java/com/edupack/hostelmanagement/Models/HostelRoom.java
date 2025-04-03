@@ -1,6 +1,6 @@
 package com.edupack.hostelmanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.hostelmanagement.Models.Enums.RoomCondition;
 import com.edupack.hostelmanagement.services.commands.CreateHostelRoom;
 import lombok.Getter;

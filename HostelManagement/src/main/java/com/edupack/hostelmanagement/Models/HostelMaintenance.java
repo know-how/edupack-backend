@@ -1,6 +1,6 @@
 package com.edupack.hostelmanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.hostelmanagement.services.commands.CreateHostelMaintenance;
 import lombok.Getter;
 import lombok.Setter;

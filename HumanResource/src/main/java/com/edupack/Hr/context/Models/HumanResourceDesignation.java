@@ -1,12 +1,16 @@
 package com.edupack.Hr.context.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.Payroll.context.Models.HumanResourcePayroll;
+import com.edupack.Payroll.context.Models.HumanResourcePayrollPayGrade;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.Hr.context.services.commands.CreateDesignation;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.util.List;
 
 /**
  * @author knowhow
@@ -31,9 +35,12 @@ public class HumanResourceDesignation extends BaseEntity {
     @Column(nullable=false)
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
+    @ManyToOne()
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private HumanResourceEmployeeGrade grade;
+
+    @ManyToOne()
+    private HumanResourcePayrollPayGrade payGrade;
 
 //    @OneToMany(mappedBy = "position")
 //    List<HumanResourceEmployee> employee;

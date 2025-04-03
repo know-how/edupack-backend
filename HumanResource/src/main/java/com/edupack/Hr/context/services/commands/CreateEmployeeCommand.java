@@ -8,7 +8,8 @@ import lombok.Data;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import java.util.Date;
+
+import java.time.LocalDate;
 
 /**
  * @author knowhow
@@ -45,7 +46,7 @@ public class CreateEmployeeCommand {
     private EmploymentType type;
 
     @NotBlank(message = "Employment status should be provided")
-    private Status status;
+    private EmploymentStatus employmentStatus;
 
     @NotBlank(message = "Martial status should be provided")
     private MaritalStatus maritalStatus;
@@ -61,7 +62,7 @@ public class CreateEmployeeCommand {
     private String nationalId;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy", locale = "en_ZW", timezone = "Africa/Harare")
-    private Date dateOfBirth;
+    private LocalDate dateOfBirth;
 
     @NotBlank(message = "Phone number should be provided")
     private String phoneNumber;
@@ -70,7 +71,7 @@ public class CreateEmployeeCommand {
     private String address;
 
     @NotBlank(message = "Joining date should be provided")
-    private Date joiningDate;
+    private LocalDate joiningDate;
 
     @NotBlank(message = "Nationality should be provided")
     private String nationality;

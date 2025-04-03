@@ -5,6 +5,8 @@ import com.edupack.Leave.context.services.commands.CreateLeaveStageApprover;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * @author knowhow
  * @Project edupack-backend
@@ -13,4 +15,6 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public interface HumanResourcesLeaveStageApproverService extends DomainService<HumanResourcesLeaveStageApprover, CreateLeaveStageApprover,CreateLeaveStageApprover> {
+    List<HumanResourcesLeaveStageApprover> batchCreate(List<CreateLeaveStageApprover> approvers);
+    String removeApprover(long stageId,long approver);
 }

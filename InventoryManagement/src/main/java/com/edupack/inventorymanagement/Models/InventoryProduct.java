@@ -1,6 +1,6 @@
 package com.edupack.inventorymanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.inventorymanagement.services.commands.CreateProduct;
 import lombok.Getter;
 import lombok.Setter;

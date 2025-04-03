@@ -8,6 +8,10 @@ security:
     enabled: false
 
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
   main:
     allow-circular-references:true
   application:
@@ -36,6 +40,9 @@ spring:
 
 jwt:
   secret: "#nNnw@f2q2O(LC%Lgs@GXk80n!gWBlyM"
+
+upload:
+  directory: documents
 
 
 

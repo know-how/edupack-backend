@@ -35,4 +35,11 @@ public class AuthenticationRestController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping(value = "/token/invalidate")
+    @Operation(summary = "Logout")
+    public ResponseEntity<AuthenticationResponse> invalidate(@RequestBody String refresh_token) throws Exception {
+        AuthenticationResponse response = authenticationService.refreshToken(refresh_token);
+        return ResponseEntity.ok(response);
+    }
+
 }

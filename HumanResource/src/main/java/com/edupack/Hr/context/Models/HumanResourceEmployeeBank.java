@@ -1,6 +1,6 @@
 package com.edupack.Hr.context.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.Hr.context.services.commands.CreateEmployeeBankDetailes;
 import com.edupack.parameters.bank.context.Bank;
 import lombok.Getter;

@@ -1,12 +1,15 @@
 package com.edupack.inventorymanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.inventorymanagement.Models.enums.Status;
 import com.edupack.inventorymanagement.services.commands.CreateSalesOrder;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 import java.util.List;
 
@@ -30,8 +33,8 @@ public class InventorySalesOrder extends BaseEntity {
     private InventoryCustomer customer;
 
 
-    private Date orderDate;
-    private Date expectedShippingDate;
+    private LocalDate orderDate;
+    private LocalDate expectedShippingDate;
 
     @Enumerated(EnumType.STRING)
     private Status status;

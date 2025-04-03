@@ -52,13 +52,13 @@ public class CreateRfqHeader {
     @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     @NotBlank(message = "Opening date should be provided")
-    private Date opening_date;
+    private LocalDate openingDate;
 
     @CreationTimestamp
     @Column
     @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     @NotBlank(message = "Closing should be provided")
-    private Date closing_date;
+    private LocalDate closingDate;
 }
  

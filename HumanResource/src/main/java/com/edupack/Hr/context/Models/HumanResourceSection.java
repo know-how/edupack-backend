@@ -1,6 +1,6 @@
 package com.edupack.Hr.context.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.Hr.context.services.commands.CreateSection;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
@@ -33,6 +33,9 @@ public class HumanResourceSection extends BaseEntity {
 
     @Column(nullable = false)
     private String description;
+
+    @ManyToOne
+    private HumanResourceEmployee sectionHead;
 
     @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})

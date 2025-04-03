@@ -2,7 +2,7 @@ package com.edupack.usermanager.user.model;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.usermanager.group.model.UserGroup;
 import com.edupack.usermanager.user.service.create.CreateUserCommand;
 import lombok.Data;

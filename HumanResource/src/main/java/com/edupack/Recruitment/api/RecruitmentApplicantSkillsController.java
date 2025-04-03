@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkills;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkill;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantSkillsService;
 import com.edupack.Recruitment.context.services.commands.CreateSkills;
 import io.swagger.annotations.Api;
@@ -29,27 +29,27 @@ public class RecruitmentApplicantSkillsController {
 
     @PostMapping("/create-applicant-skill")
     @ApiOperation("Create Job applicant skill")
-    public RecruitmentApplicantSkills createApplicantExperience(@RequestBody CreateSkills createSkills) {
+    public RecruitmentApplicantSkill createApplicantExperience(@RequestBody CreateSkills createSkills) {
         return recruitmentApplicantSkillsService.create(createSkills);
     }
 
     @PutMapping("/update-applicant-skill/{skillId}")
     @ApiOperation("Update job applicant experience")
-    public RecruitmentApplicantSkills updateExperience(@RequestBody CreateSkills updateSkills, @PathVariable long skillId) {
+    public RecruitmentApplicantSkill updateExperience(@RequestBody CreateSkills updateSkills, @PathVariable long skillId) {
         updateSkills.setId(skillId);
         return recruitmentApplicantSkillsService.update(updateSkills);
     }
 
     @DeleteMapping("/delete-experience/{skillId}")
     @ApiOperation("Permanently Delete skill")
-    public RecruitmentApplicantSkills delete(@PathVariable long skillId) {
+    public RecruitmentApplicantSkill delete(@PathVariable long skillId) {
         recruitmentApplicantSkillsService.delete(skillId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-education/{skillId}")
     @ApiOperation("Delete applicant skill")
-    public RecruitmentApplicantSkills softDelete(@PathVariable long skillId) {
+    public RecruitmentApplicantSkill softDelete(@PathVariable long skillId) {
         recruitmentApplicantSkillsService.pseudoDelete(skillId);
         return null;
     }

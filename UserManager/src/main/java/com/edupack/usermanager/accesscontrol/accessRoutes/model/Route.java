@@ -1,6 +1,6 @@
 package com.edupack.usermanager.accesscontrol.accessRoutes.model;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.usermanager.accesscontrol.accessRoutes.service.command.CreateRoute;
 import jakarta.persistence.*;
 import lombok.Getter;

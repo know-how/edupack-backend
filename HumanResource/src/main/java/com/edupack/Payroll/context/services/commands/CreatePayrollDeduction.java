@@ -5,6 +5,9 @@ import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
 
+import java.time.LocalDate;
+import java.util.Date;
+
 /**
  * @author knowhow
  * @Project edupack-backend
@@ -16,10 +19,16 @@ public class CreatePayrollDeduction {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Deduction name should be provided")
-    private String name;
+    private Long employeeId; // Changed to Long
 
-    @NotBlank(message = "Deduction percentage should be provide")
-    private Double percentage;
+    private Long deductionTypeId; // Changed to Long
 
+    private LocalDate startDate;
+
+    private LocalDate endDate;
+
+    @NotBlank(message = "Amount should be provided")
+    private Double amount;
+
+    private Boolean isRecurring;
 }

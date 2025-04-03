@@ -1,13 +1,16 @@
 package com.edupack.admission.Models;
 
 import com.edupack.admission.services.commands.CreateAdmissionProgram;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.curriculummanagement.Models.CurriculumProgram;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Date;
 
 /**
@@ -29,11 +32,11 @@ public class AdmissionProgram  extends BaseEntity {
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date applicationStartDate;
+    private LocalDate applicationStartDate;
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date applicationClosingDate;
+    private LocalDate applicationClosingDate;
 
     @OneToOne
     private CurriculumProgram program;

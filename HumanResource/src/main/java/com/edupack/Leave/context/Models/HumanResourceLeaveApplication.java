@@ -2,13 +2,19 @@ package com.edupack.Leave.context.Models;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Leave.context.services.commands.CreateLeaveApplication;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
 import com.edupack.enums.LeaveStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 import java.util.Date;
+import java.util.Date;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -29,12 +35,12 @@ public class HumanResourceLeaveApplication {
     @Column(nullable = false)
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date startDate;
+    private LocalDate startDate;
 
     @Column(nullable = false)
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date endDate;
+    private LocalDate endDate;
 
     @OneToOne
     private HumanResourceEmployee employee;
@@ -46,6 +52,13 @@ public class HumanResourceLeaveApplication {
 
     @Enumerated(EnumType.STRING)
     private LeaveStatus status;
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
+    private HumanResourceLeaveApprovalStage stage;
+
+    @OneToMany
+    private List<HumanResourceLeaveApprovalStageHistory> approvalStageHistories;
 
     public static HumanResourceLeaveApplication fromCommand(CreateLeaveApplication createLeaveApplication){
         if(createLeaveApplication == null){

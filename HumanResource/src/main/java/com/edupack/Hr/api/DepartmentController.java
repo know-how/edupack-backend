@@ -21,7 +21,7 @@ import java.util.Collection;
  */
 @RestController
 @Tag(name = "Human Resource HR")
-@RequestMapping("/v1/hr")
+@RequestMapping("/v1/hr/")
 public class DepartmentController {
     /* Created by knowhow on 14/11/2022 */
     

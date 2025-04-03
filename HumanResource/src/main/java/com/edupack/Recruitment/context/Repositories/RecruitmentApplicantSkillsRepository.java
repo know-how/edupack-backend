@@ -1,6 +1,6 @@
 package com.edupack.Recruitment.context.Repositories;
 
-import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkills;
+import com.edupack.Recruitment.context.Models.RecruitmentApplicantSkill;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
 
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
  * @Date 3/3/2023
  */
 @Repository
-public interface RecruitmentApplicantSkillsRepository extends BaseDao<RecruitmentApplicantSkills> {
+public interface RecruitmentApplicantSkillsRepository extends BaseDao<RecruitmentApplicantSkill> {
     boolean existsBySkillAndApplicantId(String skill, long applicantId);
     boolean existsBySkillAndIdIsNot(String skill, long applicantId);
 }

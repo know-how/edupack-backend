@@ -4,11 +4,15 @@ import com.edupack.Leave.context.Models.HumanResourceLeaveApprovalStage;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveApprovalStageRepository;
 import com.edupack.Leave.context.services.HumanResourceLeaveApprovalStageService;
 import com.edupack.commons.exceptions.InvalidRequestException;
+import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -27,6 +31,27 @@ public class HumanResourceLeaveApprovalStageServiceImpl extends DomainServiceImp
     public HumanResourceLeaveApprovalStageServiceImpl(HumanResourceLeaveApprovalStageRepository humanResourceLeaveApprovalStageRepository) {
         super(humanResourceLeaveApprovalStageRepository);
         this.humanResourceLeaveApprovalStageRepository = humanResourceLeaveApprovalStageRepository;
+    }
+
+    @Override
+    public Integer findMinimum() {
+        return humanResourceLeaveApprovalStageRepository.min();
+    }
+
+    @Override
+    public HumanResourceLeaveApprovalStage findByPriority(int priority) {
+        return humanResourceLeaveApprovalStageRepository.findByPriority(priority)
+                .orElseThrow(()->new RecordNotFoundException("Record not found"));
+    }
+
+    @Override
+    public Integer findMax() {
+        return humanResourceLeaveApprovalStageRepository.max();
+    }
+
+    @Override
+    public HumanResourceLeaveApprovalStage setPriorities(List<Arrays> priority) {
+        return null;
     }
 
     @Override

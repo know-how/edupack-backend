@@ -1,13 +1,15 @@
 package com.edupack.hostelmanagement.Models;
 
 import com.edupack.admission.Models.AdmissionStudent;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.hostelmanagement.services.commands.CreateHostelHistory;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 import java.util.Date;
 
 /**
@@ -29,12 +31,12 @@ public class HostelHistory  extends BaseEntity {
     @Column(nullable = false)
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date check_in_date;
+    private LocalDate checkInDate;
 
     @Column(nullable = false)
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private Date check_out_date;
+    private LocalDate checkOutDate;
 
     @ManyToOne
     @JoinColumn(name = "room_id")

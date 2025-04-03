@@ -8,6 +8,7 @@ import lombok.val;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.Date;
 import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 
@@ -30,9 +31,9 @@ public class HolidaysRestController {
 
     @ApiOperation("Add Holiday")
     @PostMapping
-    public Holiday addHoliday(@RequestParam String date){
-        val localDate = LocalDate.parse(date, DateTimeFormatter.ofPattern("MM/dd/yyyy"));
-        return holidayService.add(localDate);
+    public Holiday addHoliday(@RequestParam LocalDate date){
+//        val localDate = LocalDate.now().parse(date, DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+        return holidayService.add(date);
     }
 
     @ApiOperation("Delete Holiday")

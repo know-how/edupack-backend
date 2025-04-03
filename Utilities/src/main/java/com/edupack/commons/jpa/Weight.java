@@ -1,5 +1,6 @@
 package com.edupack.commons.jpa;
 
+import com.edupack.commons.jpa.Models.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -14,7 +15,7 @@ import jakarta.persistence.MappedSuperclass;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @MappedSuperclass
-public class Weight extends BaseEntity{
+public class Weight extends BaseEntity {
     private String name;
     private Double weight;
 

@@ -1,15 +1,15 @@
 package com.edupack.Payroll.context.Models;
 
-import com.edupack.Hr.context.Models.HumanResourceEmployee;
-import com.edupack.Hr.context.Models.HumanResourceEmployeeBaseSalary;
 import com.edupack.Payroll.context.services.commands.CreatePayroll;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.enums.PayrollStatus;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
-import java.util.List;
+
+import java.time.LocalDate;
+import java.util.Date;
 
 /**
  * @author knowhow
@@ -29,33 +29,22 @@ public class HumanResourcePayroll extends BaseEntity {
     private PayrollStatus status;
 
     @ManyToOne
-    @JoinColumn(name = "salary_id")
-    private HumanResourceEmployeeBaseSalary baseSalary;
+    @JoinColumn(name = "pay_period_id")
+    private HumanResourcePayrollPayPeriod payPeriod;
 
-    @ManyToOne
-    @JoinColumn(name = "employee_id")
-    private HumanResourceEmployee employee;
+    private LocalDate payrollDate;
 
-
-    @OneToMany
-    private List<HumanResourcePayrollEarning> earnings;
-
-    @OneToMany
-    private List<HumanResourcePayrollDeduction> deductions;
-
-    private Double netSalary;
-
-    public static HumanResourcePayroll fromCommand(CreatePayroll createPayroll){
+    public static HumanResourcePayroll fromCommand(CreatePayroll createPayroll) {
         if (createPayroll == null){
             return null;
         }
-        HumanResourcePayroll humanResourcePayroll = new HumanResourcePayroll();
-        humanResourcePayroll.update(createPayroll);
-        return humanResourcePayroll;
+        HumanResourcePayroll payroll = new HumanResourcePayroll();
+        payroll.update(createPayroll);
+        return payroll;
     }
 
-    public void update(CreatePayroll updatePayroll){
-        this.setStatus(updatePayroll.getStatus());
-        this.setNetSalary(updatePayroll.getNetSalary());
+    public void update(CreatePayroll createPayroll) {
+        this.setPayrollDate(createPayroll.getPayrollDate());
+        this.setStatus(createPayroll.getStatus());
     }
 }

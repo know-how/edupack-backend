@@ -1,14 +1,12 @@
 package com.edupack.inventorymanagement.Models;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.inventorymanagement.Models.enums.AdjumentType;
 import com.edupack.inventorymanagement.services.commands.CreateStockAdjustment;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.*;
-import java.util.Date;
 
 /**
  * @author knowhow

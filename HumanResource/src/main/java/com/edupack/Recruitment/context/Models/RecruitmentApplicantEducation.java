@@ -1,7 +1,9 @@
 package com.edupack.Recruitment.context.Models;
 
 import com.edupack.Recruitment.context.services.commands.CreateEducation;
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.enums.EducationLevel;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -27,9 +29,11 @@ public class RecruitmentApplicantEducation extends BaseEntity {
     private String school;
 
     @Column(nullable = false)
-    private String level;
+    @Enumerated(EnumType.STRING)
+    private EducationLevel level;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne()
+    @JsonIgnore
     private RecruitmentApplicantDetail applicant;
 
     public static RecruitmentApplicantEducation fromCommand(CreateEducation createEducation){

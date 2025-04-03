@@ -1,6 +1,6 @@
 package com.edupack.usermanager.accesscontrol.userauthorities.model;
 
-import com.edupack.commons.jpa.BaseEntity;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.usermanager.accesscontrol.authorities.model.Authority;
 import com.edupack.usermanager.user.model.User;
 import lombok.Data;
