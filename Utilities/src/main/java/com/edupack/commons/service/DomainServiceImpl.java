@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 import static java.util.Objects.isNull;
 
@@ -61,6 +62,37 @@ public abstract class DomainServiceImpl<T, C, U> implements DomainService<T, C, 
         val spec = new CustomSpecificationTemplateImplBuilder<T>()
                 .buildSpecification(searchQuery);
         return repository.findAll(spec, pageable);
+    }
+
+    @Override
+    public Page<T> findAllAndDeletedIsFalse(Pageable pageable, String searchQuery) {
+
+        // 1. Create the base Specification for 'deleted = false'
+        // This predicate ensures that only entities where 'deleted' field is false are returned.
+        // It's robust against 'deleted' being null (null is not false).
+        Specification<T> deletedFalseSpec = (root, query, criteriaBuilder) ->
+                criteriaBuilder.isFalse(root.get("deleted"));
+
+        // 2. Initialize the final specification with the 'deleted = false' filter.
+        // This will be the starting point for our combined filter.
+        Specification<T> finalSpec = deletedFalseSpec;
+
+        // 3. Check if a searchQuery is provided and is not empty (after trimming whitespace).
+        // If it is, build the search specification and combine it with the 'deleted = false' spec.
+        if (!Objects.isNull(searchQuery) && !searchQuery.trim().isEmpty()) {
+            // Assuming CustomSpecificationTemplateImplBuilder correctly builds a Specification<T>
+            // based on the provided search query.
+            Specification<T> searchSpec = new CustomSpecificationTemplateImplBuilder<T>()
+                    .buildSpecification(searchQuery);
+
+            // Combine the 'deleted = false' specification with the search query specification
+            // using a logical AND. This means both conditions must be met.
+            finalSpec = finalSpec.and(searchSpec);
+        }
+
+        // 4. Execute the findAll method on the repository with the combined specification
+        // and the provided Pageable object. This returns a Page of entities.
+        return repository.findAll(finalSpec, pageable);
     }
 
     @Override

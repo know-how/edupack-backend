@@ -11,8 +11,8 @@ import com.edupack.Recruitment.context.services.RecruitmentApplicantDetailServic
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;
 import com.edupack.enums.Title;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +36,7 @@ import java.util.UUID;
  * @Date 20/2/2023
  */
 @RestController
-@Api("Human Resource Recruitment")
+@Tag(name= "Human Resource Recruitment")
 @RequestMapping("/v1/hr/recruitment")
 public class RecruitmentApplicantDetailController {
     /* Created by knowhow on 20/2/2023 */

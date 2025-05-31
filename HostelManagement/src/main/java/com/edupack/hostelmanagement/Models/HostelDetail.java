@@ -33,7 +33,7 @@ public class HostelDetail extends BaseEntity {
     @NotBlank
     private String address;
 
-    private int total_rooms;
+    private int totalRooms;
 
     public static HostelDetail fromCommand(CreateHostel createHostel){
         if (createHostel == null) {
@@ -48,7 +48,7 @@ public class HostelDetail extends BaseEntity {
     public void update(CreateHostel updateHostel) {
         this.setName(updateHostel.getName());
         this.setAddress(updateHostel.getAddress());
-        this.setTotal_rooms(updateHostel.getTotal_rooms());
+        this.setTotalRooms(updateHostel.getTotal_rooms());
     }
 }
  

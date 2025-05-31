@@ -40,11 +40,11 @@ public class AdmissionAcademicYear  extends BaseEntity {
     @Column(nullable = false)
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private LocalDate semester_start;
+    private LocalDate semesterStart;
 
     @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    private LocalDate semester_end;
+    private LocalDate semesterEnd;
 
     public static AdmissionAcademicYear fromCommand(CreateAcademicYear createAcademicYear){
         if (createAcademicYear == null) {
@@ -58,8 +58,8 @@ public class AdmissionAcademicYear  extends BaseEntity {
 
     private void update(CreateAcademicYear updateAcademicYear) {
         this.setYear(updateAcademicYear.getYear());
-        this.setSemester_start(updateAcademicYear.getSemester_start());
-        this.setSemester_end(updateAcademicYear.getSemester_end());
+        this.setSemesterStart(updateAcademicYear.getSemester_start());
+        this.setSemesterEnd(updateAcademicYear.getSemester_end());
     }
 }
  

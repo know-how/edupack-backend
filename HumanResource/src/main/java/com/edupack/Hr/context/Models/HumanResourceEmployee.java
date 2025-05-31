@@ -160,7 +160,7 @@ public class HumanResourceEmployee extends BaseEntity {
         this.setJoiningDate(employeeCommand.getJoiningDate());
         this.setNationality(employeeCommand.getNationality());
         this.setReligion(employeeCommand.getReligion());
-        this.setEnabled(true);
+        this.setEnabled(false);
         this.setDriverLicenseNumber(employeeCommand.getDriverLicenseNumber());
 
     }

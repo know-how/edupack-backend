@@ -1,15 +1,14 @@
 package com.edupack.Recruitment.api;
 
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
-import com.edupack.Recruitment.context.Models.RecruitmentJobCategory;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantApprovalStageService;
 import com.edupack.commons.jpa.commands.CreateStage;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
@@ -51,6 +50,25 @@ public class RecruitmentApplicantApprovalStageController {
     @Operation(summary = "Get all Job applicant approval stage")
     public Collection<RecruitmentApplicantApprovalStage> getAllRecruitmentApprovalStages(){
         return recruitmentApplicantApprovalStageService.findAllAndDeletedIsFalse();
+    }
+
+    @GetMapping("/all-recruitment-approval-stages-pageable")
+    @Operation(summary = "Get All Recruitment Approval Stages Pageable")
+    public Page<RecruitmentApplicantApprovalStage> getAllRecruitmentApprovalStagesPageable(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  recruitmentApplicantApprovalStageService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
     @GetMapping("/get-all-recruitment-stages-by-priority")

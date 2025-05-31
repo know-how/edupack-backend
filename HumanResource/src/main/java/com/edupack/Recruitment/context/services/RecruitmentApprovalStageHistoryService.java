@@ -16,4 +16,5 @@ import java.util.Collection;
 public interface RecruitmentApprovalStageHistoryService extends DomainService<RecruitmentApprovalStageHistory, CreateRecruitmentApprovalStageHistory, CreateRecruitmentApprovalStageHistory> {
     Collection<RecruitmentApprovalStageHistory> getStageHistories(Long applicantId, Long vacantId);
     ApplicantJobVacantStageHistory getApplicantJobVacantStageHistories(Long applicantId, Long vacantId);
+    RecruitmentApprovalStageHistory getApplicantJobVacantStageLatestHistory(Long applicantId, Long vacantId);
 }

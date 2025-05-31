@@ -90,7 +90,7 @@ public class RecruitmentApprovalStageHistoryServiceImpl extends DomainServiceImp
 
         } catch (Exception e) {
             log.error("Error creating RecruitmentApprovalStageHistory: {}", e.getMessage(), e);
-            throw new RuntimeException("Error creating RecruitmentApprovalStageHistory: " + e.getMessage());  //Improve the exception message
+            throw new RuntimeException(e.getMessage());  //Improve the exception message
         }
     }
 
@@ -136,6 +136,12 @@ public class RecruitmentApprovalStageHistoryServiceImpl extends DomainServiceImp
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public RecruitmentApprovalStageHistory getApplicantJobVacantStageLatestHistory(Long applicantId, Long vacantId) {
+        return recruitmentApprovalStageHistoryRepository.findFirstByApplicant_IdAndVacant_IdOrderByIdDesc(applicantId,vacantId)
+                .orElseThrow(() -> new IllegalArgumentException("No history set yet"));
     }
 
     private void updateApplicantJobVacantStage(RecruitmentApplicantDetail applicant, RecruitmentJobVacant vacant, RecruitmentApplicantApprovalStage currentStage, ApprovalStatus outcome) {

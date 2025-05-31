@@ -20,13 +20,16 @@ public class CreateInterview {
     private Long id;
 
     @NotBlank(message="Personality score should be provided")
-    private Integer personality_score;
+    private Integer personalityScore;
 
     @NotBlank(message="Appearance score should be provided")
-    private Integer appearance_score;
+    private Integer appearanceScore;
 
     @NotBlank(message="Confidence score should be provided")
-    private Integer confidence_score;
+    private Integer confidenceScore;
+
+    @NotBlank(message="Knowledge score should be provided")
+    private Integer knowledgeScore;
 
     @NotBlank(message="Notes score should be provided")
     private String notes;
@@ -34,8 +37,10 @@ public class CreateInterview {
     @NotBlank(message="priority score should be provided")
     private Priority priority;
 
+    @NotBlank(message="priority score should be provided")
+    private Long employee;
 
     private long applicant;
-    private long createdBy;
+    private long selectedVacancyId;
 }
  

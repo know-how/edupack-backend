@@ -66,9 +66,8 @@ public class AdmissionSemesterController {
 
     @DeleteMapping("/delete-semester/{semesterId}")
     @Operation(summary = "Permanently Delete semester")
-    public AdmissionSemester delete(@PathVariable long semesterId) {
+    public void delete(@PathVariable long semesterId) {
         admissionSemesterService.delete(semesterId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-semester/{semesterId}")

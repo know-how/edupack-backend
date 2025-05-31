@@ -13,6 +13,8 @@ public interface DomainService<T, C, U> {
 
     Page<T> findAll(Pageable pageable, String searchQuery);
 
+    Page<T> findAllAndDeletedIsFalse(Pageable pageable, String searchQuery);
+
     T create(C c);
 
     T update(U u);

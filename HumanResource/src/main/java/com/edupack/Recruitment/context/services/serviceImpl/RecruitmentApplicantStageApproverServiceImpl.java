@@ -50,7 +50,7 @@ implements RecruitmentApplicantStageApproverService {
     public RecruitmentApplicantStageApprover create(CreateRecruitmentStageApprover createRecruitmentStageApprover) {
         try{
             val approver = humanResourceEmployeeRepository.findById(createRecruitmentStageApprover.getApprover())
-                    .orElseThrow(()->new RecordNotFoundException("Approver not found in database"));
+                    .orElseThrow(()->new RecordNotFoundException("The selected Approver is not found in database"));
             val stage = recruitmentApplicantApprovalStageRepository.findById(createRecruitmentStageApprover.getStage())
                     .orElseThrow(()->new RecordNotFoundException("Stage not found in database"));
             RecruitmentApplicantStageApprover recruitmentApplicantStageApprover =new RecruitmentApplicantStageApprover();

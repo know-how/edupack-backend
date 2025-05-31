@@ -1,9 +1,9 @@
 package com.edupack.Leave.context.services.serviceImpl;
 
 import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
-import com.edupack.Leave.context.Models.HumanResourcesLeaveStageApprover;
+import com.edupack.Leave.context.Models.HumanResourceLeaveStageApprover;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveApprovalStageRepository;
-import com.edupack.Leave.context.Repositories.HumanResourcesLeaveStageApproverRepository;
+import com.edupack.Leave.context.Repositories.HumanResourceLeaveStageApproverRepository;
 import com.edupack.Leave.context.services.HumanResourcesLeaveStageApproverService;
 import com.edupack.Leave.context.services.commands.CreateLeaveStageApprover;
 import com.edupack.commons.exceptions.InvalidRequestException;
@@ -24,33 +24,33 @@ import java.util.stream.Collectors;
  */
 @Service
 @Slf4j
-public class HumanResourcesLeaveStageApproverServiceImpl extends DomainServiceImpl<HumanResourcesLeaveStageApprover, CreateLeaveStageApprover,CreateLeaveStageApprover> implements
+public class HumanResourcesLeaveStageApproverServiceImpl extends DomainServiceImpl<HumanResourceLeaveStageApprover, CreateLeaveStageApprover,CreateLeaveStageApprover> implements
         HumanResourcesLeaveStageApproverService {
 
-    private final HumanResourcesLeaveStageApproverRepository humanResourcesLeaveStageApproverRepository;
+    private final HumanResourceLeaveStageApproverRepository humanResourceLeaveStageApproverRepository;
     private final HumanResourceLeaveApprovalStageRepository humanResourceLeaveApprovalStageRepository;
     private  final HumanResourceEmployeeRepository humanResourceEmployeeRepository;
 
     public HumanResourcesLeaveStageApproverServiceImpl(
-            HumanResourcesLeaveStageApproverRepository humanResourcesLeaveStageApproverRepository, HumanResourceLeaveApprovalStageRepository humanResourceLeaveApprovalStageRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository
+            HumanResourceLeaveStageApproverRepository humanResourceLeaveStageApproverRepository, HumanResourceLeaveApprovalStageRepository humanResourceLeaveApprovalStageRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository
     ) {
-        super(humanResourcesLeaveStageApproverRepository);
-        this.humanResourcesLeaveStageApproverRepository = humanResourcesLeaveStageApproverRepository;
+        super(humanResourceLeaveStageApproverRepository);
+        this.humanResourceLeaveStageApproverRepository = humanResourceLeaveStageApproverRepository;
         this.humanResourceLeaveApprovalStageRepository = humanResourceLeaveApprovalStageRepository;
         this.humanResourceEmployeeRepository = humanResourceEmployeeRepository;
     }
 
     @Override
-    public HumanResourcesLeaveStageApprover create(CreateLeaveStageApprover createLeaveStageApprover) {
+    public HumanResourceLeaveStageApprover create(CreateLeaveStageApprover createLeaveStageApprover) {
         try{
             val approver = humanResourceEmployeeRepository.findById(createLeaveStageApprover.getApprover())
                     .orElseThrow(() -> new RecordNotFoundException("Employee to approve is not found"));
             val stage = humanResourceLeaveApprovalStageRepository.findById(createLeaveStageApprover.getStage())
                     .orElseThrow(() -> new RecordNotFoundException("Leave stage to approve is not found"));
-            HumanResourcesLeaveStageApprover humanResourcesLeaveStageApprover =new HumanResourcesLeaveStageApprover();
-            humanResourcesLeaveStageApprover.setApprover(approver);
-            humanResourcesLeaveStageApprover.setStage(stage);
-            return humanResourcesLeaveStageApproverRepository.save(humanResourcesLeaveStageApprover);
+            HumanResourceLeaveStageApprover humanResourceLeaveStageApprover =new HumanResourceLeaveStageApprover();
+            humanResourceLeaveStageApprover.setApprover(approver);
+            humanResourceLeaveStageApprover.setStage(stage);
+            return humanResourceLeaveStageApproverRepository.save(humanResourceLeaveStageApprover);
         }catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);
@@ -59,27 +59,32 @@ public class HumanResourcesLeaveStageApproverServiceImpl extends DomainServiceIm
     }
 
     @Override
-    public HumanResourcesLeaveStageApprover update(CreateLeaveStageApprover createLeaveStageApprover) {
+    public HumanResourceLeaveStageApprover update(CreateLeaveStageApprover createLeaveStageApprover) {
         return null;
     }
 
     @Override
-    protected Class<HumanResourcesLeaveStageApprover> getEntityClass() {
+    protected Class<HumanResourceLeaveStageApprover> getEntityClass() {
         return null;
     }
 
     @Override
-    public List<HumanResourcesLeaveStageApprover> batchCreate(List<CreateLeaveStageApprover> approvers) {
+    public List<HumanResourceLeaveStageApprover> batchCreate(List<CreateLeaveStageApprover> approvers) {
         try{
+
             if (approvers == null || approvers.isEmpty()) {
                 throw new InvalidRequestException("No approver found");
             }
-            List<HumanResourcesLeaveStageApprover> entities = approvers.stream()
+            System.out.println(approvers.toString());
+            List<HumanResourceLeaveStageApprover> entities = approvers.stream()
                     .map(this::convertToEntity)
                     .collect(Collectors.toList());
 
+            System.out.println(entities.toString());
+
             // Save all the entities at once
-            return humanResourcesLeaveStageApproverRepository.saveAll(entities);
+            return null;
+//            return humanResourceLeaveStageApproverRepository.saveAll(entities);
 
 
         }catch (Exception ex) {
@@ -95,7 +100,7 @@ public class HumanResourcesLeaveStageApproverServiceImpl extends DomainServiceIm
         try{
             val employee = humanResourceEmployeeRepository.findById(approver)
                     .orElseThrow(()->new RecordNotFoundException("Approver not found in database"));
-            humanResourcesLeaveStageApproverRepository.deleteByStageIdAndApprover(stageId, approver);
+            humanResourceLeaveStageApproverRepository.deleteByStageIdAndApprover(stageId, approver);
             return "Successfully deleted approver  " + employee.getFirstname() + " " + employee.getLastname();
         }catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
@@ -103,16 +108,16 @@ public class HumanResourcesLeaveStageApproverServiceImpl extends DomainServiceIm
         }
     }
 
-    private HumanResourcesLeaveStageApprover convertToEntity(CreateLeaveStageApprover createApprover) {
+    private HumanResourceLeaveStageApprover convertToEntity(CreateLeaveStageApprover createApprover) {
 
         val approver = humanResourceEmployeeRepository.findById(createApprover.getApprover())
                 .orElseThrow(()->new RecordNotFoundException("Approver not found in database"));
         val stage = humanResourceLeaveApprovalStageRepository.findById(createApprover.getStage())
                 .orElseThrow(()->new RecordNotFoundException("Stage not found in database"));
 
-        HumanResourcesLeaveStageApprover humanResourcesLeaveStageApprover =new HumanResourcesLeaveStageApprover();
-        humanResourcesLeaveStageApprover.setApprover(approver);
-        humanResourcesLeaveStageApprover.setStage(stage);
-        return humanResourcesLeaveStageApprover;
+        HumanResourceLeaveStageApprover humanResourceLeaveStageApprover =new HumanResourceLeaveStageApprover();
+        humanResourceLeaveStageApprover.setApprover(approver);
+        humanResourceLeaveStageApprover.setStage(stage);
+        return humanResourceLeaveStageApprover;
     }
 }

@@ -12,5 +12,5 @@ import com.edupack.commons.service.DomainService;
  * @DATE : 01/24/2025
  */
 public interface HumanResourceLeaveApplicationService extends DomainService<HumanResourceLeaveApplication, CreateLeaveApplication,CreateLeaveApplication> {
-    HumanResourceLeaveApplication approveLeave(CreateApprovalStageHistory createApprovalStageHistory);
+//    HumanResourceLeaveApplication approveLeave(CreateApprovalStageHistory createApprovalStageHistory);
 }

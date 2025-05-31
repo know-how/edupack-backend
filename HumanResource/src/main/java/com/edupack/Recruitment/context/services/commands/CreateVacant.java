@@ -1,6 +1,9 @@
 package com.edupack.Recruitment.context.services.commands;
 
+import com.edupack.enums.EmploymentType;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
@@ -30,6 +33,8 @@ public class CreateVacant {
     @NotBlank(message = "Department should be provided")
     private Long subDepartment;
 
+    private Long section;
+
     @NotBlank(message = "Opening date should be provided")
     private LocalDate openingDate;
 
@@ -43,6 +48,10 @@ public class CreateVacant {
 
     @NotBlank(message = "Required number should be provided")
     private Integer required;
+
+    @Enumerated(EnumType.STRING)
+    @NotBlank(message = "Job type should be provided")
+    private EmploymentType jobType;
 
 }
  

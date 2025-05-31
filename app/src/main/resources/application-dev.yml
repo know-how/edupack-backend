@@ -5,7 +5,7 @@ server:
 
 security:
   basic:
-    enabled: false
+    enabled: true
 
 spring:
   servlet:

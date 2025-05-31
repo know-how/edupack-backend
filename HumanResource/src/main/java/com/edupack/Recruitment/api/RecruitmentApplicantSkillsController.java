@@ -5,6 +5,8 @@ import com.edupack.Recruitment.context.services.RecruitmentApplicantSkillsServic
 import com.edupack.Recruitment.context.services.commands.CreateSkills;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -14,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
  * @Date 5/3/2023
  */
 @RestController
-@Api("Human Resource Recruitment")
+@Tag(name = "Human Resource Recruitment")
 @RequestMapping("/v1/hr/recruitment")
 public class RecruitmentApplicantSkillsController {
     /* Created by knowhow on 5/3/2023 */
@@ -28,27 +30,27 @@ public class RecruitmentApplicantSkillsController {
 
 
     @PostMapping("/create-applicant-skill")
-    @ApiOperation("Create Job applicant skill")
+    @Operation(summary = "Create Job applicant skill")
     public RecruitmentApplicantSkill createApplicantExperience(@RequestBody CreateSkills createSkills) {
         return recruitmentApplicantSkillsService.create(createSkills);
     }
 
     @PutMapping("/update-applicant-skill/{skillId}")
-    @ApiOperation("Update job applicant experience")
+    @Operation(summary = "Update job applicant experience")
     public RecruitmentApplicantSkill updateExperience(@RequestBody CreateSkills updateSkills, @PathVariable long skillId) {
         updateSkills.setId(skillId);
         return recruitmentApplicantSkillsService.update(updateSkills);
     }
 
     @DeleteMapping("/delete-experience/{skillId}")
-    @ApiOperation("Permanently Delete skill")
+    @Operation(summary = "Permanently Delete skill")
     public RecruitmentApplicantSkill delete(@PathVariable long skillId) {
         recruitmentApplicantSkillsService.delete(skillId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-education/{skillId}")
-    @ApiOperation("Delete applicant skill")
+    @Operation(summary = "Delete applicant skill")
     public RecruitmentApplicantSkill softDelete(@PathVariable long skillId) {
         recruitmentApplicantSkillsService.pseudoDelete(skillId);
         return null;

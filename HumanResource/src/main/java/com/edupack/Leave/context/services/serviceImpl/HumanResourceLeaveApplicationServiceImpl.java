@@ -85,33 +85,33 @@ public class HumanResourceLeaveApplicationServiceImpl extends DomainServiceImpl<
         }
     }
 
-    @Override
-    public HumanResourceLeaveApplication approveLeave(CreateApprovalStageHistory createApprovalStageHistory) {
-        try {
-            HumanResourceLeaveApplication leaveApplication = findById(createApprovalStageHistory.getId());
-             val prevStage = leaveApplication.getStage().getPriority()  - 1;
-            val newStage = leaveApplication.getStage().getPriority() + 1;
-            val lastStage = leaveApprovalStageRepository.max();
-
-            val nextStage = leaveApprovalStageRepository.findByPriority(newStage);
-            nextStage.ifPresent(leaveApplication::setStage);
-
-            if (Objects.equals(lastStage, leaveApplication.getStage().getPriority())) {
-                leaveApplication.setStatus(LeaveStatus.APPROVED);
-            }
-
-            val approvalHistory = new HumanResourceLeaveApprovalStageHistory();
-
-            approvalHistory.setLeaveApplication(leaveApplication);
-            approvalHistory.setLeaveApprovalStage(leaveApplication.getStage());
-            approvalHistory.setOutcomeStatus(createApprovalStageHistory.getOutcome());
-            humanResourceLeaveApprovalStageHistoryRepository.save(approvalHistory);
-
-
-            leaveApplication.setStatus(LeaveStatus.APPROVED);
-            return humanResourceLeaveApplicationRepository.save(leaveApplication);
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
-        }
-    }
+//    @Override
+//    public HumanResourceLeaveApplication approveLeave(CreateApprovalStageHistory createApprovalStageHistory) {
+//        try {
+//            HumanResourceLeaveApplication leaveApplication = findById(createApprovalStageHistory.getId());
+//             val prevStage = leaveApplication.getStage().getPriority()  - 1;
+//            val newStage = leaveApplication.getStage().getPriority() + 1;
+//            val lastStage = leaveApprovalStageRepository.max();
+//
+//            val nextStage = leaveApprovalStageRepository.findByPriority(newStage);
+//            nextStage.ifPresent(leaveApplication::setStage);
+//
+//            if (Objects.equals(lastStage, leaveApplication.getStage().getPriority())) {
+//                leaveApplication.setStatus(LeaveStatus.APPROVED);
+//            }
+//
+//            val approvalHistory = new HumanResourceLeaveApprovalStageHistory();
+//
+//            approvalHistory.setLeaveApplication(leaveApplication);
+//            approvalHistory.setLeaveApprovalStage(leaveApplication.getStage());
+//            approvalHistory.setOutcomeStatus(createApprovalStageHistory.getOutcome());
+//            humanResourceLeaveApprovalStageHistoryRepository.save(approvalHistory);
+//
+//
+//            leaveApplication.setStatus(LeaveStatus.APPROVED);
+//            return humanResourceLeaveApplicationRepository.save(leaveApplication);
+//        } catch (RuntimeException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
 }

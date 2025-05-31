@@ -20,7 +20,7 @@ public class CreateSupplierDocumentType {
     @NotBlank(message = "Type should be provided")
     private String name;
 
-    @NotBlank(message = "Document should be provided")
+    @NotBlank(message = "Attachment should be provided")
     private Boolean mandatory;
 }
  

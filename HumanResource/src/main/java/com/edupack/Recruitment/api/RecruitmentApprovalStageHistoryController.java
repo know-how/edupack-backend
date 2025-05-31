@@ -1,11 +1,9 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
 import com.edupack.Recruitment.context.Models.RecruitmentApprovalStageHistory;
 import com.edupack.Recruitment.context.services.DTO.ApplicantJobVacantStageHistory;
 import com.edupack.Recruitment.context.services.RecruitmentApprovalStageHistoryService;
 import com.edupack.Recruitment.context.services.commands.CreateRecruitmentApprovalStageHistory;
-import com.edupack.commons.jpa.commands.CreateStage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
@@ -44,5 +42,11 @@ public class RecruitmentApprovalStageHistoryController {
     @Operation(summary = "Get applicant job stage")
     public ApplicantJobVacantStageHistory getApplicantJobVacantStageHistories(@PathVariable long applicantId, @PathVariable long vacantId) {
         return recruitmentApprovalStageHistoryService.getApplicantJobVacantStageHistories(applicantId,vacantId);
+    }
+
+    @GetMapping("/get-applicant-vacant-latest-stage-history/{applicantId}/{vacantId}")
+    @Operation(summary = "Get latest job stage history")
+    public RecruitmentApprovalStageHistory getApplicantJobVacantStageLatestHistory(@PathVariable long applicantId, @PathVariable long vacantId) {
+        return recruitmentApprovalStageHistoryService.getApplicantJobVacantStageLatestHistory(applicantId,vacantId);
     }
 }

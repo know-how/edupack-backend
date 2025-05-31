@@ -1,6 +1,5 @@
 package com.edupack.Leave.context.Models;
 
-import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
 import com.edupack.commons.Entity.Approver;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,7 +15,7 @@ import jakarta.persistence.*;
 @Entity
 @Getter
 @Setter
-public class HumanResourcesLeaveStageApprover extends Approver {
+public class HumanResourceLeaveStageApprover extends Approver {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

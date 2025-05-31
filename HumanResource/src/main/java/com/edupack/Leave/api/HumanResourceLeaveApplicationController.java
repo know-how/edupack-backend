@@ -45,11 +45,11 @@ public class HumanResourceLeaveApplicationController {
     public HumanResourceLeaveApplication getLeaveApplication(@PathVariable Long leaveApplicationId) {
         return leaveApplicationService.findById(leaveApplicationId);
     }
-    @PostMapping("/approve-leave-application/{leaveApplicationId}")
-    @Operation(summary = "Approve Leave Application")
-    public HumanResourceLeaveApplication approveLeave(@RequestBody CreateApprovalStageHistory createApprovalStageHistory){
-        return leaveApplicationService.approveLeave(createApprovalStageHistory);
-    }
+//    @PostMapping("/approve-leave-application/{leaveApplicationId}")
+//    @Operation(summary = "Approve Leave Application")
+//    public HumanResourceLeaveApplication approveLeave(@RequestBody CreateApprovalStageHistory createApprovalStageHistory){
+//        return leaveApplicationService.approveLeave(createApprovalStageHistory);
+//    }
 
     @DeleteMapping("/delete-leave-application/{leaveApplicationId}")
     @Operation(summary = "Delete leave application by id")

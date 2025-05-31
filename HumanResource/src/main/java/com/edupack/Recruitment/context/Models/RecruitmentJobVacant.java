@@ -1,9 +1,11 @@
 package com.edupack.Recruitment.context.Models;
 
+import com.edupack.Hr.context.Models.HumanResourceSection;
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
 import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.Hr.context.Models.HumanResourceDesignation;
 import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
+import com.edupack.enums.EmploymentType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
@@ -41,6 +43,10 @@ public class RecruitmentJobVacant extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
+    private HumanResourceSection section;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private RecruitmentJobCategory category;
 
     @Temporal(TemporalType.DATE)
@@ -62,6 +68,9 @@ public class RecruitmentJobVacant extends BaseEntity {
     @Column(nullable=false)
     private Boolean departmentRequest;
 
+    @Enumerated(EnumType.STRING)
+    private EmploymentType jobType;
+
     @JsonIgnoreProperties(value = {"vacancies", "hibernateLazyInitializer"}) //changed to vacancies
     @ManyToMany(mappedBy = "vacancies", fetch = FetchType.EAGER)
     private List<RecruitmentApplicantDetail> applicants;
@@ -81,6 +90,7 @@ public class RecruitmentJobVacant extends BaseEntity {
         this.setClosingDate(updateVacant.getClosingDate());
         this.setOpeningDate(updateVacant.getOpeningDate());
         this.setDepartmentRequest(updateVacant.getDepartmentRequest());
+        this.setJobType(updateVacant.getJobType());
     }
 
 }

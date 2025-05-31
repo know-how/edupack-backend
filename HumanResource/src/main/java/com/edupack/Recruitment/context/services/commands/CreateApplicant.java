@@ -8,6 +8,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.Data;
 
 import jakarta.persistence.Temporal;
@@ -71,6 +73,7 @@ public class CreateApplicant {
     @NotBlank(message = "Resume should be provided pdf with qualifications")
     private String resume;
 
+    @Enumerated(EnumType.STRING)
     private EmploymentStatus employmentStatus;
 
     @NotBlank(message = "Marital status should be provided")

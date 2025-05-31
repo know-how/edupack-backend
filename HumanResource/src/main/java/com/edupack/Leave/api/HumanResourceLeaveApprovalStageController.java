@@ -6,7 +6,9 @@ import com.edupack.commons.jpa.commands.CreateStage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,8 +32,8 @@ public class HumanResourceLeaveApprovalStageController {
         this.humanResourceLeaveApprovalStageService = humanResourceLeaveApprovalStageService;
     }
 
-    @PostMapping("/create-applicant-approval-stage")
-    @Operation(summary = "Create Job applicant approval stage")
+    @PostMapping("/create-leave-approval-stage")
+    @Operation(summary = "Create leave approval stage")
     public HumanResourceLeaveApprovalStage createApplicantStage(@RequestBody CreateStage createStage) {
         return humanResourceLeaveApprovalStageService.create(createStage);
     }
@@ -46,6 +48,25 @@ public class HumanResourceLeaveApprovalStageController {
     @Operation(summary = "Get all Job applicant approval stage")
     public Collection<HumanResourceLeaveApprovalStage> getAllRecruitmentApprovalStages(){
         return humanResourceLeaveApprovalStageService.findAllAndDeletedIsFalse();
+    }
+
+    @GetMapping("/all-leave-approval-stages-pageable")
+    @Operation(summary = "Get All Leave Approval Stages Pageable")
+    public Page<HumanResourceLeaveApprovalStage> getAllPageableLeaveApprovalStages(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  humanResourceLeaveApprovalStageService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
     @GetMapping("/get-all-leave-stages-by-priority")

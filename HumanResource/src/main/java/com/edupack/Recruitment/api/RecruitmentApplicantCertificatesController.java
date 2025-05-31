@@ -5,6 +5,8 @@ import com.edupack.Recruitment.context.services.RecruitmentApplicantCertificates
 import com.edupack.Recruitment.context.services.commands.CreateApplicantCertificates;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -15,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
  */
 
 @RestController
-@Api("Human Resource Recruitment")
+@Tag(name = "Human Resource Recruitment")
 @RequestMapping("/v1/hr/recruitment")
 public class RecruitmentApplicantCertificatesController {
     /* Created by knowhow on 5/3/2023 */
@@ -27,27 +29,27 @@ public class RecruitmentApplicantCertificatesController {
     }
 
     @PostMapping("/create-applicant-certificates")
-    @ApiOperation("Create Job applicant certificates")
+    @Operation(summary = "Create Job applicant certificates")
     public RecruitmentApplicantCertificates createApplicantCertificates(@RequestBody CreateApplicantCertificates createApplicantCertificates) {
         return recruitmentApplicantCertificatesService.create(createApplicantCertificates);
     }
 
     @PutMapping("/update-applicant-certificates/{certificateId}")
-    @ApiOperation("Update job applicant certificates")
+    @Operation(summary = "Update job applicant certificates")
     public RecruitmentApplicantCertificates updateCertificates(@RequestBody CreateApplicantCertificates updateApplicantCertificates, @PathVariable long certificateId) {
         updateApplicantCertificates.setId(certificateId);
         return recruitmentApplicantCertificatesService.update(updateApplicantCertificates);
     }
 
     @DeleteMapping("/delete-certificate/{certificateId}")
-    @ApiOperation("Permanently Delete applicant")
+    @Operation(summary = "Permanently Delete applicant")
     public RecruitmentApplicantCertificates delete(@PathVariable long certificateId) {
         recruitmentApplicantCertificatesService.delete(certificateId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-certificate/{certificateId}")
-    @ApiOperation("Delete applicant certificate")
+    @Operation(summary = "Delete applicant certificate")
     public RecruitmentApplicantCertificates softDelete(@PathVariable long certificateId) {
         recruitmentApplicantCertificatesService.pseudoDelete(certificateId);
         return null;

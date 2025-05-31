@@ -24,17 +24,17 @@ public class CreateSupplierDocument {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Document should be provided")
+    @NotBlank(message = "Attachment should be provided")
     private String docUrl;
 
     @UpdateTimestamp
     @Column
     @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    @NotBlank(message = "Document validity be provided")
+    @NotBlank(message = "Attachment validity be provided")
     private LocalDate validUntil;
 
-    @NotBlank(message = "Document type be provided")
+    @NotBlank(message = "Attachment type be provided")
     private Long documentType;
 
     @NotBlank(message = "Supplier should be provided")

@@ -1,6 +1,6 @@
 package com.edupack.Leave.api;
 
-import com.edupack.Leave.context.Models.HumanResourcesLeaveStageApprover;
+import com.edupack.Leave.context.Models.HumanResourceLeaveStageApprover;
 import com.edupack.Leave.context.services.HumanResourcesLeaveStageApproverService;
 import com.edupack.Leave.context.services.commands.CreateLeaveStageApprover;
 import io.swagger.annotations.ApiOperation;
@@ -28,7 +28,7 @@ public class HumanResourcesLeaveStageApproverController {
 
     @PostMapping("/create-leave-stage-approver")
     @Operation(summary = "Add leave stage approver")
-    public List<HumanResourcesLeaveStageApprover> addStageApprover(@RequestBody List<CreateLeaveStageApprover> createStageApprover) {
+    public List<HumanResourceLeaveStageApprover> addStageApprover(@RequestBody List<CreateLeaveStageApprover> createStageApprover) {
         return rumanResourceLeaveStageApproverService.batchCreate(createStageApprover);
     }
 

@@ -26,7 +26,7 @@ public class CreateDocument {
     @NotBlank(message = "Employee file description Should be provided eg cv/qualification/displinary")
     private String description;
 
-    @NotBlank(message = "Document should belong to an employee")
+    @NotBlank(message = "Attachment should belong to an employee")
     private long employee;
 }
  

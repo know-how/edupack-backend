@@ -1,6 +1,8 @@
 package com.edupack.Leave.context.services.serviceImpl;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveAttachmentType;
 import com.edupack.Leave.context.Models.HumanResourceLeaveType;
+import com.edupack.Leave.context.Repositories.HumanResourceLeaveAttachmentTypeRepository;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveTypeRepsoitory;
 import com.edupack.Leave.context.services.HumanResourceLeaveTypeService;
 import com.edupack.Leave.context.services.commands.CreateLeaveType;
@@ -9,6 +11,9 @@ import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author knowhow
@@ -22,10 +27,12 @@ public class HumanResourceLeaveTypeServiceImpl extends DomainServiceImpl<HumanRe
         HumanResourceLeaveTypeService {
 
     private final HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory;
+    private final HumanResourceLeaveAttachmentTypeRepository humanResourceLeaveAttachmentTypeRepository;
 
-    public HumanResourceLeaveTypeServiceImpl(HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory) {
+    public HumanResourceLeaveTypeServiceImpl(HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory, HumanResourceLeaveAttachmentTypeRepository humanResourceLeaveAttachmentTypeRepository) {
         super(humanResourceLeaveTypeRepsoitory);
         this.humanResourceLeaveTypeRepsoitory = humanResourceLeaveTypeRepsoitory;
+        this.humanResourceLeaveAttachmentTypeRepository = humanResourceLeaveAttachmentTypeRepository;
     }
 
     @Override
@@ -34,7 +41,15 @@ public class HumanResourceLeaveTypeServiceImpl extends DomainServiceImpl<HumanRe
             if(humanResourceLeaveTypeRepsoitory.existsByName(createLeaveType.getName())){
                 throw new InvalidRequestException("Leave type already exists");
             }
+
+            List<HumanResourceLeaveAttachmentType> allAttachment = new ArrayList<>();
             val leaveType = HumanResourceLeaveType.fromCommand(createLeaveType);
+            for (Long attachment : createLeaveType.getDocumentationRequirements()){
+                val attachmentItem = humanResourceLeaveAttachmentTypeRepository.findById(attachment)
+                        .orElseThrow(() -> new InvalidRequestException("Attachment not found"));
+                allAttachment.add(attachmentItem);
+            }
+            leaveType.setDocumentationRequirements(allAttachment);
             return humanResourceLeaveTypeRepsoitory.save(leaveType);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);

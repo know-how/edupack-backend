@@ -57,8 +57,8 @@ public class HostelHistory  extends BaseEntity {
     }
 
     private void update(CreateHostelHistory updateHostelHistory) {
-        this.setCheck_in_date(updateHostelHistory.getCheck_in_date());
-        this.setCheck_out_date(updateHostelHistory.getCheck_out_date());
+        this.setCheckInDate(updateHostelHistory.getCheckInDate());
+        this.setCheckOutDate(updateHostelHistory.getCheckOutDate());
     }
 }
  

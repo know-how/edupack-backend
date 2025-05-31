@@ -4,6 +4,8 @@ import com.edupack.commons.enums.Gender;
 import com.edupack.enums.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.Data;
 
 import jakarta.validation.constraints.Email;
@@ -42,6 +44,7 @@ public class CreateEmployeeCommand {
     @NotBlank(message = "Gender should be provided")
     private Gender gender;
 
+    @Enumerated(EnumType.STRING)
     @NotBlank(message = "Employment type should be provided")
     private EmploymentType type;
 

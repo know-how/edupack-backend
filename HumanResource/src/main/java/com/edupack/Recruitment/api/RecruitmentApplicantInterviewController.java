@@ -6,7 +6,11 @@ import com.edupack.Recruitment.context.services.RecruitmentApplicantInterviewSer
 import com.edupack.Recruitment.context.services.commands.CreateInterview;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Collection;
 
 /**
  * @author knowhow
@@ -16,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
  */
 
 @RestController
-@Api("Human Resource Recruitment")
+@Tag(name = "Human Resource Recruitment")
 @RequestMapping("/v1/hr/recruitment")
 public class RecruitmentApplicantInterviewController {
     /* Created by knowhow on 5/3/2023 */
@@ -27,29 +31,35 @@ public class RecruitmentApplicantInterviewController {
         this.recruitmentApplicantInterviewService = recruitmentApplicantInterviewService;
     }
 
+    @GetMapping("/get-applicant-interview/{applicantId}/{vacantId}")
+    @Operation(summary = "Get Job applicant interview")
+    public Collection<RecruitmentApplicantInterview> getApplicantInterview(@PathVariable long applicantId, @PathVariable long vacantId) {
+        return recruitmentApplicantInterviewService.getRecruitmentApplicantInterviews(applicantId,vacantId);
+    }
 
     @PostMapping("/create-applicant-interview")
-    @ApiOperation("Create Job applicant interview")
+    @Operation(summary = "Create Job applicant interview")
     public RecruitmentApplicantInterview createApplicantInterview(@RequestBody CreateInterview createInterview) {
+        System.out.println(createInterview);
         return recruitmentApplicantInterviewService.create(createInterview);
     }
 
     @PutMapping("/update-applicant-interview/{interviewId}")
-    @ApiOperation("Update job applicant interview")
+    @Operation(summary = "Update job applicant interview")
     public RecruitmentApplicantInterview updateInterview(@RequestBody CreateInterview updateInterview, @PathVariable long interviewId) {
         updateInterview.setId(interviewId);
         return recruitmentApplicantInterviewService.update(updateInterview);
     }
 
     @DeleteMapping("/delete-experience/{interviewId}")
-    @ApiOperation("Permanently Delete Interview")
+    @Operation(summary = "Permanently Delete Interview")
     public RecruitmentApplicantExperience delete(@PathVariable long interviewId) {
         recruitmentApplicantInterviewService.delete(interviewId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-interview/{interviewId}")
-    @ApiOperation("Delete applicant experience")
+    @Operation(summary = "Delete applicant experience")
     public RecruitmentApplicantExperience softDelete(@PathVariable long interviewId) {
         recruitmentApplicantInterviewService.pseudoDelete(interviewId);
         return null;

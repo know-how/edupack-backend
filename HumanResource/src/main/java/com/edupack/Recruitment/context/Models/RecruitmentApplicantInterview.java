@@ -1,5 +1,6 @@
 package com.edupack.Recruitment.context.Models;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.enums.Priority;
 import com.edupack.Recruitment.context.services.commands.CreateInterview;
 import com.edupack.commons.jpa.Models.BaseEntity;
@@ -28,13 +29,19 @@ public class RecruitmentApplicantInterview extends BaseEntity {
     private Long id;
 
     @Column(nullable = false)
-    private Integer personality_score;
+    private Integer personalityScore;
+
+    @ManyToOne
+    private HumanResourceEmployee employee;
 
     @Column(nullable = false)
-    private Integer appearance_score;
+    private Integer appearanceScore;
 
     @Column(nullable = false)
-    private Integer confidence_score;
+    private Integer confidenceScore;
+
+    @Column(nullable = false)
+    private Integer knowledgeScore;
 
     @Column(nullable = false)
     private String notes;
@@ -46,6 +53,10 @@ public class RecruitmentApplicantInterview extends BaseEntity {
     @JsonIgnore
     private RecruitmentApplicantDetail applicant;
 
+    @ManyToOne()
+    @JsonIgnore
+    private RecruitmentJobVacant vacant;
+
     public static RecruitmentApplicantInterview fromCommand(CreateInterview createInterview){
         if (createInterview == null) {
             return null;
@@ -56,9 +67,10 @@ public class RecruitmentApplicantInterview extends BaseEntity {
     }
 
     public  void update(CreateInterview createInterview){
-        this.setAppearance_score(createInterview.getAppearance_score());
-        this.setPersonality_score(createInterview.getPersonality_score());
-        this.setConfidence_score(createInterview.getConfidence_score());
+        this.setAppearanceScore(createInterview.getAppearanceScore());
+        this.setPersonalityScore(createInterview.getPersonalityScore());
+        this.setConfidenceScore(createInterview.getConfidenceScore());
+        this.setKnowledgeScore(createInterview.getKnowledgeScore());
         this.setNotes(createInterview.getNotes());
         this.setPriority(createInterview.getPriority());
     }

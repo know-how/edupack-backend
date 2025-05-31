@@ -22,7 +22,7 @@ public class CreateHostelRoom {
     private Long id;
 
     @NotBlank(message = "Room number should be provided")
-    private String room_number;
+    private String roomNumber;
 
     @NotBlank(message = "Room capacity should be provided")
     private Integer capacity;

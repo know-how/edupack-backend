@@ -25,7 +25,7 @@ public class CreateHostelHistory {
     private LocalDate checkInDate;
 
     @NotBlank(message = "Check out date should be provided")
-    private LocalDate checkoutDate;
+    private LocalDate checkOutDate;
 
     @NotBlank(message = "Hostel room should be provided")
     private long room;

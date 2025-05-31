@@ -25,7 +25,7 @@ public class HostelRoom extends BaseEntity {
     private Long id;
 
     @Column(unique=true)
-    private String room_number;
+    private String roomNumber;
 
     private Integer capacity;
 
@@ -53,7 +53,7 @@ public class HostelRoom extends BaseEntity {
     }
 
     public void update(CreateHostelRoom updateRoom){
-        this.setRoom_number(updateRoom.getRoom_number());
+        this.setRoomNumber(updateRoom.getRoomNumber());
         this.setAvailability(updateRoom.getAvailability());
         this.setCapacity(updateRoom.getCapacity());
         this.setPrice(updateRoom.getPrice());

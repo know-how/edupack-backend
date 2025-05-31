@@ -31,7 +31,7 @@ public class SupplierDocumentTypeServiceImpl extends DomainServiceImpl<SupplierD
     public SupplierDocumentType create(CreateSupplierDocumentType createSupplierDocumentType) {
         try{
             if(supplierDocumentTypeRepository.existsByName(createSupplierDocumentType.getName())){
-                throw new InvalidRequestException("Document Type already exists");
+                throw new InvalidRequestException("Attachment Type already exists");
             }
             val document_type = SupplierDocumentType.fromCommand(createSupplierDocumentType);
             return supplierDocumentTypeRepository.save(document_type);
@@ -46,7 +46,7 @@ public class SupplierDocumentTypeServiceImpl extends DomainServiceImpl<SupplierD
     public SupplierDocumentType update(CreateSupplierDocumentType createSupplierDocumentType) {
         try{
             if(supplierDocumentTypeRepository.existsByNameAndIdIsNot(createSupplierDocumentType.getName(),createSupplierDocumentType.getId())){
-                throw new InvalidRequestException("Document Type with that name already exists");
+                throw new InvalidRequestException("Attachment Type with that name already exists");
             }
             val document_type = findById(createSupplierDocumentType.getId());
             document_type.update(createSupplierDocumentType);

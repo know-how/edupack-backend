@@ -81,20 +81,21 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
     }
 
     @Override
-    @PreAuthorize("hasAnyAuthority('CREATE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+//    @PreAuthorize("hasAnyAuthority('CREATE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
     @Transactional
     public HumanResourceEmployee create(CreateEmployeeCommand createEmployeeCommand) {
         try{
+            System.out.println(createEmployeeCommand);
             if (humanResourceEmployeeRepository.existsByEmail(createEmployeeCommand.getEmail())) {
                 throw new InvalidRequestException("User with the same email [" + createEmployeeCommand.getEmail() + "] " +
                         "already exist");
             }
             val department = humanResourceDepartmentRepository.findById(createEmployeeCommand.getDepartment())
                     .orElseThrow(()-> new RecordNotFoundException("Either given department does not exist in the system"));
+            val designation = humanResourceDesignationRepository.findById(createEmployeeCommand.getPosition())
+                    .orElseThrow(()->new RecordNotFoundException("Either given designation does not exist in the system"));
             val subDepartment = humanResourceSubDepartmentRepository.findById(createEmployeeCommand.getSubDepartment())
                     .orElseThrow(()->new RecordNotFoundException("Either given sub department does not exist in the system"));
-            val section = humanResourceSectionRepository.findById(createEmployeeCommand.getSection())
-                    .orElseThrow(()->new RecordNotFoundException("Either given section does not exist in the system"));
             val recruitmentDetails= recruitmentApplicantDetailRepository.findById(createEmployeeCommand.getApplicant())
                     .orElseThrow(()->new RecordNotFoundException("Either given applicant does not exist in the system"));
 
@@ -108,9 +109,14 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
             System.out.println(createEmployeeCommand);
             val employee = HumanResourceEmployee.fromCommand(createEmployeeCommand);
             employee.setDepartment(department);
+            employee.setPosition(designation);
             employee.setApplicant(recruitmentDetails);
             employee.setSubDepartment(subDepartment);
-            employee.setSection(section);
+            if (createEmployeeCommand.getSection() != null) {
+                val section = humanResourceSectionRepository.findById(createEmployeeCommand.getSection())
+                        .orElseThrow(() -> new RecordNotFoundException("Either given section does not exist in the system"));
+                employee.setSection(section);
+            }
 //        val password = passwordGenerator.generate();
 //
 //        user.setPassword(passwordEncoder.encode(password));
@@ -126,7 +132,7 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
         }catch (Exception ex){
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);
-            throw new InvalidRequestException("Error creating record "+ ex);
+            throw new InvalidRequestException(ex.getMessage());
         }
     }
 

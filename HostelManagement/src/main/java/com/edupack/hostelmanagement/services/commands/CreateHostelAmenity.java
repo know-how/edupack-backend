@@ -33,13 +33,13 @@ public class CreateHostelAmenity {
     private Double cost;
 
     @NotBlank(message = "Amenity description should be provided")
-    private String rules_and_regulations;
+    private String rulesAndRegulations;
 
     @NotBlank(message = "Amenity accessibility should be provided")
     private Boolean accessibility;
 
     @NotBlank(message = "Amenity additional services should be provided")
-    private String additional_services;
+    private String additionalServices;
 
 }
  

@@ -27,16 +27,6 @@ public class CorsOriginConfiguration {
         source.registerCorsConfiguration("/**", config);
         return new CorsFilter(source);
 
-
-//        val source = new UrlBasedCorsConfigurationSource();
-//        val config = new CorsConfiguration();
-//        config.setAllowCredentials(true);
-//        config.addAllowedOrigin("*");
-//        config.addAllowedOriginPattern("*");
-//        config.addAllowedHeader("*");
-//        Stream.of(HttpMethod.values()).forEach(config::addAllowedMethod);
-//        source.registerCorsConfiguration("/**", config);
-//        return new CorsFilter(source);
     }
 
     @Bean

@@ -7,6 +7,7 @@ import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
+import java.util.Optional;
 
 /**
  * @Author : Knowleldge Kwaramba
@@ -17,4 +18,5 @@ import java.util.Collection;
 @Repository
 public interface RecruitmentApprovalStageHistoryRepository extends BaseDao<RecruitmentApprovalStageHistory> {
     Collection<RecruitmentApprovalStageHistory> findAllByApplicantAndVacant(RecruitmentApplicantDetail applicant, RecruitmentJobVacant vacant);
+    Optional<RecruitmentApprovalStageHistory> findFirstByApplicant_IdAndVacant_IdOrderByIdDesc(Long applicantId, Long vacantId);
 }

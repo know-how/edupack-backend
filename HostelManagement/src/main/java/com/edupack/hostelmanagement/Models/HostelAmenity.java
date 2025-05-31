@@ -33,11 +33,11 @@ public class HostelAmenity extends BaseEntity {
 
     private Double cost;
 
-    private String rules_and_regulations;
+    private String rulesAndRegulations;
 
     private Boolean accessibility;
 
-    private String additional_services;
+    private String additionalServices;
 
 //    @OneToMany(mappedBy = "amenities")
 //    private List<HotelAmenities> hotelAmenities;
@@ -57,9 +57,9 @@ public class HostelAmenity extends BaseEntity {
         this.setDescription(updateAmenity.getDescription());
         this.setAvailability(updateAmenity.getAvailability());
         this.setCost(updateAmenity.getCost());
-        this.setRules_and_regulations(updateAmenity.getRules_and_regulations());
+        this.setRulesAndRegulations(updateAmenity.getRulesAndRegulations());
         this.setAccessibility(updateAmenity.getAccessibility());
-        this.setAdditional_services(updateAmenity.getAdditional_services());
+        this.setAdditionalServices(updateAmenity.getAdditionalServices());
     }
 }
  

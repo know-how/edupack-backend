@@ -1,6 +1,8 @@
 package com.edupack.Recruitment.context.services.serviceImpl;
 
+import com.edupack.Hr.context.Models.HumanResourceSection;
 import com.edupack.Hr.context.Repositories.HumanResourceDesignationRepository;
+import com.edupack.Hr.context.Repositories.HumanResourceSectionRepository;
 import com.edupack.Hr.context.Repositories.HumanResourceSubDepartmentRepository;
 import com.edupack.Recruitment.context.Models.RecruitmentJobVacant;
 import com.edupack.Recruitment.context.Repositories.RecruitmentJobCategoryRepository;
@@ -29,17 +31,19 @@ implements RecruitmentJobVacantService {
     private final HumanResourceDesignationRepository humanResourceDesignationRepository;
     private final HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository;
     private final RecruitmentJobCategoryRepository recruitmentJobCategoryRepository;
+    private final HumanResourceSectionRepository humanResourceSectionResource;
 
     public RecruitmentJobVacantServiceImpl(
             RecruitmentJobVacantRepository recruitmentJobVacantRepository,
             HumanResourceDesignationRepository humanResourceDesignationRepository,
             HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository,
-            RecruitmentJobCategoryRepository recruitmentJobCategoryRepository) {
+            RecruitmentJobCategoryRepository recruitmentJobCategoryRepository, HumanResourceSectionRepository humanResourceSectionResource) {
         super(recruitmentJobVacantRepository);
         this.recruitmentJobVacantRepository = recruitmentJobVacantRepository;
         this.humanResourceDesignationRepository = humanResourceDesignationRepository;
         this.humanResourceSubDepartmentRepository = humanResourceSubDepartmentRepository;
         this.recruitmentJobCategoryRepository = recruitmentJobCategoryRepository;
+        this.humanResourceSectionResource = humanResourceSectionResource;
     }
 
     @Override
@@ -55,6 +59,13 @@ implements RecruitmentJobVacantService {
             val jobCategory = recruitmentJobCategoryRepository.findById(createVacant.getCategory())
                     .orElseThrow(()->new InvalidRequestException("Job Category not found"));
             val jobVacant = RecruitmentJobVacant.fromCommand(createVacant);
+
+            if (createVacant.getSection() != null) {
+                val section = humanResourceSectionResource.findById(createVacant.getSection())
+                        .orElseThrow(()->new InvalidRequestException("Section not found"));
+                jobVacant.setDesignation(designation);
+            }
+
             jobVacant.setDesignation(designation);
             jobVacant.setSubDepartment(subDepartment);
             jobVacant.setCategory(jobCategory);

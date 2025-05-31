@@ -40,6 +40,7 @@ public class RecruitmentApplicantCertificatesServiceImpl extends DomainServiceIm
                 throw new InvalidRequestException("Application already exists");
             }
             val certificate = RecruitmentApplicantCertificates.fromCommand(createApplicantCertificates);
+//            certificate.setVerified(false);
             certificate.setApplicant(application);
             return recruitmentApplicantCertificatesRepository.save(certificate);
         }catch (Exception ex) {

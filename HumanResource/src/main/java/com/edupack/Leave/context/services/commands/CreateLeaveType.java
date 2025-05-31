@@ -6,6 +6,8 @@ import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
 
+import java.util.List;
+
 /**
  * @author knowhow
  * @Project edupack-backend
@@ -29,16 +31,18 @@ public class CreateLeaveType {
     @NotBlank(message = "Duration should be provided")
     private Integer duration;
 
+    @NotBlank(message = "Is it a paid leave")
+    private Boolean isPaid;
+
     @NotBlank(message = "Accrual rate should be provided")
-    private HumanResourceLeaveAccrual accrualRate;
+    private Double accrualRate;
 
     @NotBlank(message = "Maximum accumulation should be provided")
     private Integer maximumAccumulation;
 
-    private String documentationRequirements;
+    private List<Long> documentationRequirements;
 
     private Boolean carryoverAllowed;
 
     private String usageRestrictions;
-
 }
