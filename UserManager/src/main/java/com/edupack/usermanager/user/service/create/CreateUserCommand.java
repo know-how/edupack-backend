@@ -25,6 +25,12 @@ public class CreateUserCommand {
     @Min(value = 1, message = "A valid group should be provided")
     private long groupId;
 
-    private long employee;
+//    private long employee;
+
+    // The ID of the source entity (e.g., the ID of the AdmissionStudent or HumanResourceEmployee)
+    private Long sourceId;
+
+    // The type of the source entity
+    private String sourceType; // "STUDENT", "EMPLOYEE", "SUPPLIER"
 
 }

@@ -220,6 +220,7 @@
 <!--		<module>Encryption</module>-->
 		<module>Billing</module>
 		<module>ExamManagement</module>
+		<module>ExaminationBoardManagement</module>
 		<module>FeesManagement</module>
 		<module>FileManagement</module>
 		<module>Financials</module>

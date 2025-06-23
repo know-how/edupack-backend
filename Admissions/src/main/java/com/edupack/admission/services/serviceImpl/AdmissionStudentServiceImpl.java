@@ -42,28 +42,9 @@ implements AdmissionStudentService {
                     "already exist");
         }
 
-//        if (userDao.existsByEmail(createUserCommand.getEmail())) {
-//            throw new InvalidRequestException("User with the same email [" + createUserCommand.getEmail() + "] " +
-//                    "already exist");
-//        }
-
-//        val group = groupService.findById(createUserCommand.getGroupId());
-
         val student = AdmissionStudent.fromCommand(createStudentCommand);
 
-        val password = passwordGenerator.generate();
-
-//        user.setPassword(passwordEncoder.encode(password));
-
-//        user.setGroup(group);
-
-        val persistedStudent = admissionStudentRepository.save(student);
-//
-//        val newUserEvent = new NewUserEvent( persistedUser, password);
-//
-//        applicationEventPublisher.publishEvent(newUserEvent);
-
-        return persistedStudent;
+        return admissionStudentRepository.save(student);
     }
 
     @Override

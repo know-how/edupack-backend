@@ -4,6 +4,7 @@ import com.edupack.admission.Models.Enums.ApplictionProgress;
 import com.edupack.commons.enums.Gender;
 import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.admission.services.commands.CreateStudentCommand;
+import com.edupack.commons.service.UserSource;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,7 +25,7 @@ import java.util.Date;
 @Getter
 @Setter
 @Entity
-public class AdmissionStudent extends BaseEntity {
+public class AdmissionStudent extends BaseEntity implements UserSource {
     /* Created by knowhow on 9/11/2022 */
 
     @Id
@@ -84,6 +85,24 @@ public class AdmissionStudent extends BaseEntity {
         this.setPhysicalAddress(createStudentCommand.getPhysicalAddress());
         this.setApplicationStatus(createStudentCommand.getApplicationStatus());
         this.setIs_active(false);
+    }
+
+    @Override
+    @Transient // This is not a DB column, it's just for the interface
+    public String getEmailForUserAccount() {
+        return this.getEmail();
+    }
+
+    @Override
+    @Transient
+    public String getFullNameForUserAccount() {
+        return this.getFirstname() + " " + this.getLastname();
+    }
+
+    @Override
+    @Transient
+    public String getUserSourceType() {
+        return "STUDENT";
     }
 
 }

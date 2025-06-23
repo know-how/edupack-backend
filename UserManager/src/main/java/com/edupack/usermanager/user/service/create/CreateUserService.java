@@ -1,7 +1,12 @@
 package com.edupack.usermanager.user.service.create;
 
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
+import com.edupack.admission.Repositories.AdmissionStudentRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.SingleResponsibilityActioningService;
+import com.edupack.commons.service.UserSource;
+import com.edupack.supplier.Repositories.SupplierRepository;
+import com.edupack.usermanager.group.dao.GroupDao;
 import com.edupack.usermanager.group.service.GroupService;
 import com.edupack.usermanager.user.repository.UserRepository;
 import com.edupack.usermanager.user.model.User;
@@ -20,31 +25,45 @@ import static com.edupack.commons.validations.Validations.validate;
 public class CreateUserService implements SingleResponsibilityActioningService<User, CreateUserCommand> {
 
     private final PasswordEncoder passwordEncoder;
-
     private final PasswordGenerator passwordGenerator;
-
     private final UserRepository userRepository;
-
     private final ApplicationEventPublisher applicationEventPublisher;
-
     private final GroupService groupService;
+
+    private final AdmissionStudentRepository studentRepository;
+    private final HumanResourceEmployeeRepository employeeRepository;
+    private final SupplierRepository supplierRepository;
+    private final GroupDao userGroupRepository;
 
     public CreateUserService(PasswordEncoder passwordEncoder,
                              PasswordGenerator passwordGenerator,
                              UserRepository userRepository, ApplicationEventPublisher applicationEventPublisher,
-                             GroupService groupService) {
+                             GroupService groupService, AdmissionStudentRepository studentRepository, HumanResourceEmployeeRepository employeeRepository, SupplierRepository supplierRepository, GroupDao userGroupRepository) {
         this.passwordEncoder = passwordEncoder;
         this.passwordGenerator = passwordGenerator;
         this.userRepository = userRepository;
         this.applicationEventPublisher = applicationEventPublisher;
         this.groupService = groupService;
+        this.studentRepository = studentRepository;
+        this.employeeRepository = employeeRepository;
+        this.supplierRepository = supplierRepository;
+        this.userGroupRepository = userGroupRepository;
     }
 
     @Override
+    @Transactional
     @PreAuthorize("hasAnyAuthority('CREATE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
     public User execute(CreateUserCommand createUserCommand) {
 
+        // 1. Fetch the source entity based on type and ID
+        UserSource source = findUserSource(createUserCommand.getSourceId(), createUserCommand.getSourceType());
+
         validate(createUserCommand);
+
+        // 2. Check if a user for this source already exists
+        if (userRepository.existsByUserSource(source)) {
+            throw new IllegalStateException("A user account already exists for this person.");
+        }
 
         if (userRepository.existsByUsername(createUserCommand.getUsername())) {
             throw new InvalidRequestException("User with the same username [" + createUserCommand.getUsername() + "] " +
@@ -73,5 +92,21 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
         applicationEventPublisher.publishEvent(newUserEvent);
 
         return (User) persistedUser;
+    }
+
+    private UserSource findUserSource(Long id, String type) {
+        switch (type.toUpperCase()) {
+            case "STUDENT":
+                return studentRepository.findById(id)
+                        .orElseThrow(() -> new RuntimeException("Student not found with ID: " + id));
+            case "EMPLOYEE":
+                return employeeRepository.findById(id)
+                        .orElseThrow(() -> new RuntimeException("Employee not found with ID: " + id));
+            case "SUPPLIER":
+                return supplierRepository.findById(id)
+                        .orElseThrow(() -> new RuntimeException("Supplier not found with ID: " + id));
+            default:
+                throw new IllegalArgumentException("Unknown user source type: " + type);
+        }
     }
 }

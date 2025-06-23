@@ -8,7 +8,8 @@ import lombok.Setter;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.*;
-import java.util.Date;
+
+import java.time.LocalDate;
 
 /**
  * @author knowhow

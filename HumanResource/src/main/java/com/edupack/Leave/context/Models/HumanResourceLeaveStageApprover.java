@@ -1,6 +1,7 @@
 package com.edupack.Leave.context.Models;
 
 import com.edupack.commons.Entity.Approver;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -21,5 +22,6 @@ public class HumanResourceLeaveStageApprover extends Approver {
     private Long id;
 
     @ManyToOne
+    @JsonIgnore
     private HumanResourceLeaveApprovalStage stage;
 }

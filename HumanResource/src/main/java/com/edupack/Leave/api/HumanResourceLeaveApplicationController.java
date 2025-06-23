@@ -29,6 +29,7 @@ public class HumanResourceLeaveApplicationController {
     public HumanResourceLeaveApplication createLeaveApplication(@RequestBody CreateLeaveApplication createLeaveApplication) {
         return leaveApplicationService.create(createLeaveApplication);
     }
+
     @PutMapping("/update-leave-application/{leaveApplicationId}")
     @Operation(summary = "Update Leave Application")
     public HumanResourceLeaveApplication updateLeaveApplication(@RequestBody CreateLeaveApplication updateLeaveApplicationContext, @PathVariable Long leaveApplicationId) {

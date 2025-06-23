@@ -1,4 +1,4 @@
-package com.edupack.student.Models;
+package com.edupack.student.Models.enums;
 
 /**
  * @author knowhow

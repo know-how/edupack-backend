@@ -83,8 +83,8 @@ public class HumanResourcesLeaveStageApproverServiceImpl extends DomainServiceIm
             System.out.println(entities.toString());
 
             // Save all the entities at once
-            return null;
-//            return humanResourceLeaveStageApproverRepository.saveAll(entities);
+//            return null;
+            return humanResourceLeaveStageApproverRepository.saveAll(entities);
 
 
         }catch (Exception ex) {

@@ -6,6 +6,7 @@ import com.edupack.Payroll.context.Models.HumanResourcePayrollDeduction;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
 import com.edupack.commons.enums.Gender;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.commons.service.UserSource;
 import com.edupack.enums.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -30,7 +31,7 @@ import java.util.List;
 @EntityListeners(AuditingEntityListener.class)
 //@Where(clause = "deleted=0")
 //@Table(uniqueConstraints={@UniqueConstraint(columnNames = {"username" , "email","national_id","employee_number"})})
-public class HumanResourceEmployee extends BaseEntity {
+public class HumanResourceEmployee extends BaseEntity implements UserSource {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -163,6 +164,24 @@ public class HumanResourceEmployee extends BaseEntity {
         this.setEnabled(false);
         this.setDriverLicenseNumber(employeeCommand.getDriverLicenseNumber());
 
+    }
+
+    @Override
+    @Transient
+    public String getEmailForUserAccount() {
+        return this.getEmail();
+    }
+
+    @Override
+    @Transient
+    public String getFullNameForUserAccount() {
+        return this.getTitle() + ". " + this.getFirstname() + " " + this.getLastname();
+    }
+
+    @Override
+    @Transient
+    public String getUserSourceType() {
+        return "EMPLOYEE";
     }
 
 }
