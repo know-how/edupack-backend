@@ -21,9 +21,7 @@ import jakarta.persistence.Id;
 public class AdmissionSelectionCritea extends BaseEntity {
     /* Created by knowhow on 12/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String name;
 

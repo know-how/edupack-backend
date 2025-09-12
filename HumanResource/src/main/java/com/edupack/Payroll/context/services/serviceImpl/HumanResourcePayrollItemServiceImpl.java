@@ -51,11 +51,11 @@ public class HumanResourcePayrollItemServiceImpl extends DomainServiceImpl<Human
     public HumanResourcePayrollItem create(CreatePayrollItem createPayrollItem) {
         try{
             val item = HumanResourcePayrollItem.fromCommand(createPayrollItem);
-            val payroll = humanResourcePayrollRepository.findById(createPayrollItem.getPayrollId())
-                    .orElseThrow(() -> new IllegalArgumentException("Payroll not found"));
+//            val payroll = humanResourcePayrollRepository.findById(createPayrollItem.getPayrollId())
+//                    .orElseThrow(() -> new IllegalArgumentException("Payroll not found"));
             val payComponent = humanResourcePayrollPayComponentRepository.findById(createPayrollItem.getPayComponentId())
                     .orElseThrow(() -> new IllegalArgumentException("PayComponent not found"));
-            item.setPayroll(payroll);
+//            item.setPayroll(payroll);
             item.setPayComponent(payComponent);
             return humanResourcePayrollItemRepository.save(item);
         } catch (RuntimeException e) {
@@ -67,11 +67,11 @@ public class HumanResourcePayrollItemServiceImpl extends DomainServiceImpl<Human
     public HumanResourcePayrollItem update(CreatePayrollItem createPayrollItem) {
         try{
             val item = findById(createPayrollItem.getId());
-            val payroll = humanResourcePayrollRepository.findById(createPayrollItem.getPayrollId())
-                    .orElseThrow(() -> new IllegalArgumentException("Payroll not found"));
+//            val payroll = humanResourcePayrollRepository.findById(createPayrollItem.getPayrollId())
+//                    .orElseThrow(() -> new IllegalArgumentException("Payroll not found"));
             val payComponent = humanResourcePayrollPayComponentRepository.findById(createPayrollItem.getPayComponentId())
                     .orElseThrow(() -> new IllegalArgumentException("PayComponent not found"));
-            item.setPayroll(payroll);
+//            item.setPayroll(payroll);
             item.setPayComponent(payComponent);
             return humanResourcePayrollItemRepository.save(item);
         } catch (RuntimeException e) {

@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class PaymentPlanHistory extends BaseEntity {
     /* Created by knowhow on 22/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     private PaymentPlan paymentPlan;

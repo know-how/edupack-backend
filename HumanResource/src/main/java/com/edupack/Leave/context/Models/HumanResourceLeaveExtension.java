@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class HumanResourceLeaveExtension extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne
     private HumanResourceLeaveApplication originalLeave;

@@ -15,9 +15,7 @@ import java.util.Objects;
 @Slf4j
 public class SentSMS extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     private String destination;
 

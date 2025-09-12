@@ -1,6 +1,7 @@
 package com.edupack.Hr.context.Models;
 
 import com.edupack.Hr.context.services.commands.CreateDocument;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,12 +17,8 @@ import jakarta.persistence.*;
 @Setter
 @Entity
 //@Where(clause = "deleted=0")
-public class HumanResourceEmployeeDocument {
+public class HumanResourceEmployeeDocument  extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     private String name;
 

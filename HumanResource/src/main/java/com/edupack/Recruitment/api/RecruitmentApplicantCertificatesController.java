@@ -43,16 +43,14 @@ public class RecruitmentApplicantCertificatesController {
 
     @DeleteMapping("/delete-certificate/{certificateId}")
     @Operation(summary = "Permanently Delete applicant")
-    public RecruitmentApplicantCertificates delete(@PathVariable long certificateId) {
+    public void delete(@PathVariable long certificateId) {
         recruitmentApplicantCertificatesService.delete(certificateId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-certificate/{certificateId}")
     @Operation(summary = "Delete applicant certificate")
-    public RecruitmentApplicantCertificates softDelete(@PathVariable long certificateId) {
+    public void softDelete(@PathVariable long certificateId) {
         recruitmentApplicantCertificatesService.pseudoDelete(certificateId);
-        return null;
     }
 }
  

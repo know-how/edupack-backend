@@ -39,7 +39,7 @@ public class HostelRoomServiceImpl extends DomainServiceImpl<HostelRoom, CreateH
 //            validate(createHostelAmenity);
             val hostel = hostelDetailsService.findById(createHostelRoom.getHostel());
             val category = hostelRoomCategoryService.findById(createHostelRoom.getCategory());
-            if(hostelRoomRepository.existsByRoom_numberAndHostel(createHostelRoom.getRoom_number(),hostel)){
+            if(hostelRoomRepository.existsByRoom_numberAndHostel(createHostelRoom.getRoomNumber(),hostel)){
                 throw new InvalidRequestException("Hostel room already exist");
             }
             val room = HostelRoom.fromCommand(createHostelRoom);
@@ -60,7 +60,7 @@ public class HostelRoomServiceImpl extends DomainServiceImpl<HostelRoom, CreateH
 
             val hostel = hostelDetailsService.findById(updateHostelRoom.getHostel());
             val category = hostelRoomCategoryService.findById(updateHostelRoom.getCategory());
-            if(hostelRoomRepository.existsByRoom_numberAndHostelAndIdIsNot(updateHostelRoom.getRoom_number(),hostel, updateHostelRoom.getId())){
+            if(hostelRoomRepository.existsByRoom_numberAndHostelAndIdIsNot(updateHostelRoom.getRoomNumber(),hostel, updateHostelRoom.getId())){
                 throw new InvalidRequestException("Hostel category already exists");
             }
             val room = findById(updateHostelRoom.getId());

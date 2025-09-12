@@ -7,4 +7,9 @@ package com.edupack.exammanagement.Models.enums;
  * @DATE : 06/22/2025
  */
 public enum ExamStatus {
+    SCHEDULED,
+    ONGOING,
+    COMPLETED,
+    CANCELLED
+
 }

@@ -19,9 +19,7 @@ import java.util.List;
 @Setter
 public class HumanResourceLeaveType extends BaseEntity {
 // (e.g., Annual Leave, Sick Leave, Maternity Leave, Paternity Leave, Bereavement Leave, Study Leave).
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     // The name of the leave type (e.g., "Annual Leave", "Sick Leave").
     private String name;

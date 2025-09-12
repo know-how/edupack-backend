@@ -20,9 +20,6 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class EBMAppeal extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name= "student_id", nullable = false)

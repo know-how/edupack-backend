@@ -21,9 +21,7 @@ import jakarta.persistence.*;
 public class HumanResourceSection extends BaseEntity {
     /* Created by knowhow on 5/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(unique = true, nullable = false)
     private String name;

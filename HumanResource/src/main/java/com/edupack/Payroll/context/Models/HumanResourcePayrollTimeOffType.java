@@ -21,10 +21,6 @@ import lombok.*;
 @Builder
 @Entity
 public class HumanResourcePayrollTimeOffType extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     private String name;
     private String description;
 

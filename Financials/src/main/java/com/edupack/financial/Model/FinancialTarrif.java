@@ -20,9 +20,6 @@ import jakarta.persistence.Id;
 @Setter
 public class FinancialTarrif extends BaseEntity {
     /* Created by knowhow on 25/7/2023 */
-    @Id
-    @GeneratedValue
-    private Long id;
 
     @Column
     private String name;

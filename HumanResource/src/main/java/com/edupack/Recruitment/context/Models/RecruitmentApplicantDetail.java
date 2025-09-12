@@ -28,9 +28,7 @@ import java.util.List;
 @Setter
 public class RecruitmentApplicantDetail extends BaseEntity {
     /* Created by knowhow on 15/11/2022 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(nullable = false)
     private String firstname;
@@ -51,7 +49,7 @@ public class RecruitmentApplicantDetail extends BaseEntity {
     private MaritalStatus maritalStatus;
 
     @Column(nullable = false)
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate dateOfBirth;
 

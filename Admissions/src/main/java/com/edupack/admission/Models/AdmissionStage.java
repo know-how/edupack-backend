@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class AdmissionStage  extends Stages {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     public static AdmissionStage fromCommand(CreateStageCommand createStageCommand){
         if (createStageCommand == null) {

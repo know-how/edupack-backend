@@ -25,12 +25,10 @@ import java.util.List;
 public class AdmissionAcademicYear  extends BaseEntity {
     /* Created by knowhow on 12/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(nullable = false)
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate year;
 
@@ -38,11 +36,11 @@ public class AdmissionAcademicYear  extends BaseEntity {
     private List<AdmissionSemester> semester;
 
     @Column(nullable = false)
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate semesterStart;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate semesterEnd;
 

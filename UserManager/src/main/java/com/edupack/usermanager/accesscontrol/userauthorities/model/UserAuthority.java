@@ -16,9 +16,7 @@ import java.util.Objects;
 @EntityListeners(AuditingEntityListener.class)
 public class UserAuthority extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @ManyToOne(optional = false)
     private User user;

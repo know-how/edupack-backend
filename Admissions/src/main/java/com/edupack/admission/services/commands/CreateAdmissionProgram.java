@@ -26,12 +26,12 @@ public class CreateAdmissionProgram {
     private Long id;
 
 
-    @Temporal(TemporalType.DATE)
+//    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     @NotBlank(message = "Opening date for applications should be provided")
     private LocalDate applicationStartDate;
 
-    @Temporal(TemporalType.DATE)
+//    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     @NotBlank(message = "Closing date for applications should be provided")
     private LocalDate applicationClosingDate;

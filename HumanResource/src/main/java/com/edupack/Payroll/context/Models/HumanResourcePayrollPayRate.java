@@ -1,14 +1,14 @@
 package com.edupack.Payroll.context.Models;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Payroll.context.Models.enums.PayRateType;
 import com.edupack.Payroll.context.services.commands.CreatePayRate;
 import com.edupack.commons.jpa.Models.BaseEntity;
-import com.edupack.parameters.currency.context.Currency;
+import com.edupack.parameters.currency.context.Models.SystemCurrency;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -24,9 +24,6 @@ import java.util.List;
 @Builder
 @Entity
 public class HumanResourcePayrollPayRate extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @OneToMany
     private List<HumanResourceEmployee> employee;
@@ -38,10 +35,11 @@ public class HumanResourcePayrollPayRate extends BaseEntity {
 
     private Double payRate;
 
-    private String payType;
+    @Enumerated(EnumType.STRING)
+    private PayRateType payType;
 
     @ManyToOne
-    private Currency currency;
+    private SystemCurrency systemCurrency;
 
     private Boolean isActive;
 

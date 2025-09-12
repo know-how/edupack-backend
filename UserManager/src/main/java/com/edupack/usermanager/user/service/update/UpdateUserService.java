@@ -4,6 +4,7 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.usermanager.user.repository.UserRepository;
 import com.edupack.usermanager.user.model.User;
 import com.edupack.usermanager.user.service.UserReaderService;
+import com.edupack.usermanager.user.service.commands.UpdateUserCommand;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.context.ApplicationEventPublisher;

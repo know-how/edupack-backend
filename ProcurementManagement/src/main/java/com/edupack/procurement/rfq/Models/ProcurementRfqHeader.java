@@ -25,9 +25,7 @@ import java.util.Date;
 @Getter
 public class ProcurementRfqHeader extends BaseEntity {
     /* Created by knowhow on 29/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String rfq_number;
 
@@ -47,13 +45,13 @@ public class ProcurementRfqHeader extends BaseEntity {
 
     @CreationTimestamp
     @Column
-    @Temporal(TemporalType.TIMESTAMP)
+    // @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDate openingDate;
 
     @CreationTimestamp
     @Column
-    @Temporal(TemporalType.TIMESTAMP)
+    // @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDate closingDate;
 

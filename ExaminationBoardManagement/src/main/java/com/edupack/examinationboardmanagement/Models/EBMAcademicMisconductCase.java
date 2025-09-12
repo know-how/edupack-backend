@@ -23,9 +23,6 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 public class EBMAcademicMisconductCase extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
 //    @JoinColumn(name = "student_id", nullable = false)

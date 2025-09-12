@@ -15,6 +15,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 //@EnablePesepayIntegration
 @EnableJpaRepositories(basePackages = {"com.edupack"})
 @EntityScan
+//@ComponentScan(basePackages = {"com.edupack"})
 public class EdupackApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(EdupackApplication.class, args);

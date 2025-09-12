@@ -17,9 +17,7 @@ import jakarta.persistence.*;
 @Getter
 @Setter
 public class HumanResourceLeaveStageApprover extends Approver {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     @JsonIgnore

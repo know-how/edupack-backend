@@ -21,17 +21,19 @@ import java.util.Date;
 @Getter
 @Setter
 public class HumanResourcePayrollDeduction extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     @JoinColumn(name = "employee_id")
     private HumanResourceEmployee employee;
 
-    @ManyToOne
-    @JoinColumn(name = "deduction_type_id")
-    private HumanResourcePayrollDeductionType deductionType;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "pay_component_id")
+    private HumanResourcePayrollPayComponent payComponent;
+
+//    @ManyToOne
+//    @JoinColumn(name = "deduction_type_id")
+//    private HumanResourcePayrollDeductionType deductionType;
 
     private LocalDate startDate;
 

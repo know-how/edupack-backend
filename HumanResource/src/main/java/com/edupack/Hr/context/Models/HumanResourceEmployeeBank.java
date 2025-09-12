@@ -22,10 +22,6 @@ import jakarta.persistence.*;
 public class HumanResourceEmployeeBank extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
-
     @ManyToOne(fetch = FetchType.LAZY)
     HumanResourceEmployee employee;
 

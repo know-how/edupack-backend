@@ -21,9 +21,7 @@ import jakarta.persistence.*;
 //@Table(uniqueConstraints={@UniqueConstraint(columnNames = {"id_1" , "id_2"})})
 public class HumanResourceSubDepartment extends BaseEntity {
     /* Created by knowhow on 5/11/2022 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(unique = true,nullable = false)
     private String name;

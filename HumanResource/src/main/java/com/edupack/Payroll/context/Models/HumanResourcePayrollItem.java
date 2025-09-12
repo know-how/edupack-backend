@@ -6,8 +6,6 @@ import com.edupack.commons.jpa.Models.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
-
 /**
  * @Author : Knowleldge Kwaramba
  * @Project : edupack-backend
@@ -21,13 +19,15 @@ import java.time.LocalDateTime;
 @Builder
 @Entity
 public class HumanResourcePayrollItem extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "payroll_id")
-    private HumanResourcePayroll payroll;
+
+//    @ManyToOne
+//    @JoinColumn(name = "payroll_id")
+//    private HumanResourcePayroll payroll;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "payslip_id")
+    private HumanResourcePayrollPayslip payslip;
 
     @ManyToOne
     @JoinColumn(name = "employee_id")
@@ -41,8 +41,6 @@ public class HumanResourcePayrollItem extends BaseEntity {
     private Double amount;
     private Double quantity;
     private Boolean isTaxable;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
 
     public static HumanResourcePayrollItem fromCommand(CreatePayrollItem createPayrollItem){
         if (createPayrollItem == null){
@@ -57,7 +55,5 @@ public class HumanResourcePayrollItem extends BaseEntity {
         this.setAmount(createPayrollItem.getAmount());
         this.setQuantity(createPayrollItem.getQuantity());
         this.setIsTaxable(createPayrollItem.getIsTaxable());
-        this.setCreatedAt(createPayrollItem.getCreatedAt());
-        this.setUpdatedAt(createPayrollItem.getUpdatedAt());
     }
 }

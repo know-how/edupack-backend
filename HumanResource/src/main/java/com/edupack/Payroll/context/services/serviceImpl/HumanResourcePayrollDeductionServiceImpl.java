@@ -1,8 +1,14 @@
 package com.edupack.Payroll.context.services.serviceImpl;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollDeduction;
 import com.edupack.Payroll.context.Repositories.HumanResourcePayrollDeductionRepository;
+//import com.edupack.Payroll.context.Repositories.HumanResourcePayrollDeductionTypeRepository;
+import com.edupack.Payroll.context.Repositories.HumanResourcePayrollPayComponentRepository;
 import com.edupack.Payroll.context.services.HumanResourcePayrollDeductionService;
+import com.edupack.Payroll.context.services.commands.BatchEmployee;
+import com.edupack.Payroll.context.services.commands.BatchEmployeeResponse;
 import com.edupack.Payroll.context.services.commands.CreatePayrollDeduction;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
@@ -24,16 +30,27 @@ public class HumanResourcePayrollDeductionServiceImpl extends DomainServiceImpl<
         HumanResourcePayrollDeductionService {
 
     private final HumanResourcePayrollDeductionRepository humanResourcePayrollDeductionsRepository;
+    private final HumanResourcePayrollPayComponentRepository humanResourcePayrollPayComponentRepository;
+    private final HumanResourceEmployeeRepository humanResourceEmployeeRepository;
 
-    public HumanResourcePayrollDeductionServiceImpl(HumanResourcePayrollDeductionRepository humanResourcePayrollDeductionRepository) {
+    public HumanResourcePayrollDeductionServiceImpl(HumanResourcePayrollDeductionRepository humanResourcePayrollDeductionRepository, HumanResourcePayrollPayComponentRepository humanResourcePayrollPayComponentRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository) {
         super(humanResourcePayrollDeductionRepository);
         this.humanResourcePayrollDeductionsRepository = humanResourcePayrollDeductionRepository;
+        this.humanResourcePayrollPayComponentRepository = humanResourcePayrollPayComponentRepository;
+        this.humanResourceEmployeeRepository = humanResourceEmployeeRepository;
     }
 
     @Override
     public HumanResourcePayrollDeduction create(CreatePayrollDeduction createPayrollDeductions) {
         try {
             val deduction = HumanResourcePayrollDeduction.fromCommand(createPayrollDeductions);
+//            val deductionType = humanResourcePayrollDeductionTypeRepository.findById(createPayrollDeductions.getDeductionType())
+//                    .orElseThrow(() -> new InvalidRequestException("Deduction type not found"));
+//            deduction.setDeductionType(deductionType);
+            val component = humanResourcePayrollPayComponentRepository.findById(createPayrollDeductions.getComponentId())
+                    .orElseThrow(() -> new InvalidRequestException("component not found"));
+
+            deduction.setPayComponent(component);
             return humanResourcePayrollDeductionsRepository.save(deduction);
         }catch (Exception ex){
             throw new InvalidRequestException("Error creating record "+ ex);
@@ -44,6 +61,13 @@ public class HumanResourcePayrollDeductionServiceImpl extends DomainServiceImpl<
     public HumanResourcePayrollDeduction update(CreatePayrollDeduction createPayrollDeductions) {
         try {
             val deduction= findById(createPayrollDeductions.getId());
+//            val deductionType = humanResourcePayrollDeductionTypeRepository.findById(createPayrollDeductions.getDeductionType())
+//                    .orElseThrow(() -> new InvalidRequestException("Deduction type not found"));
+//            deduction.setDeductionType(deductionType);
+            val component = humanResourcePayrollPayComponentRepository.findById(createPayrollDeductions.getComponentId())
+                    .orElseThrow(() -> new InvalidRequestException("component not found"));
+
+            deduction.setPayComponent(component);
             deduction.update(createPayrollDeductions);
             return humanResourcePayrollDeductionsRepository.save(deduction);
         }catch (Exception ex){
@@ -63,5 +87,27 @@ public class HumanResourcePayrollDeductionServiceImpl extends DomainServiceImpl<
         }catch (Exception ex){
             throw new InvalidRequestException("Failed to get list of deductions");
         }
+    }
+
+    @Override
+    public BatchEmployeeResponse createBatchEmployee(BatchEmployee batchEmployee) {
+        return null;
+//        try{
+//            val targetEmployees =humanResourceEmployeeRepository.findAllByIdIn(batchEmployee.getEmployeesIds());
+//            if (targetEmployees.isEmpty()) {
+//                return null; // No employees matched the criteria.
+//            }
+//            for (HumanResourceEmployee employee : targetEmployees) {
+//                // OPTIONAL BUT RECOMMENDED: Check if this employee already has this specific deduction.
+//                // This prevents accidentally adding duplicates.
+//                boolean alreadyHasDeduction = humanResourcePayrollDeductionsRepository.existsByEmployeeAndPayComponent(employee, payComponent);
+//                if (alreadyHasDeduction) {
+//                    // Log a warning or skip this employee
+//                    continue;
+//                }
+//            }
+//        } catch (Exception e) {
+//            throw new RuntimeException(e);
+//        }
     }
 }

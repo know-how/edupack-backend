@@ -8,6 +8,8 @@ package com.edupack.Payroll.context.services;
  */
 
 import com.edupack.Payroll.context.Models.HumanResourcePayrollDeduction;
+import com.edupack.Payroll.context.services.commands.BatchEmployee;
+import com.edupack.Payroll.context.services.commands.BatchEmployeeResponse;
 import com.edupack.Payroll.context.services.commands.CreatePayrollDeduction;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;
@@ -16,4 +18,6 @@ import java.util.List;
 
 public interface HumanResourcePayrollDeductionService extends DomainService<HumanResourcePayrollDeduction, CreatePayrollDeduction, CreatePayrollDeduction> {
     List<HumanResourcePayrollDeduction> getDeductionsByIds(List<Long> id);
+
+    BatchEmployeeResponse createBatchEmployee(BatchEmployee batchEmployee);
 }

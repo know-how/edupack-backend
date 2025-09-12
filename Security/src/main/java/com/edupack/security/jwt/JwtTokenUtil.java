@@ -5,7 +5,12 @@ import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
+import com.edupack.admission.Repositories.AdmissionStudentRepository;
+import com.edupack.supplier.Repositories.SupplierRepository;
 import com.edupack.usermanager.user.model.User;
+import com.edupack.usermanager.user.model.enums.UserSourceType;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -18,6 +23,13 @@ import java.util.Map;
 
 @Component
 public class JwtTokenUtil implements Serializable {
+
+    @Autowired
+    private HumanResourceEmployeeRepository employeeRepository;
+    @Autowired
+    private AdmissionStudentRepository studentRepository;
+    @Autowired
+    private SupplierRepository supplierRepository;
 
     private static final long serialVersionUID = -2550185165626007488L;
 
@@ -36,8 +48,9 @@ public class JwtTokenUtil implements Serializable {
 
         User user = (User) userDetails;
         extraClaims.put("userId", user.getId());
-        extraClaims.put("firstname", user.getEmployee().getFirstname());
-        extraClaims.put("lastname", user.getEmployee().getLastname());
+//        extraClaims.put("firstname",user.getEmployee().getFirstname());
+//        extraClaims.put("lastname", user.getEmployee().getLastname());
+        extraClaims.put("userDetails", getAssociatedUserSource(user));
         return JWT.create()
                 .withPayload(extraClaims)
                 .withSubject(userDetails.getUsername())
@@ -86,6 +99,19 @@ public class JwtTokenUtil implements Serializable {
 
     private Algorithm getAlgorithm(){
         return Algorithm.HMAC256(jwtSecret);
+    }
+
+    private Object getAssociatedUserSource(User user) {
+        if (user.getSourceType() == null || user.getSourceId() == null) {
+            return null;
+        }
+        return switch (user.getSourceType()) {
+            case UserSourceType.EMPLOYEE -> employeeRepository.findById(user.getSourceId()).orElse(null);
+            case UserSourceType.STUDENT -> studentRepository.findById(user.getSourceId()).orElse(null);
+            case UserSourceType.SUPPLIER -> supplierRepository.findById(user.getSourceId()).orElse(null);
+            case UserSourceType.EXTERNAL_EXAMINER -> supplierRepository.findById(user.getSourceId()).orElse(null);
+            default -> null;
+        };
     }
 
 }

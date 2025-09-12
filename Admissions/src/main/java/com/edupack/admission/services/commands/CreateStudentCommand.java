@@ -68,7 +68,7 @@ public class CreateStudentCommand {
 
 
     @NotBlank(message = "Date of application should be provided")
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate applicationDate;
 

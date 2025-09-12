@@ -20,9 +20,7 @@ import jakarta.persistence.*;
 public class CurriculumCourse extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne(optional = false)
     private CurriculumProgram curriculumProgram;
@@ -34,7 +32,7 @@ public class CurriculumCourse extends BaseEntity {
 //    private List<HumanResourceEmployee> employee;
 
     @ManyToOne
-    @JoinColumn(name = "instructor_id")
+    // @JoinColumn(name = "instructor_id")
     private HumanResourceEmployee instructor;
 
     private String title;

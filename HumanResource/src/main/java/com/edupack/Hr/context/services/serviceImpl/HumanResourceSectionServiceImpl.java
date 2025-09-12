@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+
 import static com.edupack.commons.validations.Validations.validate;
 
 /**
@@ -75,6 +77,16 @@ implements HumanResourceSectionService {
     protected Class<HumanResourceSection> getEntityClass() {
         return null;
     }
-    /* Created by knowhow on 14/11/2022 */
+
+    @Override
+    public Collection<HumanResourceSection> findBySubDepartmentId(long subDepartmentId) {
+        try{
+            return humanResourceSectionRepository.findBySubDepartment_Id(subDepartmentId);
+        }catch (Exception ex) {
+            log.error("### Error message : {}", ex.getMessage());
+            log.error("### Error : ", ex);
+            throw new RuntimeException("Error getting record");
+        }
+    }
 }
  

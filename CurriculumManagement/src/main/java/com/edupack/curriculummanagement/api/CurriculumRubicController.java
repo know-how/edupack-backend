@@ -1,10 +1,15 @@
 package com.edupack.curriculummanagement.api;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.curriculummanagement.Models.CurriculumRubic;
 import com.edupack.curriculummanagement.services.CurriculumRubicService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumRubic;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -37,6 +42,25 @@ public class CurriculumRubicController {
         return curriculumRubicService.findAllAndDeletedIsFalse();
     }
 
+    @GetMapping("/all-curriculum-rubic-pageable")
+    @Operation(summary = "Get All Curriculum Rubic Pageable")
+    public Page<CurriculumRubic> getAllPageableTypes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  curriculumRubicService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
+
     @PutMapping("/curriculum-update-rubic/{rubicId}")
     @Operation(summary="Update  rubic")
     public CurriculumRubic update(@RequestBody CreateCurriculumRubic createCurriculumRubic, @PathVariable long rubicId) {
@@ -60,15 +84,13 @@ public class CurriculumRubicController {
 
     @DeleteMapping("/delete-rubic/{rubicId}")
     @Operation(summary = "Permanently Delete rubic")
-    public CurriculumRubic delete(@PathVariable long rubicId) {
+    public void delete(@PathVariable long rubicId) {
         curriculumRubicService.delete(rubicId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-rubic/{rubicId}")
     @Operation(summary = "Delete rubic")
-    public CurriculumRubic softDelete(@PathVariable long rubicId) {
+    public void softDelete(@PathVariable long rubicId) {
         curriculumRubicService.pseudoDelete(rubicId);
-        return null;
     }
 }

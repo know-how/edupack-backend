@@ -24,9 +24,7 @@ import jakarta.persistence.*;
 public class RecruitmentApplicantInterview extends BaseEntity {
     /* Created by knowhow on 5/3/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(nullable = false)
     private Integer personalityScore;

@@ -21,9 +21,7 @@ import jakarta.persistence.Id;
 @Getter
 @Setter
 public class ProcurementComparativeWeight extends Weight {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     public static ProcurementComparativeWeight fromCommand(CreateComparativeWeight createComparativeWeight){
         if (createComparativeWeight == null){

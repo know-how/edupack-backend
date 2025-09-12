@@ -21,7 +21,13 @@
         </dependency>
         <dependency>
             <groupId>com.edupack</groupId>
-            <artifactId>Utilities</artifactId>
+            <artifactId>CurriculumManagement</artifactId>
+            <version>1.0.0.RELEASE</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Admissions</artifactId>
             <version>1.0.0.RELEASE</version>
             <scope>compile</scope>
         </dependency>

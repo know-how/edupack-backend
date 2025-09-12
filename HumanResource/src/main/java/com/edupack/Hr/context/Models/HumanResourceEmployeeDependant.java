@@ -22,9 +22,7 @@ import jakarta.persistence.*;
 public class HumanResourceEmployeeDependant extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     private HumanResourceEmployee employee;

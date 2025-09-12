@@ -3,7 +3,7 @@ package com.edupack.usermanager.accesscontrol.groupauthorities.dao;
 import com.edupack.commons.jpa.BaseDao;
 import com.edupack.usermanager.accesscontrol.authorities.model.Authority;
 import com.edupack.usermanager.accesscontrol.groupauthorities.model.GroupAuthority;
-import com.edupack.usermanager.group.model.UserGroup;
+import com.edupack.usermanager.group.Models.UserGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

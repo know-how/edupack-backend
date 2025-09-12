@@ -12,11 +12,11 @@
     <artifactId>app</artifactId>
 
     <dependencies>
-<!--        <dependency>-->
-<!--            <groupId>com.edupack</groupId>-->
-<!--            <artifactId>Security</artifactId>-->
-<!--            <version>1.0.0.RELEASE</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Security</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>Admissions</artifactId>
@@ -47,11 +47,11 @@
             <artifactId>ExaminationBoardManagement</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>Financials</artifactId>
-            <version>1.0.0.RELEASE</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.edupack</groupId>-->
+<!--            <artifactId>Financials</artifactId>-->
+<!--            <version>1.0.0.RELEASE</version>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>FleetManagement</artifactId>
@@ -92,11 +92,11 @@
             <artifactId>Parameters</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>PaymentPlan</artifactId>
-            <version>1.0.0.RELEASE</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.edupack</groupId>-->
+<!--            <artifactId>PaymentPlan</artifactId>-->
+<!--            <version>1.0.0.RELEASE</version>-->
+<!--        </dependency>-->
 <!--        <dependency>-->
 <!--            <groupId>com.edupack</groupId>-->
 <!--            <artifactId>ProcurementManagement</artifactId>-->
@@ -107,11 +107,11 @@
             <artifactId>ProjectManagement</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>Receipting</artifactId>
-            <version>1.0.0.RELEASE</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.edupack</groupId>-->
+<!--            <artifactId>Receipting</artifactId>-->
+<!--            <version>1.0.0.RELEASE</version>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>StudentPortal</artifactId>
@@ -122,11 +122,11 @@
             <artifactId>EventManagement</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>VoucherManagement</artifactId>
-            <version>1.0.0.RELEASE</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.edupack</groupId>-->
+<!--            <artifactId>VoucherManagement</artifactId>-->
+<!--            <version>1.0.0.RELEASE</version>-->
+<!--        </dependency>-->
 <!--        <dependency>-->
 <!--            <groupId>com.edupack</groupId>-->
 <!--            <artifactId>donations</artifactId>-->

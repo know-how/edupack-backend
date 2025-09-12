@@ -2,7 +2,7 @@ package com.edupack.usermanager.accesscontrol.groupuser;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
-import com.edupack.usermanager.group.dao.GroupDao;
+import com.edupack.usermanager.group.Repositories.GroupRepository;
 import com.edupack.usermanager.user.repository.UserRepository;
 import com.edupack.usermanager.user.model.User;
 import lombok.val;
@@ -16,12 +16,12 @@ public class UserGroupService {
 
     private final UserRepository userRepository;
 
-    private final GroupDao groupDao;
+    private final GroupRepository groupRepository;
 
 
-    public UserGroupService(UserRepository userRepository, GroupDao groupDao) {
+    public UserGroupService(UserRepository userRepository, GroupRepository groupRepository) {
         this.userRepository = userRepository;
-        this.groupDao = groupDao;
+        this.groupRepository = groupRepository;
     }
 
     @PreAuthorize("hasAuthority('CREATE_GROUP_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
@@ -30,7 +30,7 @@ public class UserGroupService {
         val user = userRepository.findById(userGroupCommand.getUserId())
                 .orElseThrow(() -> new RecordNotFoundException("User record was not found"));
 
-        val group = groupDao.findById(userGroupCommand.getGroupId())
+        val group = groupRepository.findById(userGroupCommand.getGroupId())
                 .orElseThrow(() -> new RecordNotFoundException("Group record was not found"));
 
         if (user.getUserGroup().equals(group)) {

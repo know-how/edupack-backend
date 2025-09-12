@@ -1,6 +1,6 @@
 package com.edupack.usermanager.group.api;
 
-import com.edupack.usermanager.group.model.UserGroup;
+import com.edupack.usermanager.group.Models.UserGroup;
 import com.edupack.usermanager.group.service.CreateGroupCommand;
 import com.edupack.usermanager.group.service.GroupService;
 import com.edupack.usermanager.group.service.UpdateGroupCommand;
@@ -16,7 +16,7 @@ import java.util.Collection;
 
 @RestController
 @RequestMapping("/v1/groups")
-@Tag(name = "User Manager")
+@Tag(name = "User Management")
 public class GroupRestController {
 
     private final GroupService groupService;

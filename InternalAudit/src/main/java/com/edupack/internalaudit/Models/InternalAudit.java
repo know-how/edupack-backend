@@ -20,16 +20,14 @@ import jakarta.persistence.Id;
 @Getter
 @Setter
 public class InternalAudit extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String module;
     private String url;
     private String action;
-
-
     private String employeeName;
+    private String oldData; // Stores the JSON of the entity before the change
+    private String newData; // Stores the JSON of the entity after the change
 
     public static InternalAudit fromCommand(CreateInternalAudit createInternalAudit){
         if (createInternalAudit == null){
@@ -45,5 +43,7 @@ public class InternalAudit extends BaseEntity {
         this.setUrl(updateInternalAudit.getUrl());
         this.setAction(updateInternalAudit.getAction());
         this.setEmployeeName(updateInternalAudit.getEmployeeName());
+        this.setOldData(updateInternalAudit.getOldData());
+        this.setNewData(updateInternalAudit.getNewData());
     }
 }

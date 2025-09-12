@@ -16,9 +16,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Route extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(nullable = false , unique = true)
     private String name;

@@ -8,6 +8,7 @@ package com.edupack.enums;
  */
 public enum PayrollStatus {
     PENDING,
+    PROCESSING,
     COMPLETED,
     CANCELLED
 }

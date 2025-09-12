@@ -1,14 +1,15 @@
 package com.edupack.Hr.api;
 
 import com.edupack.Hr.context.Models.HumanResourceDepartment;
-import com.edupack.Hr.context.Models.HumanResourceEmployeeGrade;
 import com.edupack.Hr.context.services.commands.CreateDepartment;
 import com.edupack.Hr.context.services.HumanResourceDepartmentService;
 import com.edupack.internalaudit.ListenersAnnotation.ListenForAction;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -23,8 +24,6 @@ import java.util.Collection;
 @Tag(name = "Human Resource HR")
 @RequestMapping("/v1/hr/")
 public class DepartmentController {
-    /* Created by knowhow on 14/11/2022 */
-    
     private final HumanResourceDepartmentService humanResourceDepartmentService;
 
     public DepartmentController(HumanResourceDepartmentService humanResourceDepartmentService) {
@@ -33,24 +32,43 @@ public class DepartmentController {
 
     @PostMapping("/create-department")
     @Operation(summary = "Create Department")
-    @ListenForAction(value = "/v1/hr/department/create-department", module = "Human Resource Management",action = "Creating Department")
+    @ListenForAction(module = "Human Resource", action = "Creating Department")
     public HumanResourceDepartment createDepartment(@RequestBody CreateDepartment createDepartment) {
         return humanResourceDepartmentService.create(createDepartment);
     }
 
     @PutMapping("/update-department/{departmentId}")
     @Operation(summary = "Update Department")
-    @ListenForAction(value = "/v1/hr/department/update-department", module = "Human Resource Management",action = "Update Department")
+    @ListenForAction(module = "Human Resource Management", action = "Update Department")
     public HumanResourceDepartment updateDepartment(@RequestBody CreateDepartment updateDepartmentContext, @PathVariable long departmentId) {
         updateDepartmentContext.setId(departmentId);
         return humanResourceDepartmentService.update(updateDepartmentContext);
     }
 
-    @GetMapping("/all-department")
-    @Operation(summary = "Get all department")
-    @ListenForAction(value = "/v1/hr/department/all-department", module = "Human Resource Management",action = "Get All Departments")
-    public Collection<HumanResourceDepartment> getAllDepartment (){
+    @GetMapping("/all-departments")
+    @Operation(summary = "Get all departments")
+    @ListenForAction( module = "Human Resource Management", action = "Get All Departments")
+    public Collection<HumanResourceDepartment> getAllDepartments() {
         return humanResourceDepartmentService.findAllAndDeletedIsFalse();
+    }
+
+    @GetMapping("/all-departments-pageable")
+    @Operation(summary = "Get All Departments Pageable")
+    public Page<HumanResourceDepartment> getAllPageableDepartments(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) {
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i + 1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return humanResourceDepartmentService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
     @Operation(summary = "Activate/Deactivate Department")
@@ -69,16 +87,14 @@ public class DepartmentController {
 
     @DeleteMapping("/delete-department/{departmentId}")
     @Operation(summary = "Permanently Delete department")
-    public HumanResourceDepartment delete(@PathVariable long departmentId) {
+    public void delete(@PathVariable long departmentId) {
         humanResourceDepartmentService.delete(departmentId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-department/{departmentId}")
-    @Operation(summary = "Delete department")
-    public HumanResourceDepartment softDelete(@PathVariable long departmentId) {
+    @Operation(summary = "Soft Delete department")
+    public void softDelete(@PathVariable long departmentId) {
         humanResourceDepartmentService.pseudoDelete(departmentId);
-        return null;
     }
+
 }
- 

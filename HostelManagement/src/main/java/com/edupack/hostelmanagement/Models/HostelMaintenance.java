@@ -19,9 +19,6 @@ import jakarta.validation.constraints.NotBlank;
 @Setter
 public class HostelMaintenance extends BaseEntity {
     /* Created by knowhow on 28/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @NotBlank
     private String description;

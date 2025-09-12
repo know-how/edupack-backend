@@ -20,9 +20,7 @@ import jakarta.persistence.*;
 public class ProcurementRequisitionHistory extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     private ProcurementRequisition requisition;

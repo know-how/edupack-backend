@@ -29,9 +29,7 @@ import java.util.List;
 public class RecruitmentJobVacant extends BaseEntity {
     /* Created by knowhow on 15/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @OneToOne
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
@@ -49,12 +47,12 @@ public class RecruitmentJobVacant extends BaseEntity {
     @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
     private RecruitmentJobCategory category;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @Column(nullable=false)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate openingDate;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @Column(nullable=false)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate closingDate;

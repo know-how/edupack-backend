@@ -45,6 +45,6 @@ public class InternalAuditServiceImpl extends DomainServiceImpl<InternalAudit, C
 
     @Override
     protected Class<InternalAudit> getEntityClass() {
-        return null;
+        return InternalAudit.class;
     }
 }

@@ -4,6 +4,7 @@ import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.Optional;
 
 /**
@@ -20,4 +21,6 @@ public interface HumanResourceSubDepartmentRepository extends BaseDao<HumanResou
     boolean  existsByNameAndIdIsNot(String name, long id);
 
     Optional<HumanResourceSubDepartment> findByCode(String code);
+
+    Collection<HumanResourceSubDepartment> findByDepartment_Id(Long departmentId);
 }

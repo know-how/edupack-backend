@@ -1,5 +1,6 @@
 package com.edupack.Recruitment.api;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantDetail;
 import com.edupack.Recruitment.context.services.commands.CreateEducation;
 import com.edupack.Recruitment.context.services.commands.CreateExperience;
@@ -14,6 +15,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -149,27 +154,41 @@ public class RecruitmentApplicantDetailController {
         return recruitmentApplicantDetailService.applyForManagerVacant(applicantId, vacantId);
     }
 
-    @GetMapping("/all-applicant")
+    @GetMapping("/all-applicants")
     @Operation(summary = "Get all applicant")
     public Collection<RecruitmentApplicantDetail> getAllApplicant (){
-        System.out.println(recruitmentApplicantDetailService.findAllAndDeletedIsFalse().stream().findFirst().get().getExperiences());
         return recruitmentApplicantDetailService.findAllAndDeletedIsFalse();
     }
 
-//    @PostMapping
+    @GetMapping("/all-applicants-pageable")
+    @Operation(summary = "Get All Applicants Pageable")
+    public Page<RecruitmentApplicantDetail> getAllPageableTypes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  recruitmentApplicantDetailService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
 
     @DeleteMapping("/delete-applicant/{applicantId}")
     @Operation(summary = "Permanently Delete applicant")
-    public RecruitmentApplicantDetail delete(@PathVariable long applicantId) {
+    public void delete(@PathVariable long applicantId) {
         recruitmentApplicantDetailService.delete(applicantId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-category/{applicantId}")
     @Operation(summary = "Delete applicant")
-    public RecruitmentApplicantDetail softDelete(@PathVariable long applicantId) {
+    public void softDelete(@PathVariable long applicantId) {
         recruitmentApplicantDetailService.pseudoDelete(applicantId);
-        return null;
     }
 }
  

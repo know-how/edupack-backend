@@ -1,10 +1,15 @@
 package com.edupack.curriculummanagement.api;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.curriculummanagement.Models.CurriculumGradingCriteria;
 import com.edupack.curriculummanagement.services.CurriculumGradingCriteriaService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumGradingCriteria;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -37,6 +42,25 @@ public class CurriculumGradingCriteriaController {
         return curriculumGradingCriteriaService.findAllAndDeletedIsFalse();
     }
 
+    @GetMapping("/all-curriculum-grading-criteria-pageable")
+    @Operation(summary = "Get All Grading criteria Pageable")
+    public Page<CurriculumGradingCriteria> getAllPageableTypes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  curriculumGradingCriteriaService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
+
     @PutMapping("/curriculum-update-grading-criteria/{gradingCriteriaId}")
     @Operation(summary="Update  grading-criteria")
     public CurriculumGradingCriteria update(@RequestBody CreateCurriculumGradingCriteria createCurriculumGradingCriteria, @PathVariable long gradingCriteriaId) {
@@ -60,15 +84,13 @@ public class CurriculumGradingCriteriaController {
 
     @DeleteMapping("/delete-grading-criteria/{gradingCriteriaId}")
     @Operation(summary = "Permanently Delete grading-criteria")
-    public CurriculumGradingCriteria delete(@PathVariable long gradingCriteriaId) {
+    public void delete(@PathVariable long gradingCriteriaId) {
         curriculumGradingCriteriaService.delete(gradingCriteriaId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-grading-criteria/{gradingCriteriaId}")
     @Operation(summary = "Delete grading-criteria")
-    public CurriculumGradingCriteria softDelete(@PathVariable long gradingCriteriaId) {
+    public void softDelete(@PathVariable long gradingCriteriaId) {
         curriculumGradingCriteriaService.pseudoDelete(gradingCriteriaId);
-        return null;
     }
 }

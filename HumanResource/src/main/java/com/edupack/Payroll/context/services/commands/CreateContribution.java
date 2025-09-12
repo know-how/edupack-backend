@@ -18,9 +18,12 @@ public class CreateContribution {
     @JsonIgnore
     private Long id;
 
+    @JsonIgnore
     private Long employeeId; // Changed to Long
 
-    private Long contributionTypeId; // Changed to Long
+//    private Long contributionType; // Changed to Long
+
+    private Long componentId;
 
     private LocalDate startDate;
 

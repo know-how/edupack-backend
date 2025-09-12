@@ -40,7 +40,6 @@ public class RecruitmentApplicantInterviewController {
     @PostMapping("/create-applicant-interview")
     @Operation(summary = "Create Job applicant interview")
     public RecruitmentApplicantInterview createApplicantInterview(@RequestBody CreateInterview createInterview) {
-        System.out.println(createInterview);
         return recruitmentApplicantInterviewService.create(createInterview);
     }
 
@@ -53,16 +52,14 @@ public class RecruitmentApplicantInterviewController {
 
     @DeleteMapping("/delete-experience/{interviewId}")
     @Operation(summary = "Permanently Delete Interview")
-    public RecruitmentApplicantExperience delete(@PathVariable long interviewId) {
+    public void delete(@PathVariable long interviewId) {
         recruitmentApplicantInterviewService.delete(interviewId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-interview/{interviewId}")
     @Operation(summary = "Delete applicant experience")
-    public RecruitmentApplicantExperience softDelete(@PathVariable long interviewId) {
+    public void softDelete(@PathVariable long interviewId) {
         recruitmentApplicantInterviewService.pseudoDelete(interviewId);
-        return null;
     }
 }
  

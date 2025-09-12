@@ -6,6 +6,8 @@ import com.edupack.internalaudit.services.InternalAuditService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 
 import java.util.Collection;
 
@@ -28,22 +30,24 @@ public class InternalAuditController {
 
     @GetMapping("/get-all-logs")
     @ApiOperation("Get all logs")
-    @ListenForAction(value = "/v1/internal-audit/get-all-logs", module = "Internal Audit",action = "Get All Logs")
+    @ListenForAction(module = "Internal Audit", action = "Get All Logs")
     public Collection<InternalAudit> getAllLogs(){
         return internalAuditService.findAll();
     }
 
     @DeleteMapping("/delete-log/{logId}")
     @ApiOperation("Permanently Delete log")
-    public InternalAudit delete(@PathVariable long logId) {
+    @ListenForAction(module = "Internal Audit", action = "Delete Log")
+    public ResponseEntity<Void> delete(@PathVariable long logId) {
         internalAuditService.delete(logId);
-        return null;
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
     @DeleteMapping("/soft-delete-log/{logId}")
     @ApiOperation("Delete Log")
-    public InternalAudit softDelete(@PathVariable long logId) {
+    @ListenForAction(module = "Internal Audit", action = "Soft Delete Log")
+    public ResponseEntity<Void> softDelete(@PathVariable long logId) {
         internalAuditService.pseudoDelete(logId);
-        return null;
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

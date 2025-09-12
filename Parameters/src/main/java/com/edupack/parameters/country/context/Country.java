@@ -15,9 +15,7 @@ import jakarta.persistence.*;
 @EntityListeners(AuditingEntityListener.class)
 public class Country extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(unique = true, nullable = false)
     private String name;

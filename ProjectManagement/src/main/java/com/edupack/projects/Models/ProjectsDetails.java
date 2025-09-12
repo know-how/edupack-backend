@@ -26,9 +26,7 @@ import java.util.Date;
 public class ProjectsDetails extends BaseEntity {
     /* Created by knowhow on 22/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(unique = true, nullable = false)
     private String name;
@@ -38,11 +36,11 @@ public class ProjectsDetails extends BaseEntity {
 
     private String description;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate startDate;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate endDate;
 

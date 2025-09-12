@@ -75,6 +75,14 @@ public class HumanResourceLeaveAttachmentTypeController {
         return  humanResourceLeaveAttachmentTypeService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
+    @Operation(summary = "Activate/Deactivate Leave Attachment")
+    @GetMapping("/activate-leave-attachment-type/{leaveApplicationId}/{status}")
+    public HumanResourceLeaveAttachmentType activatePayPeriod(
+            @PathVariable("leaveApplicationId") Long leaveApplicationId,
+            @PathVariable("status") boolean status) {
+        return humanResourceLeaveAttachmentTypeService.activateOrDeactivate(leaveApplicationId, status);
+    }
+
     @GetMapping("/get-leave-attachment-type-by-id/{leaveAttachmentTypeId}")
     @Operation(summary = "Get Human Resource Leave Attachment by id")
     public HumanResourceLeaveAttachmentType getLeaveType(@PathVariable Long leaveAttachmentTypeId) {

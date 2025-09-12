@@ -1,11 +1,14 @@
 package com.edupack.parameters.currency.api;
 
-import com.edupack.parameters.currency.context.CreateCurrencyCommand;
-import com.edupack.parameters.currency.context.Currency;
-import com.edupack.parameters.currency.context.CurrencyService;
-import com.edupack.parameters.currency.context.UpdateCurrencyCommand;
-import io.swagger.annotations.Api;
+import com.edupack.parameters.currency.context.services.commands.CreateSystemCurrencyCommand;
+import com.edupack.parameters.currency.context.Models.SystemCurrency;
+import com.edupack.parameters.currency.context.services.CurrencyService;
+import com.edupack.parameters.currency.context.services.commands.CreateSystemCurrencyCommand;
+import com.edupack.parameters.currency.context.services.commands.UpdateCurrencyCommand;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -14,74 +17,88 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Collection;
 
 /**
- * @author Wilson Chiviti
+ * @author Knowledge Kwaramba
  * @created 20/06/2020 - 14:43
  * @project transactions-engine
  */
 @RestController
-@Api(tags = "Currencies")
+@Tag(name = "Human Resource Leave")
+@RequestMapping("/v1/financials")
+@AllArgsConstructor
 public class CurrencyRestController {
     
     private final CurrencyService currencyService;
 
-    public CurrencyRestController(CurrencyService currencyService) {
-        this.currencyService = currencyService;
-    }
-
-    @GetMapping("/v1/currencies")
+    @GetMapping("/all-currencies-pageable")
     @ApiOperation("Get Currencies")
-    public Page<Currency> getAll(@PageableDefault(sort = "name") Pageable pageable,
-                                 @RequestParam(required = false) String search) {
+    public Page<SystemCurrency> getAll(@PageableDefault(sort = "name") Pageable pageable,
+                                       @RequestParam(required = false) String search) {
         return currencyService.findAll(pageable, search);
     }
 
-    @GetMapping("/v1/currencies/all")
+    @GetMapping("/all-currencies")
     @ApiOperation("Get All Currencies")
-    public Collection<Currency> getAll() {
+    public Collection<SystemCurrency> getAll() {
         return currencyService.findAll();
     }
 
-    @GetMapping("/v1/currencies/active")
+    @GetMapping("/currencies/active")
     @ApiOperation("Get Active Currencies")
-    public Page<Currency> getActive(@PageableDefault(sort = "name") Pageable pageable) {
+    public Page<SystemCurrency> getActive(@PageableDefault(sort = "name") Pageable pageable) {
         return currencyService.findAllActive(pageable);
     }
 
-    @GetMapping("/v1/currencies/all-active")
+    @GetMapping("/all-active-currencies")
     @ApiOperation("Get Active Currencies")
-    public Collection<Currency> getAllActive() {
+    public Collection<SystemCurrency> getAllActive() {
         return currencyService.findAllActive();
     }
 
-    @GetMapping("/v1/currencies/{currencyId}")
+    @GetMapping("/get-currency-by-id/{currencyId}")
     @ApiOperation("Get a Currency by Id")
-    public Currency getCurrency(@PathVariable long currencyId) {
+    public SystemCurrency getCurrency(@PathVariable long currencyId) {
         return currencyService.findById(currencyId);
     }
 
-    @DeleteMapping("/v1/currencies/{currencyId}")
+    @GetMapping("/get-currency-by-code/{currencyCode}")
+    @ApiOperation("Get a System Currency by code")
+    public SystemCurrency getSystemCurrency(@RequestParam String currencyCode) {
+        return currencyService.findByCode(currencyCode);
+    }
+
+    @PostMapping("/create-currency")
+    @ApiOperation("Create Currency")
+    public SystemCurrency create(@RequestBody CreateSystemCurrencyCommand createCurrencyContext) {
+        System.out.println("createCurrencyContext: " + createCurrencyContext);
+        return currencyService.create(createCurrencyContext);
+    }
+
+    @PutMapping("/update-currency/{currencyId}")
+    @ApiOperation("Update Currency")
+    public SystemCurrency update(@RequestBody UpdateCurrencyCommand updateCurrencyContext, @PathVariable long currencyId) {
+        updateCurrencyContext.setId(currencyId);
+        return currencyService.update(updateCurrencyContext);
+    }
+
+    @DeleteMapping("/soft-delete-currency/{currencyId}")
+    @Operation(summary = "Delete currency by id")
+    public void softDelete(@PathVariable Long currencyId){
+        currencyService.pseudoDelete(currencyId);
+    }
+
+    @Operation(summary = "Activate/Deactivate Human Resource Leave Type")
+    @GetMapping("/activate-currency/{currencyId}/{status}")
+    public SystemCurrency activateLeaveType(
+            @PathVariable("currencyId") Long currencyId,
+            @PathVariable("status") boolean status) {
+        return currencyService.activateOrDeactivate(currencyId, status);
+    }
+
+    @DeleteMapping("/permenantly-delete-currency/{currencyId}")
     @ApiOperation("Delete a Currency by Id")
     public void delete(@PathVariable long currencyId) {
         currencyService.delete(currencyId);
     }
 
-    @GetMapping("/system/v1/currencies/by-code")
-    @ApiOperation("Get a System Currency by Id")
-    public Currency getSystemCurrency(@RequestParam String currencyCode) {
-        return currencyService.findByCode(currencyCode);
-    }
 
-    @PostMapping("/v1/currencies")
-    @ApiOperation("Create Currency")
-    public Currency create(@RequestBody CreateCurrencyCommand createCurrencyContext) {
-        return currencyService.create(createCurrencyContext);
-    }
-
-    @PutMapping("/v1/currencies/{currencyId}")
-    @ApiOperation("Update Currency")
-    public Currency update(@RequestBody UpdateCurrencyCommand updateCurrencyContext, @PathVariable long currencyId) {
-        updateCurrencyContext.setId(currencyId);
-        return currencyService.update(updateCurrencyContext);
-    }
-    
 }

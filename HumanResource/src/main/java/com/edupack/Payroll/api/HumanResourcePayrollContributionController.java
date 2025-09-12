@@ -1,10 +1,16 @@
 package com.edupack.Payroll.api;
 
 import com.edupack.Payroll.context.Models.HumanResourcePayrollContribution;
+import com.edupack.Payroll.context.Models.HumanResourcePayrollPayRate;
 import com.edupack.Payroll.context.services.HumanResourcePayrollContributionService;
 import com.edupack.Payroll.context.services.commands.CreateContribution;
+import com.edupack.internalaudit.ListenersAnnotation.ListenForAction;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -40,11 +46,40 @@ public class HumanResourcePayrollContributionController {
     public Collection<HumanResourcePayrollContribution> getAllContribution() {
         return contributionService.findAllAndDeletedIsFalse();
     }
+
+    @GetMapping("/all-payroll-contributions-pageable")
+    @Operation(summary = "Get All Contributions Pageable")
+    @ListenForAction(module = "Payroll", action = "Get All Contributions Pageable")
+    public Page<HumanResourcePayrollContribution> getAllPageable(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  contributionService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
+
     @GetMapping("/get-contribution-by-id/{contributionId}")
     @Operation(summary = "Get HumanResourcePayrollContribution by id")
     public HumanResourcePayrollContribution getContribution(@PathVariable Long contributionId) {
         return contributionService.findById(contributionId);
     }
+
+    @DeleteMapping("/soft-delete-contribution/{payRateId}")
+    @Operation(summary = "Delete pay rate by id")
+    @ListenForAction(module = "Payroll", action = "Soft Delete Contribution")
+    public void softDelete(@PathVariable Long payRateId){
+        contributionService.pseudoDelete(payRateId);
+    }
+
     @DeleteMapping("/delete-contribution/{contributionId}")
     @Operation(summary = "Delete contribution by id")
     public void delete(@PathVariable Long contributionId){

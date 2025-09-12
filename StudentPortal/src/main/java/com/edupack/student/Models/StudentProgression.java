@@ -15,9 +15,7 @@ import jakarta.persistence.*;
 @Entity
 public class StudentProgression extends BaseEntity {
     /* Created by knowhow on 12/11/2022 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column()
     private String decision;

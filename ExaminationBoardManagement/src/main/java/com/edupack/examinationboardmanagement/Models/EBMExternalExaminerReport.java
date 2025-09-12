@@ -8,7 +8,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
-import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
@@ -22,9 +21,7 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 public class EBMExternalExaminerReport extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     private EBMExternalExaminer ebmExternalExaminer;

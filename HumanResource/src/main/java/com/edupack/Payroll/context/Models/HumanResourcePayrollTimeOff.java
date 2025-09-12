@@ -22,9 +22,6 @@ import java.util.Date;
 @Builder
 @Entity
 public class HumanResourcePayrollTimeOff extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @ManyToOne
     @JoinColumn(name = "employee_id")

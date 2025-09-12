@@ -21,9 +21,7 @@ import jakarta.persistence.*;
 public class ProcurementRfqLine extends BaseEntity {
     /* Created by knowhow on 29/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     private ProcurementRfqHeader header;

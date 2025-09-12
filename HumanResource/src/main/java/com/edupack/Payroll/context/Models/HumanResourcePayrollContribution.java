@@ -22,17 +22,19 @@ import java.util.Date;
 @Builder
 @Entity
 public class HumanResourcePayrollContribution extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     @JoinColumn(name = "employee_id")
     private HumanResourceEmployee employee;
 
-    @ManyToOne
-    @JoinColumn(name = "contribution_type_id")
-    private HumanResourcePayrollContributionType contributionType;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "pay_component_id")
+    private HumanResourcePayrollPayComponent payComponent;
+
+//    @ManyToOne
+//    @JoinColumn(name = "contribution_type_id")
+//    private HumanResourcePayrollContributionType contributionType;
 
     private LocalDate startDate;
     private LocalDate endDate;

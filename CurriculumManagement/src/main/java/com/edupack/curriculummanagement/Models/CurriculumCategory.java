@@ -21,9 +21,7 @@ import jakarta.persistence.Id;
 @Setter
 public class CurriculumCategory extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String category;
     private String description;

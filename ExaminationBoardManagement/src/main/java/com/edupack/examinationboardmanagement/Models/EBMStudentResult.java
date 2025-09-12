@@ -22,9 +22,7 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 public class EBMStudentResult extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     private AdmissionStudent student;

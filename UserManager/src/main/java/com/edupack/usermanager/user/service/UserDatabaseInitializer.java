@@ -9,8 +9,8 @@ import com.edupack.enums.Title;
 import com.edupack.usermanager.accesscontrol.accessRoutes.dao.ModuleRepository;
 import com.edupack.usermanager.accesscontrol.accessRoutes.model.ModuleList;
 import com.edupack.usermanager.accesscontrol.accessRoutes.model.SystemModule;
-import com.edupack.usermanager.group.dao.GroupDao;
-import com.edupack.usermanager.group.model.UserGroup;
+import com.edupack.usermanager.group.Repositories.GroupRepository;
+import com.edupack.usermanager.group.Models.UserGroup;
 import com.edupack.usermanager.user.model.User;
 import com.edupack.usermanager.user.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -38,11 +38,11 @@ public class UserDatabaseInitializer implements InitializingBean {
     private final UserRepository userDao;
     private final ModuleRepository moduleRepository;
 
-    private final GroupDao groupDao;
+    private final GroupRepository groupRepository;
     private final com.edupack.Hr.api.SectionController sectionController;
 
 
-    public UserDatabaseInitializer(PasswordEncoder passwordEncoder, HumanResourceDepartmentRepository humanResourceDepartmentRepository, HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository, HumanResourceEmployeeGradeRepository humanResourceEmployeeGradeRepository, HumanResourceDesignationRepository humanResourceDesignationRepository, HumanResourceSectionRepository humanResourceSectionRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository, UserRepository userDao, ModuleRepository moduleRepository, GroupDao groupDao, com.edupack.Hr.api.SectionController sectionController) {
+    public UserDatabaseInitializer(PasswordEncoder passwordEncoder, HumanResourceDepartmentRepository humanResourceDepartmentRepository, HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository, HumanResourceEmployeeGradeRepository humanResourceEmployeeGradeRepository, HumanResourceDesignationRepository humanResourceDesignationRepository, HumanResourceSectionRepository humanResourceSectionRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository, UserRepository userDao, ModuleRepository moduleRepository, GroupRepository groupRepository, com.edupack.Hr.api.SectionController sectionController) {
         this.passwordEncoder = passwordEncoder;
         this.humanResourceDepartmentRepository = humanResourceDepartmentRepository;
         this.humanResourceSubDepartmentRepository = humanResourceSubDepartmentRepository;
@@ -52,7 +52,7 @@ public class UserDatabaseInitializer implements InitializingBean {
         this.humanResourceEmployeeRepository = humanResourceEmployeeRepository;
         this.userDao = userDao;
         this.moduleRepository = moduleRepository;
-        this.groupDao = groupDao;
+        this.groupRepository = groupRepository;
         this.sectionController = sectionController;
     }
 
@@ -80,11 +80,11 @@ public class UserDatabaseInitializer implements InitializingBean {
             return;
         }
 
-        UserGroup group = groupDao.findByName("ADMIN")
+        UserGroup group = groupRepository.findByName("ADMIN")
                 .orElseGet(() -> {
                     UserGroup group1 = new UserGroup();
                     group1.setName("ADMIN");
-                    return groupDao.save(group1);
+                    return groupRepository.save(group1);
                 });
 
 
@@ -169,7 +169,7 @@ public class UserDatabaseInitializer implements InitializingBean {
         user.setEmail(employee.getEmail());
         user.setUserGroup(group);
         user.setEnabled(true);
-        user.setEmployee(employee);
+        user.setSourceId(employee.getId());
         userDao.save(user);
 
     }

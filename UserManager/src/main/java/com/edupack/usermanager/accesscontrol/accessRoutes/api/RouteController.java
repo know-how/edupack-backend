@@ -25,7 +25,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/v1/access-routes")
-@Tag(name = "User Manager")
+@Tag(name = "User Management")
 public class RouteController {
     private final RouteService routeService;
     private final ModuleService moduleService;

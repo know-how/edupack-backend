@@ -17,9 +17,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class SystemModule extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(nullable = false)
     private String name;

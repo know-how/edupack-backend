@@ -22,9 +22,6 @@ import java.util.List;
 @Setter
 @Getter
 public class HumanResourceLeaveTypeApplicantStage extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @ManyToOne
     private HumanResourceLeaveApprovalStage stage;

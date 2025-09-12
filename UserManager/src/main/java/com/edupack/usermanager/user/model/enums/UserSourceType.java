@@ -9,5 +9,6 @@ package com.edupack.usermanager.user.model.enums;
 public enum UserSourceType {
     EMPLOYEE,
     STUDENT,
-    SUPPLIER
+    SUPPLIER,
+    EXTERNAL_EXAMINER
 }

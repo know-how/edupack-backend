@@ -21,9 +21,7 @@ import jakarta.persistence.Id;
 public class Tollgate extends BaseEntity {
     /* Created by yoyo on 29/3/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String location;
 

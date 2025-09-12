@@ -19,9 +19,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class HumanResourceLeaveAttachmentType extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String documentName;
 

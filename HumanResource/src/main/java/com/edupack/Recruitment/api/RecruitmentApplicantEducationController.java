@@ -42,16 +42,14 @@ public class RecruitmentApplicantEducationController {
 
     @DeleteMapping("/delete-education/{educationId}")
     @Operation(summary = "Permanently Delete education")
-    public RecruitmentApplicantEducation delete(@PathVariable long educationId) {
+    public void delete(@PathVariable long educationId) {
         recruitmentApplicantEducationService.delete(educationId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-education/{educationId}")
     @Operation(summary = "Delete applicant education")
-    public RecruitmentApplicantEducation softDelete(@PathVariable long educationId) {
+    public void softDelete(@PathVariable long educationId) {
         recruitmentApplicantEducationService.pseudoDelete(educationId);
-        return null;
     }
 }
  

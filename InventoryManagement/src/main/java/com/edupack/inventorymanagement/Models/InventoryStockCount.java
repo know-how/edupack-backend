@@ -21,9 +21,7 @@ import java.util.Date;
 @Getter
 @Setter
 public class InventoryStockCount extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private LocalDate countDate;
 

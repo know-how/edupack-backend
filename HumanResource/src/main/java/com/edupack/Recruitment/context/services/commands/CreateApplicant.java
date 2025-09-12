@@ -44,7 +44,7 @@ public class CreateApplicant {
     private String lastname;
 
     @NotBlank(message = "Date of birth should be provided")
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonDeserialize(using = LocalDateDeserializer.class)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate dateOfBirth;

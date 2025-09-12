@@ -7,6 +7,7 @@ import com.edupack.Payroll.context.services.HumanResourcePayrollService;
 import com.edupack.Payroll.context.services.commands.CreatePayroll;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
+import com.edupack.enums.PayrollStatus;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
@@ -37,6 +38,7 @@ public class HumanResourcePayrollServiceImpl extends DomainServiceImpl<HumanReso
     @Override
     public HumanResourcePayroll create(CreatePayroll createPayroll) {
         try {
+            createPayroll.setStatus(PayrollStatus.PENDING);
             val payroll = HumanResourcePayroll.fromCommand(createPayroll);
             val payrollPeriod = humanResourcePayrollPayPeriodRepository.findById(createPayroll.getPayPeriod())
                     .orElseThrow(() -> new InvalidRequestException("Payroll period not found"));

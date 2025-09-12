@@ -23,9 +23,6 @@ import java.util.Date;
 @Setter
 public class FinancialIncomeStatement extends BaseEntity {
     /* Created by knowhow on 24/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     private LocalDate startDate;
 

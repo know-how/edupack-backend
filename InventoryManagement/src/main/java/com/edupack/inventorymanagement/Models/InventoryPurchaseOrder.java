@@ -22,9 +22,7 @@ import java.util.List;
 @Getter
 @Setter
 public class InventoryPurchaseOrder extends BaseEntity{
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String purchaseOrderNumber;
     private String supplierCode;

@@ -1,10 +1,15 @@
 package com.edupack.curriculummanagement.api;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.curriculummanagement.Models.CurriculumCategory;
 import com.edupack.curriculummanagement.services.CurriculumCategoryService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumCategory;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -32,9 +37,28 @@ public class CurriculumCategoryController {
     }
 
     @GetMapping("/all-curriculum-category")
-    @Operation(summary="Get all  categorys")
+    @Operation(summary="Get all curriculum  categories")
     public Collection<CurriculumCategory> getAllCurriculumCategorys() {
         return curriculumCategoryService.findAllAndDeletedIsFalse();
+    }
+
+    @GetMapping("/all-curriculum-category-pageable")
+    @Operation(summary = "Get All curriculum  categories Pageable")
+    public Page<CurriculumCategory> getAllPageableTypes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  curriculumCategoryService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
     @PutMapping("/curriculum-update-category/{categoryId}")
@@ -60,15 +84,13 @@ public class CurriculumCategoryController {
 
     @DeleteMapping("/delete-category/{categoryId}")
     @Operation(summary = "Permanently Delete category")
-    public CurriculumCategory delete(@PathVariable long categoryId) {
+    public void delete(@PathVariable long categoryId) {
         curriculumCategoryService.delete(categoryId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-category/{categoryId}")
     @Operation(summary = "Delete category")
-    public CurriculumCategory softDelete(@PathVariable long categoryId) {
+    public void softDelete(@PathVariable long categoryId) {
         curriculumCategoryService.pseudoDelete(categoryId);
-        return null;
     }
 }

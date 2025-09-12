@@ -6,6 +6,7 @@ import com.edupack.Leave.context.services.HumanResourceLeaveTypeService;
 import com.edupack.Leave.context.services.commands.CreateLeaveType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -23,12 +24,9 @@ import java.util.Collection;
 @RestController
 @Tag(name = "Human Resource Leave")
 @RequestMapping("/v1/hr/leave")
+@AllArgsConstructor
 public class HumanResourceLeaveTypeController {
     private final HumanResourceLeaveTypeService humanResourceLeaveTypeService;
-
-    public HumanResourceLeaveTypeController(HumanResourceLeaveTypeService humanResourceLeaveTypeService) {
-        this.humanResourceLeaveTypeService = humanResourceLeaveTypeService;
-    }
 
     @PostMapping("/create-leave-type")
     @Operation(summary = "Create HumanResourceLeaveType")
@@ -70,7 +68,7 @@ public class HumanResourceLeaveTypeController {
 
     @Operation(summary = "Activate/Deactivate Human Resource Leave Type")
     @GetMapping("/activate-leave-type/{leaveTypeId}/{status}")
-    public HumanResourceLeaveType activatePayroll(
+    public HumanResourceLeaveType activateLeaveType(
             @PathVariable("leaveTypeId") Long leaveTypeId,
             @PathVariable("status") boolean status) {
         return humanResourceLeaveTypeService.activateOrDeactivate(leaveTypeId, status);
@@ -83,8 +81,14 @@ public class HumanResourceLeaveTypeController {
     }
 
     @DeleteMapping("/delete-leave-type/{leaveTypeId}")
-    @Operation(summary = "Delete leave type by id")
-    public void delete(@PathVariable Long leaveTypeId){
+    @Operation(summary = "Permanently Delete leave-type")
+    public void delete(@PathVariable long leaveTypeId) {
         humanResourceLeaveTypeService.delete(leaveTypeId);
+    }
+
+    @DeleteMapping("/soft-delete-leave-type/{leaveTypeId}")
+    @Operation(summary = "Delete leave type by id")
+    public void softDelete(@PathVariable Long leaveTypeId){
+        humanResourceLeaveTypeService.pseudoDelete(leaveTypeId);
     }
 }

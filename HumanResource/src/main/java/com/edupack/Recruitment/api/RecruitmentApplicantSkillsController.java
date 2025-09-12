@@ -44,16 +44,14 @@ public class RecruitmentApplicantSkillsController {
 
     @DeleteMapping("/delete-experience/{skillId}")
     @Operation(summary = "Permanently Delete skill")
-    public RecruitmentApplicantSkill delete(@PathVariable long skillId) {
+    public void delete(@PathVariable long skillId) {
         recruitmentApplicantSkillsService.delete(skillId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-education/{skillId}")
     @Operation(summary = "Delete applicant skill")
-    public RecruitmentApplicantSkill softDelete(@PathVariable long skillId) {
+    public void softDelete(@PathVariable long skillId) {
         recruitmentApplicantSkillsService.pseudoDelete(skillId);
-        return null;
     }
 }
  

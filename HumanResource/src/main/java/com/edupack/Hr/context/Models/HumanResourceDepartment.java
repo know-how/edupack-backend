@@ -21,10 +21,6 @@ public class HumanResourceDepartment extends BaseEntity
 {
     /* Created by knowhow on 14/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     @Column(unique = true, nullable = false)
     private String name;
 

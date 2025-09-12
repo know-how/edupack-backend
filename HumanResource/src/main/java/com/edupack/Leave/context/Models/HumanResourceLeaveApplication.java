@@ -3,6 +3,7 @@ package com.edupack.Leave.context.Models;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Leave.context.services.commands.CreateLeaveApplication;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
+import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.enums.LeaveStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -25,20 +26,15 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-public class HumanResourceLeaveApplication {
+public class HumanResourceLeaveApplication extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     @Column(nullable = false)
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate startDate;
 
     @Column(nullable = false)
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate endDate;
 

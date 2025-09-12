@@ -7,4 +7,7 @@ package com.edupack.exammanagement.Models.enums;
  * @DATE : 06/22/2025
  */
 public enum ExamAttemptStatus {
+    STARTED,
+    SUBMITTED,
+    GRADED
 }

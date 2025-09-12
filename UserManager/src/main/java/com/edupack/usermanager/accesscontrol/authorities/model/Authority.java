@@ -14,9 +14,7 @@ import java.util.List;
 @Data
 public class Authority extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(nullable = false, unique = true)
     private String name;

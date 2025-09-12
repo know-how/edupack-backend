@@ -20,9 +20,7 @@ import java.math.BigDecimal;
 public class ProjectsBudget extends BaseEntity {
     /* Created by knowhow on 22/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne
     private ProjectsDetails project;

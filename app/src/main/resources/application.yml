@@ -12,3 +12,5 @@ spring:
 modules:
   file:
     classpath: "/modules.json"
+
+#debug: true

@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class HumanResourceTimeManagement extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String location;
 

@@ -1,10 +1,15 @@
 package com.edupack.curriculummanagement.api;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.curriculummanagement.Models.CurriculumCourseSection;
 import com.edupack.curriculummanagement.services.CurriculumCoursesSectionService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumCourseSection;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -37,6 +42,25 @@ public class CurriculumCourseSectionController {
         return curriculumSectionService.findAllAndDeletedIsFalse();
     }
 
+    @GetMapping("/all-curriculum-section-pageable")
+    @Operation(summary = "Get AllCurriculum Pageable")
+    public Page<CurriculumCourseSection> getAllPageableTypes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  curriculumSectionService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
+
     @PutMapping("/curriculum-update-section/{sectionId}")
     @Operation(summary="Update  section")
     public CurriculumCourseSection updateCurriculumSection(@RequestBody CreateCurriculumCourseSection createCurriculumCourseSection, @PathVariable long sectionId) {
@@ -60,15 +84,13 @@ public class CurriculumCourseSectionController {
 
     @DeleteMapping("/delete-section/{sectionId}")
     @Operation(summary = "Permanently Delete section")
-    public CurriculumCourseSection delete(@PathVariable long sectionId) {
+    public void delete(@PathVariable long sectionId) {
         curriculumSectionService.delete(sectionId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-section/{sectionId}")
     @Operation(summary = "Delete section")
-    public CurriculumCourseSection softDelete(@PathVariable long sectionId) {
+    public void softDelete(@PathVariable long sectionId) {
         curriculumSectionService.pseudoDelete(sectionId);
-        return null;
     }
 }

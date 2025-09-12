@@ -22,9 +22,7 @@ import jakarta.persistence.*;
 public class Institute extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(nullable = false)
     private String name;

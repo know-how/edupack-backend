@@ -22,9 +22,7 @@ import jakarta.persistence.Id;
 public class RecruitmentJobCategory extends BaseEntity {
     /* Created by knowhow on 15/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String category;
     private String description;

@@ -21,10 +21,6 @@ import java.util.Date;
 @Getter
 @Setter
 public class HumanResourcePayroll extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     @Enumerated(EnumType.STRING)
     private PayrollStatus status;
 

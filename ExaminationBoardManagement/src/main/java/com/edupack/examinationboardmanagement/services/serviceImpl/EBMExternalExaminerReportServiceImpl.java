@@ -6,6 +6,7 @@ import com.edupack.curriculummanagement.Repositories.CurriculumCourseRepository;
 import com.edupack.examinationboardmanagement.Models.EBMExternalExaminerReport;
 import com.edupack.examinationboardmanagement.Repositories.EBMExaminationBoardMeetingRepository;
 import com.edupack.examinationboardmanagement.Repositories.EBMExternalExaminerReportRepository;
+import com.edupack.examinationboardmanagement.Repositories.EBMExternalExaminerRepository;
 import com.edupack.examinationboardmanagement.services.EBMExternalExaminerReportService;
 import com.edupack.examinationboardmanagement.services.commands.CreateEBMExternalExaminerReport;
 import lombok.val;
@@ -21,12 +22,14 @@ public class EBMExternalExaminerReportServiceImpl extends DomainServiceImpl<EBME
     private final EBMExternalExaminerReportRepository ebmExternalExaminerReportRepository;
     private final CurriculumCourseRepository  curriculumCourseRepository;
     private final EBMExaminationBoardMeetingRepository  ebmExaminationBoardMeetingRepository;
+    private final EBMExternalExaminerRepository ebmExternalExaminerRepository;
 
-    public EBMExternalExaminerReportServiceImpl(EBMExternalExaminerReportRepository ebmExternalExaminerReportRepository, CurriculumCourseRepository curriculumCourseRepository, EBMExaminationBoardMeetingRepository ebmExaminationBoardMeetingRepository) {
+    public EBMExternalExaminerReportServiceImpl(EBMExternalExaminerReportRepository ebmExternalExaminerReportRepository, CurriculumCourseRepository curriculumCourseRepository, EBMExaminationBoardMeetingRepository ebmExaminationBoardMeetingRepository, EBMExternalExaminerRepository ebmExternalExaminerRepository) {
         super(ebmExternalExaminerReportRepository);
         this.ebmExternalExaminerReportRepository = ebmExternalExaminerReportRepository;
         this.curriculumCourseRepository = curriculumCourseRepository;
         this.ebmExaminationBoardMeetingRepository = ebmExaminationBoardMeetingRepository;
+        this.ebmExternalExaminerRepository = ebmExternalExaminerRepository;
     }
 
     @Override

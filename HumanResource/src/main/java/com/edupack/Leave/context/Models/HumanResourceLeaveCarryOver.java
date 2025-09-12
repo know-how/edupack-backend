@@ -24,9 +24,7 @@ import java.util.Date;
 @Getter
 @Setter
 public class HumanResourceLeaveCarryOver extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne
     private HumanResourceEmployee employee;
@@ -34,7 +32,7 @@ public class HumanResourceLeaveCarryOver extends BaseEntity {
     @OneToOne
     private HumanResourceLeaveType leaveType;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @NotBlank(message = "Start Date should be provided")
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate carryOverDate;

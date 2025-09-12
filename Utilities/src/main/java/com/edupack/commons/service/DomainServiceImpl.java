@@ -96,6 +96,26 @@ public abstract class DomainServiceImpl<T, C, U> implements DomainService<T, C, 
     }
 
     @Override
+    public Page<T> findAllByParentId(Long parentId, String parentFieldName, Pageable pageable, String searchQuery) {
+        // Build the specification for the parent ID and deleted status
+        Specification<T> parentAndDeletedSpec = (root, query, criteriaBuilder) -> {
+            Predicate parentPredicate = criteriaBuilder.equal(root.get(parentFieldName).get("id"), parentId);
+            Predicate deletedPredicate = criteriaBuilder.isFalse(root.get("deleted"));
+            return criteriaBuilder.and(parentPredicate, deletedPredicate);
+        };
+
+        // Combine the parent and deleted specification with the search query, if present
+        Specification<T> finalSpec = parentAndDeletedSpec;
+        if (!Objects.isNull(searchQuery) && !searchQuery.trim().isEmpty()) {
+            Specification<T> searchSpec = new CustomSpecificationTemplateImplBuilder<T>()
+                    .buildSpecification(searchQuery);
+            finalSpec = finalSpec.and(searchSpec);
+        }
+
+        return repository.findAll(finalSpec, pageable);
+    }
+
+    @Override
     public Collection<T> findAll() {
         return repository.findAll();
     }

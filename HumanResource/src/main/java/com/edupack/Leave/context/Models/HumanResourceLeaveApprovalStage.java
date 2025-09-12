@@ -20,9 +20,7 @@ import jakarta.persistence.Id;
 @Getter
 @Setter
 public class HumanResourceLeaveApprovalStage extends Stages {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     public static HumanResourceLeaveApprovalStage fromCommand(CreateStage createStage){
         if(createStage == null){

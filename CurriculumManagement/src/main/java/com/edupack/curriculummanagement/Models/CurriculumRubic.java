@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class CurriculumRubic extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(nullable = false)
     private String title;

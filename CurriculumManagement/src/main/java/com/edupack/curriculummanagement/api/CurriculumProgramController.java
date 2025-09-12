@@ -1,10 +1,15 @@
 package com.edupack.curriculummanagement.api;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.curriculummanagement.Models.CurriculumProgram;
 import com.edupack.curriculummanagement.services.CurriculumProgramService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumProgram;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -37,6 +42,25 @@ public class CurriculumProgramController {
         return curriculumProgramService.findAllAndDeletedIsFalse();
     }
 
+    @GetMapping("/all-curriculum-program-pageable")
+    @Operation(summary = "Get All Curriculum Programs Pageable")
+    public Page<CurriculumProgram> getAllPageableTypes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  curriculumProgramService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
+
     @PutMapping("/curriculum-update-program/{programId}")
     @Operation(summary="Update  program")
     public CurriculumProgram update(@RequestBody CreateCurriculumProgram createCurriculumProgram, @PathVariable long programId) {
@@ -60,15 +84,13 @@ public class CurriculumProgramController {
 
     @DeleteMapping("/delete-program/{programId}")
     @Operation(summary = "Permanently Delete program")
-    public CurriculumProgram delete(@PathVariable long programId) {
+    public void delete(@PathVariable long programId) {
         curriculumProgramService.delete(programId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-program/{programId}")
     @Operation(summary = "Delete program")
-    public CurriculumProgram softDelete(@PathVariable long programId) {
+    public void softDelete(@PathVariable long programId) {
         curriculumProgramService.pseudoDelete(programId);
-        return null;
     }
 }

@@ -6,6 +6,9 @@ import com.edupack.parameters.country.context.CreateCountryCommand;
 import com.edupack.parameters.country.context.UpdateCountryCommand;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -17,25 +20,22 @@ import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.toList;
 
 @RestController
-@Api(tags = "Countries")
-@RequestMapping("/v1/countries")
+@Tag(name = "System Settings")
+@RequestMapping("/v1/settings/countries")
+@AllArgsConstructor
 public class CountriesRestController {
 
     private final CountryService countryService;
 
-    public CountriesRestController(CountryService countryService) {
-        this.countryService = countryService;
-    }
-
     @GetMapping
-    @ApiOperation("Get Countries Paginated")
+    @Operation(summary ="Get Countries Paginated")
     public Page<Country> findAll(@PageableDefault(sort = "name")Pageable pageable,
                                  @RequestParam(name = "search", required = false) String search){
         return countryService.findAll(pageable, search);
     }
 
     @GetMapping("/all")
-    @ApiOperation("Get all Countries")
+    @Operation(summary ="Get all Countries")
     public Collection<Country> findAll(){
         return countryService.findAll().stream()
                 .sorted(comparing(Country::getName))
@@ -43,22 +43,36 @@ public class CountriesRestController {
     }
 
     @PostMapping
-    @ApiOperation("Create a Country")
+    @Operation(summary ="Create a Country")
     public Country createCountry(@RequestBody CreateCountryCommand createCountryCommand){
         return countryService.create(createCountryCommand);
     }
 
     @PutMapping("/{id}")
-    @ApiOperation("Update a Country")
+    @Operation(summary ="Update a Country")
     public Country updateCountry(@PathVariable long id, @RequestBody UpdateCountryCommand updateCountryCommand){
         updateCountryCommand.setId(id);
         return countryService.update(updateCountryCommand);
     }
 
-    @DeleteMapping("/{id}")
-    @ApiOperation("Delete a Country")
-    public void deleteCountry(@PathVariable long id){
-        countryService.delete(id);
+    @Operation(summary = "Activate/Deactivate COuntry")
+    @GetMapping("/activate-country{countryId}/{status}")
+    public Country activateCountry(
+            @PathVariable("countryId") Long countryId,
+            @PathVariable("status") boolean status) {
+        return countryService.activateOrDeactivate(countryId, status);
+    }
+
+    @DeleteMapping("/delete-country/{countryId}")
+    @Operation(summary = "Permanently Delete country")
+    public void delete(@PathVariable long countryId) {
+        countryService.delete(countryId);
+    }
+
+    @DeleteMapping("/delete-leave-type/{countryId}")
+    @Operation(summary = "Delete country by id")
+    public void delete(@PathVariable Long countryId){
+        countryService.delete(countryId);
     }
 
 }

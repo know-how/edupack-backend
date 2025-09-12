@@ -20,9 +20,6 @@ import jakarta.persistence.Id;
 @Setter
 public class FinancialVendors extends BaseEntity {
     /* Created by knowhow on 24/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     private String name;
 

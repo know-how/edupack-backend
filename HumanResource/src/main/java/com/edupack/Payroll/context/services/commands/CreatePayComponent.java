@@ -1,6 +1,10 @@
 package com.edupack.Payroll.context.services.commands;
 
+import com.edupack.Payroll.context.Models.enums.CalculationType;
+import com.edupack.Payroll.context.Models.enums.PayComponentType;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -20,13 +24,15 @@ public class CreatePayComponent {
     @NotBlank(message = "Pay Component Name should be provided")
     private String name;
 
-    private String componentType;
+    @Enumerated(EnumType.STRING)
+    private PayComponentType componentType;
 
     private String description;
 
     private Boolean isRecurring;
 
-    private String calculationType;
+    @Enumerated(EnumType.STRING) // Store the enum name in the database
+    private CalculationType calculationType;
 
     private Double calculationValue;
 
@@ -35,4 +41,6 @@ public class CreatePayComponent {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+    private Integer processingOrder;
 }

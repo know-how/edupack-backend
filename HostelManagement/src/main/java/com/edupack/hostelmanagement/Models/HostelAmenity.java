@@ -21,9 +21,6 @@ import jakarta.persistence.Id;
 @Setter
 public class HostelAmenity extends BaseEntity {
     /* Created by knowhow on 28/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     private String name;
 

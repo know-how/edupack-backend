@@ -15,7 +15,18 @@ import java.util.Date;
 
 @MappedSuperclass
 @Data
+// Add indexes to the base entity for common queries
+//@Table(indexes = {
+//        @Index(name = "idx_id", columnList = "id"),
+//        @Index(name = "idx_deleted", columnList = "deleted"),
+//        @Index(name = "idx_active", columnList = "active"),
+//        @Index(name = "idx_created_date", columnList = "createdDate")
+//})
 public class BaseEntity implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @CreatedBy
     @Column
@@ -27,13 +38,13 @@ public class BaseEntity implements Serializable {
 
     @UpdateTimestamp
     @Column
-    @Temporal(TemporalType.TIMESTAMP)
+    // @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private Date lastModifiedDate;
 
     @CreationTimestamp
     @Column
-    @Temporal(TemporalType.TIMESTAMP)
+    // @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createdDate;
 

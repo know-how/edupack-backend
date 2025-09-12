@@ -29,7 +29,7 @@ public class CreateLeaveCarryOver {
     @NotBlank(message = "Leave type should be provided")
     private Long leaveType;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @NotBlank(message = "Start Date should be provided")
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     @NotBlank(message = "Carry over date should be provided")

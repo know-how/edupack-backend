@@ -21,9 +21,7 @@ import jakarta.persistence.*;
 public class RecruitmentApplicantEducation extends BaseEntity {
     /* Created by knowhow on 3/3/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(nullable = false)
     private String school;

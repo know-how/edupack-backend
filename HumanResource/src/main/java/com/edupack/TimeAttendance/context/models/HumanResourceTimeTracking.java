@@ -17,9 +17,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class HumanResourceTimeTracking extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     private HumanResourceEmployee employee;

@@ -19,9 +19,6 @@ import java.util.List;
 @Setter
 public class FinancialFee extends BaseEntity {
     /* Created by knowhow on 25/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     private String name;
 

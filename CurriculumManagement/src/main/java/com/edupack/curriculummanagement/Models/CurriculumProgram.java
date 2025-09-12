@@ -20,9 +20,7 @@ import jakarta.persistence.*;
 @Setter
 public class CurriculumProgram extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String name;
 

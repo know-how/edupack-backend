@@ -21,9 +21,7 @@ import java.util.List;
 public class CurriculumCourseSection extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne
     private CurriculumProgram curriculumProgram;

@@ -20,10 +20,6 @@ import jakarta.persistence.*;
 public class HostelRoom extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     @Column(unique=true)
     private String roomNumber;
 

@@ -23,15 +23,11 @@ import java.time.LocalDate;
 public class SupplierDocument extends BaseEntity {
     /* Created by knowhow on 16/8/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     private String docUrl;
 
     @UpdateTimestamp
     @Column
-    @Temporal(TemporalType.TIMESTAMP)
+    // @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDate validUntil;
 

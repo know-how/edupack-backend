@@ -1,206 +1,232 @@
+// In com/edupack/Payroll/context/services/serviceImpl/HumanResourcePayrollCalculationServiceImpl.java
 package com.edupack.Payroll.context.services.serviceImpl;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.Payroll.context.Models.*;
-import com.edupack.Payroll.context.Repositories.HumanResourcePayrollItemRepository;
-import com.edupack.Payroll.context.Repositories.HumanResourcePayrollPayComponentRepository;
-import com.edupack.Payroll.context.Repositories.HumanResourcePayrollPayRateRepository;
-import com.edupack.Payroll.context.Repositories.HumanResourcePayrollRepository;
+import com.edupack.Payroll.context.Models.enums.PayComponentType;
+import com.edupack.Payroll.context.Models.enums.PayRateType;
+import com.edupack.Payroll.context.Repositories.*;
 import com.edupack.Payroll.context.services.HumanResourcePayrollCalculationService;
 import com.edupack.enums.PayrollStatus;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.Date;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.HumanResourcePayroll.context.services.serviceImpl
- * @DATE : 01/23/2025
- */
 @Service
 public class HumanResourcePayrollCalculationServiceImpl implements HumanResourcePayrollCalculationService {
 
     private final HumanResourcePayrollRepository payrollRepository;
+    private final HumanResourcePayrollPayslipRepository payslipRepository;
     private final HumanResourcePayrollPayRateRepository payRateRepository;
-    private final HumanResourcePayrollItemRepository payrollItemRepository;
-    private final HumanResourcePayrollPayComponentRepository humanResourcePayrollPayComponentRepository;
+    private final HumanResourcePayrollPayComponentRepository payComponentRepository;
+    private final HumanResourcePayrollTaxBracketRepository taxBracketRepository;
+    private final HumanResourceEmployeeRepository employeeRepository; // Assuming you have this
 
-    public HumanResourcePayrollCalculationServiceImpl(HumanResourcePayrollRepository payrollRepository, HumanResourcePayrollPayRateRepository payRateRepository, HumanResourcePayrollItemRepository payrollItemRepository, HumanResourcePayrollPayComponentRepository humanResourcePayrollPayComponentRepository) {
+    public HumanResourcePayrollCalculationServiceImpl(
+            HumanResourcePayrollRepository payrollRepository,
+            HumanResourcePayrollPayslipRepository payslipRepository,
+            HumanResourcePayrollPayRateRepository payRateRepository,
+            HumanResourcePayrollPayComponentRepository payComponentRepository,
+            HumanResourcePayrollTaxBracketRepository taxBracketRepository,
+            HumanResourceEmployeeRepository employeeRepository) {
         this.payrollRepository = payrollRepository;
+        this.payslipRepository = payslipRepository;
         this.payRateRepository = payRateRepository;
-        this.payrollItemRepository = payrollItemRepository;
-        this.humanResourcePayrollPayComponentRepository = humanResourcePayrollPayComponentRepository;
+        this.payComponentRepository = payComponentRepository;
+        this.taxBracketRepository = taxBracketRepository;
+        this.employeeRepository = employeeRepository;
     }
 
-
     @Override
+    @Transactional
     public HumanResourcePayroll generatePayrollForPayPeriod(HumanResourcePayrollPayPeriod payPeriod) {
+        // 1. Create the main Payroll record for this period
         HumanResourcePayroll payroll = new HumanResourcePayroll();
         payroll.setPayPeriod(payPeriod);
         payroll.setPayrollDate(LocalDate.now());
-        payroll.setStatus(PayrollStatus.PENDING);
+        payroll.setStatus(PayrollStatus.PROCESSING);
+        payrollRepository.save(payroll);
+
+        // 2. Get all active employees to be paid
+        List<HumanResourceEmployee> activeEmployees = employeeRepository.findAllByDeletedIsFalseAndActiveIsTrue();
+
+        // 3. For each employee, calculate their payslip
+        for (HumanResourceEmployee employee : activeEmployees) {
+            calculateAndSavePayslipForEmployee(employee, payroll);
+        }
+
+        // 4. Finalize the payroll run
+        payroll.setStatus(PayrollStatus.COMPLETED);
         return payrollRepository.save(payroll);
-
     }
 
+    private void calculateAndSavePayslipForEmployee(HumanResourceEmployee employee, HumanResourcePayroll payroll) {
+        HumanResourcePayrollPayslip payslip = new HumanResourcePayrollPayslip();
+        payslip.setEmployee(employee);
+        payslip.setPayroll(payroll);
 
-    @Override
-    public List<HumanResourcePayrollItem> calculatePayForEmployee(
-            HumanResourceEmployee employee,
-            HumanResourcePayroll payroll
-    ) {
-        List<HumanResourcePayrollItem> payrollItems = new ArrayList<>();
-        // 1. Retrieve the active pay rate for the employee
+        // Find the employee's active pay rate
         HumanResourcePayrollPayRate activePayRate = payRateRepository.findFirstByEmployeeIdAndActiveIsTrueOrderByEffectiveDateDesc(employee.getId())
-                .orElseThrow(() -> new EntityNotFoundException("No active pay rate found"));
+                .orElseThrow(() -> new EntityNotFoundException("No active pay rate found for employee ID: " + employee.getId()));
 
-        // 2. Calculate basic salary or hourly wages
-        HumanResourcePayrollItem pay = calculateBasePay(employee, payroll, activePayRate);
-        payrollItems.add(pay);
+        // --- PAYROLL LIFECYCLE CALCULATION ---
 
-        // 3. Add recurring deductions
-        List<HumanResourcePayrollItem> deductions = addRecurringDeductions(employee, payroll);
-        payrollItems.addAll(deductions);
+        // Step 1: Calculate Gross Earnings
+        calculateGrossEarnings(payslip, activePayRate);
 
-        // 4. Add recurring contributions
-        List<HumanResourcePayrollItem> contributions = addRecurringContributions(employee, payroll);
-        payrollItems.addAll(contributions);
+        // Step 2 & 5: Process Deductions and Contributions (Pre-Tax and Post-Tax)
+        processDeductions(payslip, employee);
+        processContributions(payslip, employee);
 
-        // 5. Calculate Taxes ( This could be a complex area depending on the rules)
-        // In this example this component will be added as deduction
-        List<HumanResourcePayrollItem> taxItems = calculateTaxes(employee, payroll, activePayRate);
-        payrollItems.addAll(taxItems);
+        // Step 3: Calculate Taxable Income
+        double taxableIncome = payslip.getGrossEarnings() - payslip.getPreTaxDeductions();
+        payslip.setTaxableIncome(taxableIncome > 0 ? taxableIncome : 0);
 
-        return payrollItemRepository.saveAll(payrollItems);
+        // Step 4: Calculate Taxes
+        calculateTaxes(payslip);
 
+        // Step 6: Calculate Net Pay
+        double netPay = payslip.getTaxableIncome() - payslip.getTaxAmount() - payslip.getPostTaxDeductions();
+        payslip.setNetPay(netPay);
+
+        // Save the fully calculated payslip and its items
+        payslipRepository.save(payslip);
     }
 
-    private HumanResourcePayrollItem calculateBasePay(
-            HumanResourceEmployee employee,
-            HumanResourcePayroll payroll,
-            HumanResourcePayrollPayRate activePayRate
-    ) {
-        HumanResourcePayrollItem payrollItem = new HumanResourcePayrollItem();
-        payrollItem.setPayroll(payroll);
-        payrollItem.setEmployee(employee);
-        payrollItem.setCreatedAt(LocalDateTime.now());
-        payrollItem.setUpdatedAt(LocalDateTime.now());
-
-        if (activePayRate.getPayType().equalsIgnoreCase("Hourly")) {
-            // In a real system this should come from a Time Sheet or something similar
-            double hoursWorked = 40; // example
-            payrollItem.setQuantity(hoursWorked);
-            payrollItem.setAmount(hoursWorked * activePayRate.getPayRate());
-        } else {
-            // For salary get a monthly pay
-            payrollItem.setAmount(activePayRate.getPayRate());
+    private void calculateGrossEarnings(HumanResourcePayrollPayslip payslip, HumanResourcePayrollPayRate activePayRate) {
+        // This example only calculates base pay. A real system would also add overtime, bonuses, etc.
+        double baseAmount = 0;
+        if (activePayRate.getPayType() == PayRateType.SALARY) {
+            baseAmount = activePayRate.getPayRate(); // Assuming this is the pay for the period
+        } else if (activePayRate.getPayType() == PayRateType.HOURLY) {
+            // In a real system, hours should come from a timesheet.
+            double hoursWorked = 40.0; // Example
+            baseAmount = activePayRate.getPayRate() * hoursWorked;
         }
-        // Retrieve the base salary/hourly rate component (create if it does not exist)
-        HumanResourcePayrollPayComponent basicPayComponent =  humanResourcePayrollPayComponentRepository.findById(1L)
-                .orElseThrow(()->new EntityNotFoundException("Basic pay not found"));
-       // basicPayComponent.setId(1L); // Set a predefined ID
-        payrollItem.setPayComponent(basicPayComponent);
 
-        return payrollItem;
+        // Find the "Base Salary" pay component by its name (robust) instead of ID (brittle)
+        HumanResourcePayrollPayComponent basePayComponent = payComponentRepository.findByName("Base Salary")
+                .orElseThrow(() -> new EntityNotFoundException("'Base Salary' PayComponent not found in database."));
+
+        HumanResourcePayrollItem basePayItem = new HumanResourcePayrollItem();
+        basePayItem.setEmployee(payslip.getEmployee());
+        basePayItem.setPayComponent(basePayComponent);
+        basePayItem.setAmount(baseAmount);
+        payslip.addPayrollItem(basePayItem);
+
+        payslip.setGrossEarnings(baseAmount);
     }
 
-    private List<HumanResourcePayrollItem> addRecurringDeductions(
-            HumanResourceEmployee employee,
-            HumanResourcePayroll payroll
-    ) {
-        List<HumanResourcePayrollItem> payrollItems = new ArrayList<>();
-        // 3. Get recurring deductions for the employee for the current pay period
-        // Here we are retrieving all deductions, in a real system we should consider active deductions and their time windows
-        List<HumanResourcePayrollDeduction> deductions = employee.getDeductions();
-
+    private void processDeductions(HumanResourcePayrollPayslip payslip, HumanResourceEmployee employee) {
+        List<HumanResourcePayrollDeduction> deductions = employee.getDeductions(); // Assuming this fetches active deductions
         for (HumanResourcePayrollDeduction deduction : deductions) {
-            HumanResourcePayrollItem deductionPayrollItem = new HumanResourcePayrollItem();
-            deductionPayrollItem.setPayroll(payroll);
-            deductionPayrollItem.setEmployee(employee);
-            deductionPayrollItem.setAmount(deduction.getAmount());
-            deductionPayrollItem.setCreatedAt(LocalDateTime.now());
-            deductionPayrollItem.setUpdatedAt(LocalDateTime.now());
+            HumanResourcePayrollItem item = new HumanResourcePayrollItem();
+            item.setEmployee(employee);
+            item.setPayComponent(deduction.getPayComponent());
+            item.setAmount(-deduction.getAmount()); // Deductions are negative
+            payslip.addPayrollItem(item);
 
-            HumanResourcePayrollPayComponent deductionPayComponent = new HumanResourcePayrollPayComponent();
-            deductionPayComponent.setId(2L); // Set a predefined ID
-            deductionPayrollItem.setPayComponent(deductionPayComponent);
-
-            payrollItems.add(deductionPayrollItem);
+            // Categorize as pre-tax or post-tax based on the linked PayComponent
+            if (Boolean.TRUE.equals(deduction.getPayComponent().getIsPreTax())) {
+                payslip.setPreTaxDeductions(payslip.getPreTaxDeductions() + deduction.getAmount());
+            } else {
+                payslip.setPostTaxDeductions(payslip.getPostTaxDeductions() + deduction.getAmount());
+            }
         }
-        return payrollItems;
-
     }
 
-    private List<HumanResourcePayrollItem> addRecurringContributions(HumanResourceEmployee employee, HumanResourcePayroll payroll) {
-        List<HumanResourcePayrollItem> payrollItems = new ArrayList<>();
-        // 3. Get recurring deductions for the employee for the current pay period
-        // Here we are retrieving all contributions, in a real system we should consider active contributions and their time windows
+    private void processContributions(HumanResourcePayrollPayslip payslip, HumanResourceEmployee employee) {
         List<HumanResourcePayrollContribution> contributions = employee.getContributions();
-
         for (HumanResourcePayrollContribution contribution : contributions) {
-            HumanResourcePayrollItem contributionPayrollItem = new HumanResourcePayrollItem();
-            contributionPayrollItem.setPayroll(payroll);
-            contributionPayrollItem.setEmployee(employee);
-            contributionPayrollItem.setAmount(contribution.getEmployeeAmount()); // Add the employee contribution part
-            contributionPayrollItem.setCreatedAt(LocalDateTime.now());
-            contributionPayrollItem.setUpdatedAt(LocalDateTime.now());
+            // Employee's part of the contribution
+            if (contribution.getEmployeeAmount() > 0) {
+                HumanResourcePayrollItem item = new HumanResourcePayrollItem();
+                item.setEmployee(employee);
+                item.setPayComponent(contribution.getPayComponent());
+                item.setAmount(-contribution.getEmployeeAmount()); // It's a deduction from pay
+                payslip.addPayrollItem(item);
 
-            HumanResourcePayrollPayComponent contributionPayComponent = new HumanResourcePayrollPayComponent();
-            contributionPayComponent.setId(3L); // Set a predefined ID
-            contributionPayrollItem.setPayComponent(contributionPayComponent);
+                if (Boolean.TRUE.equals(contribution.getPayComponent().getIsPreTax())) {
+                    payslip.setPreTaxDeductions(payslip.getPreTaxDeductions() + contribution.getEmployeeAmount());
+                } else {
+                    payslip.setPostTaxDeductions(payslip.getPostTaxDeductions() + contribution.getEmployeeAmount());
+                }
+            }
 
-            payrollItems.add(contributionPayrollItem);
-
-            HumanResourcePayrollItem companyContributionPayrollItem = new HumanResourcePayrollItem();
-            companyContributionPayrollItem.setPayroll(payroll);
-            companyContributionPayrollItem.setEmployee(employee);
-            companyContributionPayrollItem.setAmount(contribution.getCompanyAmount()); //Add the company contribution part
-            companyContributionPayrollItem.setCreatedAt(LocalDateTime.now());
-            companyContributionPayrollItem.setUpdatedAt(LocalDateTime.now());
-
-            HumanResourcePayrollPayComponent companyContributionPayComponent = new HumanResourcePayrollPayComponent();
-            companyContributionPayComponent.setId(4L);
-            companyContributionPayrollItem.setPayComponent(companyContributionPayComponent);
-
-            payrollItems.add(companyContributionPayrollItem);
-
+            // Company's part (doesn't affect net pay, but should be recorded)
+            if (contribution.getCompanyAmount() > 0) {
+                // You might have a separate component for "Company Contribution"
+                // For simplicity, we just add to the total here.
+                payslip.setTotalContributions(payslip.getTotalContributions() + contribution.getCompanyAmount());
+            }
+            payslip.setTotalContributions(payslip.getTotalContributions() + contribution.getEmployeeAmount());
         }
-        return payrollItems;
-
     }
 
-    private List<HumanResourcePayrollItem> calculateTaxes(
-            HumanResourceEmployee employee,
-            HumanResourcePayroll payroll,
-            HumanResourcePayrollPayRate activePayRate
-    ) {
-        List<HumanResourcePayrollItem> taxItems = new ArrayList<>();
+    private void calculateTaxes(HumanResourcePayrollPayslip payslip) {
+        double taxableIncome = payslip.getTaxableIncome();
+        if (taxableIncome <= 0) {
+            payslip.setTaxAmount(0.0);
+            return;
+        }
 
-        // Get the income to use to calculate the taxes
-        double income = activePayRate.getPayRate();
-        // This code is very basic, in a real payroll system taxes are based in a combination of tax brackets, and many factors
-        double taxRate = 0.15;
-        double taxAmount = income * taxRate;
+        // 1. Fetch all applicable tax brackets, sorted by income level
+        List<HumanResourcePayrollTaxBracket> allBrackets = taxBracketRepository.findAllByOrderByMinimumIncomeAsc();
 
-        HumanResourcePayrollItem taxPayrollItem = new HumanResourcePayrollItem();
-        taxPayrollItem.setPayroll(payroll);
-        taxPayrollItem.setEmployee(employee);
-        taxPayrollItem.setAmount(taxAmount);
-        taxPayrollItem.setIsTaxable(true);
-        taxPayrollItem.setCreatedAt(LocalDateTime.now());
-        taxPayrollItem.setUpdatedAt(LocalDateTime.now());
-        // Retrieve the taxes component (create if it does not exist)
-        HumanResourcePayrollPayComponent taxComponent = new HumanResourcePayrollPayComponent();
-        taxComponent.setId(5L);
-        taxPayrollItem.setPayComponent(taxComponent);
-        taxItems.add(taxPayrollItem);
-        return taxItems;
+        double totalTax = 0.0;
+        double remainingIncome = taxableIncome;
+
+        // 2. Iterate through each bracket and calculate the tax for the portion of income in that bracket
+        for (HumanResourcePayrollTaxBracket bracket : allBrackets) {
+            // If the remaining income is zero, we are done.
+            if (remainingIncome <= 0) {
+                break;
+            }
+
+            // Determine the income range for the current bracket
+            double bracketMin = bracket.getMinimumIncome();
+            // Use a very large number for the upper bound if it's null (representing "and above")
+            double bracketMax = (bracket.getMaximumIncome() != null) ? bracket.getMaximumIncome() : Double.MAX_VALUE;
+
+            // Calculate how much of the income falls into this bracket
+            double incomeInThisBracket = 0;
+            if (taxableIncome > bracketMin) {
+                incomeInThisBracket = Math.min(remainingIncome, bracketMax - bracketMin);
+            }
+
+            // Calculate the tax for this slice of income
+            double taxForThisBracket = incomeInThisBracket * (bracket.getTaxRate() / 100.0);
+            totalTax += taxForThisBracket;
+
+            // Subtract the taxed portion from the remaining income
+            remainingIncome -= incomeInThisBracket;
+        }
+
+        payslip.setTaxAmount(totalTax);
+
+        // 3. Create the payslip item for the total tax amount
+        if (totalTax > 0) {
+            HumanResourcePayrollPayComponent taxComponent = payComponentRepository.findFirstBySystemIdentifier(PayComponentType.INCOME_TAX)
+                    .orElseThrow(() -> new EntityNotFoundException("A PayComponent with the system identifier 'INCOME_TAX' is not configured in the database."));
+
+            HumanResourcePayrollItem taxItem = new HumanResourcePayrollItem();
+            taxItem.setEmployee(payslip.getEmployee());
+            taxItem.setPayComponent(taxComponent);
+            taxItem.setAmount(-totalTax); // Tax is a deduction from pay
+            payslip.addPayrollItem(taxItem);
+        }
     }
-
+    // This method from the original logic is now obsolete, as the logic is integrated into generatePayrollForPayPeriod
+    @Override
+    public List<HumanResourcePayrollItem> calculatePayForEmployee(HumanResourceEmployee employee, HumanResourcePayroll payroll) {
+        // DEPRECATED: This method should not be used directly.
+        // The new process calculates a full payslip, not just a list of items.
+        throw new UnsupportedOperationException("Use generatePayrollForPayPeriod to process payroll.");
+    }
 }

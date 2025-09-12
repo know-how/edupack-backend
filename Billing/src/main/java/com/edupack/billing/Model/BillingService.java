@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class BillingService extends BaseEntity {
     /* Created by knowhow on 12/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(nullable = false)
     private String title;

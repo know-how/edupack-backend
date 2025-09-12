@@ -16,9 +16,7 @@ import jakarta.persistence.*;
 public class ProcurementComparativeApprover extends Approver {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
 //    @JoinColumn(name="stage_id")

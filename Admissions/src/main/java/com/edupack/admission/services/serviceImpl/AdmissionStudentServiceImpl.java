@@ -6,10 +6,8 @@ import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.admission.Repositories.AdmissionStudentRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.usermanager.user.service.password.PasswordGenerator;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -25,8 +23,6 @@ public class AdmissionStudentServiceImpl extends DomainServiceImpl<AdmissionStud
 implements AdmissionStudentService {
     /* Created by knowhow on 9/11/2022 */
     private final AdmissionStudentRepository admissionStudentRepository;
-    private PasswordGenerator passwordGenerator;
-
     public AdmissionStudentServiceImpl(AdmissionStudentRepository admissionStudentRepository){
         super(admissionStudentRepository);
         this.admissionStudentRepository= admissionStudentRepository;

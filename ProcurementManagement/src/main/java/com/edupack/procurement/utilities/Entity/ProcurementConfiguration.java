@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class ProcurementConfiguration extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(nullable = false)
     private Integer holding_period;

@@ -19,6 +19,7 @@ public class CreateTimeOff {
     @JsonIgnore
     private Long id;
 
+    @JsonIgnore
     private Long employeeId; // Changed to Long
 
     private Long timeOffTypeId; // Changed to Long

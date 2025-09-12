@@ -20,9 +20,7 @@ import java.util.List;
 public class ProcurementComparativeStage extends Stages {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToMany(mappedBy = "stage")
     private List<ProcurementComparativeApprover> approvers;

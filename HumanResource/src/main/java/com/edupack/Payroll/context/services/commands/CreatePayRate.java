@@ -1,6 +1,9 @@
 package com.edupack.Payroll.context.services.commands;
 
+import com.edupack.Payroll.context.Models.enums.PayRateType;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -18,8 +21,6 @@ public class CreatePayRate {
     @JsonIgnore
     private Long id;
 
-    private Long employeeId; // Changed to Long
-
     private Long payPeriodId; // Changed to Long
 
     private LocalDate effectiveDate;
@@ -27,7 +28,8 @@ public class CreatePayRate {
     @NotBlank(message = "Pay Rate should be provided")
     private Double payRate;
 
-    private String payType;
+    @Enumerated(EnumType.STRING)
+    private PayRateType payType;
 
     private String currency;
 

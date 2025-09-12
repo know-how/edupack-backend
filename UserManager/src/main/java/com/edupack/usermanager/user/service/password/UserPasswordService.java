@@ -40,7 +40,9 @@ public class UserPasswordService {
     public UserPasswordService(UserReaderService userReaderService,
                                ApplicationEventPublisher applicationEventPublisher,
                                TokenRepository tokenRepository,
-                               PasswordGenerator passwordGenerator, PasswordEncoder passwordEncoder, UserRepository userRepository) {
+                               PasswordGenerator passwordGenerator,
+                               PasswordEncoder passwordEncoder,
+                               UserRepository userRepository) {
         this.userReaderService = userReaderService;
         this.applicationEventPublisher = applicationEventPublisher;
         this.tokenRepository = tokenRepository;

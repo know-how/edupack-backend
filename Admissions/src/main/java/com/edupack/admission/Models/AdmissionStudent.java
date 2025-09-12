@@ -28,9 +28,7 @@ import java.util.Date;
 public class AdmissionStudent extends BaseEntity implements UserSource {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String firstname;
     private String middlename;
@@ -56,7 +54,7 @@ public class AdmissionStudent extends BaseEntity implements UserSource {
 //    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
 //    private LocalDate joining_date;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate applicationDate;
 

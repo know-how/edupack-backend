@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class SupplierQuotation extends BaseEntity {
     /* Created by knowhow on 16/8/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private Long header;
 

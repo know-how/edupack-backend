@@ -1,6 +1,7 @@
 package com.edupack.Hr.context.services.serviceImpl;
 
 import com.edupack.Hr.context.Repositories.*;
+import com.edupack.Hr.context.helpers.EmployeeSpecification;
 import com.edupack.Hr.context.services.*;
 import com.edupack.Recruitment.context.Repositories.RecruitmentApplicantDetailRepository;
 import com.edupack.commons.service.DomainServiceImpl;
@@ -11,9 +12,14 @@ import com.edupack.commons.exceptions.RecordNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Map;
 
 import static com.edupack.commons.validations.Validations.validate;
 import static java.util.Objects.nonNull;
@@ -78,6 +84,15 @@ public class HumanResourceEmployeeServiceImpl extends DomainServiceImpl<HumanRes
             throw new InvalidRequestException("Error getting record");
         }
 
+    }
+
+    @Override
+    public Page<HumanResourceEmployee> findAllDeep(Pageable pageable, String searchQuery, Map<String, String> filters) {
+        // Build a single specification from the search query and the dynamic filters
+        Specification<HumanResourceEmployee> spec = Specification.where(new EmployeeSpecification(searchQuery, filters));
+
+        // Use the repository with the specification to get the filtered and paginated results
+        return humanResourceEmployeeRepository.findAll(spec, pageable);
     }
 
     @Override

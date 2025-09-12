@@ -4,6 +4,8 @@ import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -21,5 +23,9 @@ public interface HumanResourceEmployeeRepository extends BaseDao<HumanResourceEm
     Optional<HumanResourceEmployee> findByEcnumber(String ecnumber);
     Optional<HumanResourceEmployee> findByNationalId(String national_id);
 
+    List<HumanResourceEmployee> findAllByDeletedIsFalseAndActiveIsTrue();
+
     boolean existsByEmail(String email);
+
+    List<HumanResourceEmployee> findAllByIdIn(Collection<Long> ids);
 }

@@ -23,9 +23,7 @@ import java.util.Objects;
 @Setter
 public class SMSCharge extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     private double amount;
 

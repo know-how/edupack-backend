@@ -16,9 +16,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class RecruitmentApprovalStageHistory extends ApprovalStageHistory {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     private RecruitmentApplicantApprovalStage stage;

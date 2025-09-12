@@ -18,9 +18,7 @@ import lombok.Setter;
 public class CurriculumCourseResource extends BaseEntity {
     /* Created by knowhow on 23/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String name;
 

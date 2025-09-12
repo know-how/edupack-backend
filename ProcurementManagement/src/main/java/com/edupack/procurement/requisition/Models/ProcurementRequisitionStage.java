@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 //@Table(name = "procurementRequisitionStage")
 public class ProcurementRequisitionStage extends Stages {
     /* Created by knowhow on 9/11/2022 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     public static ProcurementRequisitionStage fromCommand(CreateStage createStage){
         if(createStage == null){

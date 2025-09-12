@@ -1,10 +1,15 @@
 package com.edupack.curriculummanagement.api;
 
+import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.curriculummanagement.Models.CurriculumOutcome;
 import com.edupack.curriculummanagement.services.CurriculumOutcomeService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumOutcome;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -37,6 +42,25 @@ public class CurriculumOutcomeController {
         return curriculumOutcomeService.findAllAndDeletedIsFalse();
     }
 
+    @GetMapping("/all-curriculum-outcome-pageable")
+    @Operation(summary = "Get Curriculum outcomes Pageable")
+    public Page<CurriculumOutcome> getAllPageableTypes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  curriculumOutcomeService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
+
     @PutMapping("/curriculum-update-outcome/{outcomeId}")
     @Operation(summary="Update  outcome")
     public CurriculumOutcome update(@RequestBody CreateCurriculumOutcome createCurriculumOutcome, @PathVariable long outcomeId) {
@@ -60,15 +84,13 @@ public class CurriculumOutcomeController {
 
     @DeleteMapping("/delete-outcome/{outcomeId}")
     @Operation(summary = "Permanently Delete outcome")
-    public CurriculumOutcome delete(@PathVariable long outcomeId) {
+    public void delete(@PathVariable long outcomeId) {
         curriculumOutcomeService.delete(outcomeId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-outcome/{outcomeId}")
     @Operation(summary = "Delete outcome")
-    public CurriculumOutcome softDelete(@PathVariable long outcomeId) {
+    public void softDelete(@PathVariable long outcomeId) {
         curriculumOutcomeService.pseudoDelete(outcomeId);
-        return null;
     }
 }

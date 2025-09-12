@@ -21,10 +21,6 @@ import jakarta.validation.constraints.NotBlank;
 public class HostelComment extends BaseEntity {
     /* Created by knowhow on 28/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     @NotBlank(message = "Comment should be provided")
     private String message;
 

@@ -19,9 +19,7 @@ import jakarta.persistence.*;
 public class ProcurementRequisitionApprover extends Approver {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     private ProcurementRequisitionStage stage;

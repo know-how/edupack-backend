@@ -23,9 +23,7 @@ import java.util.Date;
 @Setter
 public class PaymentPlan extends BaseEntity {
     /* Created by knowhow on 22/7/2023 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
@@ -35,11 +33,11 @@ public class PaymentPlan extends BaseEntity {
 
     private Double installmentAmount;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate startDate;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate endDate;
 
@@ -48,5 +46,9 @@ public class PaymentPlan extends BaseEntity {
 
     @ManyToOne
     private PaymentPlanApprovalStage stage;
+
+    @OneToMany(mappedBy = "paymentPlan", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("dueDate ASC")
+    private List<PaymentPlanInstallment> installments = new ArrayList<>();
 }
  

@@ -19,10 +19,6 @@ import jakarta.persistence.*;
 public class FinancialAccount extends BaseEntity {
     /* Created by knowhow on 24/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     private String accountNumber;
 
     private String accountType;

@@ -4,6 +4,9 @@ import com.edupack.Payroll.context.Models.HumanResourcePayrollPayPeriod;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
+import java.util.Optional;
+
 /**
  * @Author : Knowleldge Kwaramba
  * @Project : edupack-backend
@@ -12,5 +15,5 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface HumanResourcePayrollPayPeriodRepository extends BaseDao<HumanResourcePayrollPayPeriod> {
-
+    Optional<HumanResourcePayrollPayPeriod> findByPayDate(LocalDate payDate);
 }

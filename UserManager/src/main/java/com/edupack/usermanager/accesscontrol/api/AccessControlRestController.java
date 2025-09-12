@@ -10,6 +10,7 @@ import com.edupack.usermanager.accesscontrol.userauthorities.service.CreateUserA
 import com.edupack.usermanager.accesscontrol.userauthorities.service.UserAuthorityService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -19,7 +20,7 @@ import java.util.Collection;
 
 @RestController
 @RequestMapping("/v1/access-control")
-@Api(tags = "Access Control")
+@Tag(name = "User Management")
 public class AccessControlRestController {
 
     private final AuthoritiesReaderService authoritiesReaderService;

@@ -31,7 +31,7 @@ public class CreateSupplierDocument {
 
     @UpdateTimestamp
     @Column
-    @Temporal(TemporalType.TIMESTAMP)
+    // @Temporal(TemporalType.TIMESTAMP)
     @JsonFormat(timezone = "Africa/Harare", locale = "en_ZW", shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     @NotBlank(message = "Attachment validity be provided")
     private LocalDate validUntil;

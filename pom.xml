@@ -234,7 +234,8 @@
 		<module>LibraryManagement</module>
 <!--		<module>OmniChannelManagement</module>-->
 		<module>PaymentGateway</module>
-		<module>PaymentPlan</module>
+		<module>Fiscalization</module>
+<!--		<module>PaymentPlan</module>-->
 <!--		<module>ProcurementManagement</module>-->
 		<module>ProjectManagement</module>
 		<module>Receipting</module>

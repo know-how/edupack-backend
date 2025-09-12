@@ -62,15 +62,13 @@ public class AdmissionProgramController {
 
     @DeleteMapping("/delete-program/{programId}")
     @Operation(summary = "Permanently Delete program")
-    public AdmissionProgram delete(@PathVariable long programId) {
+    public void delete(@PathVariable long programId) {
         admissionProgramService.delete(programId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-program/{programId}")
     @Operation(summary = "Delete program")
-    public AdmissionProgram softDelete(@PathVariable long programId) {
+    public void softDelete(@PathVariable long programId) {
         admissionProgramService.pseudoDelete(programId);
-        return null;
     }
 }

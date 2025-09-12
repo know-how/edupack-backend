@@ -39,7 +39,7 @@ public class HumanResourceLeaveAccrualCroneJob {
 //    @Scheduled(cron = "30 9 15 * ?",zone = "") ///At 6 p.m. on the last day of every month:
 //    @Scheduled(cron = "* * * * * *") //Every five minutes starting at 1 p.m. and ending at 1:55 p.m. and then starting at 6 p.m. and ending at 6:55 p.m., every day:
     public void IncrementEmployeeLeaveDays() {
-        Collection<HumanResourceEmployee> employees = humanResourceEmployeeService.findAll();
+        Collection<HumanResourceEmployee> employees = humanResourceEmployeeService.findAllAndDeletedIsFalse();
         employees.stream().toList().forEach(employee->{
             HumanResourceEmployee humanResourceEmployee = employee;
 //            humanResourceEmployeeRepository.save(humanResourceEmployee);

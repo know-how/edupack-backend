@@ -1,11 +1,10 @@
 package com.edupack.usermanager.user.model;
 
-import com.edupack.commons.service.UserSource;
 import com.edupack.usermanager.user.model.enums.UserSourceType;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.edupack.commons.jpa.Models.BaseEntity;
-import com.edupack.usermanager.group.model.UserGroup;
-import com.edupack.usermanager.user.service.create.CreateUserCommand;
+import com.edupack.usermanager.group.Models.UserGroup;
+import com.edupack.usermanager.user.service.commands.CreateUserCommand;
 import lombok.Data;
 
 //import org.hibernate.annotations.AnyMetaDef;
@@ -24,9 +23,7 @@ import java.util.*;
 @EntityListeners(AuditingEntityListener.class)
 public class User extends BaseEntity implements UserDetails {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(unique = true, nullable = false)
     private String username;

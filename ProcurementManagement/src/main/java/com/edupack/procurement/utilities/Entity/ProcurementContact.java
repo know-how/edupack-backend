@@ -18,9 +18,7 @@ import jakarta.persistence.*;
 @Entity
 public class ProcurementContact extends BaseEntity {
     /* Created by knowhow on 17/11/2022 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @Column(nullable = false)
     private String email;

@@ -23,9 +23,7 @@ import java.util.List;
 public class ProcurementComparativeSchedule extends BaseEntity {
     /* Created by knowhow on 15/8/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne
     private ProcurementRfqHeader header;

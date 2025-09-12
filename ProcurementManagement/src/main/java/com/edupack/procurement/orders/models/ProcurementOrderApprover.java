@@ -14,9 +14,7 @@ import jakarta.persistence.*;
 public class ProcurementOrderApprover extends Approver {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne
     private ProcurementOrderStage stage;

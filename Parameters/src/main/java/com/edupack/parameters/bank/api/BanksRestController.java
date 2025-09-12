@@ -5,8 +5,13 @@ import com.edupack.parameters.bank.context.BankCommand;
 import com.edupack.parameters.bank.context.BankService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,55 +23,65 @@ import java.util.Collection;
  * @project transactions-engine
  */
 @RestController
-@Api(tags = "Banks")
+@Tag(name = "System Settings")
+@RequestMapping("/v1/settings/bank")
+@AllArgsConstructor
 public class BanksRestController {
 
     private final BankService bankService;
 
-    public BanksRestController(BankService bankService) {
-        this.bankService = bankService;
+    @GetMapping("/banks-pagination")
+    @Operation(summary ="Get Bank Sort Codes")
+    public Page<Bank> getAllPageableBanks(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
+        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return  bankService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
-    @GetMapping("/v1/banks")
-    @ApiOperation("Get Bank Sort Codes")
-    public Page<Bank> getAll(@PageableDefault(sort = "name") Pageable pageable,
-                             @RequestParam(required = false) String search) {
-        return bankService.findAll(pageable, search);
-    }
-
-    @GetMapping("/v1/banks/all")
-    @ApiOperation("Get All Bank Sort Codes")
+    @GetMapping("/get-all-banks")
+    @Operation(summary ="Get All Bank Sort Codes")
     public Collection<Bank> getAll() {
         return bankService.findAll();
     }
 
     @GetMapping("/v1/banks/{bankId}")
-    @ApiOperation("Get a Bank by Id")
+    @Operation(summary ="Get a Bank by Id")
     public Bank getBank(@PathVariable long bankId) {
         return bankService.findById(bankId);
     }
 
     @GetMapping("/system/v1/banks/by-code")
-    @ApiOperation("Get a System Bank by Id")
+    @Operation(summary ="Get a System Bank by Id")
     public Bank getSystemBank(@RequestParam String bankCode) {
         return bankService.findByCode(bankCode);
     }
 
     @PostMapping("/v1/banks")
-    @ApiOperation("Create Bank")
+    @Operation(summary ="Create Bank")
     public Bank create(@RequestBody BankCommand createBankContext) {
         return bankService.create(createBankContext);
     }
 
     @PutMapping("/v1/banks/{bankId}")
-    @ApiOperation("Update Bank")
+    @Operation(summary ="Update Bank")
     public Bank update(@RequestBody BankCommand updateBankContext, @PathVariable long bankId) {
         updateBankContext.setId(bankId);
         return bankService.update(updateBankContext);
     }
 
     @DeleteMapping("/v1/banks/{bankId}")
-    @ApiOperation("Delete Bank Sort Code")
+    @Operation(summary ="Delete Bank Sort Code")
     public void delete(@PathVariable long bankId) {
         bankService.delete(bankId);
     }

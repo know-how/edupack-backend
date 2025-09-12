@@ -16,9 +16,7 @@ import java.util.Objects;
 
 public class Token extends BaseEntity implements Serializable {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @OneToOne(optional = false)
     private User user;
@@ -26,7 +24,7 @@ public class Token extends BaseEntity implements Serializable {
     @Column(nullable = false, unique = true)
     private String value;
 
-    @Temporal(TemporalType.TIMESTAMP)
+    // @Temporal(TemporalType.TIMESTAMP)
     private Date expiryDate;
 
     private boolean expired;

@@ -32,9 +32,6 @@ import java.util.List;
 //@Where(clause = "deleted=0")
 //@Table(uniqueConstraints={@UniqueConstraint(columnNames = {"username" , "email","national_id","employee_number"})})
 public class HumanResourceEmployee extends BaseEntity implements UserSource {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @Column(nullable = false)
     private String firstname;
@@ -59,7 +56,7 @@ public class HumanResourceEmployee extends BaseEntity implements UserSource {
     @Column(unique = true, nullable = false)
     private String ecnumber;
 
-    @Temporal(TemporalType.DATE)
+    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate dateOfBirth;
 
@@ -68,7 +65,7 @@ public class HumanResourceEmployee extends BaseEntity implements UserSource {
 
     private String address;
 
-    @Temporal(TemporalType.DATE)
+//    @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate joiningDate;
 

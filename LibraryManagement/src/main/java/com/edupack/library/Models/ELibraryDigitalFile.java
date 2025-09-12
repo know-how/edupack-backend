@@ -19,9 +19,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class ELibraryDigitalFile extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne(fetch = FetchType.LAZY)
     @MapsId

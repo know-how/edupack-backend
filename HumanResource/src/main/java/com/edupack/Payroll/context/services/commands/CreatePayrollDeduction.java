@@ -19,9 +19,11 @@ public class CreatePayrollDeduction {
     @JsonIgnore
     private Long id;
 
+    @JsonIgnore
     private Long employeeId; // Changed to Long
 
-    private Long deductionTypeId; // Changed to Long
+//    private Long deductionType; // Changed to Long
+    private Long componentId; // Changed to Long
 
     private LocalDate startDate;
 

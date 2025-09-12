@@ -40,6 +40,13 @@ public class RecruitmentApplicantApprovalStageController {
         return recruitmentApplicantApprovalStageService.create(createStage);
     }
 
+    @PutMapping("/update-applicant-approval-stage/{stageId}")
+    @Operation(summary = "Update Job applicant approval stage")
+    public RecruitmentApplicantApprovalStage updateApplicantStage(@RequestBody CreateStage updateStageContext, @PathVariable long stageId) {
+        updateStageContext.setId(stageId);
+        return recruitmentApplicantApprovalStageService.update(updateStageContext);
+    }
+
     @PostMapping("/set-applicant-approval-stage-priority")
     @Operation(summary = "Set Job applicant approval stage")
     public Object setApplicantStagePriority(@RequestBody List<Arrays> priority) {
@@ -58,10 +65,10 @@ public class RecruitmentApplicantApprovalStageController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "") String searchQuery,
-            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
+            @RequestParam(defaultValue = "id,asc") String[] sort
     ) {
-        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
-        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]);
+        if (sort.length > 2) {
             for (int i = 2; i < sort.length; i += 2) {
                 sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
             }
@@ -71,10 +78,16 @@ public class RecruitmentApplicantApprovalStageController {
         return  recruitmentApplicantApprovalStageService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
+    @GetMapping("/get-applicant-approval-stage-by-id/{stageId}")
+    @Operation(summary = "Get Recruitment Approval Stage by ID")
+    public RecruitmentApplicantApprovalStage getApplicantApprovalStageById(@PathVariable long stageId) {
+        return recruitmentApplicantApprovalStageService.findById(stageId);
+    }
+
     @GetMapping("/get-all-recruitment-stages-by-priority")
     @Operation(summary = "Get Recruitment Approval Stages by priority stages")
     public Page<RecruitmentApplicantApprovalStage> getAll(@PageableDefault(sort = "priority") Pageable pageable,
-                                       @RequestParam(required = false) String search) {
+                                                          @RequestParam(required = false) String search) {
         return recruitmentApplicantApprovalStageService.findAll(pageable, search);
     }
 
@@ -94,16 +107,13 @@ public class RecruitmentApplicantApprovalStageController {
 
     @DeleteMapping("/delete-approval-stage/{stageId}")
     @Operation(summary = "Permanently Delete stage")
-    public RecruitmentApplicantApprovalStage delete(@PathVariable long stageId) {
+    public void delete(@PathVariable long stageId) {
         recruitmentApplicantApprovalStageService.delete(stageId);
-        return null;
     }
 
     @DeleteMapping("/soft-delete-recruitment-approval-stage/{stageId}")
     @Operation(summary = "Delete applicant approval stage")
-    public RecruitmentApplicantApprovalStage softDelete(@PathVariable long stageId) {
+    public void softDelete(@PathVariable long stageId) {
         recruitmentApplicantApprovalStageService.pseudoDelete(stageId);
-        return null;
     }
 }
- 

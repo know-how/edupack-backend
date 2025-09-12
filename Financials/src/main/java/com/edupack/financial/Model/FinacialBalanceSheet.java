@@ -22,10 +22,6 @@ import java.math.BigDecimal;
 public class FinacialBalanceSheet extends BaseEntity {
     /* Created by knowhow on 24/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     private BigDecimal totalAssets;
 
     private BigDecimal totalLiabilities;

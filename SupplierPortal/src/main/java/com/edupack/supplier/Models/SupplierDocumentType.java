@@ -22,9 +22,7 @@ import jakarta.persistence.Id;
 public class SupplierDocumentType extends BaseEntity {
     /* Created by knowhow on 16/8/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    
 
     private String name;
     private Boolean mandatory;

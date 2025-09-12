@@ -18,9 +18,7 @@ import java.math.BigDecimal;
 @Entity
 public class ProcurementBudgetBalance  extends BaseEntity {
     /* Created by knowhow on 17/11/2022 */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     @OneToOne
     private HumanResourceDepartment department;

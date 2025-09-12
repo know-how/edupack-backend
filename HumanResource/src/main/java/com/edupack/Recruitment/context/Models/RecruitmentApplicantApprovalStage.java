@@ -20,9 +20,7 @@ import java.util.List;
 public class RecruitmentApplicantApprovalStage extends Stages {
     /* Created by knowhow on 5/3/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToMany(mappedBy = "stage")
     private List<RecruitmentApplicantStageApprover> approvers;

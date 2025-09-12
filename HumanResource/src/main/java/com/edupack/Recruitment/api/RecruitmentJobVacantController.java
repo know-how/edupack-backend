@@ -1,14 +1,15 @@
 package com.edupack.Recruitment.api;
 
-import com.edupack.Recruitment.context.Models.RecruitmentJobCategory;
 import com.edupack.Recruitment.context.Models.RecruitmentJobVacant;
 import com.edupack.Recruitment.context.services.RecruitmentJobVacantService;
 import com.edupack.Recruitment.context.services.commands.CreateVacant;
 import com.edupack.Hr.context.services.HumanResourceDesignationService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -22,7 +23,7 @@ import java.util.Collection;
  */
 @RestController
 @Tag(name = "Human Resource Recruitment")
-@RequestMapping("/v1/hr/recruitment")
+@RequestMapping("/v1/hr/recruitment/job-vacants")
 public class RecruitmentJobVacantController {
     /* Created by knowhow on 20/2/2023 */
     private final RecruitmentJobVacantService recruitmentJobVacantService;
@@ -41,7 +42,7 @@ public class RecruitmentJobVacantController {
     }
 
     @PutMapping("/update-job-vacant/{vacantId}")
-    @ApiOperation("Update job vacant")
+    @Operation(summary = "Update job vacant")
     public RecruitmentJobVacant updateJobVacant(@RequestBody CreateVacant updateVacantContext, @PathVariable long vacantId) {
         updateVacantContext.setId(vacantId);
         return recruitmentJobVacantService.update(updateVacantContext);
@@ -53,10 +54,22 @@ public class RecruitmentJobVacantController {
         return recruitmentJobVacantService.findAllAndDeletedIsFalse();
     }
 
-    @GetMapping("/all-job-vacant-applicant")
-    @Operation(summary = "Get all job vacant applicants")
-    public Collection<RecruitmentJobVacant> getAllVacantApplicants(){
-        return recruitmentJobVacantService.findAllAndDeletedIsFalse();
+    @GetMapping("/all-job-vacancies-pageable")
+    @Operation(summary = "Get All Job Vacancies Pageable")
+    public Page<RecruitmentJobVacant> getAllVacanciesPageable(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String searchQuery,
+            @RequestParam(defaultValue = "id,asc") String[] sort
+    ) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]);
+        if (sort.length > 2) {
+            for (int i = 2; i < sort.length; i += 2) {
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+            }
+        }
+        Pageable pageable = PageRequest.of(page, size, sorting);
+        return recruitmentJobVacantService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
     @Operation(summary = "Activate/Deactivate Job Vacant")
@@ -67,8 +80,14 @@ public class RecruitmentJobVacantController {
         return recruitmentJobVacantService.activateOrDeactivate(jobVacantId, status);
     }
 
+    @GetMapping("/get-job-vacant-by-id/{vacantId}")
+    @Operation(summary = "Get Job Vacant by ID")
+    public RecruitmentJobVacant getJobVacantById(@PathVariable long vacantId) {
+        return recruitmentJobVacantService.findById(vacantId);
+    }
+
     @DeleteMapping("/soft-delete-vacant/{vacantId}")
-    @Operation(summary = "Delete vacant")
+    @Operation(summary = "Soft Delete vacant")
     public void softDelete(@PathVariable long vacantId) {
         recruitmentJobVacantService.pseudoDelete(vacantId);
     }
@@ -79,4 +98,3 @@ public class RecruitmentJobVacantController {
         recruitmentJobVacantService.delete(vacantId);
     }
 }
- 

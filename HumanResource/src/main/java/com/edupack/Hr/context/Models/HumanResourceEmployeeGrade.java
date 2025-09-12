@@ -20,9 +20,7 @@ import jakarta.persistence.*;
 public class HumanResourceEmployeeGrade extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
 
     private String grade;
 

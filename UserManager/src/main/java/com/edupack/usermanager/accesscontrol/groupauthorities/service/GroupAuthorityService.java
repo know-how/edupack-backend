@@ -6,7 +6,7 @@ import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.usermanager.accesscontrol.authorities.dao.AuthorityDao;
 import com.edupack.usermanager.accesscontrol.groupauthorities.dao.GroupAuthorityDao;
 import com.edupack.usermanager.accesscontrol.groupauthorities.model.GroupAuthority;
-import com.edupack.usermanager.group.dao.GroupDao;
+import com.edupack.usermanager.group.Repositories.GroupRepository;
 import lombok.val;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,14 +26,14 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
 
     private final AuthorityDao authorityDao;
 
-    private final GroupDao groupDao;
+    private final GroupRepository groupRepository;
 
     private final GroupAuthorityDao groupAuthorityDao;
 
-    public GroupAuthorityService(GroupAuthorityDao groupAuthorityDao, AuthorityDao authorityDao, GroupDao groupDao) {
+    public GroupAuthorityService(GroupAuthorityDao groupAuthorityDao, AuthorityDao authorityDao, GroupRepository groupRepository) {
         super(groupAuthorityDao);
         this.authorityDao = authorityDao;
-        this.groupDao = groupDao;
+        this.groupRepository = groupRepository;
         this.groupAuthorityDao = groupAuthorityDao;
     }
 
@@ -43,7 +43,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
 
         validate(createGroupAuthorityCommand);
 
-        val group = groupDao.findById(createGroupAuthorityCommand.getGroupId())
+        val group = groupRepository.findById(createGroupAuthorityCommand.getGroupId())
                 .orElseThrow(() -> new RecordNotFoundException("Group record was not found"));
 
         val authority = authorityDao.findById(createGroupAuthorityCommand.getAuthorityId())
@@ -90,7 +90,7 @@ public class GroupAuthorityService extends DomainServiceImpl<GroupAuthority, Cre
 
         validate(createGroupAuthorityCommand);
 
-        val group = groupDao.findById(createGroupAuthorityCommand.getGroupId())
+        val group = groupRepository.findById(createGroupAuthorityCommand.getGroupId())
                 .orElseThrow(() -> new RecordNotFoundException("Group record was not found"));
 
         val groupAuthorities = new HashSet<GroupAuthority>();

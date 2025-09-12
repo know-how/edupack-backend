@@ -17,9 +17,7 @@ import java.util.List;
 @Getter
 @Setter
 public class RecruitmentApplicantJobVacantStage extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     private RecruitmentApplicantApprovalStage stage;

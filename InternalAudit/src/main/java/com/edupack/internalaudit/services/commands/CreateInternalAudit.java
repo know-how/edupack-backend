@@ -27,4 +27,7 @@ public class CreateInternalAudit {
 
     @NotBlank(message = "Employee name should be provided")
     private String employeeName;
+
+    private String oldData;
+    private String newData;
 }

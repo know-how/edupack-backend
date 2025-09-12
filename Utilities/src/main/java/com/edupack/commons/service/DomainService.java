@@ -15,6 +15,18 @@ public interface DomainService<T, C, U> {
 
     Page<T> findAllAndDeletedIsFalse(Pageable pageable, String searchQuery);
 
+    /**
+     * Finds and returns a paginated list of entities by a given parent ID,
+     * with optional search query and 'deleted = false' filter.
+     *
+     * @param parentId The ID of the parent entity.
+     * @param parentFieldName The name of the parent field in the entity.
+     * @param pageable The pagination information.
+     * @param searchQuery The search query string (optional).
+     * @return A Page of entities that belong to the specified parent.
+     */
+    Page<T> findAllByParentId(Long parentId, String parentFieldName, Pageable pageable, String searchQuery);
+
     T create(C c);
 
     T update(U u);

@@ -22,9 +22,7 @@ import java.util.List;
 @Builder
 @Entity
 public class HumanResourcePayrollPayGrade extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @OneToOne
     private HumanResourceEmployeeGrade payGradeName;

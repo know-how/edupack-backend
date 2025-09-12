@@ -23,9 +23,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class LibraryFine extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(nullable = false)
     private BigDecimal amount;

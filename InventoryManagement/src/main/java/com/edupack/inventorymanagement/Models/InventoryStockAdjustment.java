@@ -18,9 +18,7 @@ import jakarta.persistence.*;
 @Getter
 @Setter
 public class InventoryStockAdjustment extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Enumerated(EnumType.STRING)
     private AdjumentType adjustmentType;

@@ -20,9 +20,7 @@ import jakarta.persistence.Id;
 @Getter
 @Setter
 public class InventoryWarehouse extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     private String code;
     private String name;

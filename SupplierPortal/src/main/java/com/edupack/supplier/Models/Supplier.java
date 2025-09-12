@@ -19,10 +19,6 @@ import lombok.Setter;
 public class Supplier extends BaseEntity implements UserSource {
     /* Created by knowhow on 30/7/2023 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     private String name;
     private String phoneNumber;
     private String email;
@@ -47,11 +43,11 @@ public class Supplier extends BaseEntity implements UserSource {
         this.setStatus(true);
     }
 
-    @Override
-    @Transient
-    public Long getId() {
-        return this.id; // Assuming the ID is already here
-    }
+//    @Override
+//    @Transient
+//    public Long getId() {
+//        return this.id; // Assuming the ID is already here
+//    }
 
     @Override
     @Transient

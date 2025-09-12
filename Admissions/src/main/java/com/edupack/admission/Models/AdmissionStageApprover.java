@@ -21,9 +21,7 @@ import java.util.List;
 public class AdmissionStageApprover  extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @ManyToOne
     private AdmissionStage stage;

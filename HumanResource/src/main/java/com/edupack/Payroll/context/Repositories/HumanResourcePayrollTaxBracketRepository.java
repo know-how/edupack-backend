@@ -4,6 +4,8 @@ import com.edupack.Payroll.context.Models.HumanResourcePayrollTaxBracket;
 import com.edupack.commons.jpa.BaseDao;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 /**
  * @Author : Knowleldge Kwaramba
  * @Project : edupack-backend
@@ -14,4 +16,7 @@ import org.springframework.stereotype.Repository;
 public interface HumanResourcePayrollTaxBracketRepository extends BaseDao<HumanResourcePayrollTaxBracket> {
     boolean existsByTaxType(String taxType);
     boolean existsByTaxTypeAndIdIsNot(String taxType, Long id);
+
+    // Add this for the progressive tax calculation
+    List<HumanResourcePayrollTaxBracket> findAllByOrderByMinimumIncomeAsc();
 }

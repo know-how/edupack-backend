@@ -3,7 +3,11 @@ package com.edupack.Hr.context.services;
 import com.edupack.commons.service.DomainService;
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Hr.context.services.commands.CreateEmployeeCommand;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
 
 /**
  * @author knowhow
@@ -18,4 +22,6 @@ public interface HumanResourceEmployeeService extends DomainService<HumanResourc
     HumanResourceEmployee updateMyAccount(CreateEmployeeCommand updateEmployeeCommand);
 
     HumanResourceEmployee findEmployee(long employeeId, String phone_number, String email);
+
+    Page<HumanResourceEmployee> findAllDeep(Pageable pageable, String searchQuery, Map<String, String> filters);
 }
