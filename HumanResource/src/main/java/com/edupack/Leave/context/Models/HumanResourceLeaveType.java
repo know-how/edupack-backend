@@ -2,11 +2,14 @@ package com.edupack.Leave.context.Models;
 
 import com.edupack.Leave.context.services.commands.CreateLeaveType;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * @author knowhow
@@ -19,7 +22,6 @@ import java.util.List;
 @Setter
 public class HumanResourceLeaveType extends BaseEntity {
 // (e.g., Annual Leave, Sick Leave, Maternity Leave, Paternity Leave, Bereavement Leave, Study Leave).
-
 
     // The name of the leave type (e.g., "Annual Leave", "Sick Leave").
     private String name;
@@ -53,6 +55,12 @@ public class HumanResourceLeaveType extends BaseEntity {
     // Any specific rules or restrictions on how this leave can be used (e.g., "Cannot be taken during peak season").
     private String usageRestrictions;
 
+    @OneToMany(mappedBy = "leaveType", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore // IMPORTANT: Prevents infinite loops during JSON serialization
+    private Set<HumanResourceLeaveCalendar> calendarEntries = new HashSet<>();
+
+    // A flag to indicate if this leave type should be automatically created each year.
+    private Boolean isRecurring;
 
     public static HumanResourceLeaveType fromCommand(CreateLeaveType createLeaveType){
         if(createLeaveType == null){
@@ -66,6 +74,7 @@ public class HumanResourceLeaveType extends BaseEntity {
 
     public void update(CreateLeaveType updateLeaveType){
             this.setName(updateLeaveType.getName());
+            this.setIsRecurring(updateLeaveType.getIsRecurring());
             this.setDescription(updateLeaveType.getDescription());
             this.setEligibilityCriteria(updateLeaveType.getEligibilityCriteria());
             this.setDuration(updateLeaveType.getDuration());

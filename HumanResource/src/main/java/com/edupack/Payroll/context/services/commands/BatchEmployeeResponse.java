@@ -2,6 +2,8 @@ package com.edupack.Payroll.context.services.commands;
 
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * @Author : Knowleldge Kwaramba
  * @Project : edupack-backend
@@ -10,4 +12,6 @@ import lombok.Data;
  */
 @Data
 public class BatchEmployeeResponse {
+    private List<String> errors;
+    private String message;
 }

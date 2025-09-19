@@ -1,7 +1,10 @@
 package com.edupack.Payroll.context.services.commands;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -12,6 +15,21 @@ import java.util.List;
  */
 @Data
 public class BatchEmployee {
-    private Long deductionId;
-    private List<Long> employeesIds;
+    private Long payComponentId; // The ID for "Gym Membership Subsidy"
+
+    @NotEmpty // Ensure the list is not empty
+    private List<Long> employeeIds; // The list of selected employee IDs
+
+    @NotNull
+    private Double amount;
+
+    @NotNull
+    private LocalDate startDate;
+
+    private LocalDate endDate;
+
+    @NotNull
+    private Boolean isRecurring;
+
+    private Double companyAmount;
 }

@@ -22,14 +22,13 @@ import java.util.Date;
 @Getter
 @Setter
 public class HumanResourceLeaveCalendar extends BaseEntity {
-
-
     @Column(nullable = false)
     // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate leaveDate;
 
-    @OneToOne
+    @ManyToOne(fetch = FetchType.LAZY) // LAZY fetch is generally better for performance
+    @JoinColumn(name = "leave_type_id", nullable = false) // Explicitly name the foreign key column
     private HumanResourceLeaveType leaveType;
 
     public static HumanResourceLeaveCalendar fromCommand(CreateLeaveCalendar createLeaveCalendar){

@@ -45,4 +45,6 @@ public class CreateLeaveType {
     private Boolean carryoverAllowed;
 
     private String usageRestrictions;
+
+    private Boolean isRecurring;
 }

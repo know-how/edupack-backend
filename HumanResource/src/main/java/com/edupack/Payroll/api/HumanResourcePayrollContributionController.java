@@ -1,8 +1,11 @@
 package com.edupack.Payroll.api;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollContribution;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollPayRate;
 import com.edupack.Payroll.context.services.HumanResourcePayrollContributionService;
+import com.edupack.Payroll.context.services.commands.BatchEmployee;
+import com.edupack.Payroll.context.services.commands.BatchEmployeeResponse;
 import com.edupack.Payroll.context.services.commands.CreateContribution;
 import com.edupack.internalaudit.ListenersAnnotation.ListenForAction;
 import io.swagger.v3.oas.annotations.Operation;
@@ -35,6 +38,19 @@ public class HumanResourcePayrollContributionController {
     public HumanResourcePayrollContribution createContribution(@RequestBody CreateContribution createContribution) {
         return contributionService.create(createContribution);
     }
+
+    @PostMapping("/batch-add-contribution-employees")
+    @Operation(summary = "Add Batch Employees to Deductions")
+    public void addBatchDeductionEmployee(@RequestBody BatchEmployee batchEmployee) {
+        contributionService.createBatchEmployee(batchEmployee);
+    }
+
+    @PostMapping("/batch-remove-contribution-employees")
+    @Operation(summary = "Remove Batch Employees to Contributions")
+    public void removeBatchContributionEmployee(@RequestBody BatchEmployee batchEmployee) {
+        contributionService.removeBatchEmployee(batchEmployee.getPayComponentId(), batchEmployee.getEmployeeIds());
+    }
+
     @PutMapping("/update-contribution/{contributionId}")
     @Operation(summary = "Update HumanResourcePayrollContribution")
     public HumanResourcePayrollContribution updateContribution(@RequestBody CreateContribution updateContributionContext, @PathVariable Long contributionId) {
@@ -45,6 +61,12 @@ public class HumanResourcePayrollContributionController {
     @Operation(summary = "Get All Contributions")
     public Collection<HumanResourcePayrollContribution> getAllContribution() {
         return contributionService.findAllAndDeletedIsFalse();
+    }
+
+    @GetMapping("/all-contribution-employees-by-component/{componentId}")
+    @Operation(summary = "Get All Contribution Assigned Employees")
+    public Collection<HumanResourceEmployee> getAllDeductionEmployees(@PathVariable Long componentId) {
+        return contributionService.getEmployeesByPayComponent(componentId);
     }
 
     @GetMapping("/all-payroll-contributions-pageable")
@@ -71,6 +93,12 @@ public class HumanResourcePayrollContributionController {
     @Operation(summary = "Get HumanResourcePayrollContribution by id")
     public HumanResourcePayrollContribution getContribution(@PathVariable Long contributionId) {
         return contributionService.findById(contributionId);
+    }
+
+    @GetMapping("/get-contribution-by-component-and-employee/{componentId}/{employeeId}")
+    @Operation(summary = "Get HumanResourcePayrollContribution by employee")
+    public HumanResourcePayrollContribution getContributionByEmployeeAndComponent(@PathVariable Long componentId, @PathVariable Long employeeId) {
+        return contributionService.getByEmployeeAndComponent(componentId, employeeId);
     }
 
     @DeleteMapping("/soft-delete-contribution/{payRateId}")

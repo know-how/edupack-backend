@@ -30,6 +30,7 @@ public class HumanResourceLeaveCalendarController {
     public HumanResourceLeaveCalendar createLeaveCalendar(@RequestBody CreateLeaveCalendar createLeaveCalendar){
         return  humanResourceLeaveCalendarService.create(createLeaveCalendar);
     }
+
     @PutMapping("/update-leave-carry-over/{leaveCalendarId}")
     @Operation(summary = "Update Leave Calendar")
     public HumanResourceLeaveCalendar updateLeaveCalendar(@RequestBody CreateLeaveCalendar updateLeaveCalendarContext, @PathVariable Long leaveCalendarId){

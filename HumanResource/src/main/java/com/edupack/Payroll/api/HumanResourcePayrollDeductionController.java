@@ -1,6 +1,6 @@
 package com.edupack.Payroll.api;
 
-import com.edupack.Payroll.context.Models.HumanResourcePayrollContribution;
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollDeduction;
 import com.edupack.Payroll.context.services.HumanResourcePayrollDeductionService;
 import com.edupack.Payroll.context.services.commands.BatchEmployee;
@@ -41,8 +41,15 @@ public class HumanResourcePayrollDeductionController {
 
     @PostMapping("/batch-add-deduction-employees")
     @Operation(summary = "Add Batch Employees to Deductions")
-    public BatchEmployeeResponse addBatchDeductionEmployee(@RequestBody BatchEmployee batchEmployee) {
-        return  deductionService.createBatchEmployee(batchEmployee);
+    public void addBatchDeductionEmployee(@RequestBody BatchEmployee batchEmployee) {
+        deductionService.createBatchEmployee(batchEmployee);
+    }
+
+    @PostMapping("/batch-remove-deduction-employees")
+    @Operation(summary = "Remove Batch Employees to Deductions")
+    public void removeBatchDeductionEmployee(@RequestBody BatchEmployee batchEmployee) {
+        System.out.println("Remove Batch Employees to Deductions: "+ batchEmployee);
+        deductionService.removeBatchEmployee(batchEmployee.getPayComponentId(), batchEmployee.getEmployeeIds());
     }
 
     @PutMapping("/update-deduction/{deductionId}")
@@ -52,7 +59,13 @@ public class HumanResourcePayrollDeductionController {
         return deductionService.update(updateDeductionContext);
     }
     
-    @GetMapping("/all-deductions")
+    @GetMapping("/all-deductions-employees-by-component/{componentId}")
+    @Operation(summary = "Get All Deductions Assigned Employees")
+    public Collection<HumanResourceEmployee> getAllDeductionEmployees(@PathVariable Long componentId) {
+        return deductionService.getEmployeesByPayComponent(componentId);
+    }
+
+    @GetMapping("/all-deductions-by")
     @Operation(summary = "Get All Deductions")
     public Collection<HumanResourcePayrollDeduction> getAllDeduction() {
         return deductionService.findAllAndDeletedIsFalse();
@@ -82,6 +95,12 @@ public class HumanResourcePayrollDeductionController {
     @Operation(summary = "Get HumanResourcePayrollDeduction by id")
     public HumanResourcePayrollDeduction getDeduction(@PathVariable Long deductionId) {
         return deductionService.findById(deductionId);
+    }
+
+    @GetMapping("/get-deduction-by-component-and-employee/{componentId}/{employeeId}")
+    @Operation(summary = "Get HumanResourcePayrollDeduction by employee")
+    public HumanResourcePayrollDeduction getDeductionByEmployeeAndComponent(@PathVariable Long componentId, @PathVariable Long employeeId) {
+        return deductionService.getByEmployeeAndComponent(componentId, employeeId);
     }
 
     @DeleteMapping("/soft-delete-deduction/{deductionId}")
