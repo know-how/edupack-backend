@@ -4,8 +4,7 @@ import com.edupack.usermanager.user.service.password.ForgotPasswordContext;
 import com.edupack.usermanager.user.service.password.ResetPasswordContext;
 import com.edupack.usermanager.user.service.password.UpdatePasswordContext;
 import com.edupack.usermanager.user.service.password.UserPasswordService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;

@@ -1,4 +1,5 @@
 package com.edupack.usermanager.user.service;
+
 import com.edupack.Hr.context.Models.*;
 import com.edupack.Hr.context.Repositories.*;
 import com.edupack.commons.enums.Gender;
@@ -39,10 +40,19 @@ public class UserDatabaseInitializer implements InitializingBean {
     private final ModuleRepository moduleRepository;
 
     private final GroupRepository groupRepository;
+    private final com.edupack.usermanager.role.Repositories.RoleRepository roleRepository;
     private final com.edupack.Hr.api.SectionController sectionController;
 
-
-    public UserDatabaseInitializer(PasswordEncoder passwordEncoder, HumanResourceDepartmentRepository humanResourceDepartmentRepository, HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository, HumanResourceEmployeeGradeRepository humanResourceEmployeeGradeRepository, HumanResourceDesignationRepository humanResourceDesignationRepository, HumanResourceSectionRepository humanResourceSectionRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository, UserRepository userDao, ModuleRepository moduleRepository, GroupRepository groupRepository, com.edupack.Hr.api.SectionController sectionController) {
+    public UserDatabaseInitializer(PasswordEncoder passwordEncoder,
+            HumanResourceDepartmentRepository humanResourceDepartmentRepository,
+            HumanResourceSubDepartmentRepository humanResourceSubDepartmentRepository,
+            HumanResourceEmployeeGradeRepository humanResourceEmployeeGradeRepository,
+            HumanResourceDesignationRepository humanResourceDesignationRepository,
+            HumanResourceSectionRepository humanResourceSectionRepository,
+            HumanResourceEmployeeRepository humanResourceEmployeeRepository, UserRepository userDao,
+            ModuleRepository moduleRepository, GroupRepository groupRepository,
+            com.edupack.usermanager.role.Repositories.RoleRepository roleRepository,
+            com.edupack.Hr.api.SectionController sectionController) {
         this.passwordEncoder = passwordEncoder;
         this.humanResourceDepartmentRepository = humanResourceDepartmentRepository;
         this.humanResourceSubDepartmentRepository = humanResourceSubDepartmentRepository;
@@ -53,6 +63,7 @@ public class UserDatabaseInitializer implements InitializingBean {
         this.userDao = userDao;
         this.moduleRepository = moduleRepository;
         this.groupRepository = groupRepository;
+        this.roleRepository = roleRepository;
         this.sectionController = sectionController;
     }
 
@@ -60,7 +71,7 @@ public class UserDatabaseInitializer implements InitializingBean {
     @Override
     public void afterPropertiesSet() throws Exception {
 
-        Stream.of(ModuleList.values()).forEach(values->{
+        Stream.of(ModuleList.values()).forEach(values -> {
 
             val exists = moduleRepository.existsByName(values.name());
             if (exists) {
@@ -72,7 +83,6 @@ public class UserDatabaseInitializer implements InitializingBean {
             moduleRepository.save(module);
             log.debug("### Authority created : {}", values);
         });
-
 
         val optionalUser = userDao.findByUsername("admin");
 
@@ -87,7 +97,6 @@ public class UserDatabaseInitializer implements InitializingBean {
                     return groupRepository.save(group1);
                 });
 
-
         HumanResourceDepartment department = humanResourceDepartmentRepository.findByCode("Test01")
                 .orElseGet(() -> {
                     HumanResourceDepartment department1 = new HumanResourceDepartment();
@@ -96,7 +105,6 @@ public class UserDatabaseInitializer implements InitializingBean {
                     department1.setDescription("For testing only");
                     return humanResourceDepartmentRepository.save(department1);
                 });
-
 
         HumanResourceSubDepartment subDepartment = humanResourceSubDepartmentRepository.findByCode("TestSub01")
                 .orElseGet(() -> {
@@ -124,7 +132,7 @@ public class UserDatabaseInitializer implements InitializingBean {
                     grade1.setGrade("A1");
                     return humanResourceEmployeeGradeRepository.save(grade1);
                 });
-//
+        //
         HumanResourceDesignation designation = humanResourceDesignationRepository.findByTitle("Software Engineer")
                 .orElseGet(() -> {
                     HumanResourceDesignation designation1 = new HumanResourceDesignation();
@@ -133,9 +141,9 @@ public class UserDatabaseInitializer implements InitializingBean {
                     designation1.setGrade(grade);
                     return humanResourceDesignationRepository.save(designation1);
                 });
-//
+        //
         HumanResourceEmployee employee = humanResourceEmployeeRepository.findByEcnumber("admin")
-                .orElseGet(()-> {
+                .orElseGet(() -> {
                     HumanResourceEmployee employee1 = new HumanResourceEmployee();
                     employee1.setFirstname("Knowledge");
                     employee1.setLastname("Kwaramba");
@@ -143,7 +151,7 @@ public class UserDatabaseInitializer implements InitializingBean {
                     employee1.setEnabled(true);
                     employee1.setEmail("knowhowkwaramba@gmail.com");
                     employee1.setEcnumber("admin");
-                    employee1.setDateOfBirth(LocalDate.of(1993,12,16));
+                    employee1.setDateOfBirth(LocalDate.of(1993, 12, 16));
                     employee1.setGender(Gender.MALE);
                     employee1.setAddress("1486 Houghton Park");
                     employee1.setJoiningDate(LocalDate.now());
@@ -170,6 +178,10 @@ public class UserDatabaseInitializer implements InitializingBean {
         user.setUserGroup(group);
         user.setEnabled(true);
         user.setSourceId(employee.getId());
+
+        // Assign ROLE_ADMIN
+        roleRepository.findByName("ROLE_ADMIN").ifPresent(user::setRole);
+
         userDao.save(user);
 
     }

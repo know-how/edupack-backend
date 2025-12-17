@@ -6,7 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
-import static com.edupack.commons.validations.Validations.validate;
+//import static com.edupack.commons.validations.Validations.validate;
 
 
 @Slf4j
@@ -24,7 +24,7 @@ class SchoolAccountServiceImpl extends DomainServiceImpl<SchoolAccount, CreateSc
     @Override
     public SchoolAccount create(CreateSchoolAccountCommand createDto) {
 
-        validate(createDto);
+//        validate(createDto);
 
         val accountExists = schoolAccountDao.existsByAccountNumberAndBank(createDto.getAccountNumber(), createDto.getBank());
 
@@ -44,7 +44,7 @@ class SchoolAccountServiceImpl extends DomainServiceImpl<SchoolAccount, CreateSc
     @Override
     public SchoolAccount update(UpdateSchoolAccountCommand updateDto) {
 
-        validate(updateDto);
+//        validate(updateDto);
 
         schoolAccountDao.findByAccountNumberAndBank(updateDto.getAccountNumber(), updateDto.getBank())
                 .filter(edupackAccount -> edupackAccount.getId() != updateDto.getId())

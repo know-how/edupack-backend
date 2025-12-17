@@ -10,6 +10,12 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+import com.edupack.receipting.services.commands.CreateReceipt;
+import com.edupack.parameters.currency.context.Models.Money;
+import com.edupack.parameters.paymentMethod.Models.PaymentMethod;
+import com.edupack.financial.Model.FinancialJournalEntry;
+import com.edupack.commons.enums.DocumentStatus;
+
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -60,12 +66,42 @@ public class ReceiptingReceipt extends BaseEntity {
     @Column(updatable = false)
     private LocalDate createdAt;
 
-
     // Financial impact: automatically generates a Journal Entry
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JoinColumn(name = "journal_entry_id")
-    private JournalEntry journalEntry;
+    private FinancialJournalEntry journalEntry;
 
     @OneToMany(mappedBy = "receipt", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<PaymentAllocation> allocations = new HashSet<>(); // How this payment was applied to bills/installments
+    private Set<ReceiptingPaymentAllocation> allocations = new HashSet<>(); // How this payment was applied to
+                                                                            // bills/installments
+
+    public static ReceiptingReceipt fromCommand(CreateReceipt command) {
+        ReceiptingReceipt receipt = new ReceiptingReceipt();
+        receipt.setReceiptNumber(command.getReceiptNumber());
+        receipt.setReceiptDate(command.getReceiptDate());
+        receipt.setPayerName(command.getPayerName());
+        receipt.setPaymentReference(command.getPaymentReference());
+        receipt.setBankDepositAccount(command.getBankDepositAccount());
+        receipt.setRemarks(command.getRemarks());
+
+        if (command.getAmount() != null) {
+            receipt.setReceivedAmount(
+                    new Money(java.math.BigDecimal.valueOf(command.getAmount()), command.getCurrency()));
+        }
+
+        return receipt;
+    }
+
+    public void update(CreateReceipt command) {
+        this.setReceiptNumber(command.getReceiptNumber());
+        this.setReceiptDate(command.getReceiptDate());
+        this.setPayerName(command.getPayerName());
+        this.setPaymentReference(command.getPaymentReference());
+        this.setBankDepositAccount(command.getBankDepositAccount());
+        this.setRemarks(command.getRemarks());
+
+        if (command.getAmount() != null) {
+            this.setReceivedAmount(new Money(java.math.BigDecimal.valueOf(command.getAmount()), command.getCurrency()));
+        }
+    }
 }

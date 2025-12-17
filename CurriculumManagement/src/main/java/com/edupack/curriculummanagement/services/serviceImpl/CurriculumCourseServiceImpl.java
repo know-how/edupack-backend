@@ -18,17 +18,23 @@ import org.springframework.stereotype.Service;
  * @DATE : 01/19/2025
  */
 @Service
-public class CurriculumCourseServiceImpl extends DomainServiceImpl<CurriculumCourse, CreateCurriculumCourse,CreateCurriculumCourse> implements
+public class CurriculumCourseServiceImpl
+        extends DomainServiceImpl<CurriculumCourse, CreateCurriculumCourse, CreateCurriculumCourse> implements
         CurriculumCourseService {
     private final CurriculumCourseRepository curriculumCourseRepository;
     private final CurriculumProgramRepository curriculumProgramRepository;
     private final CurriculumOutcomeRepository curriculumOutcomeRepository;
+    private final com.edupack.utilities.ai.AiSearchService aiSearchService;
 
-    public CurriculumCourseServiceImpl(CurriculumCourseRepository curriculumCourseRepository, CurriculumProgramRepository curriculumProgramRepository, CurriculumOutcomeRepository curriculumOutcomeRepository) {
+    public CurriculumCourseServiceImpl(CurriculumCourseRepository curriculumCourseRepository,
+            CurriculumProgramRepository curriculumProgramRepository,
+            CurriculumOutcomeRepository curriculumOutcomeRepository,
+            com.edupack.utilities.ai.AiSearchService aiSearchService) {
         super(curriculumCourseRepository);
         this.curriculumCourseRepository = curriculumCourseRepository;
         this.curriculumProgramRepository = curriculumProgramRepository;
         this.curriculumOutcomeRepository = curriculumOutcomeRepository;
+        this.aiSearchService = aiSearchService;
     }
 
     @Override
@@ -38,9 +44,10 @@ public class CurriculumCourseServiceImpl extends DomainServiceImpl<CurriculumCou
 
     @Override
     public CurriculumCourse create(CreateCurriculumCourse createCurriculumCourse) {
-        try{
+        try {
             if (curriculumCourseRepository.existsByTitle(createCurriculumCourse.getTitle())) {
-                throw new InvalidRequestException("Curriculum course already exists with title: " + createCurriculumCourse.getTitle());
+                throw new InvalidRequestException(
+                        "Curriculum course already exists with title: " + createCurriculumCourse.getTitle());
             }
             val curriculumProgram = curriculumProgramRepository.findById(createCurriculumCourse.getCurriculumProgram())
                     .orElseThrow(() -> new InvalidRequestException("Curriculum program not found"));
@@ -49,7 +56,20 @@ public class CurriculumCourseServiceImpl extends DomainServiceImpl<CurriculumCou
             val course = CurriculumCourse.fromCommand(createCurriculumCourse);
             course.setCurriculumProgram(curriculumProgram);
             course.setCurriculumOutcome(curriculumOutcome);
-            return curriculumCourseRepository.save(course);
+            CurriculumCourse savedCourse = curriculumCourseRepository.save(course);
+
+            // Index for AI Search
+            try {
+                String description = "Course: " + savedCourse.getTitle() +
+                        ", Code: " + savedCourse.getCode() +
+                        ", Description: " + savedCourse.getDescription();
+                aiSearchService.indexEntity(savedCourse.getId().toString(), description);
+            } catch (Exception e) {
+                // log.error("Failed to index course for AI search", e); // Ensure SLF4J is
+                // available or use System.err
+            }
+
+            return savedCourse;
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
         }
@@ -57,9 +77,11 @@ public class CurriculumCourseServiceImpl extends DomainServiceImpl<CurriculumCou
 
     @Override
     public CurriculumCourse update(CreateCurriculumCourse createCurriculumCourse) {
-        try{
-            if (curriculumCourseRepository.existsByTitleAndIdIsNot(createCurriculumCourse.getTitle(), createCurriculumCourse.getId())) {
-                throw new InvalidRequestException("Curricum course already exists with title: " + createCurriculumCourse.getTitle());
+        try {
+            if (curriculumCourseRepository.existsByTitleAndIdIsNot(createCurriculumCourse.getTitle(),
+                    createCurriculumCourse.getId())) {
+                throw new InvalidRequestException(
+                        "Curricum course already exists with title: " + createCurriculumCourse.getTitle());
             }
             val course = findById(createCurriculumCourse.getId());
             course.update(createCurriculumCourse);

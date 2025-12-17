@@ -3,8 +3,6 @@ package com.edupack.parameters.holidays.api;
 import com.edupack.parameters.holidays.context.Models.Holiday;
 import com.edupack.parameters.holidays.context.services.HolidayService;
 import com.edupack.parameters.holidays.context.services.commands.CreateHoliday;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -31,7 +29,7 @@ public class HolidaysRestController {
 
     private final HolidayService holidayService;
 
-    @ApiOperation("Add Holiday")
+    @Operation(summary ="Add Holiday")
     @PostMapping("/create-holiday")
     public Holiday addHoliday(@RequestBody CreateHoliday createHoliday) {
 //        val localDate = LocalDate.now().parse(date, DateTimeFormatter.ofPattern("MM/dd/yyyy"));
@@ -45,7 +43,7 @@ public class HolidaysRestController {
         return holidayService.update(updateHoliday);
     }
 
-    @ApiOperation("Get All Holidays")
+    @Operation(summary= "Get All Holidays")
     @GetMapping("all-holidays")
     public Collection<Holiday> getAllHolidays(){
         return holidayService.findAll();
@@ -70,9 +68,10 @@ public class HolidaysRestController {
         return  holidayService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
-    @ApiOperation("Get all holidays for a specific year")
-    @GetMapping("/holidays-by-year")
-    public Collection<Holiday> getHolidaysByYear(@RequestParam("year") int year) {
+    @Operation(summary = "Get all holidays for a specific year")
+    @GetMapping("/holidays-by-year/{year}")
+    public Collection<Holiday> getHolidaysByYear(@PathVariable int year) {
+        System.out.println("year: " + year);
         return holidayService.findByYear(year);
     }
 

@@ -3,8 +3,7 @@ package com.edupack.Recruitment.api;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantStageApprover;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantStageApproverService;
 import com.edupack.Recruitment.context.services.commands.CreateRecruitmentStageApprover;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +35,7 @@ public class RecruitmentApplicantStageApproverController {
     }
 
     @DeleteMapping("/remove-recruitment-stage-approver/{stageId}/{approver}")
-    @ApiOperation("Add recruitment stage approver")
+    @Operation(summary = "Add recruitment stage approver")
     public String removeStageApprover(@PathVariable long stageId, @PathVariable long approver) {
         return recruitmentApplicantStageApproverService.removeApprover(stageId,approver);
     }

@@ -7,7 +7,7 @@ import com.edupack.Recruitment.context.services.RecruitmentEmployeeFromApplicant
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
 import com.edupack.Recruitment.context.services.RecruitmentJobVacantService;
 import com.edupack.Recruitment.context.services.commands.CreateApplicant;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.val;

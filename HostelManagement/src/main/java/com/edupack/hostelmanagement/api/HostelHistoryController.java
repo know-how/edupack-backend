@@ -2,8 +2,7 @@ package com.edupack.hostelmanagement.api;
 
 import com.edupack.hostelmanagement.Models.HostelHistory;
 import com.edupack.hostelmanagement.services.HostelHistoryService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -28,26 +27,26 @@ public class HostelHistoryController {
 
 
 //    @PostMapping("/create-hostel-history")
-//    @ApiOperation("Create hostel ")
+//    @Operation(summary = "Create hostel ")
 //    public HostelHistory createHostelHistory(@RequestBody CreateHostelHistory createHostelHistory) {
 //        return hostelHistoryService.create(createHostelHistory);
 //    }
 
     @GetMapping("/all-hostel-history")
-    @ApiOperation("Get all hostel history")
+    @Operation(summary = "Get all hostel history")
     public Collection<HostelHistory> getAllHostelHistory (){
         return hostelHistoryService.findAll();
     }
 
     @DeleteMapping("/delete-hostel/{historyId}")
-    @ApiOperation("Permanently Delete hostel")
+    @Operation(summary = "Permanently Delete hostel")
     public HostelHistory delete(@PathVariable long historyId) {
         hostelHistoryService.delete(historyId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-hostel/{historyId}")
-    @ApiOperation("Delete hostel")
+    @Operation(summary = "Delete hostel")
     public HostelHistory softDelete(@PathVariable long historyId) {
         hostelHistoryService.pseudoDelete(historyId);
         return null;

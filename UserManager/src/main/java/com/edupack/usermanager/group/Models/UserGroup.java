@@ -11,6 +11,7 @@ import jakarta.persistence.*;
 @Entity
 @Getter
 @Setter
+@org.hibernate.annotations.Cache(usage = org.hibernate.annotations.CacheConcurrencyStrategy.READ_WRITE)
 public class UserGroup extends BaseEntity {
 
 

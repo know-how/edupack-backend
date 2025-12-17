@@ -23,10 +23,13 @@ public class AdmissionStudentServiceImpl extends DomainServiceImpl<AdmissionStud
 implements AdmissionStudentService {
     /* Created by knowhow on 9/11/2022 */
     private final AdmissionStudentRepository admissionStudentRepository;
-    public AdmissionStudentServiceImpl(AdmissionStudentRepository admissionStudentRepository){
+    private final com.edupack.utilities.ai.AiSearchService aiSearchService;
+
+    public AdmissionStudentServiceImpl(AdmissionStudentRepository admissionStudentRepository,
+                                     com.edupack.utilities.ai.AiSearchService aiSearchService){
         super(admissionStudentRepository);
         this.admissionStudentRepository= admissionStudentRepository;
-
+        this.aiSearchService = aiSearchService;
     }
 
     @Override
@@ -40,7 +43,19 @@ implements AdmissionStudentService {
 
         val student = AdmissionStudent.fromCommand(createStudentCommand);
 
-        return admissionStudentRepository.save(student);
+        AdmissionStudent savedStudent = admissionStudentRepository.save(student);
+        
+        // Index for AI Search
+        try {
+            String description = "Student: " + savedStudent.getFirstname() + " " + savedStudent.getLastname() + 
+                               ", Email: " + savedStudent.getEmail() + 
+                               ", ID: " + savedStudent.getStudentNumber();
+            aiSearchService.indexEntity(savedStudent.getId().toString(), description);
+        } catch (Exception e) {
+            log.error("Failed to index student for AI search", e);
+        }
+        
+        return savedStudent;
     }
 
     @Override

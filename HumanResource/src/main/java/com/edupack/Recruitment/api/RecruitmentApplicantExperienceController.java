@@ -3,8 +3,7 @@ package com.edupack.Recruitment.api;
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantExperience;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantExperienceService;
 import com.edupack.Recruitment.context.services.commands.CreateExperience;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;

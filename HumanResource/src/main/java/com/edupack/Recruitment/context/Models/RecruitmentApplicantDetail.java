@@ -29,7 +29,6 @@ import java.util.List;
 public class RecruitmentApplicantDetail extends BaseEntity {
     /* Created by knowhow on 15/11/2022 */
 
-
     @Column(nullable = false)
     private String firstname;
 
@@ -78,24 +77,29 @@ public class RecruitmentApplicantDetail extends BaseEntity {
     @OneToMany(mappedBy = "applicant")
     private List<RecruitmentApplicantInterview> interviews;
 
-    @JsonIgnoreProperties(value = {"applicants", "hibernateLazyInitializer"})
+    @JsonIgnoreProperties(value = { "applicants", "hibernateLazyInitializer" })
     @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name="recruitment_applicant_detail_vacancies", // This MUST match the actual table name
-            joinColumns={@JoinColumn(name="recruitment_applicant_detail_id", referencedColumnName="ID")}, // Correct join column
-            inverseJoinColumns={@JoinColumn(name="vacancies_id", referencedColumnName="ID")}) // Correct inverse join column
+    @JoinTable(name = "recruitment_applicant_detail_vacancies", // This MUST match the actual table name
+            joinColumns = { @JoinColumn(name = "recruitment_applicant_detail_id", referencedColumnName = "ID") }, // Correct
+                                                                                                                  // join
+                                                                                                                  // column
+            inverseJoinColumns = { @JoinColumn(name = "vacancies_id", referencedColumnName = "ID") }) // Correct inverse
+                                                                                                      // join column
     private List<RecruitmentJobVacant> vacancies;
 
-//    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-//    @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
-//    private RecruitmentApplicantApprovalStage stage;
-
-
+    // @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    // @JsonIgnoreProperties(value = {"applications", "hibernateLazyInitializer"})
+    // private RecruitmentApplicantApprovalStage stage;
 
     private String resume;
 
     @Enumerated(EnumType.STRING)
     private EmploymentStatus employmentStatus;
+
+    // AI Integration Fields
+    private Double aiScore;
+
+    private String interviewStatus; // e.g., PENDING, SCHEDULED, COMPLETED
 
     public static RecruitmentApplicantDetail fromCommand(CreateApplicant createApplicant) {
         if (createApplicant == null) {

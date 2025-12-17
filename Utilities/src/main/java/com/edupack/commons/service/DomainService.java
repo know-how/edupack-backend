@@ -4,12 +4,15 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Collection;
+import java.util.List;
 
 public interface DomainService<T, C, U> {
 
     T findById(long id);
 
     void delete(long id);
+
+    void batchDelete(List<Long> ids);
 
     Page<T> findAll(Pageable pageable, String searchQuery);
 
@@ -31,6 +34,17 @@ public interface DomainService<T, C, U> {
 
     T update(U u);
 
+    /**
+     * Saves or updates a batch of entities in a single operation.
+     * Implementations may rely on the underlying JPA repository to
+     * decide whether to insert or update based on the entity identifier.
+     *
+     * @param entities the entities to save or update
+     * @return the persisted entities
+     */
+    Collection<T> batchSaveOrUpdate(Collection<T> entities);
+
+
     Collection<T> findAll();
 
     Collection<T> findAllAndDeletedIsFalse();
@@ -40,5 +54,6 @@ public interface DomainService<T, C, U> {
 //    C convertToDto(T t);
 
     void pseudoDelete(long id);
+    void pseudoBatchDelete(List<Long> ids);
 
 }

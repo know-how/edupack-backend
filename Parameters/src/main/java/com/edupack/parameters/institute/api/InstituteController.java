@@ -4,8 +4,8 @@ import com.edupack.parameters.institute.context.CreateInstituteCommand;
 import com.edupack.parameters.institute.context.Institute;
 import com.edupack.parameters.institute.context.InstituteService;
 import com.edupack.parameters.institute.context.UpdateInstituteCommand;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -20,7 +20,7 @@ import java.util.Collection;
  * @Date 9/11/2022
  */
 @RestController
-@Api(tags = "School Management")
+@Tag(name = "School Management")
 @RequestMapping("/v1/institute-accounts")
 public class InstituteController {
     /* Created by knowhow on 9/11/2022 */
@@ -31,32 +31,32 @@ public class InstituteController {
         this.instituteService = instituteService;
     }
 
-    @ApiOperation("Get All Edupack Accounts")
+    @Operation(summary = "Get All Edupack Accounts")
     @GetMapping("/all")
     public Collection<Institute> getAllEdupackAccounts() {
         return instituteService.findAll();
     }
 
-    @ApiOperation("Get Paginated Edupack Accounts")
+    @Operation(summary = "Get Paginated Edupack Accounts")
     @GetMapping
     public Page<Institute> getPaginatedEdupackAccounts(@PageableDefault(size = 20, sort = "accountName") Pageable pageable,
                                                            @RequestParam(value = "search", required = false) String search) {
         return instituteService.findAll(pageable, search);
     }
 
-    @ApiOperation("Get Institute Account")
+    @Operation(summary = "Get Institute Account")
     @GetMapping("/{edupackaAccountId}")
     public Institute getPaginatedEdupackAccounts(@PathVariable("edupackAccountId") Long edupackAccountId) {
         return instituteService.findById(edupackAccountId);
     }
 
-    @ApiOperation("Create Institute Account")
+    @Operation(summary = "Create Institute Account")
     @PostMapping
     public Institute create(@RequestBody CreateInstituteCommand createInstitute) {
         return instituteService.create(createInstitute);
     }
 
-    @ApiOperation("Update Institute Account")
+    @Operation(summary = "Update Institute Account")
     @PutMapping("/{instituteId}")
     public Institute update(@PathVariable("edupackAccountId") Long edupackAccountId,
                                 @RequestBody UpdateInstituteCommand updateInstituteCommand) {
@@ -64,7 +64,7 @@ public class InstituteController {
         return instituteService.update(updateInstituteCommand);
     }
 
-    @ApiOperation("Delete Schoo Account")
+    @Operation(summary = "Delete Schoo Account")
     @DeleteMapping("/{instituteId}")
     public void delete(@PathVariable("instituteId") Long edupackAccountId) {
         instituteService.delete(edupackAccountId);

@@ -8,8 +8,8 @@ import com.edupack.admission.services.commands.CreateStageCommand;
 import com.edupack.admission.Models.AdmissionStage;
 import com.edupack.admission.Models.AdmissionStageApprover;
 import com.edupack.admission.Models.AdmissionStageHistory;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -44,65 +44,65 @@ public class AdmissionStageController {
     }
 
     @PostMapping("/admission-create-stage")
-    @ApiOperation("Create  admission approval stage Account")
+    @Operation(summary = "Create  admission approval stage Account")
     public AdmissionStage createStage(@RequestBody CreateStageCommand createStageContext) {
         return admissionStageService.create(createStageContext);
     }
 
     @GetMapping("/admission-stages-by-priority")
-    @ApiOperation("Get Admission  approval by priority stages")
+    @Operation(summary = "Get Admission  approval by priority stages")
     public Page<AdmissionStage> getAll(@PageableDefault(sort = "priority") Pageable pageable,
                                        @RequestParam(required = false) String search) {
         return admissionStageService.findAll(pageable, search);
     }
 
     @GetMapping("/admission-stage/all")
-    @ApiOperation("Get All  stages")
+    @Operation(summary = "Get All  stages")
     public List<AdmissionStage> getAll() {
         return (List<AdmissionStage>) admissionStageService.findAll();
     }
 
     @PutMapping("/admission-update-stage/{stageId}")
-    @ApiOperation("Update  approval stage")
+    @Operation(summary = "Update  approval stage")
     public AdmissionStage update(@RequestBody CreateStageCommand updateAdmissionStageContext, @PathVariable long stageId) {
         updateAdmissionStageContext.setId(stageId);
         return admissionStageService.update(updateAdmissionStageContext);
     }
 
     @GetMapping("/admission-stage-byId/{stageId}")
-    @ApiOperation("Get a stage by Id")
+    @Operation(summary = "Get a stage by Id")
     public AdmissionStage getStage(@PathVariable long stageId) {
         return admissionStageService.findById(stageId);
     }
 
     //Stage Approver
     @PostMapping("/admissition-add-stage-approver")
-    @ApiOperation("Add  admission stage approver")
+    @Operation(summary = "Add  admission stage approver")
     public AdmissionStageApprover addApprover(@RequestBody CreateStageApprover createStageApproverContext) {
         return admissionStageApproverService.create(createStageApproverContext);
     }
 
     @PostMapping("/admissition-remove-stage-approver/{approver}")
-    @ApiOperation("Remove  admission stage approver Account")
+    @Operation(summary = "Remove  admission stage approver Account")
     public void removeApprover(@PathVariable long approver) {
         admissionStageApproverService.delete(approver);
     }
 
     //History
 //    @PostMapping("/v1/admissition-add-stage-history")
-//    @ApiOperation("Create  admission stage history")
+//    @Operation(summary = "Create  admission stage history")
 //    public AdmissionStageApprover createHistory(@RequestBody CreateStageHistory createStageHistoryContext) {
 //        return admissionStageHistoryservice.create(createStageHistoryContext);
 //    }
 
     @GetMapping("/admission-get-student-history/{studentId}")
-    @ApiOperation("Get student history")
+    @Operation(summary = "Get student history")
     public AdmissionStageHistory getStageHistory(@PathVariable long studentId){
         return admissionStageHistoryService.findByStudent(studentId);
     }
 
 //    @GetMapping("/v1/admission-get-student-history/{studentId}")
-//    @ApiOperation("Get student history")
+//    @Operation(summary = "Get student history")
 //    public Collection<AdmissionStageHistory> getStageHistory(@PathVariable long studentId){
 //        return admissionStageHistoryservice.findByStudent(studentId);
 //    }

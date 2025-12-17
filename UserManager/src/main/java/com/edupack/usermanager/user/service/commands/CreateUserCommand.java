@@ -22,12 +22,13 @@ public class CreateUserCommand {
     @Email(message = "A valid email should be provided")
     private String email;
 
-    @Min(value = 1, message = "A valid group should be provided")
-    private long groupId;
+    @Min(value = 1, message = "A valid role should be provided")
+    private long roleId;
 
-//    private long employee;
+    // private long employee;
 
-    // The ID of the source entity (e.g., the ID of the AdmissionStudent or HumanResourceEmployee)
+    // The ID of the source entity (e.g., the ID of the AdmissionStudent or
+    // HumanResourceEmployee)
     private Long sourceId;
 
     // The type of the source entity

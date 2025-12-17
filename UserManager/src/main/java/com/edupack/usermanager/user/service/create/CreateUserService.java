@@ -26,7 +26,6 @@ import static com.edupack.commons.validations.Validations.validate;
 @Transactional
 public class CreateUserService implements SingleResponsibilityActioningService<User, CreateUserCommand> {
 
-
     private final PasswordEncoder passwordEncoder;
 
     private final PasswordGenerator passwordGenerator;
@@ -36,13 +35,14 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
     private final AdmissionStudentRepository studentRepository;
     private final HumanResourceEmployeeRepository employeeRepository;
     private final SupplierRepository supplierRepository;
-    private final GroupRepository userGroupRepository;
+    private final com.edupack.usermanager.role.Repositories.RoleRepository roleRepository;
+
     public CreateUserService(PasswordEncoder passwordEncoder,
-                             PasswordGenerator passwordGenerator,
-                             UserRepository userRepository, ApplicationEventPublisher applicationEventPublisher,
-                            AdmissionStudentRepository studentRepository, HumanResourceEmployeeRepository employeeRepository, SupplierRepository supplierRepository,
-                             GroupRepository userGroupRepository
-    ) {
+            PasswordGenerator passwordGenerator,
+            UserRepository userRepository, ApplicationEventPublisher applicationEventPublisher,
+            AdmissionStudentRepository studentRepository, HumanResourceEmployeeRepository employeeRepository,
+            SupplierRepository supplierRepository,
+            com.edupack.usermanager.role.Repositories.RoleRepository roleRepository) {
         this.passwordEncoder = passwordEncoder;
         this.passwordGenerator = passwordGenerator;
         this.userRepository = userRepository;
@@ -50,7 +50,7 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
         this.studentRepository = studentRepository;
         this.employeeRepository = employeeRepository;
         this.supplierRepository = supplierRepository;
-        this.userGroupRepository = userGroupRepository;
+        this.roleRepository = roleRepository;
     }
 
     @Override
@@ -64,7 +64,8 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
         validate(createUserCommand);
 
         // 2. Check if a user for this source already exists
-        if (userRepository.existsBySourceIdAndSourceType(createUserCommand.getSourceId(), UserSourceType.valueOf(createUserCommand.getSourceType()))) {
+        if (userRepository.existsBySourceIdAndSourceType(createUserCommand.getSourceId(),
+                UserSourceType.valueOf(createUserCommand.getSourceType()))) {
             throw new IllegalStateException("A user account already exists for this person.");
         }
 
@@ -78,8 +79,8 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
                     "already exist");
         }
 
-        val group = userGroupRepository.findById(createUserCommand.getGroupId())
-                .orElseThrow(()->new RecordNotFoundException("User group not found"));
+        val role = roleRepository.findById(createUserCommand.getRoleId())
+                .orElseThrow(() -> new RecordNotFoundException("Role not found"));
 
         val user = User.fromCommand(createUserCommand);
 
@@ -87,11 +88,16 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
 
         user.setPassword(passwordEncoder.encode(password));
 
-        user.setUserGroup(group);
+        user.setRole(role);
+
+        // Temporary: Set a default dummy UserGroup if the column is not nullable in DB
+        // yet, until migration is fully done.
+        // If UserGroup is nullable or removed, this can be skipped.
+        // user.setUserGroup(null);
 
         val persistedUser = userRepository.save(user);
 
-        val newUserEvent = new NewUserEvent( persistedUser, password);
+        val newUserEvent = new NewUserEvent(persistedUser, password);
 
         applicationEventPublisher.publishEvent(newUserEvent);
 

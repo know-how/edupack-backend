@@ -3,9 +3,9 @@ package com.edupack.hostelmanagement.api;
 import com.edupack.hostelmanagement.Models.HostelAmenity;
 import com.edupack.hostelmanagement.services.HostelAmenityService;
 import com.edupack.hostelmanagement.services.commands.CreateHostelAmenity;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Operation;
 
 import java.util.Collection;
 
@@ -28,36 +28,36 @@ public class HostelAmenityController {
     }
 
     @PostMapping("/create-hostel-amenity")
-    @ApiOperation("Create hostel amenity")
+    @Operation(summary = "Create hostel amenity")
     public HostelAmenity createHostelAmenity(@RequestBody CreateHostelAmenity createHostelAmenity) {
         return hostelAmenityService.create(createHostelAmenity);
     }
 
     @PutMapping("/update-hostel-amenity/{amenityId}")
-    @ApiOperation("Update hostel amenity")
-    public HostelAmenity updateHostelAmenity(@RequestBody CreateHostelAmenity updateHostelAmenity, @PathVariable long amenityId) {
+    @Operation(summary = "Update hostel amenity")
+    public HostelAmenity updateHostelAmenity(@RequestBody CreateHostelAmenity updateHostelAmenity,
+            @PathVariable long amenityId) {
         updateHostelAmenity.setId(amenityId);
         return hostelAmenityService.update(updateHostelAmenity);
     }
 
     @GetMapping("/all-hostel-amenity")
-    @ApiOperation("Get all hostel amenity")
-    public Collection<HostelAmenity> getAllHostelAmenity (){
+    @Operation(summary = "Get all hostel amenity")
+    public Collection<HostelAmenity> getAllHostelAmenity() {
         return hostelAmenityService.findAll();
     }
 
     @DeleteMapping("/delete-hostel-amenity/{amenityId}")
-    @ApiOperation("Permanently Delete amenity")
+    @Operation(summary = "Permanently Delete amenity")
     public HostelAmenity delete(@PathVariable long amenityId) {
         hostelAmenityService.delete(amenityId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-hostel-amenity/{amenityId}")
-    @ApiOperation("Delete amenity")
+    @Operation(summary = "Delete amenity")
     public HostelAmenity softDelete(@PathVariable long amenityId) {
         hostelAmenityService.pseudoDelete(amenityId);
         return null;
     }
 }
- 

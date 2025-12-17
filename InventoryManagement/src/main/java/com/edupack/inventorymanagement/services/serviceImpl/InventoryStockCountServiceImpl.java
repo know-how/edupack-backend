@@ -10,20 +10,25 @@ import com.edupack.inventorymanagement.services.InventoryWarehouseService;
 import com.edupack.inventorymanagement.services.commands.CreateStockCount;
 import lombok.val;
 
+import org.springframework.stereotype.Service;
+
 /**
  * @author knowhow
  * @Project edupack-backend
  * @Package com.edupack.inventorymanagement.services.serviceImpl
  * @Date 10/10/2023
  */
-public class InventoryStockCountServiceImpl extends DomainServiceImpl<InventoryStockCount, CreateStockCount,CreateStockCount> implements
+@Service
+public class InventoryStockCountServiceImpl
+        extends DomainServiceImpl<InventoryStockCount, CreateStockCount, CreateStockCount> implements
         InventoryStockCountService {
 
     private final InventoryStockCountRepository inventoryStockCountRepository;
     private final InventoryWarehouseService inventoryWarehouseService;
     private final InventoryProductService inventoryProductService;
 
-    public InventoryStockCountServiceImpl(InventoryStockCountRepository inventoryStockCountRepository, InventoryWarehouseService inventoryWarehouseService, InventoryProductService inventoryProductService) {
+    public InventoryStockCountServiceImpl(InventoryStockCountRepository inventoryStockCountRepository,
+            InventoryWarehouseService inventoryWarehouseService, InventoryProductService inventoryProductService) {
         super(inventoryStockCountRepository);
         this.inventoryStockCountRepository = inventoryStockCountRepository;
         this.inventoryWarehouseService = inventoryWarehouseService;
@@ -32,15 +37,15 @@ public class InventoryStockCountServiceImpl extends DomainServiceImpl<InventoryS
 
     @Override
     public InventoryStockCount create(CreateStockCount createStockCount) {
-        try{
+        try {
             val warehouse = inventoryWarehouseService.findById(createStockCount.getWarehouse());
             val product = inventoryProductService.findById(createStockCount.getProduct());
             val stockCount = InventoryStockCount.fromCommand(createStockCount);
             stockCount.setWarehouse(warehouse);
             stockCount.setProduct(product);
             return inventoryStockCountRepository.save(stockCount);
-        }catch (Exception ex){
-            throw new InvalidRequestException("Error creating record "+ex);
+        } catch (Exception ex) {
+            throw new InvalidRequestException("Error creating record " + ex);
         }
     }
 

@@ -3,8 +3,8 @@ package com.edupack.internalaudit.api;
 import com.edupack.internalaudit.ListenersAnnotation.ListenForAction;
 import com.edupack.internalaudit.Models.InternalAudit;
 import com.edupack.internalaudit.services.InternalAuditService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
@@ -18,7 +18,7 @@ import java.util.Collection;
  * @Date 29/09/2023
  */
 @RestController
-@Api(tags = "Internal Audit")
+@Tag(name = "Internal Audit")
 @RequestMapping("/v1/internal-audit")
 public class InternalAuditController {
 
@@ -29,14 +29,14 @@ public class InternalAuditController {
     }
 
     @GetMapping("/get-all-logs")
-    @ApiOperation("Get all logs")
+    @Operation(summary = "Get all logs")
     @ListenForAction(module = "Internal Audit", action = "Get All Logs")
     public Collection<InternalAudit> getAllLogs(){
         return internalAuditService.findAll();
     }
 
     @DeleteMapping("/delete-log/{logId}")
-    @ApiOperation("Permanently Delete log")
+    @Operation(summary = "Permanently Delete log")
     @ListenForAction(module = "Internal Audit", action = "Delete Log")
     public ResponseEntity<Void> delete(@PathVariable long logId) {
         internalAuditService.delete(logId);
@@ -44,7 +44,7 @@ public class InternalAuditController {
     }
 
     @DeleteMapping("/soft-delete-log/{logId}")
-    @ApiOperation("Delete Log")
+    @Operation(summary = "Delete Log")
     @ListenForAction(module = "Internal Audit", action = "Soft Delete Log")
     public ResponseEntity<Void> softDelete(@PathVariable long logId) {
         internalAuditService.pseudoDelete(logId);

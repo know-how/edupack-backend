@@ -4,7 +4,7 @@ import com.edupack.Payroll.context.Models.HumanResourcePayrollPayComponent;
 import com.edupack.Payroll.context.Models.HumanResourcePayrollPayPeriod;
 import com.edupack.Payroll.context.services.HumanResourcePayrollPayComponentService;
 import com.edupack.Payroll.context.services.commands.CreatePayComponent;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
@@ -90,7 +90,7 @@ public class HumanResourcePayrollPayComponentController {
     }
 
     @DeleteMapping("/soft-delete-payroll-component/{payComponentId}")
-    @ApiOperation("Delete Payroll pay component")
+    @Operation(summary = " Delete Payroll pay component")
     public void softDelete(@PathVariable long payComponentId) {
         humanResourcePayrollPayComponentService.pseudoDelete(payComponentId);
     }

@@ -14,6 +14,17 @@ import java.util.Optional;
  * @Date 17/11/2022
  */
 @Service
-public interface ProcurementRequisitionService extends DomainService<ProcurementRequisition, CreateRequisition, CreateRequisition> {
+public interface ProcurementRequisitionService
+        extends DomainService<ProcurementRequisition, CreateRequisition, CreateRequisition> {
     Optional<ProcurementRequisition> requisition(long id);
+
+    ProcurementRequisition approve(Long id);
+
+    ProcurementRequisition reject(Long id, String reason);
+
+    org.springframework.data.domain.Page<ProcurementRequisition> findByStatus(String status,
+            org.springframework.data.domain.Pageable pageable);
+
+    org.springframework.data.domain.Page<ProcurementRequisition> findByDepartment(Long departmentId,
+            org.springframework.data.domain.Pageable pageable);
 }

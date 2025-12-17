@@ -2,8 +2,7 @@ package com.edupack.omnichannel.sms.domain.api;
 
 import com.edupack.omnichannel.sms.domain.context.SentSMSService;
 import com.edupack.omnichannel.sms.domain.context.SentSMS;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -24,7 +23,7 @@ public class SentSmsRestController {
         this.readSMSService = readSMSService;
     }
 
-    @ApiOperation("Get Paginated Sms Account Integration Credentials")
+    @Operation(summary = "Get Paginated Sms Account Integration Credentials")
     @GetMapping
     public Page<SentSMS> getPaginatedSmsAccountIntegrationCredentials(
             @PageableDefault(size = 20, sort = "createdDate", direction = Sort.Direction.DESC) Pageable pageable,

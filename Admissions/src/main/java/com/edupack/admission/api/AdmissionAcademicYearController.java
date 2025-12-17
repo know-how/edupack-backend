@@ -3,7 +3,7 @@ package com.edupack.admission.api;
 import com.edupack.admission.Models.AdmissionAcademicYear;
 import com.edupack.admission.services.AdmissionAcademicYearService;
 import com.edupack.admission.services.commands.CreateAcademicYear;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;

@@ -7,4 +7,9 @@ package com.edupack.library.Models.enums;
  * @DATE : 06/17/2025
  */
 public enum ReservationStatus {
+    PENDING,
+    APPROVED,
+    REJECTED,
+    CANCELLED,
+    COMPLETED
 }

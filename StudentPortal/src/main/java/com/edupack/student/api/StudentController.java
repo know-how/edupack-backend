@@ -7,7 +7,7 @@
 //import com.edupack.admission.Models.AdmissionStudent;
 //import com.edupack.admission.Models.AdmissionStudentNextOfKeen;
 //import io.swagger.annotations.Api;
-//import io.swagger.annotations.ApiOperation;
+//
 //import org.springframework.web.bind.annotation.*;
 //
 ///**
@@ -35,32 +35,32 @@
 //    }
 //
 //    @GetMapping("/v1/student-profile/{studentId}")
-//    @ApiOperation("Get Student  profile Data")
+//    @Operation(summary = "Get Student  profile Data")
 //    public AdmissionStudent getStudent(@PathVariable long studentId) {
 //            return studentService.findById(studentId);
 //    }
 //
 //    @PutMapping("/v1/student-update-profile/{studentId}")
-//    @ApiOperation("Update  student Account")
+//    @Operation(summary = "Update  student Account")
 //    public AdmissionStudent update(@RequestBody CreateStudentCommand updateAdmissionStudentContext, @PathVariable long studentId) {
 //        updateAdmissionStudentContext.setId(studentId);
 //        return studentService.update(updateAdmissionStudentContext);
 //    }
 //
 //    @PutMapping("/v1/student-remove-next-of-keen/{nextOfKeenId}")
-//    @ApiOperation("Update  student Account ")
+//    @Operation(summary = "Update  student Account ")
 //    public void removeNextOfKeen(@PathVariable long nextOfKeenId) {
 //        admissionStudentNextOfKeenService.delete(nextOfKeenId);
 //    }
 //
 //    @PostMapping("/v1/student-create-next-of-keen")
-//    @ApiOperation("Create student Next of keen")
+//    @Operation(summary = "Create student Next of keen")
 //    public AdmissionStudentNextOfKeen createStudentNextOfKeen(@RequestBody CreateStudentNextOfKeen createStudentNextOfKeen) {
 //        return admissionStudentNextOfKeenService.create(createStudentNextOfKeen);
 //    }
 //
 //    @PutMapping("/v1/student-update-next-of-keen/{nextOfKeenId}")
-//    @ApiOperation("Update  student Account")
+//    @Operation(summary = "Update  student Account")
 //    public AdmissionStudentNextOfKeen update(@RequestBody CreateStudentNextOfKeen updateAdmissionStudentNextOfKeenContext,
 //                                             @PathVariable long nextOfKeenId) {
 //        updateAdmissionStudentNextOfKeenContext.setId(nextOfKeenId);

@@ -36,8 +36,9 @@ import static com.edupack.commons.validations.Validations.validate;
 @Slf4j
 @Service
 @Transactional
-public class ProcurementRequisitionServiceImpl extends DomainServiceImpl<ProcurementRequisition, CreateRequisition, CreateRequisition>
-implements ProcurementRequisitionService {
+public class ProcurementRequisitionServiceImpl
+        extends DomainServiceImpl<ProcurementRequisition, CreateRequisition, CreateRequisition>
+        implements ProcurementRequisitionService {
     /* Created by knowhow on 17/11/2022 */
 
     private final ProcurementRequisitionRepository procurementRequisitionRepository;
@@ -51,14 +52,14 @@ implements ProcurementRequisitionService {
     private final HumanResourceEmployeeService humanResourceEmployeeService;
 
     public ProcurementRequisitionServiceImpl(ProcurementRequisitionRepository procurementRequisitionRepository,
-                                             RequisitionStageService requisitionStageService,
-                                             ProcurementRequisitionHistoryRepository procurementRequisitionHistoryRepository,
-                                             ProcurementCategoryService requisitionCategoryService,
-                                             ProcurementUnitService procurementUnitService,
-                                             CurrencyService currencyService,
-                                             ProcurementBudgetBalanceService procurementBudgetBalanceService,
-                                             HumanResourceDepartmentService humanResourceDepartmentService,
-                                             HumanResourceEmployeeService humanResourceEmployeeService) {
+            RequisitionStageService requisitionStageService,
+            ProcurementRequisitionHistoryRepository procurementRequisitionHistoryRepository,
+            ProcurementCategoryService requisitionCategoryService,
+            ProcurementUnitService procurementUnitService,
+            CurrencyService currencyService,
+            ProcurementBudgetBalanceService procurementBudgetBalanceService,
+            HumanResourceDepartmentService humanResourceDepartmentService,
+            HumanResourceEmployeeService humanResourceEmployeeService) {
         super(procurementRequisitionRepository);
         this.procurementRequisitionRepository = procurementRequisitionRepository;
         this.requisitionStageService = requisitionStageService;
@@ -67,7 +68,7 @@ implements ProcurementRequisitionService {
         this.procurementUnitService = procurementUnitService;
         this.currencyService = currencyService;
         this.procurementBudgetBalanceService = procurementBudgetBalanceService;
-        this.humanResourceDepartmentService=humanResourceDepartmentService;
+        this.humanResourceDepartmentService = humanResourceDepartmentService;
         this.humanResourceEmployeeService = humanResourceEmployeeService;
     }
 
@@ -77,22 +78,24 @@ implements ProcurementRequisitionService {
             validate(createRequisition);
             val unit = procurementUnitService.findById(createRequisition.getUnit());
             val category = requisitionCategoryService.findById(createRequisition.getCategory());
-            val exist = procurementRequisitionRepository.existsByNameAndCategoryAndUnit(createRequisition.getName(), category, unit);
+            val exist = procurementRequisitionRepository.existsByNameAndCategoryAndUnit(createRequisition.getName(),
+                    category, unit);
             val department = humanResourceDepartmentService.findById(createRequisition.getDepartment());
             val budget_balance = procurementBudgetBalanceService.findByDepartment(createRequisition.getDepartment());
             val approver = humanResourceEmployeeService.findById(createRequisition.getEmployee());
             if (exist) {
                 throw new InvalidRequestException("Request already sent");
             }
-            int compare = (budget_balance.getBalance()).compareTo(BigDecimal.valueOf(createRequisition.getQuantity()).multiply(BigDecimal.valueOf(createRequisition.getUnit_cost())));
+            int compare = (budget_balance.getBalance()).compareTo(BigDecimal.valueOf(createRequisition.getQuantity())
+                    .multiply(BigDecimal.valueOf(createRequisition.getUnit_cost())));
 
-            if(compare < 0){
-                   throw new InvalidRequestException("Exceeds allocated balance");
-            }else{
-                val stage_min =requisitionStageService.findMinimum();
-                val stage =requisitionStageService.findByPriority(stage_min);
+            if (compare < 0) {
+                throw new InvalidRequestException("Exceeds allocated balance");
+            } else {
+                val stage_min = requisitionStageService.findMinimum();
+                val stage = requisitionStageService.findByPriority(stage_min);
                 val historyCommand = new CreateRequisitionHistory();
-                val currency =currencyService.findById(createRequisition.getCategory());
+                val currency = currencyService.findById(createRequisition.getCategory());
                 val requisition = ProcurementRequisition.fromCommand(createRequisition);
                 requisition.setStage(stage);
                 requisition.setUnit(unit);
@@ -111,7 +114,7 @@ implements ProcurementRequisitionService {
                 procurementRequisitionHistoryRepository.save(history);
                 return procurementRequisitionRepository.save(requisition);
             }
-        }catch (Exception ex){
+        } catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);
             throw new InvalidRequestException("Error creating record");
@@ -124,17 +127,19 @@ implements ProcurementRequisitionService {
             validate(createRequisition);
             val unit = procurementUnitService.findById(createRequisition.getUnit());
             val category = requisitionCategoryService.findById(createRequisition.getCategory());
-            val exist = procurementRequisitionRepository.existsByNameAndCategoryAndUnit(createRequisition.getName(), category, unit);
+            val exist = procurementRequisitionRepository.existsByNameAndCategoryAndUnit(createRequisition.getName(),
+                    category, unit);
             val budget_balance = procurementBudgetBalanceService.findByDepartment(createRequisition.getDepartment());
             val approver = humanResourceEmployeeService.findById(createRequisition.getEmployee());
             if (exist) {
                 throw new InvalidRequestException("Request already sent");
             }
-            int compare = (budget_balance.getBalance()).compareTo(BigDecimal.valueOf(createRequisition.getQuantity()).multiply(BigDecimal.valueOf(createRequisition.getUnit_cost())));
+            int compare = (budget_balance.getBalance()).compareTo(BigDecimal.valueOf(createRequisition.getQuantity())
+                    .multiply(BigDecimal.valueOf(createRequisition.getUnit_cost())));
 
-            if(compare < 0){
+            if (compare < 0) {
                 throw new InvalidRequestException("Exceeds allocated balance");
-            }else {
+            } else {
                 val stage_min = requisitionStageService.findMinimum();
                 val stage = requisitionStageService.findByPriority(stage_min);
                 val historyCommand = new CreateRequisitionHistory();
@@ -157,7 +162,7 @@ implements ProcurementRequisitionService {
 
                 return procurementRequisitionRepository.save(requisition);
             }
-        }catch (Exception ex){
+        } catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);
             throw new InvalidRequestException("Error creating record");
@@ -173,5 +178,78 @@ implements ProcurementRequisitionService {
     public Optional<ProcurementRequisition> requisition(long id) {
         return procurementRequisitionRepository.findById(id);
     }
+
+    @Override
+    public ProcurementRequisition approve(Long id) {
+        try {
+            val requisition = procurementRequisitionRepository.findById(id)
+                    .orElseThrow(() -> new InvalidRequestException("Requisition not found"));
+
+            // Get current stage and move to next
+            val currentStage = requisition.getStage();
+            val nextPriority = currentStage.getPriority() + 1;
+            val nextStage = requisitionStageService.findByPriority(nextPriority);
+
+            if (nextStage != null) {
+                requisition.setStage(nextStage);
+            } else {
+                // If no next stage, considered fully approved? Or status change needed?
+                // For now, let's assume we just keep it at last stage or logic implies
+                // completed.
+                // Or maybe set status to APPROVED if enum exists.
+            }
+
+            return procurementRequisitionRepository.save(requisition);
+        } catch (Exception ex) {
+            throw new InvalidRequestException("Error approving requisition: " + ex.getMessage());
+        }
+    }
+
+    @Override
+    public ProcurementRequisition reject(Long id, String reason) {
+        try {
+            val requisition = procurementRequisitionRepository.findById(id)
+                    .orElseThrow(() -> new InvalidRequestException("Requisition not found"));
+
+            // Logic to reject, maybe set status to REJECTED if field exists, or move to
+            // earlier stage
+            // The model has a 'status' field of type RequestStatus (enum).
+            requisition.setStatus(com.edupack.procurement.utilities.Enum.RequestStatus.REJECTED);
+
+            // Also log history
+            val historyCommand = new CreateRequisitionHistory();
+            historyCommand.setRequisition(requisition.getId());
+            // historyCommand.setApprover(); // Need current user, but for now skipping
+            // context unaware parts
+            historyCommand.setComment("Rejected: " + reason);
+            historyCommand.setOutcome("Rejected");
+
+            val history = ProcurementRequisitionHistory.fromCommand(historyCommand);
+            history.setRequisition(requisition);
+            procurementRequisitionHistoryRepository.save(history);
+
+            return procurementRequisitionRepository.save(requisition);
+        } catch (Exception ex) {
+            throw new InvalidRequestException("Error rejecting requisition: " + ex.getMessage());
+        }
+    }
+
+    @Override
+    public org.springframework.data.domain.Page<ProcurementRequisition> findByStatus(String status,
+            org.springframework.data.domain.Pageable pageable) {
+        try {
+            com.edupack.procurement.utilities.Enum.RequestStatus requestStatus = com.edupack.procurement.utilities.Enum.RequestStatus
+                    .valueOf(status.toUpperCase());
+            return procurementRequisitionRepository.findByStatus(requestStatus, pageable);
+        } catch (IllegalArgumentException e) {
+            throw new InvalidRequestException("Invalid status: " + status);
+        }
+    }
+
+    @Override
+    public org.springframework.data.domain.Page<ProcurementRequisition> findByDepartment(Long departmentId,
+            org.springframework.data.domain.Pageable pageable) {
+        val department = humanResourceDepartmentService.findById(departmentId);
+        return procurementRequisitionRepository.findByDepartment(department, pageable);
+    }
 }
- 

@@ -20,12 +20,12 @@ public class FinancialExchangeRate extends BaseEntity {
     /* Created by knowhow on 24/7/2023 */
 
     @OneToOne()
-    private Currency sourceCurrency;
+    private FinancialCurrency sourceCurrency;
 
     @OneToOne()
-    private Currency finalCurrency;
+    private FinancialCurrency finalCurrency;
 
-    private Double rate; //converted to USD
+    private Double rate; // converted to USD
 
     public static FinancialCurrency fromCommand(CreateFinancialCurrency createFinancialCurrency) {
         if (createFinancialCurrency == null) {
@@ -38,7 +38,6 @@ public class FinancialExchangeRate extends BaseEntity {
     }
 
     public void update(CreateFinancialCurrency createFinancialCurrency) {
-        this.setRate(createFinancialCurrency.setRate());
+        this.setRate(createFinancialCurrency.getRate());
     }
 }
- 

@@ -5,8 +5,7 @@ import com.edupack.usermanager.accesscontrol.accessRoutes.service.ModuleService;
 import com.edupack.usermanager.accesscontrol.accessRoutes.service.RouteService;
 import com.edupack.usermanager.accesscontrol.accessRoutes.service.command.CreateModule;
 import com.edupack.usermanager.accesscontrol.accessRoutes.service.command.CreateRoute;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;

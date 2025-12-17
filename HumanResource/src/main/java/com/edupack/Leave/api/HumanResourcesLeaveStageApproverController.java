@@ -3,7 +3,7 @@ package com.edupack.Leave.api;
 import com.edupack.Leave.context.Models.HumanResourceLeaveStageApprover;
 import com.edupack.Leave.context.services.HumanResourcesLeaveStageApproverService;
 import com.edupack.Leave.context.services.commands.CreateLeaveStageApprover;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +33,7 @@ public class HumanResourcesLeaveStageApproverController {
     }
 
     @DeleteMapping("/remove-leave-stage-approver/{stageId}/{approver}")
-    @ApiOperation("Add leave stage approver")
+    @Operation(summary = "Add leave stage approver")
     public String removeStageApprover(@PathVariable long stageId, @PathVariable long approver) {
         return rumanResourceLeaveStageApproverService.removeApprover(stageId,approver);
     }

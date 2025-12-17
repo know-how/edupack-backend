@@ -7,8 +7,7 @@ import com.edupack.usermanager.user.service.commands.CreateUserCommand;
 import com.edupack.usermanager.user.service.create.CreateUserService;
 import com.edupack.usermanager.user.service.commands.UpdateUserCommand;
 import com.edupack.usermanager.user.service.update.UpdateUserService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.val;

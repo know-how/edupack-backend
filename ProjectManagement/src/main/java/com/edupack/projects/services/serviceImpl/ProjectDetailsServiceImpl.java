@@ -7,7 +7,7 @@ import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
-import com.edupack.projects.services.ProjectsDetailesService;
+import com.edupack.projects.services.ProjectsDetailsService;
 import com.edupack.projects.services.commands.CreateProject;
 
 import static com.edupack.commons.validations.Validations.validate;
@@ -17,11 +17,12 @@ import static com.edupack.commons.validations.Validations.validate;
  * @Project IntelliJ IDEA
  * @Package com.edupack.projects.services.serviceImpl
  * @Date 22/7/2023
+ *
  */
 @Service
 @Slf4j
 public class ProjectDetailsServiceImpl extends DomainServiceImpl<ProjectsDetails,CreateProject,CreateProject>
-implements ProjectsDetailesService {
+implements ProjectsDetailsService {
     private final ProjectsDetailsRepository projectsDetailsRepository;
     public ProjectDetailsServiceImpl(ProjectsDetailsRepository projectsDetailsRepository) {
         super(projectsDetailsRepository);

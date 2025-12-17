@@ -17,9 +17,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Discount extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
 
     @Column(unique = true, nullable = false)
     private String code;
@@ -29,14 +26,15 @@ public class Discount extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private DiscountType discountType;
 
-    public static Discount fromCommand(CreateDiscountCommand createDiscount){
-        if (createDiscount == null) return null;
+    public static Discount fromCommand(CreateDiscountCommand createDiscount) {
+        if (createDiscount == null)
+            return null;
         Discount discount = new Discount();
         discount.update(createDiscount);
         return discount;
     }
 
-    public void update(CreateDiscountCommand createDiscount){
+    public void update(CreateDiscountCommand createDiscount) {
         this.setCode(createDiscount.getCode());
         this.setDescription(createDiscount.getDescription());
         this.setDiscountType(createDiscount.getDiscountType());

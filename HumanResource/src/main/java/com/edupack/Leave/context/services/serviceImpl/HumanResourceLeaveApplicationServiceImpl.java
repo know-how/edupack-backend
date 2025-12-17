@@ -2,7 +2,6 @@ package com.edupack.Leave.context.services.serviceImpl;
 
 import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.Leave.context.Models.HumanResourceLeaveApplication;
-import com.edupack.Leave.context.Models.HumanResourceLeaveApprovalStageHistory;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveApplicationRepository;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveApprovalStageHistoryRepository;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveApprovalStageRepository;
@@ -10,13 +9,9 @@ import com.edupack.Leave.context.Repositories.HumanResourceLeaveTypeRepsoitory;
 import com.edupack.Leave.context.services.HumanResourceLeaveApplicationService;
 import com.edupack.Leave.context.services.commands.CreateLeaveApplication;
 import com.edupack.commons.exceptions.InvalidRequestException;
-import com.edupack.commons.jpa.commands.CreateApprovalStageHistory;
 import com.edupack.commons.service.DomainServiceImpl;
-import com.edupack.enums.LeaveStatus;
 import lombok.val;
 import org.springframework.stereotype.Service;
-
-import java.util.Objects;
 
 /**
  * @Author : Knowleldge Kwaramba

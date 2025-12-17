@@ -8,8 +8,8 @@ import com.edupack.usermanager.accesscontrol.groupauthorities.service.GroupAutho
 import com.edupack.usermanager.accesscontrol.userauthorities.model.UserAuthority;
 import com.edupack.usermanager.accesscontrol.userauthorities.service.CreateUserAuthorityCommand;
 import com.edupack.usermanager.accesscontrol.userauthorities.service.UserAuthorityService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -38,78 +38,78 @@ public class AccessControlRestController {
     }
 
     @GetMapping("/authorities/all")
-    @ApiOperation("Get All system Authorities")
+    @Operation(summary = "Get All system Authorities")
     public Collection<Authority> getAllAuthorities() {
         return authoritiesReaderService.findAll();
     }
 
     @GetMapping("/authorities")
-    @ApiOperation("Get All system Authorities Paged")
+    @Operation(summary = "Get All system Authorities Paged")
     public Page<Authority> getAllAuthorities(@PageableDefault Pageable pageable, @RequestParam(required = false) String search) {
         return authoritiesReaderService.findAll(pageable, search);
     }
 
     @GetMapping("/group-authorities/by-group/{groupId}")
-    @ApiOperation("Get All Group Authorities Paged")
+    @Operation(summary = "Get All Group Authorities Paged")
     public Page<GroupAuthority> getAllGroupAuthorities(@PathVariable long groupId, @PageableDefault Pageable pageable) {
         return groupAuthorityService.findByGroup(groupId, pageable);
     }
 
     @GetMapping("/group-authorities/by-group/{groupId}/all")
-    @ApiOperation("Get All Group Authorities")
+    @Operation(summary = "Get All Group Authorities")
     public Collection<GroupAuthority> getAllGroupAuthorities(@PathVariable long groupId) {
         return groupAuthorityService.findByGroup(groupId);
     }
 
     @PostMapping("/group-authorities")
-    @ApiOperation("Create Group Authority")
+    @Operation(summary = "Create Group Authority")
     public GroupAuthority createGroupAuthority(
             @RequestBody CreateGroupAuthorityCommand createGroupAuthorityCommand) {
         return groupAuthorityService.create(createGroupAuthorityCommand);
     }
 
     @PostMapping("/group-authorities/bundled")
-    @ApiOperation("Create Group Authorities")
+    @Operation(summary = "Create Group Authorities")
     public Collection<GroupAuthority> createGroupAuthorities(
             @RequestBody CreateGroupAuthorityCommand createGroupAuthorityCommand) {
         return groupAuthorityService.createAuthorities(createGroupAuthorityCommand);
     }
 
     @PatchMapping("/group-authorities/bundled")
-    @ApiOperation("Remove Group Authorities")
+    @Operation(summary = "Remove Group Authorities")
     public void removeGroupAuthorities(
             @RequestBody Collection<Long> groupAuthorityIds) {
         groupAuthorityService.delete(groupAuthorityIds);
     }
 
     @GetMapping("/user-authorities/by-user/{userId}/all")
-    @ApiOperation("Get All system Authorities")
+    @Operation(summary = "Get All system Authorities")
     public Collection<UserAuthority> getAllUserAuthorities(@PathVariable long userId) {
         return userAuthorityService.findByUser(userId);
     }
 
     @GetMapping("/user-authorities/by-user/{userId}")
-    @ApiOperation("Get All system Authorities")
+    @Operation(summary = "Get All system Authorities")
     public Page<UserAuthority> getAllUserAuthorities(@PathVariable long userId, @PageableDefault Pageable pageable) {
         return userAuthorityService.findByUser(userId, pageable);
     }
 
     @PostMapping("/user-authorities")
-    @ApiOperation("Create User Authority")
+    @Operation(summary = "Create User Authority")
     public UserAuthority createUserAuthority(
             @RequestBody CreateUserAuthorityCommand createUserAuthorityCommand) {
         return userAuthorityService.create(createUserAuthorityCommand);
     }
 
     @PostMapping("/user-authorities/bundled")
-    @ApiOperation("Create User Authority")
+    @Operation(summary = "Create User Authority")
     public Collection<UserAuthority> createUserAuthorities(
             @RequestBody CreateUserAuthorityCommand createUserAuthorityCommand) {
         return userAuthorityService.createAuthorities(createUserAuthorityCommand);
     }
 
     @PatchMapping("/user-authorities/bundled")
-    @ApiOperation("Remove User Authorities")
+    @Operation(summary = "Remove User Authorities")
     public void removeUserAuthorities(
             @RequestBody Collection<Long> userAuthorityIds) {
         userAuthorityService.delete(userAuthorityIds);

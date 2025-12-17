@@ -4,8 +4,7 @@ import com.edupack.Hr.context.Models.HumanResourceEmployeeGrade;
 import com.edupack.Hr.context.services.commands.CreateGrade;
 import com.edupack.Hr.context.services.HumanResourceEmployeeGradeService;
 import com.edupack.Leave.context.Models.HumanResourceLeaveType;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
@@ -35,7 +34,7 @@ public class GradeController {
     }
 
     @PostMapping("/create-grade")
-    @ApiOperation("Create gardes")
+    @Operation(summary = "Create gardes")
     public HumanResourceEmployeeGrade createGrade(@RequestBody CreateGrade createGrade) {
         return humanResourceEmployeeGradeService.create(createGrade);
     }
@@ -81,7 +80,7 @@ public class GradeController {
     }
 
     @GetMapping("/get-by_id-grade/{gradeId}")
-    @ApiOperation("Get grade by id")
+    @Operation(summary = "Get grade by id")
     public HumanResourceEmployeeGrade getGrade(@PathVariable long gradeId) {
         return humanResourceEmployeeGradeService.findById(gradeId);
     }

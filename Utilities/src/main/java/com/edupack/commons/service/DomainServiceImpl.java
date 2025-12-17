@@ -16,9 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collection;
-import java.util.NoSuchElementException;
-import java.util.Objects;
+import java.util.*;
 
 import static java.util.Objects.isNull;
 
@@ -52,6 +50,21 @@ public abstract class DomainServiceImpl<T, C, U> implements DomainService<T, C, 
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);
             throw new InvalidRequestException("You can not delete this record is might be used by another record");
+        }
+    }
+
+    @Override
+    @Transactional
+    public void batchDelete(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return; // Nothing to do
+        }
+        try {
+            // JpaRepository provides this method out of the box. It is highly optimized.
+            repository.deleteAllByIdInBatch(ids);
+        } catch (DataIntegrityViolationException ex) {
+            log.error("### Error during batch delete: {}", ex.getMessage());
+            throw new InvalidRequestException("Cannot delete one or more records as they are referenced by other records.");
         }
     }
 
@@ -164,6 +177,31 @@ public abstract class DomainServiceImpl<T, C, U> implements DomainService<T, C, 
         }
 
     }
+
+    /**
+     * CORRECTED: Implements soft batch delete.
+     * This method updates multiple records in a single database query, setting their 'deleted' flag to true.
+     * This is the most performant way to handle soft deletes for multiple items.
+     */
+    @Override
+    @Transactional
+    public void pseudoBatchDelete(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return; // Nothing to do
+        }
+        // This calls the custom JPQL UPDATE query we defined in the BaseDao interface.
+        repository.pseudoDeleteAllByIdInBatch(ids);
+    }
+
+    @Override
+    @Transactional
+    public Collection<T> batchSaveOrUpdate(Collection<T> entities) {
+        if (entities == null || entities.isEmpty()) {
+            return Collections.emptyList();
+        }
+        return repository.saveAll(entities);
+    }
+
 
     protected abstract Class<T> getEntityClass();
 }

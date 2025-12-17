@@ -6,8 +6,7 @@ import com.edupack.Hr.context.Models.HumanResourceSubDepartment;
 import com.edupack.Hr.context.services.commands.CreateDesignation;
 import com.edupack.Hr.context.services.HumanResourceDesignationService;
 import com.edupack.Leave.context.Models.HumanResourceLeaveType;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityListeners;
@@ -46,14 +45,14 @@ public class EmployeeDesignationController {
     }
 
     @PostMapping("/update-designation/{designationId}")
-    @ApiOperation("Update Designation")
+    @Operation(summary = "Update Designation")
     public HumanResourceDesignation updateGrade(@RequestBody CreateDesignation updateDesignationContext, @PathVariable long designationId) {
         updateDesignationContext.setId(designationId);
         return humanResourceDesignationService.update(updateDesignationContext);
     }
 
     @GetMapping("/all-designations")
-    @ApiOperation("Get all designations")
+    @Operation(summary = "Get all designations")
     public List<HumanResourceDesignation> getAllDesignation (){
         return (List<HumanResourceDesignation>) humanResourceDesignationService.findAll();
     }
@@ -86,19 +85,19 @@ public class EmployeeDesignationController {
     }
 
     @GetMapping("/get-by-id-designation/{designationId}")
-    @ApiOperation("Get designation by id")
+    @Operation(summary = "Get designation by id")
     public HumanResourceDesignation getDesignation(@PathVariable long designationId) {
         return humanResourceDesignationService.findById(designationId);
     }
 
     @DeleteMapping("/soft-delete-designation/{designationId}")
-    @ApiOperation("Delete designation")
+    @Operation(summary = "Delete designation")
     public void pseudoDeleteDesignation(@PathVariable long designationId) {
         humanResourceDesignationService.pseudoDelete(designationId);
     }
 
     @PostMapping("/delete-designation/{designationId}")
-    @ApiOperation("Delete designation")
+    @Operation(summary = "Delete designation")
     public void deleteDesignation(@PathVariable long designationId) {
         humanResourceDesignationService.delete(designationId);
     }

@@ -39,8 +39,8 @@ public class ZimbabweHolidayScheduler {
      * - 12th month (December)
      * - ? (any day of the week)
      */
-//    @Scheduled(cron = "0 0 1 31 12 ?")
-    @Scheduled(cron = "0/1 * * * * ?")
+    @Scheduled(cron = "0 0 1 31 12 ?")
+//    @Scheduled(cron = "0/1 * * * * ?")
     public void scheduleZimbabweHolidayGeneration() {
         int nextYear = LocalDate.now().getYear() + 1;
         log.info("SCHEDULER: Starting job to generate Zimbabwe holidays for the upcoming year: {}.", nextYear);

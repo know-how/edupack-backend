@@ -6,8 +6,8 @@ import com.edupack.admission.services.commands.CreateStudentCommand;
 import com.edupack.admission.services.commands.CreateStudentNextOfKeen;
 import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.admission.Models.AdmissionStudentNextOfKeen;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -39,46 +39,46 @@ public class AdmissionStudentController {
     }
 
     @GetMapping("/admission-student")
-    @ApiOperation("Get Admission  students sort by lastname")
+    @Operation(summary = "Get Admission  students sort by lastname")
     public Page<AdmissionStudent> getAll(@PageableDefault(sort = "last_name") Pageable pageable,
                                          @RequestParam(required = false) String search) {
         return admissionStudentService.findAll(pageable, search);
     }
 
 //    @GetMapping("/admission-stage/all")
-//    @ApiOperation("Get All  students")
+//    @Operation(summary = "Get All  students")
 //    public Collection<AdmissionStudent> getAll() {
 //        return admissionStudentService.findAll();
 //    }
 
     @PostMapping("/admissition-student-apply")
-    @ApiOperation("Create  admission student Account application")
+    @Operation(summary = "Create  admission student Account application")
     public AdmissionStudent create(@RequestBody CreateStudentCommand createStudentContext) {
         return admissionStudentService.create(createStudentContext);
     }
 
     @PutMapping("/admission-update-student/{studentId}")
-    @ApiOperation("Update  student Account")
+    @Operation(summary = "Update  student Account")
     public AdmissionStudent update(@RequestBody CreateStudentCommand updateAdmissionStudentContext, @PathVariable long studentId) {
         updateAdmissionStudentContext.setId(studentId);
         return admissionStudentService.update(updateAdmissionStudentContext);
     }
 
     @GetMapping("/vadmission-student-byId/{studentId}")
-    @ApiOperation("Get a student by Id")
+    @Operation(summary = "Get a student by Id")
     public AdmissionStudent getStudent(@PathVariable long studentId) {
         return admissionStudentService.findById(studentId);
     }
 
 //    Next of keen
     @PostMapping("/admissition-create-student-next-of-keen")
-    @ApiOperation("Create student Next of keen")
+    @Operation(summary = "Create student Next of keen")
     public AdmissionStudentNextOfKeen createStudentNextOfKeen(@RequestBody CreateStudentNextOfKeen createStudentNextOfKeen) {
         return admissionStudentNextOfKeenService.create(createStudentNextOfKeen);
     }
 
     @PutMapping("/admission-update-student-next-of-keen/{studentId}/{nextOfKeenId}")
-    @ApiOperation("Update  student Account")
+    @Operation(summary = "Update  student Account")
     public AdmissionStudentNextOfKeen update(@RequestBody CreateStudentNextOfKeen updateAdmissionStudentNextOfKeenContext,
                                              @PathVariable long studentId,
                                              @PathVariable long nextOfKeenId) {
@@ -87,7 +87,7 @@ public class AdmissionStudentController {
     }
 
     @PutMapping("/admission-remove-student-next-of-keen/{nextOfKeenId}")
-    @ApiOperation("Update  student Account")
+    @Operation(summary = "Update  student Account")
     public void removeNextOfKeen(@PathVariable long nextOfKeenId) {
         admissionStudentNextOfKeenService.delete(nextOfKeenId);
     }

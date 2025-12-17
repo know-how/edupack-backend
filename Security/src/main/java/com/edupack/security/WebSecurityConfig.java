@@ -3,6 +3,7 @@ package com.edupack.security;
 import com.edupack.security.jwt.JwtAuthenticationEntryPoint;
 import com.edupack.security.jwt.JwtRequestFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -14,6 +15,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.reactive.function.client.WebClient;
 
 /**
  * @Author : Knowleldge Kwaramba
@@ -33,6 +35,9 @@ public class WebSecurityConfig {
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final CorsConfigurationSource corsConfigurationSource; // The bean from your other config class
 
+    @Value("${openai.api.key}")
+    private String apiKey;
+
     private static final String[] PUBLIC_URLS = {
             "/auth/**",
             "/v3/api-docs/**",
@@ -44,6 +49,15 @@ public class WebSecurityConfig {
             "/v1/hr/recruitment/all-job-vacancies",
             "/v1/hr/recruitment/create-applicant-details"
     };
+
+    @Bean
+    public WebClient webClient() {
+        return WebClient.builder()
+                // Set the Authorization header for every request made with this WebClient
+                .defaultHeader("Authorization", "Bearer " + apiKey)
+                .defaultHeader("Content-Type", "application/json")
+                .build();
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {

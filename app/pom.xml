@@ -160,6 +160,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
                     <executable>true</executable>
+					<skip>false</skip>
                 </configuration>
             </plugin>
         </plugins>

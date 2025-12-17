@@ -2,6 +2,7 @@ package com.edupack.parameters.holidays.context.Models;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.parameters.holidays.context.services.commands.CreateHoliday;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -37,8 +38,9 @@ public class Holiday extends BaseEntity {
      * A reference back to the definition of this holiday.
      * Many holiday instances (e.g., Christmas 2023, 2024) can point to one definition.
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "definition_id", nullable = false)
+//    @JsonIgnore
+    @ManyToOne()
+//    @JoinColumn(name = "definition_id", nullable = false)
     private HolidayDefinition definition;
 
     public static Holiday fromCommand(CreateHoliday createHoliday) {

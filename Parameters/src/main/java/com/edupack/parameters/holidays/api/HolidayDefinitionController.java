@@ -3,7 +3,6 @@ package com.edupack.parameters.holidays.api;
 import com.edupack.parameters.holidays.context.Models.HolidayDefinition;
 import com.edupack.parameters.holidays.context.services.HolidayDefinitionService;
 import com.edupack.parameters.holidays.context.services.commands.CreateHolidayDefinition;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -33,7 +32,7 @@ public class HolidayDefinitionController {
      * It checks if the CreateHolidayDefinition object has an ID to determine if it's an update or a new creation.
      */
     @PostMapping("/save")
-    @ApiOperation("Save or update a holiday definition")
+    @Operation(summary = "Save or update a holiday definition")
     public HolidayDefinition saveHolidayDefinition(@RequestBody CreateHolidayDefinition createHolidayDefinition) {
         if (createHolidayDefinition.getId() != null) {
             // If an ID exists, it's an update operation
@@ -44,7 +43,7 @@ public class HolidayDefinitionController {
         }
     }
 
-    @ApiOperation("Get All HolidayDefinitions")
+    @Operation(summary = "Get All HolidayDefinitions")
     @GetMapping("all-holiday-definitions")
     public Collection<HolidayDefinition> getAllHolidayDefinitions(){
         return holidayDefinitionService.findAll();

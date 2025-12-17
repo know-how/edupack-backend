@@ -2,6 +2,7 @@ package com.edupack.vouchermanagement.Models;
 
 import com.edupack.commons.enums.DocumentStatus;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.usermanager.user.model.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -36,16 +37,18 @@ public class VoucherManagementPaymentVoucher extends BaseEntity {
     private String bankSwiftCode;
 
     // Link to SupplierInvoice (for invoice payments)
-//    @ManyToOne(fetch = FetchType.LAZY)
-//    private SupplierInvoice supplierInvoice; // Payment for a specific supplier invoice
+    // @ManyToOne(fetch = FetchType.LAZY)
+    // private SupplierInvoice supplierInvoice; // Payment for a specific supplier
+    // invoice
 
-//    @OneToOne(mappedBy = "paymentVoucher", fetch = FetchType.LAZY)
-//    private Payment linkedPayment; // Actual payment record from Receipting/Invoice module
+    // @OneToOne(mappedBy = "paymentVoucher", fetch = FetchType.LAZY)
+    // private Payment linkedPayment; // Actual payment record from
+    // Receipting/Invoice module
 
     // Link to JournalEntry (if voucher is posted to GL)
-//    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-//    @JoinColumn(name = "journal_entry_id")
-//    private JournalEntry journalEntry; // When voucher is posted, a JE is created
+    // @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    // @JoinColumn(name = "journal_entry_id")
+    // private JournalEntry journalEntry; // When voucher is posted, a JE is created
 
     // Common attributes for all vouchers
     @Embedded
@@ -53,7 +56,7 @@ public class VoucherManagementPaymentVoucher extends BaseEntity {
             @AttributeOverride(name = "amount", column = @Column(name = "total_amount", precision = 19, scale = 4)),
             @AttributeOverride(name = "currency", column = @Column(name = "total_currency"))
     })
-//    private Money totalAmount;
+    // private Money totalAmount;
 
     @Column(unique = true, nullable = false)
     private String voucherNumber;
@@ -70,17 +73,19 @@ public class VoucherManagementPaymentVoucher extends BaseEntity {
     private DocumentStatus status; // DRAFT, PENDING_APPROVAL, APPROVED, POSTED, REJECTED, CANCELLED
 
     // Link to JournalEntry (if voucher is posted to GL)
-//    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-//    @JoinColumn(name = "journal_entry_id")
-//    private FinancialJournalEntry journalEntry; // When voucher is posted, a JE is created
-
+    // @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    // @JoinColumn(name = "journal_entry_id")
+    // private FinancialJournalEntry journalEntry; // When voucher is posted, a JE
+    // is created
 
     // Common attributes for all vouchers
-//    @Embedded
-//    @AttributeOverrides({
-//            @AttributeOverride(name = "amount", column = @Column(name = "total_amount", precision = 19, scale = 4)),
-//            @AttributeOverride(name = "currency", column = @Column(name = "total_currency"))
-//    })
-//    private Money totalAmount;
+    // @Embedded
+    // @AttributeOverrides({
+    // @AttributeOverride(name = "amount", column = @Column(name = "total_amount",
+    // precision = 19, scale = 4)),
+    // @AttributeOverride(name = "currency", column = @Column(name =
+    // "total_currency"))
+    // })
+    // private Money totalAmount;
 
 }

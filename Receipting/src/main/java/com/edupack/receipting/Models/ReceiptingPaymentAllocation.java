@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import com.edupack.parameters.currency.context.Models.Money;
+import com.edupack.paymentplan.Models.PaymentPlanInstallment;
 
 /**
  * @Author : Knowleldge Kwaramba
@@ -22,9 +24,9 @@ public class ReceiptingPaymentAllocation extends BaseEntity {
     @JoinColumn(name = "receipt_id", nullable = false)
     private ReceiptingReceipt receipt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "student_bill_id")
-    private StudentBill studentBill; // Can be allocated to a student bill
+    // @ManyToOne(fetch = FetchType.LAZY)
+    // @JoinColumn(name = "student_bill_id")
+    // private StudentBill studentBill; // Can be allocated to a student bill
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "payment_plan_installment_id")

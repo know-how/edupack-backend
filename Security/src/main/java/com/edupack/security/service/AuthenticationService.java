@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.stream.Collectors;
+import org.springframework.security.core.GrantedAuthority;
 
 @Service
 public class AuthenticationService {
@@ -26,10 +28,10 @@ public class AuthenticationService {
     private final JwtUserDetailsService userDetailsService;
 
     @Autowired
-    public AuthenticationService(TokenBlacklistService tokenBlacklistService, AuthenticationManager authenticationManager,
-                                 JwtTokenUtil jwtTokenUtil,
-                                 JwtUserDetailsService userDetailsService
-    ) {
+    public AuthenticationService(TokenBlacklistService tokenBlacklistService,
+            AuthenticationManager authenticationManager,
+            JwtTokenUtil jwtTokenUtil,
+            JwtUserDetailsService userDetailsService) {
         this.tokenBlacklistService = tokenBlacklistService;
         this.authenticationManager = authenticationManager;
         this.jwtTokenUtil = jwtTokenUtil;
@@ -46,10 +48,24 @@ public class AuthenticationService {
         final String token = jwtTokenUtil.generateToken(userDetails);
         final String refreshToken = jwtTokenUtil.generateRefreshToken(userDetails);
 
+        RoleDto roleDto = null;
+        if (userDetails instanceof com.edupack.usermanager.user.model.User) {
+            com.edupack.usermanager.user.model.User user = (com.edupack.usermanager.user.model.User) userDetails;
+            var role = user.getRole();
+            roleDto = RoleDto.builder()
+                    .name(role != null ? role.getName() : null)
+                    .description(role != null ? role.getDescription() : null)
+                    .authorities(userDetails.getAuthorities().stream()
+                            .map(GrantedAuthority::getAuthority)
+                            .collect(Collectors.toSet()))
+                    .build();
+        }
+
         return AuthenticationResponse.builder()
                 .jwtToken(token)
                 .refreshToken(refreshToken)
                 .tokenType("Bearer ")
+                .roleMatrix(roleDto)
                 .build();
 
     }
@@ -59,26 +75,40 @@ public class AuthenticationService {
             final String username = jwtTokenUtil.extractUsername(refreshToken);
             final UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
-            //Check if the token is blacklisted
-            if(tokenBlacklistService.isBlacklisted(refreshToken)) {
+            // Check if the token is blacklisted
+            if (tokenBlacklistService.isBlacklisted(refreshToken)) {
                 throw new RuntimeException("Refresh token is blacklisted");
             }
 
-            if(jwtTokenUtil.isTokenValid(refreshToken, userDetails)) {
+            if (jwtTokenUtil.isTokenValid(refreshToken, userDetails)) {
                 final String jwtToken = jwtTokenUtil.generateToken(userDetails);
                 final String refresh_token = jwtTokenUtil.generateRefreshToken(userDetails);
 
-                //Blacklist the current refresh token
-                tokenBlacklistService.blacklistToken(refreshToken,Instant.now().plus(3, ChronoUnit.DAYS));
+                // Blacklist the current refresh token
+                tokenBlacklistService.blacklistToken(refreshToken, Instant.now().plus(3, ChronoUnit.DAYS));
+
+                RoleDto roleDto = null;
+                if (userDetails instanceof com.edupack.usermanager.user.model.User) {
+                    com.edupack.usermanager.user.model.User user = (com.edupack.usermanager.user.model.User) userDetails;
+                    var role = user.getRole();
+                    roleDto = RoleDto.builder()
+                            .name(role != null ? role.getName() : null)
+                            .description(role != null ? role.getDescription() : null)
+                            .authorities(userDetails.getAuthorities().stream()
+                                    .map(GrantedAuthority::getAuthority)
+                                    .collect(Collectors.toSet()))
+                            .build();
+                }
 
                 return AuthenticationResponse.builder()
                         .jwtToken(jwtToken)
                         .refreshToken(refresh_token)
                         .tokenType("Bearer ")
+                        .roleMatrix(roleDto)
                         .build();
             }
             throw new RuntimeException("Invalid token");
-        }catch(Exception ex){
+        } catch (Exception ex) {
             throw new RuntimeException(ex.getMessage());
         }
     }

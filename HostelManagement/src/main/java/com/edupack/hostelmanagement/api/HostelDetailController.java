@@ -3,8 +3,7 @@ package com.edupack.hostelmanagement.api;
 import com.edupack.hostelmanagement.Models.HostelDetail;
 import com.edupack.hostelmanagement.services.HostelDetailsService;
 import com.edupack.hostelmanagement.services.commands.CreateHostel;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -28,33 +27,33 @@ public class HostelDetailController {
 
 
     @PostMapping("/create-hostel")
-    @ApiOperation("Create hostel")
+    @Operation(summary = "Create hostel")
     public HostelDetail createHostelDetail(@RequestBody CreateHostel createHostel) {
         return hostelDetailsService.create(createHostel);
     }
 
     @PutMapping("/update-hostel/{hostelId}")
-    @ApiOperation("Update hostel")
+    @Operation(summary = "Update hostel")
     public HostelDetail updateHostelDetail(@RequestBody CreateHostel updateHostelDetail, @PathVariable long hostelId) {
         updateHostelDetail.setId(hostelId);
         return hostelDetailsService.update(updateHostelDetail);
     }
 
     @GetMapping("/all-hostel")
-    @ApiOperation("Get all hostel hostel")
+    @Operation(summary = "Get all hostel hostel")
     public Collection<HostelDetail> getAllHostelDetail (){
         return hostelDetailsService.findAll();
     }
 
     @DeleteMapping("/delete-hostel/{hostelId}")
-    @ApiOperation("Permanently Delete hostel")
+    @Operation(summary = "Permanently Delete hostel")
     public HostelDetail delete(@PathVariable long hostelId) {
         hostelDetailsService.delete(hostelId);
         return null;
     }
 
     @DeleteMapping("/soft-delete-hostel/{hostelId}")
-    @ApiOperation("Delete hostel")
+    @Operation(summary = "Delete hostel")
     public HostelDetail softDelete(@PathVariable long hostelId) {
         hostelDetailsService.pseudoDelete(hostelId);
         return null;

@@ -14,7 +14,8 @@ import com.edupack.financial.services.command.CreateFinancialCurrency;
  * @Package : com.edupack.financial.services.serviceImpl
  * @DATE : 08/28/2025
  */
-public class FinancialCurrencyServiceImpl extends DomainServiceImpl<FinancialCurrency, CreateFinancialCurrency,CreateFinancialCurrency> implements
+public class FinancialCurrencyServiceImpl
+        extends DomainServiceImpl<FinancialCurrency, CreateFinancialCurrency, CreateFinancialCurrency> implements
         FinancialCurrencyService {
 
     private final FinancialCurrencyRepository financialCurrencyRepository;
@@ -31,12 +32,13 @@ public class FinancialCurrencyServiceImpl extends DomainServiceImpl<FinancialCur
 
     @Override
     public FinancialCurrency create(CreateFinancialCurrency createFinancialCurrency) {
-        try{
-            if(financialCurrencyRepository.existsByTitleOrCode(createFinancialCurrency.getTitle(),createFinancialCurrency.getCode())){
+        try {
+            if (financialCurrencyRepository.existsByTitleOrCode(createFinancialCurrency.getTitle(),
+                    createFinancialCurrency.getCode())) {
                 throw new InvalidRequestException("Currency already exists");
             }
-            val currency
-
+            FinancialCurrency currency = FinancialCurrency.fromCommand(createFinancialCurrency);
+            return financialCurrencyRepository.save(currency);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
         }

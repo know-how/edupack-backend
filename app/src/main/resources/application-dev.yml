@@ -23,26 +23,37 @@ spring:
     default-domain: ${spring.application.name}
   jpa:
     database: mysql
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQL8Dialect
+
     hibernate:
       ddl-auto: update
       naming:
         physical-strategy: com.edupack.commons.jpa.CustomSnakeCasePhysicalNamingStrategy
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.MySQLDialect
+          cache:
+            use_second_level_cache: false
+            use_query_cache: false
+            region.factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+            provider: org.ehcache.jsr107.EhcacheCachingProvider
   datasource:
     username: root
     password: ""
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://${database-host}:3306/edupack-dev1?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
     #&serverTimezone=CAT
-    initialization-mode: always
+#    initialization-mode: always
 
 jwt:
   secret: "#nNnw@f2q2O(LC%Lgs@GXk80n!gWBlyM"
 
 upload:
   directory: documents
+
+openai:
+  api:
+    url:
+    key: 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
 
 
 

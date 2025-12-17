@@ -22,8 +22,14 @@ import static java.util.Objects.requireNonNull;
  * @Date 7/11/2022
  */
 @Slf4j
-@NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class Validations {
+//@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class Validations {
+
+    private static final ValidatorFactory FACTORY = Validation.buildDefaultValidatorFactory();
+    private static final Validator VALIDATOR = FACTORY.getValidator();
+
+    private Validations() {
+    }
 
     public static <T> void checkNonNull(T t, Supplier<? extends RuntimeException> exceptionSupplier) {
         try {
@@ -118,15 +124,23 @@ public class Validations {
 
     }
 
-    public static <T> void validate(T t) {
-        ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
-        Validator validator = factory.getValidator();
+//    public static <T> void validate(T t) {
+//        ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
+//        Validator validator = factory.getValidator();
+//
+//        Set<ConstraintViolation<T>> violations = validator.validate(t);
+//        if (!violations.isEmpty()) {
+//            throw new ConstraintViolationException(new HashSet<ConstraintViolation<?>>(violations));
+//        }
+//    }
 
-        Set<ConstraintViolation<T>> violations = validator.validate(t);
+    public static <T> void validate(T t) {
+        Set<ConstraintViolation<T>> violations = VALIDATOR.validate(t);
         if (!violations.isEmpty()) {
             throw new ConstraintViolationException(new HashSet<ConstraintViolation<?>>(violations));
         }
     }
+
 
     public static <T> boolean hasNonNullFields(T t) {
 

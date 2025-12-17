@@ -5,6 +5,8 @@ import com.edupack.parameters.enums.DocumentStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import java.util.Set;
+import java.util.HashSet;
 
 import java.time.LocalDate;
 
@@ -37,7 +39,8 @@ public class FinancialJournalEntry extends BaseEntity {
     @JoinColumn(name = "fiscal_year_id", nullable = false)
     private FinancialFiscalYear fiscalYear;
 
-    // Source document reference (polymorphic association - common challenge in real systems)
+    // Source document reference (polymorphic association - common challenge in real
+    // systems)
     // Could be a separate table or a generic string + ID for simplicity here.
     @Column(name = "source_document_type")
     private String sourceDocumentType; // e.g., "INVOICE", "RECEIPT", "PAYMENT_VOUCHER", "PURCHASE_ORDER"
@@ -47,4 +50,3 @@ public class FinancialJournalEntry extends BaseEntity {
     @OneToMany(mappedBy = "journalEntry", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<FinancialJournalEntryLine> lines = new HashSet<>();
 }
- 
