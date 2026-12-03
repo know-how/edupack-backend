@@ -57,7 +57,7 @@ public class InventoryOrderController {
     @GetMapping("/purchase")
     @Operation(summary = "Get all purchase orders", description = "Retrieves all purchase orders")
     public ResponseEntity<Page<InventoryPurchaseOrder>> getAllPurchaseOrders(Pageable pageable) {
-        Page<InventoryPurchaseOrder> orders = purchaseOrderService.findAll(pageable);
+        Page<InventoryPurchaseOrder> orders = purchaseOrderService.findAll(pageable, null);
         return ResponseEntity.ok(orders);
     }
 
@@ -96,7 +96,7 @@ public class InventoryOrderController {
     @GetMapping("/sales")
     @Operation(summary = "Get all sales orders", description = "Retrieves all sales orders")
     public ResponseEntity<Page<InventorySalesOrder>> getAllSalesOrders(Pageable pageable) {
-        Page<InventorySalesOrder> orders = salesOrderService.findAll(pageable);
+        Page<InventorySalesOrder> orders = salesOrderService.findAll(pageable, null);
         return ResponseEntity.ok(orders);
     }
 

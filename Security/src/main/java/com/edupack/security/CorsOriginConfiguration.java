@@ -21,7 +21,15 @@ public class CorsOriginConfiguration {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         // WARNING: In production, you should be more specific than "*"
-        configuration.setAllowedOrigins(List.of("http://localhost:4200", "http://localhost:8181"));
+        // Both localhost and the loopback IP are allowed so the Angular dev
+        // server works regardless of which host the browser resolves (e.g. when
+        // opened via 127.0.0.1:4200 the preflight would otherwise be rejected).
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "http://127.0.0.1:4200",
+            "http://localhost:8181",
+            "http://127.0.0.1:8181"
+        ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With", "accept", "Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"));
         configuration.setExposedHeaders(List.of("Authorization"));

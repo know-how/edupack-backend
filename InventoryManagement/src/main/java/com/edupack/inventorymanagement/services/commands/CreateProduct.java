@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
 
 /**
  * @author knowhow
@@ -25,11 +28,11 @@ public class CreateProduct {
     @NotBlank(message = "Product description should be provided")
     private String description;
 
-    @NotBlank(message = "Product reorder level should be provided")
+    @NotNull(message = "Product reorder level should be provided")
     private Integer reorderLevel;
 
-    @NotBlank(message = "Product cost price should be provided")
-    private Double costPrice;
+    @NotNull(message = "Product cost price should be provided")
+    private BigDecimal costPrice;
 
 
 }

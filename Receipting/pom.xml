@@ -3,20 +3,6 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <dependencies>
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>Utilities</artifactId>
-            <version>1.0.0.RELEASE</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.edupack</groupId>
-            <artifactId>Admissions</artifactId>
-            <version>1.0.0.RELEASE</version>
-            <scope>compile</scope>
-        </dependency>
-    </dependencies>
 
     <parent>
         <groupId>com.edupack</groupId>
@@ -26,6 +12,27 @@
 
     <artifactId>Receipting</artifactId>
     <version>1.0.0.RELEASE</version>
+    <name>Receipting</name>
+    <description>Cash receipts on the V2/V3 financial schema — one balanced journal per receipt via PostingService.</description>
 
-
+    <dependencies>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Utilities</artifactId>
+            <version>1.0.0.RELEASE</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Billing</artifactId>
+            <version>1.0.0.RELEASE</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>FinancialCore</artifactId>
+            <version>1.0.0.RELEASE</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
 </project>

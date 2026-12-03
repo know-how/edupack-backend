@@ -4,6 +4,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import com.auth0.jwt.exceptions.JWTVerificationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -39,17 +40,25 @@ public class JwtRequestFilter extends OncePerRequestFilter {
         }
 
         final String token = authHeader.substring(7);
-        final String username = jwtService.extractUsername(token);
 
-        if(StringUtils.hasText(username) && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails =  this.jwtUserDetailsService.loadUserByUsername(username);
-            if(jwtService.isTokenValid(token, userDetails)) {
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        userDetails, null, userDetails.getAuthorities()
-                );
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
+        try {
+            final String username = jwtService.extractUsername(token);
+
+            if(StringUtils.hasText(username) && SecurityContextHolder.getContext().getAuthentication() == null) {
+                UserDetails userDetails =  this.jwtUserDetailsService.loadUserByUsername(username);
+                if(jwtService.isTokenValid(token, userDetails)) {
+                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                            userDetails, null, userDetails.getAuthorities()
+                    );
+                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authToken);
+                }
             }
+        } catch (JWTVerificationException | org.springframework.security.core.AuthenticationException ex) {
+            // Invalid, expired, malformed or user-not-found token: leave the context
+            // unauthenticated so the AuthorizationFilter produces a clean 401 instead of
+            // letting the exception escape into the servlet error dispatch (a 500).
+            SecurityContextHolder.clearContext();
         }
 
         filterChain.doFilter(request, response);

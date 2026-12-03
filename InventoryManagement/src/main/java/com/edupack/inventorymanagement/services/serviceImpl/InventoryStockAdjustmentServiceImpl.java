@@ -54,7 +54,8 @@ public class InventoryStockAdjustmentServiceImpl extends DomainServiceImpl<Inven
             createTransaction.setQuantity(createStockAdjustment.getQuantityAdjustment());
             createTransaction.setWarehouse(createStockAdjustment.getWarehouse());
             createTransaction.setCostPrice(product.getCostPrice());
-            createTransaction.setTotalValue(product.getCostPrice() * createStockAdjustment.getQuantityAdjustment());
+            createTransaction.setTotalValue(product.getCostPrice().multiply(
+                    java.math.BigDecimal.valueOf(createStockAdjustment.getQuantityAdjustment())));
 
             inventoryTransactionalService.create(createTransaction);
             return inventoryStockAdjustmentRepository.save(adjustment);

@@ -14,6 +14,5 @@ public class AuthenticationResponse {
     private String jwtToken;
     private String refreshToken;
     private String tokenType;
-    private RoleDto roleMatrix;
 
 }

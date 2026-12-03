@@ -2,11 +2,14 @@ package com.edupack.Payroll.context.Models;
 
 import com.edupack.Payroll.context.services.commands.CreateTaxBracket;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.*;
+
+import java.math.BigDecimal;
 
 /**
  * @Author : Knowleldge Kwaramba
@@ -23,8 +26,12 @@ import lombok.*;
 public class HumanResourcePayrollTaxBracket extends BaseEntity {
 
     private String taxType;
-    private Double minimumIncome;
-    private Double maximumIncome;
+
+    @Column(precision = 19, scale = 4)
+    private BigDecimal minimumIncome;
+
+    @Column(precision = 19, scale = 4)
+    private BigDecimal maximumIncome;
     private Double taxRate;
 
     public static HumanResourcePayrollTaxBracket fromCommand(CreateTaxBracket createTaxBracket) {

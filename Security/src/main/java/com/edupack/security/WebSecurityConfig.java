@@ -3,7 +3,6 @@ package com.edupack.security;
 import com.edupack.security.jwt.JwtAuthenticationEntryPoint;
 import com.edupack.security.jwt.JwtRequestFilter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -34,9 +33,7 @@ public class WebSecurityConfig {
     private final AuthenticationProvider authenticationProvider;
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final CorsConfigurationSource corsConfigurationSource; // The bean from your other config class
-
-    @Value("${openai.api.key}")
-    private String apiKey;
+    private final FunctionPermissionAuthorizationManager functionPermissionAuthorizationManager;
 
     private static final String[] PUBLIC_URLS = {
             "/auth/**",
@@ -45,7 +42,8 @@ public class WebSecurityConfig {
             "/swagger-ui.html",
             "/actuator/**",
             "/api/monitor/**",
-            "/v1/access-routes/**",
+            "/error",
+            "/error/**",
             "/v1/hr/recruitment/all-job-vacancies",
             "/v1/hr/recruitment/create-applicant-details"
     };
@@ -53,8 +51,6 @@ public class WebSecurityConfig {
     @Bean
     public WebClient webClient() {
         return WebClient.builder()
-                // Set the Authorization header for every request made with this WebClient
-                .defaultHeader("Authorization", "Bearer " + apiKey)
                 .defaultHeader("Content-Type", "application/json")
                 .build();
     }
@@ -71,7 +67,7 @@ public class WebSecurityConfig {
                 // 3. Configure authorization rules
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(PUBLIC_URLS).permitAll()
-                        .anyRequest().authenticated()
+                        .anyRequest().access(functionPermissionAuthorizationManager)
                 )
 
                 // 4. Set session management to STATELESS

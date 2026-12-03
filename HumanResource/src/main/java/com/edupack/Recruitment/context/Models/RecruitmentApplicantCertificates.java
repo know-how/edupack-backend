@@ -27,7 +27,7 @@ public class RecruitmentApplicantCertificates extends BaseEntity {
     @Column(nullable = false)
     private String certificate;
 
-    @Column(nullable = false, columnDefinition = "TINYINT(1) DEFAULT 0")
+    @Column(nullable = false, columnDefinition = "boolean default false")
     private Boolean verified;
 
     @ManyToOne

@@ -6,6 +6,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.*;
 import java.io.Serializable;
@@ -14,6 +15,7 @@ import java.util.Date;
 import java.util.Date;
 
 @MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
 @Data
 // Add indexes to the base entity for common queries
 //@Table(indexes = {
@@ -51,10 +53,10 @@ public class BaseEntity implements Serializable {
     @Version
     private Integer version;
 
-    @Column(columnDefinition = "TINYINT default 0")
+    @Column(columnDefinition = "boolean default false")
     private boolean deleted;
 
-    @Column(columnDefinition = "TINYINT default 1")
+    @Column(columnDefinition = "boolean default true")
     private boolean active;
 
 

@@ -32,14 +32,14 @@ public class UpdateUserService {
         this.applicationEventPublisher = applicationEventPublisher;
     }
 
-    @PreAuthorize("hasAnyAuthority('UPDATE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('USERMANAGER:PUT:/v1/user/update-user/{userId}') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
     public User update(UpdateUserCommand updateUserCommand) {
 
         return updateUser(updateUserCommand);
 
     }
 
-    @PreAuthorize("hasAnyAuthority('DISABLE_USER', 'ENABLE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('USERMANAGER:PATCH:/v1/user/activate-user/{userId}') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
     public User changeUserStatus(long userId, boolean status) {
 
         val user = userReaderService.findUser(userId, null, null);

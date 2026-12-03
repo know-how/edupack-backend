@@ -7,6 +7,9 @@ import lombok.Data;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
 
 /**
  * @author knowhow
@@ -25,8 +28,8 @@ public class CreateSupplierQuotation {
     @NotBlank(message = "RFQ header should be provide")
     private Long header;
 
-    @NotBlank(message = "Amount quoted should be provided")
-    private Double amountQuoted;
+    @NotNull(message = "Amount quoted should be provided")
+    private BigDecimal amountQuoted;
 
     @NotBlank(message = "Quote validity should be provided")
     private String quoteValidity;

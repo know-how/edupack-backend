@@ -8,6 +8,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -34,7 +35,7 @@ public class CreatePayComponent {
     @Enumerated(EnumType.STRING) // Store the enum name in the database
     private CalculationType calculationType;
 
-    private Double calculationValue;
+    private BigDecimal calculationValue;
 
     private Boolean isActive;
 

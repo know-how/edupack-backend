@@ -3,6 +3,7 @@ package com.edupack.Payroll.context.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -22,7 +23,7 @@ public class CreatePayrollItem {
 
     private Long payComponentId; // Changed to Long
 
-    private Double amount;
+    private BigDecimal amount;
 
     private Double quantity;
 

@@ -3,7 +3,7 @@ package com.edupack.Leave.context.services.serviceImpl;
 import com.edupack.Leave.context.Models.HumanResourceLeaveAttachmentType;
 import com.edupack.Leave.context.Models.HumanResourceLeaveType;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveAttachmentTypeRepository;
-import com.edupack.Leave.context.Repositories.HumanResourceLeaveTypeRepsoitory;
+import com.edupack.Leave.context.Repositories.HumanResourceLeaveTypeRepository;
 import com.edupack.Leave.context.services.HumanResourceLeaveTypeService;
 import com.edupack.Leave.context.services.commands.CreateLeaveType;
 import com.edupack.commons.exceptions.InvalidRequestException;
@@ -26,19 +26,19 @@ import java.util.List;
 public class HumanResourceLeaveTypeServiceImpl extends DomainServiceImpl<HumanResourceLeaveType, CreateLeaveType, CreateLeaveType> implements
         HumanResourceLeaveTypeService {
 
-    private final HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory;
+    private final HumanResourceLeaveTypeRepository humanResourceLeaveTypeRepository;
     private final HumanResourceLeaveAttachmentTypeRepository humanResourceLeaveAttachmentTypeRepository;
 
-    public HumanResourceLeaveTypeServiceImpl(HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory, HumanResourceLeaveAttachmentTypeRepository humanResourceLeaveAttachmentTypeRepository) {
-        super(humanResourceLeaveTypeRepsoitory);
-        this.humanResourceLeaveTypeRepsoitory = humanResourceLeaveTypeRepsoitory;
+    public HumanResourceLeaveTypeServiceImpl(HumanResourceLeaveTypeRepository humanResourceLeaveTypeRepository, HumanResourceLeaveAttachmentTypeRepository humanResourceLeaveAttachmentTypeRepository) {
+        super(humanResourceLeaveTypeRepository);
+        this.humanResourceLeaveTypeRepository = humanResourceLeaveTypeRepository;
         this.humanResourceLeaveAttachmentTypeRepository = humanResourceLeaveAttachmentTypeRepository;
     }
 
     @Override
     public HumanResourceLeaveType create(CreateLeaveType createLeaveType) {
         try{
-            if(humanResourceLeaveTypeRepsoitory.existsByName(createLeaveType.getName())){
+            if(humanResourceLeaveTypeRepository.existsByName(createLeaveType.getName())){
                 throw new InvalidRequestException("Leave type already exists");
             }
 
@@ -50,7 +50,7 @@ public class HumanResourceLeaveTypeServiceImpl extends DomainServiceImpl<HumanRe
                 allAttachment.add(attachmentItem);
             }
             leaveType.setDocumentationRequirements(allAttachment);
-            return humanResourceLeaveTypeRepsoitory.save(leaveType);
+            return humanResourceLeaveTypeRepository.save(leaveType);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
         }
@@ -59,11 +59,11 @@ public class HumanResourceLeaveTypeServiceImpl extends DomainServiceImpl<HumanRe
     @Override
     public HumanResourceLeaveType update(CreateLeaveType createLeaveType) {
         try{
-            if(humanResourceLeaveTypeRepsoitory.existsByNameAndIdIsNot(createLeaveType.getName(), createLeaveType.getId())){
+            if(humanResourceLeaveTypeRepository.existsByNameAndIdIsNot(createLeaveType.getName(), createLeaveType.getId())){
                 throw new InvalidRequestException("Leave type already exists");
             }
             val leaveType = findById(createLeaveType.getId());
-            return humanResourceLeaveTypeRepsoitory.save(leaveType);
+            return humanResourceLeaveTypeRepository.save(leaveType);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
         }

@@ -1,118 +1,71 @@
 package com.edupack.usermanager.accesscontrol.api;
 
-import com.edupack.usermanager.accesscontrol.authorities.model.Authority;
-import com.edupack.usermanager.accesscontrol.authorities.service.AuthoritiesReaderService;
-import com.edupack.usermanager.accesscontrol.groupauthorities.model.GroupAuthority;
-import com.edupack.usermanager.accesscontrol.groupauthorities.service.CreateGroupAuthorityCommand;
-import com.edupack.usermanager.accesscontrol.groupauthorities.service.GroupAuthorityService;
-import com.edupack.usermanager.accesscontrol.userauthorities.model.UserAuthority;
-import com.edupack.usermanager.accesscontrol.userauthorities.service.CreateUserAuthorityCommand;
-import com.edupack.usermanager.accesscontrol.userauthorities.service.UserAuthorityService;
+import com.edupack.usermanager.accesscontrol.accessRoutes.service.ModulePermissionSyncService;
+import com.edupack.usermanager.accesscontrol.accessRoutes.service.ModulePermissionSyncService.ModuleRoutes;
+import com.edupack.usermanager.accesscontrol.accessRoutes.service.ModulePermissionSyncService.RouteFunction;
+import com.edupack.usermanager.accesscontrol.accessRoutes.service.ModulePermissionSyncService.SyncResult;
+import com.edupack.usermanager.accesscontrol.groupuser.UserGroupCommand;
+import com.edupack.usermanager.accesscontrol.groupuser.UserGroupService;
+import com.edupack.usermanager.group.Models.UserGroup;
+import com.edupack.usermanager.user.model.User;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
+import java.util.List;
 
 @RestController
 @RequestMapping("/v1/access-control")
 @Tag(name = "User Management")
 public class AccessControlRestController {
 
-    private final AuthoritiesReaderService authoritiesReaderService;
+    private final ModulePermissionSyncService permissionCatalogue;
+    private final UserGroupService userGroupService;
 
-    private final GroupAuthorityService groupAuthorityService;
-
-    private final UserAuthorityService userAuthorityService;
-
-    public AccessControlRestController(AuthoritiesReaderService authoritiesReaderService,
-                                       GroupAuthorityService groupAuthorityService,
-                                       UserAuthorityService userAuthorityService) {
-        this.authoritiesReaderService = authoritiesReaderService;
-        this.groupAuthorityService = groupAuthorityService;
-        this.userAuthorityService = userAuthorityService;
+    public AccessControlRestController(ModulePermissionSyncService permissionCatalogue,
+                                       UserGroupService userGroupService) {
+        this.permissionCatalogue = permissionCatalogue;
+        this.userGroupService = userGroupService;
     }
 
-    @GetMapping("/authorities/all")
-    @Operation(summary = "Get All system Authorities")
-    public Collection<Authority> getAllAuthorities() {
-        return authoritiesReaderService.findAll();
+    @GetMapping("/functions")
+    @Operation(summary = "Get the API routes assigned to the current user")
+    public List<RouteFunction> getFunctions(Authentication authentication) {
+        return permissionCatalogue.routes(authentication);
     }
 
-    @GetMapping("/authorities")
-    @Operation(summary = "Get All system Authorities Paged")
-    public Page<Authority> getAllAuthorities(@PageableDefault Pageable pageable, @RequestParam(required = false) String search) {
-        return authoritiesReaderService.findAll(pageable, search);
+    @GetMapping("/routes/tree")
+    @Operation(summary = "Get the routes grouped by module for group creation")
+    public List<ModuleRoutes> getRouteCatalogue(Authentication authentication) {
+        return permissionCatalogue.routeCatalogue(authentication);
     }
 
-    @GetMapping("/group-authorities/by-group/{groupId}")
-    @Operation(summary = "Get All Group Authorities Paged")
-    public Page<GroupAuthority> getAllGroupAuthorities(@PathVariable long groupId, @PageableDefault Pageable pageable) {
-        return groupAuthorityService.findByGroup(groupId, pageable);
+    @PostMapping("/modules/sync")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @Operation(summary = "Sync modules and routes from the live API surface")
+    public SyncResult syncModulePermissions() {
+        return permissionCatalogue.sync();
     }
 
-    @GetMapping("/group-authorities/by-group/{groupId}/all")
-    @Operation(summary = "Get All Group Authorities")
-    public Collection<GroupAuthority> getAllGroupAuthorities(@PathVariable long groupId) {
-        return groupAuthorityService.findByGroup(groupId);
+    @PatchMapping("/assign-user-groups")
+    @Operation(summary = "Assign one or more groups to a user")
+    public User assignUserGroups(@RequestBody UserGroupCommand userGroupCommand) {
+        return userGroupService.assignGroups(userGroupCommand);
     }
 
-    @PostMapping("/group-authorities")
-    @Operation(summary = "Create Group Authority")
-    public GroupAuthority createGroupAuthority(
-            @RequestBody CreateGroupAuthorityCommand createGroupAuthorityCommand) {
-        return groupAuthorityService.create(createGroupAuthorityCommand);
+    @GetMapping("/user-groups/{userId}")
+    @Operation(summary = "Get the groups assigned to a user")
+    public Collection<UserGroup> getUserGroups(@PathVariable long userId) {
+        return userGroupService.findGroups(userId);
     }
-
-    @PostMapping("/group-authorities/bundled")
-    @Operation(summary = "Create Group Authorities")
-    public Collection<GroupAuthority> createGroupAuthorities(
-            @RequestBody CreateGroupAuthorityCommand createGroupAuthorityCommand) {
-        return groupAuthorityService.createAuthorities(createGroupAuthorityCommand);
-    }
-
-    @PatchMapping("/group-authorities/bundled")
-    @Operation(summary = "Remove Group Authorities")
-    public void removeGroupAuthorities(
-            @RequestBody Collection<Long> groupAuthorityIds) {
-        groupAuthorityService.delete(groupAuthorityIds);
-    }
-
-    @GetMapping("/user-authorities/by-user/{userId}/all")
-    @Operation(summary = "Get All system Authorities")
-    public Collection<UserAuthority> getAllUserAuthorities(@PathVariable long userId) {
-        return userAuthorityService.findByUser(userId);
-    }
-
-    @GetMapping("/user-authorities/by-user/{userId}")
-    @Operation(summary = "Get All system Authorities")
-    public Page<UserAuthority> getAllUserAuthorities(@PathVariable long userId, @PageableDefault Pageable pageable) {
-        return userAuthorityService.findByUser(userId, pageable);
-    }
-
-    @PostMapping("/user-authorities")
-    @Operation(summary = "Create User Authority")
-    public UserAuthority createUserAuthority(
-            @RequestBody CreateUserAuthorityCommand createUserAuthorityCommand) {
-        return userAuthorityService.create(createUserAuthorityCommand);
-    }
-
-    @PostMapping("/user-authorities/bundled")
-    @Operation(summary = "Create User Authority")
-    public Collection<UserAuthority> createUserAuthorities(
-            @RequestBody CreateUserAuthorityCommand createUserAuthorityCommand) {
-        return userAuthorityService.createAuthorities(createUserAuthorityCommand);
-    }
-
-    @PatchMapping("/user-authorities/bundled")
-    @Operation(summary = "Remove User Authorities")
-    public void removeUserAuthorities(
-            @RequestBody Collection<Long> userAuthorityIds) {
-        userAuthorityService.delete(userAuthorityIds);
-    }
-
 }

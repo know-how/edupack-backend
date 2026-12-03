@@ -21,7 +21,7 @@ public class BatchEmployee {
     private List<Long> employeeIds; // The list of selected employee IDs
 
     @NotNull
-    private Double amount;
+    private java.math.BigDecimal amount;
 
     @NotNull
     private LocalDate startDate;
@@ -31,5 +31,5 @@ public class BatchEmployee {
     @NotNull
     private Boolean isRecurring;
 
-    private Double companyAmount;
+    private java.math.BigDecimal companyAmount;
 }

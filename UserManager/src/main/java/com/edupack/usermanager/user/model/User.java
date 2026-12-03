@@ -6,7 +6,6 @@ import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.usermanager.group.Models.UserGroup;
 import com.edupack.usermanager.user.service.commands.CreateUserCommand;
 import lombok.Data;
-import com.edupack.usermanager.role.Models.Role;
 import com.edupack.parameters.campus.Models.Campus;
 
 //import org.hibernate.annotations.AnyMetaDef;
@@ -22,6 +21,7 @@ import java.util.*;
 
 @Data
 @Entity
+@Table(name = "users")
 @EntityListeners(AuditingEntityListener.class)
 @org.hibernate.annotations.Cache(usage = org.hibernate.annotations.CacheConcurrencyStrategy.READ_WRITE)
 public class User extends BaseEntity implements UserDetails {
@@ -35,8 +35,11 @@ public class User extends BaseEntity implements UserDetails {
 
     private boolean enabled;
 
-    @ManyToOne(optional = false)
-    private UserGroup userGroup;
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "user_groups",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_group_id"))
+    private Set<UserGroup> userGroups = new HashSet<>();
 
     // @OneToOne(optional = false)
     // private HumanResourceEmployee employee;
@@ -115,9 +118,10 @@ public class User extends BaseEntity implements UserDetails {
         user.setUsername(userCommand.getUsername());
         user.setEmail(userCommand.getEmail());
         user.setEnabled(true);
-        // You would also set sourceType and sourceId here based on the command
-        // user.setSourceType(userCommand.getSourceType());
-        // user.setSourceId(userCommand.getSourceId());
+        user.setSourceId(userCommand.getSourceId());
+        if (userCommand.getSourceType() != null) {
+            user.setSourceType(UserSourceType.valueOf(userCommand.getSourceType().toUpperCase(Locale.ROOT)));
+        }
         return user;
     }
 
@@ -146,20 +150,20 @@ public class User extends BaseEntity implements UserDetails {
         authorities.add(authority);
     }
 
-    @ManyToOne
-    private com.edupack.usermanager.role.Models.Role role;
+    public void addGroup(UserGroup group) {
+        userGroups.add(group);
+    }
 
     @ManyToOne
     private Campus campus; // Added Campus field
 
+    /**
+     * Permissions come only from the user's group and direct user authority
+     * links, populated by {@code JwtUserDetailsService}.
+     */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if (role != null && role.getAuthorities() != null) {
-            return role.getAuthorities().stream()
-                    .map(auth -> new SimpleGrantedAuthority(auth.getName()))
-                    .collect(java.util.stream.Collectors.toList());
-        }
-        return authorities != null ? authorities : Collections.emptyList();
+        return authorities == null ? Set.of() : authorities;
     }
 
     @Override

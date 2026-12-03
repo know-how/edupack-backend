@@ -8,6 +8,7 @@ import com.edupack.parameters.currency.context.Models.SystemCurrency;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -33,7 +34,8 @@ public class HumanResourcePayrollPayRate extends BaseEntity {
 
     private LocalDate effectiveDate;
 
-    private Double payRate;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal payRate;
 
     @Enumerated(EnumType.STRING)
     private PayRateType payType;

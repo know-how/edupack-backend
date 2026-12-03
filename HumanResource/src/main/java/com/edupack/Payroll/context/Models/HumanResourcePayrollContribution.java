@@ -6,6 +6,7 @@ import com.edupack.commons.jpa.Models.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 
@@ -38,8 +39,12 @@ public class HumanResourcePayrollContribution extends BaseEntity {
 
     private LocalDate startDate;
     private LocalDate endDate;
-    private Double employeeAmount;
-    private Double companyAmount;
+
+    @Column(precision = 19, scale = 4)
+    private BigDecimal employeeAmount;
+
+    @Column(precision = 19, scale = 4)
+    private BigDecimal companyAmount;
     private Boolean isRecurring;
 
     public static HumanResourcePayrollContribution fromCommand(CreateContribution createContribution){

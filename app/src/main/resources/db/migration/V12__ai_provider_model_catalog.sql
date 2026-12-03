@@ -1,0 +1,24 @@
+CREATE TABLE ai_providers (
+    provider_id VARCHAR(64) PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    vendor VARCHAR(120) NOT NULL DEFAULT '',
+    base_url VARCHAR(500) NOT NULL,
+    description VARCHAR(500) NOT NULL DEFAULT '',
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE ai_models (
+    provider_id VARCHAR(64) NOT NULL REFERENCES ai_providers (provider_id) ON DELETE CASCADE,
+    model_id VARCHAR(120) NOT NULL,
+    display_name VARCHAR(120) NOT NULL,
+    context_window INTEGER NOT NULL CHECK (context_window > 0),
+    supports_chat BOOLEAN NOT NULL DEFAULT FALSE,
+    supports_embedding BOOLEAN NOT NULL DEFAULT FALSE,
+    supports_vision BOOLEAN NOT NULL DEFAULT FALSE,
+    supports_tools BOOLEAN NOT NULL DEFAULT FALSE,
+    supports_reasoning BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (provider_id, model_id)
+);

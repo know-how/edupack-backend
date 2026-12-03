@@ -1,6 +1,7 @@
 package com.edupack.Leave.context.services.commands;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 /**
@@ -13,4 +14,13 @@ import lombok.Data;
 public class CreateLeaveBalance {
     @JsonIgnore
     private Long id;
+
+    @NotBlank(message = "Employee should be provided")
+    private Long employee;
+
+    @NotBlank(message = "Leave type should be provided")
+    private Long leaveType;
+
+    @NotBlank(message = "Balance should be provided")
+    private Integer balance;
 }

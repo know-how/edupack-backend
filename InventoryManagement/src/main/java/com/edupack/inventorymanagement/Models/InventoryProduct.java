@@ -10,6 +10,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.math.BigDecimal;
+
 /**
  * @author knowhow
  * @Project edupack-backend
@@ -36,7 +38,8 @@ public class InventoryProduct extends BaseEntity{
 
     private Integer reorderLevel;
 
-    private Double costPrice;
+    @jakarta.persistence.Column(precision = 19, scale = 4)
+    private BigDecimal costPrice;
 
     public static InventoryProduct fromCommand(CreateProduct createProduct){
         if (createProduct == null){

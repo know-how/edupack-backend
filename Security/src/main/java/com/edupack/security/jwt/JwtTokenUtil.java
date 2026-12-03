@@ -20,6 +20,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 public class JwtTokenUtil implements Serializable {
@@ -52,6 +53,7 @@ public class JwtTokenUtil implements Serializable {
 //        extraClaims.put("lastname", user.getEmployee().getLastname());
         extraClaims.put("userDetails", getAssociatedUserSource(user));
         return JWT.create()
+                .withJWTId(UUID.randomUUID().toString())
                 .withPayload(extraClaims)
                 .withSubject(userDetails.getUsername())
                 .withIssuedAt(new Date(System.currentTimeMillis()))
@@ -61,6 +63,7 @@ public class JwtTokenUtil implements Serializable {
 
     public String generateRefreshToken(UserDetails userDetails){
         return JWT.create()
+                .withJWTId(UUID.randomUUID().toString())
                 .withSubject(userDetails.getUsername())
                 .withIssuedAt(new Date(System.currentTimeMillis()))
                 .withExpiresAt(new Date(System.currentTimeMillis() + REFRESH_TOKEN_VALIDITY * 1000))

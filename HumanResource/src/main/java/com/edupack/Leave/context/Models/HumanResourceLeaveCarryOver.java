@@ -51,7 +51,7 @@ public class HumanResourceLeaveCarryOver extends BaseEntity {
 
     public void update(CreateLeaveCarryOver updateLeaveCarryOver){
         this.setCarryOverAmount(updateLeaveCarryOver.getCarryOverAmount());
-        this.setCarryOverDate(getCarryOverDate());
+        this.setCarryOverDate(updateLeaveCarryOver.getCarrOverDate());
     }
 
 }

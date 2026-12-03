@@ -2,7 +2,7 @@ package com.edupack.Leave.context.services.serviceImpl;
 
 import com.edupack.Leave.context.Models.HumanResourceLeaveCalendar;
 import com.edupack.Leave.context.Repositories.HumanResourceLeaveCalendarRepository;
-import com.edupack.Leave.context.Repositories.HumanResourceLeaveTypeRepsoitory;
+import com.edupack.Leave.context.Repositories.HumanResourceLeaveTypeRepository;
 import com.edupack.Leave.context.services.HumanResourceLeaveCalendarService;
 import com.edupack.Leave.context.services.commands.CreateLeaveCalendar;
 import com.edupack.commons.service.DomainServiceImpl;
@@ -20,19 +20,19 @@ public class HumanResourceLeaveCalendarServiceImpl extends DomainServiceImpl<Hum
         HumanResourceLeaveCalendarService {
 
     private final HumanResourceLeaveCalendarRepository humanResourceLeaveCalendarRepository;
-    private final HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory;
+    private final HumanResourceLeaveTypeRepository humanResourceLeaveTypeRepository;
 
-    public HumanResourceLeaveCalendarServiceImpl(HumanResourceLeaveCalendarRepository humanResourceLeaveCalendarRepository, HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory) {
+    public HumanResourceLeaveCalendarServiceImpl(HumanResourceLeaveCalendarRepository humanResourceLeaveCalendarRepository, HumanResourceLeaveTypeRepository humanResourceLeaveTypeRepository) {
         super(humanResourceLeaveCalendarRepository);
         this.humanResourceLeaveCalendarRepository = humanResourceLeaveCalendarRepository;
-        this.humanResourceLeaveTypeRepsoitory = humanResourceLeaveTypeRepsoitory;
+        this.humanResourceLeaveTypeRepository = humanResourceLeaveTypeRepository;
     }
 
     @Override
     public HumanResourceLeaveCalendar create(CreateLeaveCalendar createLeaveCalendar) {
         try{
             val leaveCalender = HumanResourceLeaveCalendar.fromCommand(createLeaveCalendar);
-            val leaveType = humanResourceLeaveTypeRepsoitory.findById(createLeaveCalendar.getLeaveType())
+            val leaveType = humanResourceLeaveTypeRepository.findById(createLeaveCalendar.getLeaveType())
                     .orElseThrow(() -> new IllegalArgumentException("Leave type not found"));
             leaveCalender.setLeaveType(leaveType);
             return humanResourceLeaveCalendarRepository.save(leaveCalender);
@@ -46,7 +46,7 @@ public class HumanResourceLeaveCalendarServiceImpl extends DomainServiceImpl<Hum
         try{
             val leaveCalender = findById(createLeaveCalendar.getId());
             leaveCalender.update(createLeaveCalendar);
-            val leaveType = humanResourceLeaveTypeRepsoitory.findById(createLeaveCalendar.getLeaveType())
+            val leaveType = humanResourceLeaveTypeRepository.findById(createLeaveCalendar.getLeaveType())
                     .orElseThrow(() -> new IllegalArgumentException("Leave type not found"));
             leaveCalender.setLeaveType(leaveType);
             return humanResourceLeaveCalendarRepository.save(leaveCalender);

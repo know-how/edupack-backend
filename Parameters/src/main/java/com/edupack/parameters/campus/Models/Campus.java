@@ -25,6 +25,14 @@ public class Campus extends BaseEntity {
     private String address;
     private String city;
     private String country;
+    private String state;
+    private String zipCode;
+    private String timezone;
+    private Double latitude;
+    private Double longitude;
+    private String taxRegistrationNumber;
+    private String logoUrl;
+    private String contactPerson;
 
     @ManyToOne
     private Institute institute;
@@ -43,5 +51,13 @@ public class Campus extends BaseEntity {
         this.address = command.getAddress();
         this.city = command.getCity();
         this.country = command.getCountry();
+        this.state = command.getState();
+        this.zipCode = command.getZipCode();
+        this.timezone = command.getTimezone();
+        this.latitude = command.getLatitude();
+        this.longitude = command.getLongitude();
+        this.taxRegistrationNumber = command.getTaxRegistrationNumber();
+        this.logoUrl = command.getLogoUrl();
+        this.contactPerson = command.getContactPerson();
     }
 }

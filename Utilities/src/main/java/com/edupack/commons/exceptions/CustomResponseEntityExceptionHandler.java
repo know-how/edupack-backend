@@ -33,6 +33,18 @@ public class CustomResponseEntityExceptionHandler extends ResponseEntityExceptio
         return new ResponseEntity<>(errorDetails, HttpStatus.FORBIDDEN);
     }
 
+    /**
+     * Method-security denials (@PreAuthorize role guards) throw Spring Security's
+     * AccessDeniedException, not the app's own — surface them as 403 Forbidden
+     * instead of falling through to the 500 catch-all.
+     */
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    public final ResponseEntity<ErrorMessage> handleSpringAccessDeniedException(
+            org.springframework.security.access.AccessDeniedException ex, WebRequest request) {
+        ErrorMessage errorDetails = new ErrorMessage(LocalDate.now(), ex.getMessage(), request.getDescription(false), ex.getClass().getName());
+        return new ResponseEntity<>(errorDetails, HttpStatus.FORBIDDEN);
+    }
+
     @ExceptionHandler(InvalidRequestException.class)
     public final ResponseEntity<ErrorMessage> handleInvalidRequestException(InvalidRequestException ex, WebRequest request) {
         ErrorMessage errorDetails = new ErrorMessage(LocalDate.now(), ex.getMessage(), request.getDescription(false), ex.getClass().getName());
@@ -66,6 +78,18 @@ public class CustomResponseEntityExceptionHandler extends ResponseEntityExceptio
         ErrorMessage errorDetails = new ErrorMessage(LocalDate.now(), ex.getMessage(), request.getDescription(false), ex.getClass().getName());
         ex.printStackTrace();
         return new ResponseEntity<>(errorDetails, HttpStatus.NOT_ACCEPTABLE);
+    }
+
+    /**
+     * Business-rule violations (state-machine guards, duplicate checks, invalid
+     * enum values) are thrown as IllegalArgumentException across modules;
+     * surface them as 400 Bad Request instead of falling through to the 500
+     * catch-all.
+     */
+    @ExceptionHandler(IllegalArgumentException.class)
+    public final ResponseEntity<ErrorMessage> handleIllegalArgumentException(IllegalArgumentException ex, WebRequest request) {
+        ErrorMessage errorDetails = new ErrorMessage(LocalDate.now(), ex.getMessage(), request.getDescription(false), ex.getClass().getName());
+        return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(NullPointerException.class)

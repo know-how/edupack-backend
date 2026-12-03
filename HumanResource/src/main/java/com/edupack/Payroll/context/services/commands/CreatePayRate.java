@@ -5,8 +5,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 
@@ -25,8 +27,8 @@ public class CreatePayRate {
 
     private LocalDate effectiveDate;
 
-    @NotBlank(message = "Pay Rate should be provided")
-    private Double payRate;
+    @NotNull(message = "Pay Rate should be provided")
+    private BigDecimal payRate;
 
     @Enumerated(EnumType.STRING)
     private PayRateType payType;

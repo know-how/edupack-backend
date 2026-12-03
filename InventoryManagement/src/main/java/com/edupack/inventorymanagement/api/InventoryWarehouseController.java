@@ -51,7 +51,7 @@ public class InventoryWarehouseController {
     @GetMapping
     @Operation(summary = "Get all warehouses", description = "Retrieves all warehouses with pagination")
     public ResponseEntity<Page<InventoryWarehouse>> getAllWarehouses(Pageable pageable) {
-        Page<InventoryWarehouse> warehouses = warehouseService.findAll(pageable);
+        Page<InventoryWarehouse> warehouses = warehouseService.findAll(pageable, null);
         return ResponseEntity.ok(warehouses);
     }
 
@@ -68,7 +68,10 @@ public class InventoryWarehouseController {
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String code,
             Pageable pageable) {
-        Page<InventoryWarehouse> warehouses = warehouseService.search(name, code, pageable);
+        StringBuilder query = new StringBuilder();
+        if (name != null && !name.isBlank()) query.append("name:").append(name).append(",");
+        if (code != null && !code.isBlank()) query.append("code:").append(code).append(",");
+        Page<InventoryWarehouse> warehouses = warehouseService.findAll(pageable, query.length() == 0 ? null : query.toString());
         return ResponseEntity.ok(warehouses);
     }
 }

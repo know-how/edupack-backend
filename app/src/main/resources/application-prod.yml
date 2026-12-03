@@ -1,107 +1,44 @@
-database-host: localhost
-
 server:
-  port: 52520
+  port: ${SERVER_PORT:8080}
 
 spring:
   main:
     allow-bean-definition-overriding: true
   application:
-    name: rongeka-bills-gateway
+    name: EDUPACK
   profiles:
-    active: test
-
+    active: prod
   jmx:
     default-domain: ${spring.application.name}
   jpa:
-    database: mysql
-
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
       naming:
-        physical-strategy: com.rongeka.commons.jpa.CustomSnakeCasePhysicalNamingStrategy
+        physical-strategy: com.edupack.commons.jpa.CustomSnakeCasePhysicalNamingStrategy
+  flyway:
+    enabled: true
   datasource:
-    username: rongeka-test
-    password: "A;eb5HT85nU#aD&a)$m]p:7y]/R[%p"
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://${database-host}:3306/rongeka?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&serverTimezone=CAT
-    initialization-mode: always
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}
 
 jwt:
-  secret: "#nNnw@f2q2O(LC%Lgs@GXk80n!gWBlyM"
+  secret: ${JWT_SECRET}
 
-eureka:
-  instance:
-    leaseRenewalIntervalInSeconds: 10
-    preferIpAddress: true
-    metadata-map:
-      startup: ${random.int}
-  client:
-    registerWithEureka: true
-    fetchRegistry: false
-    serviceUrl:
-      defaultZone: https://${eureka-server.username}:${eureka-server.password}@discovery.rongeka.com/eureka/
+upload:
+  directory: ${UPLOAD_DIR:documents}
 
-eureka-server:
-  username: rongeka
-  password: eureka
-
-rongeka:
-  payments:
-    pending-payments-cron-job: 0 0/10 * * * *
-    default-currency: ZWL
-  base-url: https://com.edupack.projects.api.rongeka.com/bgw
-  zetdc:
-    esolutions:
-      api-url: https://mobile.esolutions.co.zw:86/billpayments/vend
-      connection-timeout: 60000
-    minimum-purchase-amount: 50
-    meter-number-min-length: 11
-    meter-number-max-length: 11
-    minimum-threshold-balance: 1000
-    balance-warning:
-      email-recipient: support@codevirtus.com
-    refunds:
-      email-recipient: support@codevirtus.com
-    token-sms-message-originator: Rongeka
-  econet-airtime:
-    api-url: http://10.10.11.90:7001/xmlrpc
-    middleware:
-      url: https://com.edupack.projects.api.rongeka.com/com.edupack.projects.api/econet-airtime-middleware
-  esolutions-airtime:
-    api-url:
-    minimum-purchase-amount: 45
-
-  products:
-    default-currencies:
-      econet-bundle: USD
-      econet-airtime: ZWL
-      zetdc: ZWL
-      netone-airtime: ZWL
-      esolutions-airtime: ZWL
-      tuition: ZWL
-
-  netone-evd:
-    api-url: http://pinlessevd.netone.co.zw/com.edupack.projects.api/v1/
-
-  tuition:
-    minimum-payment-amount: 10.00
-    settlement:
-      grace-period: 1
-
-
-esolutions:
-  sms-gateway:
-    endpoint: https://mobile.esolutions.co.zw/bmg/com.edupack.projects.api/single
+openai:
+  api:
+    url: ${OPENAI_API_URL:}
+    key: ${OPENAI_API_KEY:}
 
 notifications-service:
-  url: http://notifications-server.codevirtus.com
+  url: ${NOTIFICATIONS_URL:}
 
 emails:
   from:
-    name: no-reply@rongeka.com
+    name: no-reply@edupack.com
 system:
-  name: Rongeka
-
-pesepay:
-  base-url: https://com.edupack.projects.api.pesepay.com
+  name: Edupack

@@ -13,4 +13,19 @@ modules:
   file:
     classpath: "/modules.json"
 
+ai:
+  provider:
+    name: ${AI_PROVIDER_NAME:openai-compatible}
+    base-url: ${AI_PROVIDER_BASE_URL:${OPENAI_API_URL:https://api.openai.com/v1}}
+    api-key: ${AI_PROVIDER_API_KEY:${OPENAI_API_KEY:}}
+    chat-model: ${AI_CHAT_MODEL:gpt-4o-mini}
+    embedding-model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
+    connect-timeout-ms: ${AI_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${AI_READ_TIMEOUT_MS:30000}
+
+edupack:
+  security:
+    # Never expose reset tokens in production.
+    expose-reset-token: false
+
 #debug: true

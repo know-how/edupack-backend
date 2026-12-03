@@ -45,7 +45,7 @@ public class InventoryStockController {
     @GetMapping("/adjustments")
     @Operation(summary = "Get all adjustments", description = "Retrieves all stock adjustments")
     public ResponseEntity<Page<InventoryStockAdjustment>> getAllAdjustments(Pageable pageable) {
-        Page<InventoryStockAdjustment> adjustments = stockAdjustmentService.findAll(pageable);
+        Page<InventoryStockAdjustment> adjustments = stockAdjustmentService.findAll(pageable, null);
         return ResponseEntity.ok(adjustments);
     }
 
@@ -68,7 +68,7 @@ public class InventoryStockController {
     @GetMapping("/counts")
     @Operation(summary = "Get all stock counts", description = "Retrieves all stock counts")
     public ResponseEntity<Page<InventoryStockCount>> getAllStockCounts(Pageable pageable) {
-        Page<InventoryStockCount> stockCounts = stockCountService.findAll(pageable);
+        Page<InventoryStockCount> stockCounts = stockCountService.findAll(pageable, null);
         return ResponseEntity.ok(stockCounts);
     }
 
@@ -91,7 +91,7 @@ public class InventoryStockController {
     @GetMapping("/transactions")
     @Operation(summary = "Get all transactions", description = "Retrieves all inventory transactions")
     public ResponseEntity<Page<InventoryTransaction>> getAllTransactions(Pageable pageable) {
-        Page<InventoryTransaction> transactions = transactionsService.findAll(pageable);
+        Page<InventoryTransaction> transactions = transactionsService.findAll(pageable, null);
         return ResponseEntity.ok(transactions);
     }
 

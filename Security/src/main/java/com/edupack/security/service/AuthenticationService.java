@@ -1,21 +1,23 @@
 package com.edupack.security.service;
 
+import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.edupack.security.exception.TokenRefreshException;
 import com.edupack.security.jwt.JwtTokenUtil;
 import com.edupack.security.jwt.JwtUserDetailsService;
 import com.edupack.security.jwt.TokenBlacklistService;
 import com.edupack.usermanager.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AccountStatusException;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.stream.Collectors;
-import org.springframework.security.core.GrantedAuthority;
 
 @Service
 public class AuthenticationService {
@@ -38,7 +40,7 @@ public class AuthenticationService {
         this.userDetailsService = userDetailsService;
     }
 
-    public AuthenticationResponse authenticate(AuthenticationRequest authenticationRequest) throws Exception {
+    public AuthenticationResponse authenticate(AuthenticationRequest authenticationRequest) {
 
         authenticate(authenticationRequest.getUsername(), authenticationRequest.getPassword());
 
@@ -48,84 +50,89 @@ public class AuthenticationService {
         final String token = jwtTokenUtil.generateToken(userDetails);
         final String refreshToken = jwtTokenUtil.generateRefreshToken(userDetails);
 
-        RoleDto roleDto = null;
-        if (userDetails instanceof com.edupack.usermanager.user.model.User) {
-            com.edupack.usermanager.user.model.User user = (com.edupack.usermanager.user.model.User) userDetails;
-            var role = user.getRole();
-            roleDto = RoleDto.builder()
-                    .name(role != null ? role.getName() : null)
-                    .description(role != null ? role.getDescription() : null)
-                    .authorities(userDetails.getAuthorities().stream()
-                            .map(GrantedAuthority::getAuthority)
-                            .collect(Collectors.toSet()))
-                    .build();
-        }
-
         return AuthenticationResponse.builder()
                 .jwtToken(token)
                 .refreshToken(refreshToken)
                 .tokenType("Bearer ")
-                .roleMatrix(roleDto)
                 .build();
 
     }
 
     public AuthenticationResponse refreshToken(String refreshToken) {
-        try {
-            final String username = jwtTokenUtil.extractUsername(refreshToken);
-            final UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-
-            // Check if the token is blacklisted
-            if (tokenBlacklistService.isBlacklisted(refreshToken)) {
-                throw new RuntimeException("Refresh token is blacklisted");
-            }
-
-            if (jwtTokenUtil.isTokenValid(refreshToken, userDetails)) {
-                final String jwtToken = jwtTokenUtil.generateToken(userDetails);
-                final String refresh_token = jwtTokenUtil.generateRefreshToken(userDetails);
-
-                // Blacklist the current refresh token
-                tokenBlacklistService.blacklistToken(refreshToken, Instant.now().plus(3, ChronoUnit.DAYS));
-
-                RoleDto roleDto = null;
-                if (userDetails instanceof com.edupack.usermanager.user.model.User) {
-                    com.edupack.usermanager.user.model.User user = (com.edupack.usermanager.user.model.User) userDetails;
-                    var role = user.getRole();
-                    roleDto = RoleDto.builder()
-                            .name(role != null ? role.getName() : null)
-                            .description(role != null ? role.getDescription() : null)
-                            .authorities(userDetails.getAuthorities().stream()
-                                    .map(GrantedAuthority::getAuthority)
-                                    .collect(Collectors.toSet()))
-                            .build();
-                }
-
-                return AuthenticationResponse.builder()
-                        .jwtToken(jwtToken)
-                        .refreshToken(refresh_token)
-                        .tokenType("Bearer ")
-                        .roleMatrix(roleDto)
-                        .build();
-            }
-            throw new RuntimeException("Invalid token");
-        } catch (Exception ex) {
-            throw new RuntimeException(ex.getMessage());
+        if (refreshToken == null || refreshToken.isBlank()) {
+            throw new TokenRefreshException(HttpStatus.BAD_REQUEST, "Refresh token is required");
         }
+
+        // A blacklisted token is single-use and can never be presented again.
+        if (tokenBlacklistService.isBlacklisted(refreshToken)) {
+            throw new TokenRefreshException(HttpStatus.FORBIDDEN,
+                    "Refresh token has been blacklisted. Please sign in again.");
+        }
+
+        final String username;
+        try {
+            username = jwtTokenUtil.extractUsername(refreshToken);
+        } catch (JWTVerificationException ex) {
+            throw new TokenRefreshException(HttpStatus.UNAUTHORIZED, "Invalid or expired refresh token");
+        }
+
+        final UserDetails userDetails;
+        try {
+            userDetails = userDetailsService.loadUserByUsername(username);
+        } catch (UsernameNotFoundException ex) {
+            throw new TokenRefreshException(HttpStatus.UNAUTHORIZED, "Invalid or expired refresh token");
+        }
+
+        if (!jwtTokenUtil.isTokenValid(refreshToken, userDetails)) {
+            throw new TokenRefreshException(HttpStatus.UNAUTHORIZED, "Invalid or expired refresh token");
+        }
+
+        final String jwtToken = jwtTokenUtil.generateToken(userDetails);
+        final String newRefreshToken = jwtTokenUtil.generateRefreshToken(userDetails);
+
+        // Rotate: the presented refresh token is now used up.
+        tokenBlacklistService.blacklistToken(refreshToken, Instant.now().plus(3, ChronoUnit.DAYS));
+
+        return AuthenticationResponse.builder()
+                .jwtToken(jwtToken)
+                .refreshToken(newRefreshToken)
+                .tokenType("Bearer ")
+                .build();
     }
 
-    private void authenticate(String username, String password) throws Exception {
+    /**
+     * Logs out by blacklisting the refresh token so it can no longer be used to obtain new access tokens.
+     */
+    public void invalidateToken(String refreshToken) {
+        if (refreshToken == null || refreshToken.isBlank()) {
+            throw new TokenRefreshException(HttpStatus.BAD_REQUEST, "Refresh token is required");
+        }
+        tokenBlacklistService.blacklistToken(refreshToken, Instant.now().plus(3, ChronoUnit.DAYS));
+    }
+
+    /**
+     * All auth failures (bad credentials, disabled account, unknown user) surface
+     * through {@link TokenRefreshException} so the {@code TokenRefreshExceptionHandler}
+     * returns the same JSON error contract the refresh/invalidate endpoints use.
+     */
+    private void authenticate(String username, String password) {
 
         try {
 
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
 
-        } catch (DisabledException e) {
+        } catch (AccountStatusException e) {
+            // The User entity maps every status flag (isAccountNonLocked,
+            // isAccountNonExpired, isCredentialsNonExpired) to the `enabled`
+            // column, so a disabled account surfaces as a LockedException here
+            // (checked before the password). Treat all account-status failures
+            // as a 403.
+            throw new TokenRefreshException(HttpStatus.FORBIDDEN, "User account is disabled");
 
-            throw new Exception("USER DISABLED", e);
-
-        } catch (BadCredentialsException e) {
-
-            throw new Exception("INVALID CREDENTIALS", e);
+        } catch (AuthenticationException e) {
+            // Covers BadCredentialsException and friends; the
+            // DaoAuthenticationProvider also wraps unknown-user lookups here.
+            throw new TokenRefreshException(HttpStatus.UNAUTHORIZED, "Invalid username or password");
 
         }
     }

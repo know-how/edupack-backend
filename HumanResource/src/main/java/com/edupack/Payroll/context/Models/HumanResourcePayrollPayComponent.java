@@ -11,6 +11,7 @@ import jakarta.persistence.Enumerated;
 import lombok.*;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 /**
  * @Author : Knowledge Kwaramba
@@ -47,7 +48,8 @@ public class HumanResourcePayrollPayComponent extends BaseEntity implements Seri
     private Boolean isRecurring;
 
     // The base value for calculation (e.g., a flat amount, a percentage, a multiplier)
-    private Double calculationValue;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal calculationValue;
 
     private Boolean isActive;
 

@@ -7,9 +7,6 @@ import com.edupack.enums.EmploymentType;
 import com.edupack.enums.MaritalStatus;
 import com.edupack.enums.EmploymentStatus;
 import com.edupack.enums.Title;
-import com.edupack.usermanager.accesscontrol.accessRoutes.dao.ModuleRepository;
-import com.edupack.usermanager.accesscontrol.accessRoutes.model.ModuleList;
-import com.edupack.usermanager.accesscontrol.accessRoutes.model.SystemModule;
 import com.edupack.usermanager.group.Repositories.GroupRepository;
 import com.edupack.usermanager.group.Models.UserGroup;
 import com.edupack.usermanager.user.model.User;
@@ -22,7 +19,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.stream.Stream;
 
 @Configuration
 @Slf4j
@@ -37,10 +33,8 @@ public class UserDatabaseInitializer implements InitializingBean {
     private final HumanResourceSectionRepository humanResourceSectionRepository;
     private final HumanResourceEmployeeRepository humanResourceEmployeeRepository;
     private final UserRepository userDao;
-    private final ModuleRepository moduleRepository;
 
     private final GroupRepository groupRepository;
-    private final com.edupack.usermanager.role.Repositories.RoleRepository roleRepository;
     private final com.edupack.Hr.api.SectionController sectionController;
 
     public UserDatabaseInitializer(PasswordEncoder passwordEncoder,
@@ -50,8 +44,7 @@ public class UserDatabaseInitializer implements InitializingBean {
             HumanResourceDesignationRepository humanResourceDesignationRepository,
             HumanResourceSectionRepository humanResourceSectionRepository,
             HumanResourceEmployeeRepository humanResourceEmployeeRepository, UserRepository userDao,
-            ModuleRepository moduleRepository, GroupRepository groupRepository,
-            com.edupack.usermanager.role.Repositories.RoleRepository roleRepository,
+            GroupRepository groupRepository,
             com.edupack.Hr.api.SectionController sectionController) {
         this.passwordEncoder = passwordEncoder;
         this.humanResourceDepartmentRepository = humanResourceDepartmentRepository;
@@ -61,28 +54,13 @@ public class UserDatabaseInitializer implements InitializingBean {
         this.humanResourceSectionRepository = humanResourceSectionRepository;
         this.humanResourceEmployeeRepository = humanResourceEmployeeRepository;
         this.userDao = userDao;
-        this.moduleRepository = moduleRepository;
         this.groupRepository = groupRepository;
-        this.roleRepository = roleRepository;
         this.sectionController = sectionController;
     }
 
     @Transactional
     @Override
     public void afterPropertiesSet() throws Exception {
-
-        Stream.of(ModuleList.values()).forEach(values -> {
-
-            val exists = moduleRepository.existsByName(values.name());
-            if (exists) {
-                return;
-            }
-            val module = new SystemModule();
-            module.setName(values.name());
-
-            moduleRepository.save(module);
-            log.debug("### Authority created : {}", values);
-        });
 
         val optionalUser = userDao.findByUsername("admin");
 
@@ -175,12 +153,9 @@ public class UserDatabaseInitializer implements InitializingBean {
         user.setPassword(passwordEncoder.encode("10Mazero!"));
         user.setUsername(employee.getEcnumber());
         user.setEmail(employee.getEmail());
-        user.setUserGroup(group);
+        user.addGroup(group);
         user.setEnabled(true);
         user.setSourceId(employee.getId());
-
-        // Assign ROLE_ADMIN
-        roleRepository.findByName("ROLE_ADMIN").ifPresent(user::setRole);
 
         userDao.save(user);
 

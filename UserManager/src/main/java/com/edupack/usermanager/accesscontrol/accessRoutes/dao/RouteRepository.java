@@ -6,9 +6,8 @@ import com.edupack.usermanager.accesscontrol.accessRoutes.model.Route;
 /**
  * @author knowhow
  * @Project edupack-backend
- * @Package com.edupack.usermanager.accesscontrol.authorities.dao
+ * @Package com.edupack.usermanager.accesscontrol.accessRoutes.dao
  * @Date 01/12/2023
  */
 public interface RouteRepository extends BaseDao<Route> {
-    boolean existsByName(String name);
 }

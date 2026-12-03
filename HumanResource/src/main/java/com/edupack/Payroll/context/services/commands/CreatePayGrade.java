@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 /**
  * @Author : Knowleldge Kwaramba
  * @Project : edupack-backend
@@ -20,7 +22,7 @@ public class CreatePayGrade {
 
     private Long payGradeName;
 
-    private Double minimumSalary;
+    private BigDecimal minimumSalary;
 
-    private Double maximumSalary;
+    private BigDecimal maximumSalary;
 }

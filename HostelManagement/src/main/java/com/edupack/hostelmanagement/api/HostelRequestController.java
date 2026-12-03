@@ -5,6 +5,8 @@ import com.edupack.hostelmanagement.services.HostelRequestService;
 import com.edupack.hostelmanagement.services.commands.CreateHostelRequest;
 
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.Collection;
 
@@ -15,7 +17,7 @@ import java.util.Collection;
  * @Date 28/7/2023
  */
 @RestController
-@Api("Hostel Management")
+@Tag(name = "Hostel Management")
 @RequestMapping("/v1/hostel")
 public class HostelRequestController {
     /* Created by knowhow on 28/7/2023 */

@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -26,10 +29,10 @@ public class CreateInventoryValuation {
     @NotBlank(message = "Quantity on hand should be provided")
     private Integer quantityOnHand;
 
-    @NotBlank(message = "Cost price should be provided")
-    private Double costPrice;
+    @NotNull(message = "Cost price should be provided")
+    private BigDecimal costPrice;
 
-    @NotBlank(message = "Total value should be provided")
-    private Double totalValue;
+    @NotNull(message = "Total value should be provided")
+    private BigDecimal totalValue;
 
 }

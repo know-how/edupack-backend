@@ -1,7 +1,7 @@
 package com.edupack.usermanager.accesscontrol.accessRoutes.model;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
-import com.edupack.usermanager.accesscontrol.accessRoutes.service.command.CreateRoute;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,28 +9,26 @@ import lombok.Setter;
 /**
  * @author knowhow
  * @Project edupack-backend
- * @Package com.edupack.usermanager.accesscontrol.authorities.model
+ * @Package com.edupack.usermanager.accesscontrol.accessRoutes.model
  * @Date 01/12/2023
  */
 @Entity
+@Table(uniqueConstraints = @UniqueConstraint(
+        name = "uk_route_method_path", columnNames = {"method", "path"}))
 @Getter
 @Setter
 public class Route extends BaseEntity {
 
-
-    @Column(nullable = false , unique = true)
+    @Column(nullable = false, unique = true)
     private String name;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
+    private String method;
+
+    @Column(nullable = false)
     private String path;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     private SystemModule systemModule;
-
-    public static Route fromCommand(CreateRoute createRoute){
-        if(createRoute == null){
-            return null;
-        }
-        return new Route();
-    }
 }

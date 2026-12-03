@@ -1,6 +1,9 @@
 package com.edupack.vouchermanagement.Models;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.financial.Model.FinancialLedgerAccount;
+import com.edupack.Hr.context.Models.HumanResourceSection;
+import com.edupack.parameters.currency.context.Models.Money;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

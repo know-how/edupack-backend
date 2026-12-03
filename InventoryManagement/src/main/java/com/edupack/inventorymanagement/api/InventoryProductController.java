@@ -51,7 +51,7 @@ public class InventoryProductController {
     @GetMapping
     @Operation(summary = "Get all products", description = "Retrieves all inventory products with pagination")
     public ResponseEntity<Page<InventoryProduct>> getAllProducts(Pageable pageable) {
-        Page<InventoryProduct> products = productService.findAll(pageable);
+        Page<InventoryProduct> products = productService.findAll(pageable, null);
         return ResponseEntity.ok(products);
     }
 
@@ -68,14 +68,10 @@ public class InventoryProductController {
             @RequestParam(required = false) String itemName,
             @RequestParam(required = false) String itemCode,
             Pageable pageable) {
-        Page<InventoryProduct> products = productService.search(itemName, itemCode, pageable);
-        return ResponseEntity.ok(products);
-    }
-
-    @GetMapping("/low-stock")
-    @Operation(summary = "Get low stock products", description = "Retrieves products below reorder level")
-    public ResponseEntity<Page<InventoryProduct>> getLowStockProducts(Pageable pageable) {
-        Page<InventoryProduct> products = productService.findLowStockProducts(pageable);
+        StringBuilder query = new StringBuilder();
+        if (itemName != null && !itemName.isBlank()) query.append("itemName:").append(itemName).append(",");
+        if (itemCode != null && !itemCode.isBlank()) query.append("itemCode:").append(itemCode).append(",");
+        Page<InventoryProduct> products = productService.findAll(pageable, query.length() == 0 ? null : query.toString());
         return ResponseEntity.ok(products);
     }
 }

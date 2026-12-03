@@ -7,6 +7,8 @@ import lombok.Setter;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 /**
  * @author knowhow
  * @Project IntelliJ IDEA
@@ -23,7 +25,8 @@ public class SupplierQuotation extends BaseEntity {
 
     private Long header;
 
-    private Double amountQuoted;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal amountQuoted;
     private String quoteValidity;
 
     @OneToOne

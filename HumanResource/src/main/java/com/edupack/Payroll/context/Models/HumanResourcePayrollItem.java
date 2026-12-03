@@ -6,6 +6,8 @@ import com.edupack.commons.jpa.Models.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 /**
  * @Author : Knowleldge Kwaramba
  * @Project : edupack-backend
@@ -38,7 +40,8 @@ public class HumanResourcePayrollItem extends BaseEntity {
     @JoinColumn(name = "pay_component_id")
     private HumanResourcePayrollPayComponent payComponent;
 
-    private Double amount;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal amount;
     private Double quantity;
     private Boolean isTaxable;
 

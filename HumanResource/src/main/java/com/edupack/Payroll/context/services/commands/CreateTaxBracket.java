@@ -2,8 +2,10 @@ package com.edupack.Payroll.context.services.commands;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -20,13 +22,13 @@ public class CreateTaxBracket {
     @NotBlank(message = "Tax Type should be provided")
     private String taxType;
 
-    @NotBlank(message = "Minimum Income should be provided")
-    private Double minimumIncome;
+    @NotNull(message = "Minimum Income should be provided")
+    private BigDecimal minimumIncome;
 
-    @NotBlank(message = "Maximum Income should be provided")
-    private Double maximumIncome;
+    @NotNull(message = "Maximum Income should be provided")
+    private BigDecimal maximumIncome;
 
-    @NotBlank(message = "Tax Rate should be provided")
+    @NotNull(message = "Tax Rate should be provided")
     private Double taxRate;
 
 }

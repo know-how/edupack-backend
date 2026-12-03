@@ -6,8 +6,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Builder
@@ -22,8 +25,9 @@ public class CreateUserCommand {
     @Email(message = "A valid email should be provided")
     private String email;
 
-    @Min(value = 1, message = "A valid role should be provided")
-    private long roleId;
+    @Builder.Default
+    @NotEmpty(message = "At least one group should be provided")
+    private List<Long> groupIds = new ArrayList<>();
 
     // private long employee;
 

@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,13 +29,20 @@ public class HumanResourcePayrollPayslip extends BaseEntity {
     @JoinColumn(name = "employee_id")
     private HumanResourceEmployee employee;
 
-    private Double grossEarnings = 0.0;
-    private Double preTaxDeductions = 0.0;
-    private Double taxableIncome = 0.0;
-    private Double taxAmount = 0.0;
-    private Double postTaxDeductions = 0.0;
-    private Double netPay = 0.0;
-    private Double totalContributions = 0.0; // Employee + Company
+    @Column(precision = 19, scale = 4)
+    private BigDecimal grossEarnings = BigDecimal.ZERO;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal preTaxDeductions = BigDecimal.ZERO;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal taxableIncome = BigDecimal.ZERO;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal taxAmount = BigDecimal.ZERO;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal postTaxDeductions = BigDecimal.ZERO;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal netPay = BigDecimal.ZERO;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal totalContributions = BigDecimal.ZERO; // Employee + Company
 
     // A payslip owns its line items. Cascade makes management easier.
     @OneToMany(mappedBy = "payslip", cascade = CascadeType.ALL, orphanRemoval = true)

@@ -2,8 +2,10 @@ package com.edupack.Payroll.context.services.commands;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 
@@ -29,11 +31,11 @@ public class CreateContribution {
 
     private LocalDate endDate;
 
-    @NotBlank(message = "Employee Amount should be provided")
-    private Double employeeAmount;
+    @NotNull(message = "Employee Amount should be provided")
+    private BigDecimal employeeAmount;
 
-    @NotBlank(message = "Company Amount should be provided")
-    private Double companyAmount;
+    @NotNull(message = "Company Amount should be provided")
+    private BigDecimal companyAmount;
 
     private Boolean isRecurring;
 }

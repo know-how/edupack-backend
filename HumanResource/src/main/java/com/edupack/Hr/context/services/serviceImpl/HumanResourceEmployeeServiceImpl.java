@@ -102,7 +102,7 @@ public class HumanResourceEmployeeServiceImpl
     }
 
     @Override
-    // @PreAuthorize("hasAnyAuthority('CREATE_USER') or hasAnyRole('ROLE_ADMIN',
+    // @PreAuthorize("hasAnyAuthority('HR:POST:/v1/hr/create-employee') or hasAnyRole('ROLE_ADMIN',
     // 'ADMIN')")
     @Transactional
     public HumanResourceEmployee create(CreateEmployeeCommand createEmployeeCommand) {
@@ -183,7 +183,8 @@ public class HumanResourceEmployeeServiceImpl
     }
 
     @Override
-    @PreAuthorize("hasAnyAuthority('DISABLE_USER', 'ENABLE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('HR:PUT:/v1/hr/update/{employeeId}') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @Transactional
     public HumanResourceEmployee update(CreateEmployeeCommand updateEmployeeCommand) {
         validate(updateEmployeeCommand);
 
@@ -202,7 +203,7 @@ public class HumanResourceEmployeeServiceImpl
         return humanResourceEmployeeRepository.save(employee);
     }
 
-    @PreAuthorize("hasAnyAuthority('DISABLE_USER', 'ENABLE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('HR:PATCH:/v1/hr/employee/{employeeId}') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
     public HumanResourceEmployee changeEmployeeStatus(long employeeId, boolean status) {
 
         val employee = findEmployee(employeeId, null, null);

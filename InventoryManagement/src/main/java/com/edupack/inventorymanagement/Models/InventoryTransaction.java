@@ -8,6 +8,8 @@ import lombok.Setter;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 /**
  * @author knowhow
  * @Project edupack-backend
@@ -40,8 +42,10 @@ public class InventoryTransaction extends BaseEntity {
     @OneToOne
     private InventorySalesOrder salesOrderReference;
 
-    private Double costPrice;
-    private Double totalValue;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal costPrice;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal totalValue;
 
     public static InventoryTransaction fromCommand(CreateStockTransaction createStockTransaction){
         if(createStockTransaction == null){

@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 
@@ -39,7 +40,8 @@ public class HumanResourcePayrollDeduction extends BaseEntity {
 
     private LocalDate endDate;
 
-    private Double amount;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal amount;
 
     private Boolean isRecurring;
 

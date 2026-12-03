@@ -1,11 +1,11 @@
 package com.edupack.Leave.context.Models;
 
 import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Leave.context.services.commands.CreateLeaveBalance;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
-import jakarta.persistence.*;
 
 /**
  * @author knowhow
@@ -19,8 +19,6 @@ import jakarta.persistence.*;
 public class HumanResourceLeaveBalance extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
-
-
     @OneToOne
     private HumanResourceEmployee employee;
 
@@ -28,5 +26,18 @@ public class HumanResourceLeaveBalance extends BaseEntity {
     private HumanResourceLeaveType leaveType;
 
     private Integer balance;
+
+    public static HumanResourceLeaveBalance fromCommand(CreateLeaveBalance createLeaveBalance) {
+        if (createLeaveBalance == null) {
+            return null;
+        }
+        HumanResourceLeaveBalance balance = new HumanResourceLeaveBalance();
+        balance.update(createLeaveBalance);
+        return balance;
+    }
+
+    public void update(CreateLeaveBalance updateLeaveBalance) {
+        this.setBalance(updateLeaveBalance.getBalance());
+    }
 }
  

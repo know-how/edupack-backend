@@ -27,11 +27,11 @@
             <artifactId>CurriculumManagement</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>com.edupack</groupId>-->
-<!--            <artifactId>Billing</artifactId>-->
-<!--            <version>1.0.0.RELEASE</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Billing</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
 <!--        <dependency>-->
 <!--            <groupId>com.edupack</groupId>-->
 <!--            <artifactId>Encryption</artifactId>-->
@@ -52,6 +52,11 @@
 <!--            <artifactId>Financials</artifactId>-->
 <!--            <version>1.0.0.RELEASE</version>-->
 <!--        </dependency>-->
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>FinancialCore</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>FleetManagement</artifactId>
@@ -107,11 +112,11 @@
             <artifactId>ProjectManagement</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>com.edupack</groupId>-->
-<!--            <artifactId>Receipting</artifactId>-->
-<!--            <version>1.0.0.RELEASE</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Receipting</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>StudentPortal</artifactId>
@@ -120,6 +125,16 @@
         <dependency>
             <groupId>com.edupack</groupId>
             <artifactId>EventManagement</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>UserManager</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Utilities</artifactId>
             <version>1.0.0.RELEASE</version>
         </dependency>
 <!--        <dependency>-->

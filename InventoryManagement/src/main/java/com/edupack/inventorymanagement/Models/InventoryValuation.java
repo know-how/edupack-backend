@@ -7,6 +7,8 @@ import lombok.Setter;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 /**
  * @author knowhow
  * @Project edupack-backend
@@ -23,8 +25,10 @@ public class InventoryValuation extends BaseEntity {
     private InventoryProduct product;
     private String itemDescription;
     private Integer quantityOnHand;
-    private Double costPrice;
-    private Double totalValue;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal costPrice;
+    @Column(precision = 19, scale = 4)
+    private BigDecimal totalValue;
 
     public static InventoryValuation fromCommand(CreateInventoryValuation createInventoryValuation){
         if (createInventoryValuation == null){

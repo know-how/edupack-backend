@@ -1,5 +1,6 @@
 package com.edupack.usermanager.group.api;
 
+import com.edupack.usermanager.accesscontrol.accessRoutes.model.Route;
 import com.edupack.usermanager.group.Models.UserGroup;
 import com.edupack.usermanager.group.service.CreateGroupCommand;
 import com.edupack.usermanager.group.service.GroupService;
@@ -70,6 +71,20 @@ public class GroupRestController {
             @PathVariable("groupId") Long groupId,
             @PathVariable("status") boolean status) {
         return groupService.activateOrDeactivate(groupId, status);
+    }
+
+    @Operation(summary = "Get Group Routes")
+    @GetMapping("/{groupId}/routes")
+    public Collection<Route> getGroupRoutes(@PathVariable("groupId") Long groupId) {
+        return groupService.findRoutes(groupId);
+    }
+
+    @Operation(summary = "Assign Routes to Group")
+    @PutMapping("/{groupId}/routes")
+    public UserGroup setGroupRoutes(
+            @PathVariable("groupId") Long groupId,
+            @RequestBody Collection<Long> routeIds) {
+        return groupService.setRoutes(groupId, routeIds);
     }
 
     @Operation(summary = "Delete Group")

@@ -7,6 +7,9 @@ import lombok.Data;
 
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -41,9 +44,9 @@ public class CreateStockTransaction {
     @NotBlank(message = "Sales order reference should be provided")
     private Long salesOrderReference;
 
-    @NotBlank(message = "cost price should be provide")
-    private Double costPrice;
+    @NotNull(message = "cost price should be provide")
+    private BigDecimal costPrice;
 
-    @NotBlank(message = "Total cost should be provided")
-    private Double totalValue;
+    @NotNull(message = "Total cost should be provided")
+    private BigDecimal totalValue;
 }

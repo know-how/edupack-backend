@@ -1,10 +1,6 @@
 package com.edupack.security.jwt;
 
-import com.edupack.usermanager.accesscontrol.authorities.model.Authority;
-import com.edupack.usermanager.accesscontrol.groupauthorities.model.GroupAuthority;
-import com.edupack.usermanager.accesscontrol.groupauthorities.service.GroupAuthorityService;
-import com.edupack.usermanager.accesscontrol.userauthorities.model.UserAuthority;
-import com.edupack.usermanager.accesscontrol.userauthorities.service.UserAuthorityService;
+import com.edupack.usermanager.accesscontrol.accessRoutes.service.ModulePermissionSyncService;
 import com.edupack.usermanager.user.repository.UserRepository;
 import lombok.val;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -12,48 +8,36 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service("jwtUserDetailsService")
 public class JwtUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
 
-    private final GroupAuthorityService groupAuthorityService;
-
-    private final UserAuthorityService userAuthorityService;
-
-    public JwtUserDetailsService(UserRepository userRepository, GroupAuthorityService groupAuthorityService,
-                                 UserAuthorityService userAuthorityService) {
+    public JwtUserDetailsService(UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.groupAuthorityService = groupAuthorityService;
-        this.userAuthorityService = userAuthorityService;
     }
 
     @Override
+    @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        val user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User record not found"));
 
-        val userOptional = userRepository.findByUsername(username);
+        user.getUserGroups().stream()
+                .flatMap(group -> group.getRoute().stream())
+                .map(ModulePermissionSyncService::authorityName)
+                .distinct()
+                .map(SimpleGrantedAuthority::new)
+                .forEach(user::addAuthority);
 
-        if (userOptional.isPresent()) {
-
-            val user = userOptional.get();
-
-            val groupAuthorities = groupAuthorityService.findByGroup(user.getUserGroup().getId());
-            groupAuthorities.stream().map(GroupAuthority::getAuthority)
-                    .map(Authority::getName)
-                    .map(SimpleGrantedAuthority::new)
-                    .forEach(user::addAuthority);
-
-            val userAuthorities = userAuthorityService.findByUser(user.getId());
-            userAuthorities.stream().map(UserAuthority::getAuthority)
-                    .map(Authority::getName)
-                    .map(SimpleGrantedAuthority::new)
-                    .forEach(user::addAuthority);
-
-            return user;
-
+        boolean admin = user.getUserGroups().stream()
+                .anyMatch(group -> "ADMIN".equalsIgnoreCase(group.getName()));
+        if (admin) {
+            user.addAuthority(new SimpleGrantedAuthority("ROLE_ADMIN"));
         }
 
-        throw new UsernameNotFoundException("User record not found");
+        return user;
     }
 }

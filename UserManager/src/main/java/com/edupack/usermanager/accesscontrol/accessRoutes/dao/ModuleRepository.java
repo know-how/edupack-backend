@@ -12,5 +12,4 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface ModuleRepository extends BaseDao<SystemModule> {
-    boolean existsByName(String name);
 }

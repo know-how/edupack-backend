@@ -31,16 +31,16 @@ public class HumanResourceLeaveApprovalStageHistoryServiceImpl extends DomainSer
         HumanResourceLeaveApprovalStageHistoryService {
     private final HumanResourceLeaveApprovalStageHistoryRepository humanResourceLeaveApprovalStageHistoryRepository;
     private final HumanResourceLeaveApprovalStageRepository humanResourceLeaveApprovalStageRepository;
-    private final HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory;
+    private final HumanResourceLeaveTypeRepository humanResourceLeaveTypeRepository;
     private final HumanResourceLeaveStageApproverRepository humanResourceLeaveStageApproverRepository;
     private final HumanResourceLeaveApplicationRepository humanResourceLeaveApplicationRepository;
     private final HumanResourceLeaveTypeApplicantStageRepository humanResourceLeaveTypeApplicantStageRepository;
 
-    public HumanResourceLeaveApprovalStageHistoryServiceImpl(HumanResourceLeaveApprovalStageHistoryRepository humanResourceLeaveApprovalStageHistoryRepository, HumanResourceLeaveApprovalStageRepository humanResourceLeaveApprovalStageRepository, HumanResourceLeaveTypeRepsoitory humanResourceLeaveTypeRepsoitory, HumanResourceLeaveStageApproverRepository humanResourceLeaveStageApproverRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository, HumanResourceLeaveApplicationRepository humanResourceLeaveApplicationRepository, HumanResourceLeaveTypeApplicantStageRepository humanResourceLeaveTypeApplicantStageRepository) {
+    public HumanResourceLeaveApprovalStageHistoryServiceImpl(HumanResourceLeaveApprovalStageHistoryRepository humanResourceLeaveApprovalStageHistoryRepository, HumanResourceLeaveApprovalStageRepository humanResourceLeaveApprovalStageRepository, HumanResourceLeaveTypeRepository humanResourceLeaveTypeRepository, HumanResourceLeaveStageApproverRepository humanResourceLeaveStageApproverRepository, HumanResourceEmployeeRepository humanResourceEmployeeRepository, HumanResourceLeaveApplicationRepository humanResourceLeaveApplicationRepository, HumanResourceLeaveTypeApplicantStageRepository humanResourceLeaveTypeApplicantStageRepository) {
         super(humanResourceLeaveApprovalStageHistoryRepository);
         this.humanResourceLeaveApprovalStageHistoryRepository = humanResourceLeaveApprovalStageHistoryRepository;
         this.humanResourceLeaveApprovalStageRepository = humanResourceLeaveApprovalStageRepository;
-        this.humanResourceLeaveTypeRepsoitory = humanResourceLeaveTypeRepsoitory;
+        this.humanResourceLeaveTypeRepository = humanResourceLeaveTypeRepository;
         this.humanResourceLeaveStageApproverRepository = humanResourceLeaveStageApproverRepository;
         this.humanResourceLeaveApplicationRepository = humanResourceLeaveApplicationRepository;
         this.humanResourceLeaveTypeApplicantStageRepository = humanResourceLeaveTypeApplicantStageRepository;
@@ -68,7 +68,7 @@ public class HumanResourceLeaveApprovalStageHistoryServiceImpl extends DomainSer
                     .orElseThrow(() -> new IllegalArgumentException("Approver is not allowed to approve this stage"));
             HumanResourceLeaveApplication applicant = humanResourceLeaveApplicationRepository.findById(createLeaveApprovalStageHistory.getApplicant())
                     .orElseThrow(() -> new IllegalArgumentException("Application does not exist"));
-            HumanResourceLeaveType leave = humanResourceLeaveTypeRepsoitory.findById(createLeaveApprovalStageHistory.getLeave())
+            HumanResourceLeaveType leave = humanResourceLeaveTypeRepository.findById(createLeaveApprovalStageHistory.getLeave())
                     .orElseThrow(() -> new IllegalArgumentException("Job vacant does not exist"));
 
             //2. Create RecruitmentApprovalStageHistory Entity
@@ -144,7 +144,7 @@ public class HumanResourceLeaveApprovalStageHistoryServiceImpl extends DomainSer
             val applicant = humanResourceLeaveApplicationRepository.findById(applicantId)
                     .orElseThrow(() -> new IllegalArgumentException("Application does not exist"));
 
-            val leave = humanResourceLeaveTypeRepsoitory.findById(leaveId)
+            val leave = humanResourceLeaveTypeRepository.findById(leaveId)
                     .orElseThrow(() -> new IllegalArgumentException("Leave type does not exist"));
 
             return humanResourceLeaveApprovalStageHistoryRepository.findAllByLeaveApplicationAndLeaveType(applicant, leave);
@@ -160,7 +160,7 @@ public class HumanResourceLeaveApprovalStageHistoryServiceImpl extends DomainSer
 //            System.out.print("\n vacant:: "+applicantId);
             val leaveTypeApplicationStageHistory = new LeaveApplicationStageHistory();
             val applicantData = humanResourceLeaveApplicationRepository.findById(applicantId).orElseThrow(() -> new IllegalArgumentException("Application does not exist"));
-            val leaveData = humanResourceLeaveTypeRepsoitory.findById(leaveId).orElseThrow(() -> new IllegalArgumentException("Leave does not exist"));
+            val leaveData = humanResourceLeaveTypeRepository.findById(leaveId).orElseThrow(() -> new IllegalArgumentException("Leave does not exist"));
             val currentStage = humanResourceLeaveTypeApplicantStageRepository.findById(applicantId).orElseThrow(() -> new IllegalArgumentException("Application current stage does not exist"));
             val histories = humanResourceLeaveApprovalStageHistoryRepository.findAllByLeaveApplicationAndLeaveType(applicantData, leaveData);
 

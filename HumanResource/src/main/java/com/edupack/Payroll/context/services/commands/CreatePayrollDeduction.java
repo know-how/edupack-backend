@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 
@@ -29,8 +31,8 @@ public class CreatePayrollDeduction {
 
     private LocalDate endDate;
 
-    @NotBlank(message = "Amount should be provided")
-    private Double amount;
+    @NotNull(message = "Amount should be provided")
+    private BigDecimal amount;
 
     private Boolean isRecurring;
 }

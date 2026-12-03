@@ -2,13 +2,13 @@ package com.edupack.vouchermanagement.Models;
 
 import com.edupack.commons.enums.DocumentStatus;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.supplier.Models.Supplier;
 import com.edupack.usermanager.user.model.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
-import java.util.function.Supplier;
 
 /**
  * @Author : Knowleldge Kwaramba

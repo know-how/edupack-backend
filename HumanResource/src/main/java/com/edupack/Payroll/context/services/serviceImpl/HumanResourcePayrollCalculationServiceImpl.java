@@ -13,6 +13,8 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -83,14 +85,14 @@ public class HumanResourcePayrollCalculationServiceImpl implements HumanResource
         processContributions(payslip, employee);
 
         // Step 3: Calculate Taxable Income
-        double taxableIncome = payslip.getGrossEarnings() - payslip.getPreTaxDeductions();
-        payslip.setTaxableIncome(taxableIncome > 0 ? taxableIncome : 0);
+        BigDecimal taxableIncome = payslip.getGrossEarnings().subtract(payslip.getPreTaxDeductions());
+        payslip.setTaxableIncome(taxableIncome.compareTo(BigDecimal.ZERO) > 0 ? taxableIncome : BigDecimal.ZERO);
 
         // Step 4: Calculate Taxes
         calculateTaxes(payslip);
 
         // Step 6: Calculate Net Pay
-        double netPay = payslip.getTaxableIncome() - payslip.getTaxAmount() - payslip.getPostTaxDeductions();
+        BigDecimal netPay = payslip.getTaxableIncome().subtract(payslip.getTaxAmount()).subtract(payslip.getPostTaxDeductions());
         payslip.setNetPay(netPay);
 
         // Save the fully calculated payslip and its items
@@ -99,13 +101,13 @@ public class HumanResourcePayrollCalculationServiceImpl implements HumanResource
 
     private void calculateGrossEarnings(HumanResourcePayrollPayslip payslip, HumanResourcePayrollPayRate activePayRate) {
         // This example only calculates base pay. A real system would also add overtime, bonuses, etc.
-        double baseAmount = 0;
+        BigDecimal baseAmount = BigDecimal.ZERO;
         if (activePayRate.getPayType() == PayRateType.SALARY) {
             baseAmount = activePayRate.getPayRate(); // Assuming this is the pay for the period
         } else if (activePayRate.getPayType() == PayRateType.HOURLY) {
             // In a real system, hours should come from a timesheet.
-            double hoursWorked = 40.0; // Example
-            baseAmount = activePayRate.getPayRate() * hoursWorked;
+            BigDecimal hoursWorked = BigDecimal.valueOf(40.0); // Example
+            baseAmount = activePayRate.getPayRate().multiply(hoursWorked);
         }
 
         // Find the "Base Salary" pay component by its name (robust) instead of ID (brittle)
@@ -127,14 +129,14 @@ public class HumanResourcePayrollCalculationServiceImpl implements HumanResource
             HumanResourcePayrollItem item = new HumanResourcePayrollItem();
             item.setEmployee(employee);
             item.setPayComponent(deduction.getPayComponent());
-            item.setAmount(-deduction.getAmount()); // Deductions are negative
+            item.setAmount(deduction.getAmount().negate()); // Deductions are negative
             payslip.addPayrollItem(item);
 
             // Categorize as pre-tax or post-tax based on the linked PayComponent
             if (Boolean.TRUE.equals(deduction.getPayComponent().getIsPreTax())) {
-                payslip.setPreTaxDeductions(payslip.getPreTaxDeductions() + deduction.getAmount());
+                payslip.setPreTaxDeductions(payslip.getPreTaxDeductions().add(deduction.getAmount()));
             } else {
-                payslip.setPostTaxDeductions(payslip.getPostTaxDeductions() + deduction.getAmount());
+                payslip.setPostTaxDeductions(payslip.getPostTaxDeductions().add(deduction.getAmount()));
             }
         }
     }
@@ -143,80 +145,85 @@ public class HumanResourcePayrollCalculationServiceImpl implements HumanResource
         List<HumanResourcePayrollContribution> contributions = employee.getContributions();
         for (HumanResourcePayrollContribution contribution : contributions) {
             // Employee's part of the contribution
-            if (contribution.getEmployeeAmount() > 0) {
+            if (contribution.getEmployeeAmount().compareTo(BigDecimal.ZERO) > 0) {
                 HumanResourcePayrollItem item = new HumanResourcePayrollItem();
                 item.setEmployee(employee);
                 item.setPayComponent(contribution.getPayComponent());
-                item.setAmount(-contribution.getEmployeeAmount()); // It's a deduction from pay
+                item.setAmount(contribution.getEmployeeAmount().negate()); // It's a deduction from pay
                 payslip.addPayrollItem(item);
 
                 if (Boolean.TRUE.equals(contribution.getPayComponent().getIsPreTax())) {
-                    payslip.setPreTaxDeductions(payslip.getPreTaxDeductions() + contribution.getEmployeeAmount());
+                    payslip.setPreTaxDeductions(payslip.getPreTaxDeductions().add(contribution.getEmployeeAmount()));
                 } else {
-                    payslip.setPostTaxDeductions(payslip.getPostTaxDeductions() + contribution.getEmployeeAmount());
+                    payslip.setPostTaxDeductions(payslip.getPostTaxDeductions().add(contribution.getEmployeeAmount()));
                 }
             }
 
             // Company's part (doesn't affect net pay, but should be recorded)
-            if (contribution.getCompanyAmount() > 0) {
+            if (contribution.getCompanyAmount().compareTo(BigDecimal.ZERO) > 0) {
                 // You might have a separate component for "Company Contribution"
                 // For simplicity, we just add to the total here.
-                payslip.setTotalContributions(payslip.getTotalContributions() + contribution.getCompanyAmount());
+                payslip.setTotalContributions(payslip.getTotalContributions().add(contribution.getCompanyAmount()));
             }
-            payslip.setTotalContributions(payslip.getTotalContributions() + contribution.getEmployeeAmount());
+            payslip.setTotalContributions(payslip.getTotalContributions().add(contribution.getEmployeeAmount()));
         }
     }
 
     private void calculateTaxes(HumanResourcePayrollPayslip payslip) {
-        double taxableIncome = payslip.getTaxableIncome();
-        if (taxableIncome <= 0) {
-            payslip.setTaxAmount(0.0);
+        BigDecimal taxableIncome = payslip.getTaxableIncome();
+        if (taxableIncome.compareTo(BigDecimal.ZERO) <= 0) {
+            payslip.setTaxAmount(BigDecimal.ZERO);
             return;
         }
 
         // 1. Fetch all applicable tax brackets, sorted by income level
         List<HumanResourcePayrollTaxBracket> allBrackets = taxBracketRepository.findAllByOrderByMinimumIncomeAsc();
 
-        double totalTax = 0.0;
-        double remainingIncome = taxableIncome;
+        BigDecimal totalTax = BigDecimal.ZERO;
+        BigDecimal remainingIncome = taxableIncome;
 
         // 2. Iterate through each bracket and calculate the tax for the portion of income in that bracket
         for (HumanResourcePayrollTaxBracket bracket : allBrackets) {
             // If the remaining income is zero, we are done.
-            if (remainingIncome <= 0) {
+            if (remainingIncome.compareTo(BigDecimal.ZERO) <= 0) {
                 break;
             }
 
             // Determine the income range for the current bracket
-            double bracketMin = bracket.getMinimumIncome();
+            BigDecimal bracketMin = bracket.getMinimumIncome();
             // Use a very large number for the upper bound if it's null (representing "and above")
-            double bracketMax = (bracket.getMaximumIncome() != null) ? bracket.getMaximumIncome() : Double.MAX_VALUE;
+            BigDecimal bracketMax = (bracket.getMaximumIncome() != null)
+                    ? bracket.getMaximumIncome()
+                    : new BigDecimal("99999999999999");
 
             // Calculate how much of the income falls into this bracket
-            double incomeInThisBracket = 0;
-            if (taxableIncome > bracketMin) {
-                incomeInThisBracket = Math.min(remainingIncome, bracketMax - bracketMin);
+            BigDecimal incomeInThisBracket = BigDecimal.ZERO;
+            if (taxableIncome.compareTo(bracketMin) > 0) {
+                BigDecimal bracketWidth = bracketMax.subtract(bracketMin);
+                incomeInThisBracket = remainingIncome.min(bracketWidth);
             }
 
             // Calculate the tax for this slice of income
-            double taxForThisBracket = incomeInThisBracket * (bracket.getTaxRate() / 100.0);
-            totalTax += taxForThisBracket;
+            BigDecimal taxForThisBracket = incomeInThisBracket.multiply(
+                    BigDecimal.valueOf(bracket.getTaxRate() / 100.0));
+            totalTax = totalTax.add(taxForThisBracket);
 
             // Subtract the taxed portion from the remaining income
-            remainingIncome -= incomeInThisBracket;
+            remainingIncome = remainingIncome.subtract(incomeInThisBracket);
         }
 
+        totalTax = totalTax.setScale(4, RoundingMode.HALF_UP);
         payslip.setTaxAmount(totalTax);
 
         // 3. Create the payslip item for the total tax amount
-        if (totalTax > 0) {
+        if (totalTax.compareTo(BigDecimal.ZERO) > 0) {
             HumanResourcePayrollPayComponent taxComponent = payComponentRepository.findFirstBySystemIdentifier(PayComponentType.INCOME_TAX)
                     .orElseThrow(() -> new EntityNotFoundException("A PayComponent with the system identifier 'INCOME_TAX' is not configured in the database."));
 
             HumanResourcePayrollItem taxItem = new HumanResourcePayrollItem();
             taxItem.setEmployee(payslip.getEmployee());
             taxItem.setPayComponent(taxComponent);
-            taxItem.setAmount(-totalTax); // Tax is a deduction from pay
+            taxItem.setAmount(totalTax.negate()); // Tax is a deduction from pay
             payslip.addPayrollItem(taxItem);
         }
     }

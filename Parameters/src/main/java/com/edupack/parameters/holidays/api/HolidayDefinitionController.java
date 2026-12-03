@@ -21,7 +21,7 @@ import java.util.Collection;
  * @DATE : 09/18/2025-14:38
  */
 @RestController
-@RequestMapping("/v1/parameters/holidays-definintion")
+@RequestMapping("/v1/parameters/holidays-definition")
 @Tag(name = "Parameters holidays definition")
 @AllArgsConstructor
 public class HolidayDefinitionController {

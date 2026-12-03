@@ -35,14 +35,13 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
     private final AdmissionStudentRepository studentRepository;
     private final HumanResourceEmployeeRepository employeeRepository;
     private final SupplierRepository supplierRepository;
-    private final com.edupack.usermanager.role.Repositories.RoleRepository roleRepository;
+    private final GroupRepository groupRepository;
 
     public CreateUserService(PasswordEncoder passwordEncoder,
             PasswordGenerator passwordGenerator,
             UserRepository userRepository, ApplicationEventPublisher applicationEventPublisher,
             AdmissionStudentRepository studentRepository, HumanResourceEmployeeRepository employeeRepository,
-            SupplierRepository supplierRepository,
-            com.edupack.usermanager.role.Repositories.RoleRepository roleRepository) {
+            SupplierRepository supplierRepository, GroupRepository groupRepository) {
         this.passwordEncoder = passwordEncoder;
         this.passwordGenerator = passwordGenerator;
         this.userRepository = userRepository;
@@ -50,12 +49,12 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
         this.studentRepository = studentRepository;
         this.employeeRepository = employeeRepository;
         this.supplierRepository = supplierRepository;
-        this.roleRepository = roleRepository;
+        this.groupRepository = groupRepository;
     }
 
     @Override
     @Transactional
-    @PreAuthorize("hasAnyAuthority('CREATE_USER') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('USERMANAGER:POST:/v1/user/create-user') or hasAnyRole('ROLE_ADMIN', 'ADMIN')")
     public User execute(CreateUserCommand createUserCommand) {
 
         // 1. Fetch the source entity based on type and ID
@@ -79,21 +78,23 @@ public class CreateUserService implements SingleResponsibilityActioningService<U
                     "already exist");
         }
 
-        val role = roleRepository.findById(createUserCommand.getRoleId())
-                .orElseThrow(() -> new RecordNotFoundException("Role not found"));
+        val groupIds = createUserCommand.getGroupIds() == null
+                ? new java.util.HashSet<Long>()
+                : new java.util.HashSet<>(createUserCommand.getGroupIds());
+        if (groupIds.isEmpty()) {
+            throw new InvalidRequestException("At least one group should be provided");
+        }
+        val groups = groupRepository.findAllById(groupIds);
+        if (groups.size() != groupIds.size()) {
+            throw new RecordNotFoundException("One or more groups were not found");
+        }
 
         val user = User.fromCommand(createUserCommand);
+        groups.forEach(user::addGroup);
 
         val password = passwordGenerator.generate();
 
         user.setPassword(passwordEncoder.encode(password));
-
-        user.setRole(role);
-
-        // Temporary: Set a default dummy UserGroup if the column is not nullable in DB
-        // yet, until migration is fully done.
-        // If UserGroup is nullable or removed, this can be skipped.
-        // user.setUserGroup(null);
 
         val persistedUser = userRepository.save(user);
 
