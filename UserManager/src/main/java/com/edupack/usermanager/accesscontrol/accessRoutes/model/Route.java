@@ -31,4 +31,10 @@ public class Route extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnore
     private SystemModule systemModule;
+
+    @Column(nullable = false, length = 20)
+    private String status = "ACTIVE";
+
+    @Column(nullable = false)
+    private boolean enabled = true;
 }

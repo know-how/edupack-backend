@@ -9,6 +9,6 @@
         <version>1.0.0.RELEASE</version>
     </parent>
 
-    <artifactId>VehicleManagement</artifactId>
+    <artifactId>VehicleRequest</artifactId>
     <version>1.0.0.RELEASE</version>
 </project>

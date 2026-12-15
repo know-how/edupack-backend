@@ -1,9 +1,11 @@
 package com.edupack.hostelmanagement.services.commands;
 
+import com.edupack.hostelmanagement.Models.Enums.HostelRequestStatus;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import java.time.LocalDate;
 
 /**
  * @author knowhow
@@ -29,5 +31,11 @@ public class CreateHostelRequest {
 
     @NotBlank(message = "Preferred hostel should be provided")
     private Long hostel;
+
+    private Long preferredCategory;
+    private LocalDate preferredCheckInDate;
+    private LocalDate preferredCheckOutDate;
+    private HostelRequestStatus status;
+    private String adminNotes;
 }
  

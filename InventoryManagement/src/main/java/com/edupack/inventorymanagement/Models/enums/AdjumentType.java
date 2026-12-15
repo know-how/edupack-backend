@@ -10,5 +10,7 @@ import lombok.Data;
  */
 public enum AdjumentType {
     INCREASE,
-    DECREASE
+    DECREASE,
+    NEGATIVE,
+    WRITE_OFF
 }

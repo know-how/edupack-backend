@@ -1,99 +1,149 @@
 package com.edupack.procurement.api;
 
-import com.edupack.procurement.requisition.Models.ProcurementRequisition;
-import com.edupack.procurement.requisition.service.ProcurementRequisitionService;
-import com.edupack.procurement.requisition.service.commads.CreateRequisition;
+import com.edupack.procurement.Model.ProcurementRequisitionHeader;
+import com.edupack.procurement.Model.ProcurementRequisitionHistory;
+import com.edupack.procurement.Model.ProcurementRequisitionLine;
+import com.edupack.procurement.Model.ProcurementRequisitionStage;
+import com.edupack.procurement.Model.ProcurementRequisitionStageApprover;
+import com.edupack.procurement.services.RequisitionService;
+import com.edupack.procurement.services.commands.AddRequisitionStageApproverCommand;
+import com.edupack.procurement.services.commands.CreateRequisitionCommand;
+import com.edupack.procurement.services.commands.CreateRequisitionStageCommand;
+import com.edupack.procurement.services.commands.DecisionCommand;
+import com.edupack.procurement.services.commands.RequisitionDecisionCommand;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
-/**
- * REST Controller for Procurement Requisition Management
- * Handles requisition creation, approval workflow, and tracking
- */
+import java.util.List;
+
 @RestController
-@RequestMapping("/api/v1/procurement/requisitions")
+@Tag(name = "Procurement")
+@RequestMapping("/v1/procurement")
 @RequiredArgsConstructor
-@Tag(name = "Procurement Requisitions", description = "Procurement requisition management endpoints")
 public class ProcurementRequisitionController {
 
-    private final ProcurementRequisitionService requisitionService;
+    private final RequisitionService requisitionService;
 
-    @PostMapping
-    @Operation(summary = "Create requisition", description = "Creates a new procurement requisition")
-    public ResponseEntity<ProcurementRequisition> createRequisition(
-            @Valid @RequestBody CreateRequisition createRequisition) {
-        ProcurementRequisition requisition = requisitionService.create(createRequisition);
-        return ResponseEntity.status(HttpStatus.CREATED).body(requisition);
+    @GetMapping("/requisitions")
+    @Operation(summary = "List requisitions (pageable)")
+    public Page<ProcurementRequisitionHeader> findAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id,asc") String[] sort) {
+        return requisitionService.findAll(PageableSupport.build(page, size, sort));
     }
 
-    @PutMapping("/{id}")
-    @Operation(summary = "Update requisition", description = "Updates an existing requisition")
-    public ResponseEntity<ProcurementRequisition> updateRequisition(
-            @PathVariable Long id,
-            @Valid @RequestBody CreateRequisition updateRequisition) {
-        ProcurementRequisition requisition = requisitionService.update(updateRequisition);
-        return ResponseEntity.ok(requisition);
+    @GetMapping("/requisitions/{id}")
+    @Operation(summary = "Get a requisition")
+    public ProcurementRequisitionHeader findById(@PathVariable Long id) {
+        return requisitionService.findById(id);
     }
 
-    @GetMapping("/{id}")
-    @Operation(summary = "Get requisition by ID", description = "Retrieves a requisition by its ID")
-    public ResponseEntity<ProcurementRequisition> getRequisitionById(@PathVariable Long id) {
-        ProcurementRequisition requisition = requisitionService.findById(id);
-        return ResponseEntity.ok(requisition);
+    @GetMapping("/requisitions/{id}/lines")
+    @Operation(summary = "List requisition lines")
+    public List<ProcurementRequisitionLine> findLines(@PathVariable Long id) {
+        return requisitionService.findLines(id);
     }
 
-    @GetMapping
-    @Operation(summary = "Get all requisitions", description = "Retrieves all requisitions with pagination")
-    public ResponseEntity<Page<ProcurementRequisition>> getAllRequisitions(Pageable pageable) {
-        Page<ProcurementRequisition> requisitions = requisitionService.findAll(pageable);
-        return ResponseEntity.ok(requisitions);
+    @PostMapping("/requisitions")
+    @Operation(summary = "Create a requisition with lines")
+    public ResponseEntity<ProcurementRequisitionHeader> create(
+            @RequestBody CreateRequisitionCommand command) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(requisitionService.create(command));
     }
 
-    @DeleteMapping("/{id}")
-    @Operation(summary = "Delete requisition", description = "Deletes a requisition by ID")
-    public ResponseEntity<Void> deleteRequisition(@PathVariable Long id) {
-        requisitionService.delete(id);
+    @GetMapping("/requisitions/{id}/history")
+    @Operation(summary = "Requisition approval history")
+    public List<ProcurementRequisitionHistory> history(@PathVariable Long id) {
+        return requisitionService.history(id);
+    }
+
+    @PostMapping("/requisitions/{id}/approve")
+    @Operation(summary = "Approve the current requisition approval stage")
+    public ProcurementRequisitionHeader approve(@PathVariable Long id,
+                                                @RequestBody(required = false) RequisitionDecisionCommand command) {
+        return requisitionService.approve(id, command);
+    }
+
+    @PostMapping("/requisitions/{id}/reject")
+    @Operation(summary = "Reject a requisition awaiting approval")
+    public ProcurementRequisitionHeader reject(@PathVariable Long id,
+                                               @RequestBody(required = false) RequisitionDecisionCommand command) {
+        return requisitionService.reject(id, command);
+    }
+
+    @GetMapping("/requisition-stages")
+    @Operation(summary = "List requisition approval stages")
+    public List<ProcurementRequisitionStage> listStages() {
+        return requisitionService.listStages();
+    }
+
+    @PostMapping("/requisition-stages")
+    @Operation(summary = "Create a requisition approval stage")
+    public ResponseEntity<ProcurementRequisitionStage> createStage(
+            @RequestBody CreateRequisitionStageCommand command) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(requisitionService.createStage(command));
+    }
+
+    @PutMapping("/requisition-stages/{id}")
+    @Operation(summary = "Update a requisition approval stage")
+    public ProcurementRequisitionStage updateStage(@PathVariable Long id,
+                                                   @RequestBody CreateRequisitionStageCommand command) {
+        return requisitionService.updateStage(id, command);
+    }
+
+    @DeleteMapping("/requisition-stages/{id}")
+    @Operation(summary = "Delete a requisition approval stage")
+    public ResponseEntity<Void> deleteStage(@PathVariable Long id) {
+        requisitionService.deleteStage(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/{id}/approve")
-    @Operation(summary = "Approve requisition", description = "Approves a requisition and moves it to next stage")
-    public ResponseEntity<ProcurementRequisition> approveRequisition(@PathVariable Long id) {
-        ProcurementRequisition requisition = requisitionService.approve(id);
-        return ResponseEntity.ok(requisition);
-    }
-
-    @PostMapping("/{id}/reject")
-    @Operation(summary = "Reject requisition", description = "Rejects a requisition")
-    public ResponseEntity<ProcurementRequisition> rejectRequisition(
+    @PostMapping("/requisition-stages/{id}/approvers")
+    @Operation(summary = "Add an approver to a requisition stage")
+    public ResponseEntity<ProcurementRequisitionStageApprover> addStageApprover(
             @PathVariable Long id,
-            @RequestParam String reason) {
-        ProcurementRequisition requisition = requisitionService.reject(id, reason);
-        return ResponseEntity.ok(requisition);
+            @RequestBody AddRequisitionStageApproverCommand command) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(requisitionService.addStageApprover(id, command));
     }
 
-    @GetMapping("/status/{status}")
-    @Operation(summary = "Get requisitions by status", description = "Retrieves requisitions filtered by status")
-    public ResponseEntity<Page<ProcurementRequisition>> getRequisitionsByStatus(
-            @PathVariable String status,
-            Pageable pageable) {
-        Page<ProcurementRequisition> requisitions = requisitionService.findByStatus(status, pageable);
-        return ResponseEntity.ok(requisitions);
+    @GetMapping("/requisition-stages/{id}/approvers")
+    @Operation(summary = "List approvers for a requisition stage")
+    public List<ProcurementRequisitionStageApprover> listStageApprovers(@PathVariable Long id) {
+        return requisitionService.listStageApprovers(id);
     }
 
-    @GetMapping("/department/{departmentId}")
-    @Operation(summary = "Get requisitions by department", description = "Retrieves requisitions for a specific department")
-    public ResponseEntity<Page<ProcurementRequisition>> getRequisitionsByDepartment(
-            @PathVariable Long departmentId,
-            Pageable pageable) {
-        Page<ProcurementRequisition> requisitions = requisitionService.findByDepartment(departmentId, pageable);
-        return ResponseEntity.ok(requisitions);
+    @PostMapping("/lines/{lineId}/approve")
+    @Operation(summary = "Approve a requisition line")
+    public ProcurementRequisitionLine approve(@PathVariable Long lineId,
+                                              @RequestBody(required = false) DecisionCommand command) {
+        return requisitionService.approveLine(lineId, command);
+    }
+
+    @PostMapping("/lines/{lineId}/reject")
+    @Operation(summary = "Reject a requisition line")
+    public ProcurementRequisitionLine reject(@PathVariable Long lineId,
+                                             @RequestBody(required = false) DecisionCommand command) {
+        return requisitionService.rejectLine(lineId, command);
+    }
+
+    @GetMapping("/lines/{lineId}/history")
+    @Operation(summary = "List requisition line history")
+    public List<ProcurementRequisitionHistory> findHistory(@PathVariable Long lineId) {
+        return requisitionService.findHistory(lineId);
     }
 }

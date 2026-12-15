@@ -1,14 +1,17 @@
 package com.edupack.inventorymanagement.api;
 
+import com.edupack.inventorymanagement.Models.InventoryProduct;
 import com.edupack.inventorymanagement.Models.InventoryStockAdjustment;
 import com.edupack.inventorymanagement.Models.InventoryStockCount;
 import com.edupack.inventorymanagement.Models.InventoryTransaction;
+import com.edupack.inventorymanagement.api.dto.StockOnHandResponse;
 import com.edupack.inventorymanagement.services.InventoryStockAdjustmentService;
 import com.edupack.inventorymanagement.services.InventoryStockCountService;
 import com.edupack.inventorymanagement.services.InventoryTransactionsService;
 import com.edupack.inventorymanagement.services.commands.CreateStockAdjustment;
 import com.edupack.inventorymanagement.services.commands.CreateStockCount;
 import com.edupack.inventorymanagement.services.commands.CreateStockTransaction;
+import com.edupack.inventorymanagement.services.commands.CreateStockTransfer;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -18,6 +21,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * REST Controller for Stock Management
@@ -109,5 +114,29 @@ public class InventoryStockController {
             Pageable pageable) {
         Page<InventoryTransaction> transactions = transactionsService.findByProductId(productId, pageable);
         return ResponseEntity.ok(transactions);
+    }
+
+    // Stock availability
+    @GetMapping("/on-hand")
+    @Operation(summary = "Get stock on hand", description = "Returns the quantity on hand for a product in a warehouse")
+    public ResponseEntity<StockOnHandResponse> getOnHand(
+            @RequestParam Long productId,
+            @RequestParam Long warehouseId) {
+        int quantityOnHand = transactionsService.getOnHandQuantity(productId, warehouseId);
+        return ResponseEntity.ok(new StockOnHandResponse(productId, warehouseId, quantityOnHand));
+    }
+
+    @GetMapping("/low-stock")
+    @Operation(summary = "Get low stock products", description = "Returns products whose on-hand quantity is at or below the reorder level")
+    public ResponseEntity<List<InventoryProduct>> getLowStockProducts() {
+        return ResponseEntity.ok(transactionsService.findLowStockProducts());
+    }
+
+    @PostMapping("/transfers")
+    @Operation(summary = "Transfer stock", description = "Moves stock from one warehouse to another")
+    public ResponseEntity<InventoryTransaction> createTransfer(
+            @Valid @RequestBody CreateStockTransfer createStockTransfer) {
+        InventoryTransaction transaction = transactionsService.transfer(createStockTransfer);
+        return ResponseEntity.status(HttpStatus.CREATED).body(transaction);
     }
 }

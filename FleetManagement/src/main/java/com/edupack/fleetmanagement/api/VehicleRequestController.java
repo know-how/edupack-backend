@@ -2,6 +2,7 @@ package com.edupack.fleetmanagement.api;
 
 import com.edupack.fleetmanagement.Model.VehicleRequest;
 import com.edupack.fleetmanagement.services.VehicleRequestService;
+import com.edupack.fleetmanagement.services.commands.CompleteVehicleRequestCommand;
 import com.edupack.fleetmanagement.services.commands.CreateVehicleRequestCommand;
 import com.edupack.fleetmanagement.services.commands.VehicleRequestDecisionCommand;
 import jakarta.validation.Valid;
@@ -106,8 +107,12 @@ public class VehicleRequestController {
 
     @PostMapping("/{id}/complete")
     @PreAuthorize("hasAnyRole('ROLE_FLEET_MANAGER', 'FLEET_MANAGER', 'ROLE_ADMIN', 'ADMIN')")
-    public ResponseEntity<VehicleRequest> complete(@PathVariable Long id) {
-        return ResponseEntity.ok(requestService.complete(id));
+    public ResponseEntity<VehicleRequest> complete(
+            @PathVariable Long id,
+            @RequestBody(required = false) CompleteVehicleRequestCommand command) {
+        return ResponseEntity.ok(requestService.complete(id,
+                command == null ? null : command.getTripStartOdometer(),
+                command == null ? null : command.getTripEndOdometer()));
     }
 
     @PostMapping("/{id}/cancel")

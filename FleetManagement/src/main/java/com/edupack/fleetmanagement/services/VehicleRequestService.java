@@ -28,6 +28,8 @@ public interface VehicleRequestService {
 
     VehicleRequest complete(Long id);
 
+    VehicleRequest complete(Long id, Double startOdometer, Double endOdometer);
+
     VehicleRequest cancel(Long id);
 
     void delete(Long id);

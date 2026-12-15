@@ -23,10 +23,10 @@ public class CurriculumCourseSection extends BaseEntity {
 
 
 
-    @OneToOne
+    @ManyToOne
     private CurriculumProgram curriculumProgram;
 
-    @OneToOne
+    @ManyToOne
     private CurriculumOutcome curriculumOutcome;
 
     @ManyToMany

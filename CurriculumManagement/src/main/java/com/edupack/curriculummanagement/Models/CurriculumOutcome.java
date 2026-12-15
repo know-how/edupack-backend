@@ -26,10 +26,10 @@ public class CurriculumOutcome extends BaseEntity {
     private String level;
     private String assessmentMethod;
 
-    @OneToOne
+    @ManyToOne
     private CurriculumCategory category;
 
-    @OneToOne
+    @ManyToOne
     private CurriculumGradingCriteria grading;
 
     public static CurriculumOutcome fromCommand(CreateCurriculumOutcome createCurriculumOutcome) {

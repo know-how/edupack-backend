@@ -1,18 +1,14 @@
 package com.edupack.inventorymanagement.services.commands;
 
-import com.edupack.inventorymanagement.Models.InventoryCustomer;
-import com.edupack.inventorymanagement.Models.InventoryProduct;
 import com.edupack.inventorymanagement.Models.enums.Status;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
-import java.util.Date;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -29,18 +25,17 @@ public class CreateSalesOrder {
     @NotBlank(message = "Sales order number should be provided")
     private String salesOrderNumber;
 
-    @NotBlank(message = "Customer details should be provided")
+    @NotNull(message = "Customer details should be provided")
     private Long customer;
 
-    @NotBlank(message = "Order date should be provided")
+    @NotNull(message = "Order date should be provided")
     private LocalDate orderDate;
 
-    @NotBlank(message = "Shipping date should be provided")
+    @NotNull(message = "Shipping date should be provided")
     private LocalDate expectedShippingDate;
-
 
     private Status status;
 
-    @NotBlank(message = "items should be provided")
+    @NotEmpty(message = "Items should be provided")
     private List<Long> orderedItems;
 }

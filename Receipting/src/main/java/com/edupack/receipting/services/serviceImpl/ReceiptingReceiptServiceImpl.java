@@ -112,9 +112,9 @@ public class ReceiptingReceiptServiceImpl implements ReceiptingReceiptService {
         journal.setSourceDocumentId(receipt.getId());
         journal.setLines(List.of(
                 leg(BANK_ACCOUNT_NUMBER, fiscalYearId, command.getTotalAmount(), BigDecimal.ZERO,
-                        "Receipt " + receipt.getReceiptNumber() + " cash/bank"),
+                        "Receipt " + receipt.getReceiptNumber() + " cash/bank", receipt.getCurrency()),
                 leg(AR_ACCOUNT_NUMBER, fiscalYearId, BigDecimal.ZERO, command.getTotalAmount(),
-                        "Receipt " + receipt.getReceiptNumber() + " receivable reduction")
+                        "Receipt " + receipt.getReceiptNumber() + " receivable reduction", receipt.getCurrency())
         ));
         var postedJournal = postingService.post(journal);
 
@@ -274,7 +274,7 @@ public class ReceiptingReceiptServiceImpl implements ReceiptingReceiptService {
     // ---- journal helpers -----------------------------------------------------
 
     private PostJournalLine leg(String accountNumber, Long fiscalYearId,
-                                BigDecimal debit, BigDecimal credit, String narration) {
+                                BigDecimal debit, BigDecimal credit, String narration, String currency) {
         Long accountId = ledgerAccountRepository.findByAccountNumberAndFiscalYearId(accountNumber, fiscalYearId)
                 .map(a -> a.getId())
                 .orElseThrow(() -> new InvalidRequestException("Ledger account " + accountNumber
@@ -284,6 +284,7 @@ public class ReceiptingReceiptServiceImpl implements ReceiptingReceiptService {
         leg.setDebitAmount(debit);
         leg.setCreditAmount(credit);
         leg.setNarration(narration);
+        leg.setCurrency(currency);
         return leg;
     }
 

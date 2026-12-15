@@ -1,6 +1,7 @@
 package com.edupack.inventorymanagement.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
+import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.inventorymanagement.Models.InventoryWarehouse;
 import com.edupack.inventorymanagement.Repositories.InventoryWarehouseRepository;
@@ -30,34 +31,44 @@ public class InventoryWarehouseServiceImpl extends DomainServiceImpl<InventoryWa
 
     @Override
     public InventoryWarehouse create(CreateWarehouse createWarehouse) {
+        if (createWarehouse == null) {
+            throw new InvalidRequestException("Warehouse details are required");
+        }
         try{
             if (inventoryWarehouseRepository.existsByCode(createWarehouse.getCode())){
                 throw new InvalidRequestException("Warehouse with that code already exists");
             }
             val warehouse = InventoryWarehouse.fromCommand(createWarehouse);
-            inventoryWarehouseRepository.save(warehouse);
-            return warehouse;
+            return inventoryWarehouseRepository.save(warehouse);
+        }catch (InvalidRequestException ex){
+            throw ex;
         }catch (Exception ex){
-            throw new InvalidRequestException("Failed to create record "+ ex);
+            throw new InvalidRequestException("Failed to create record: " + ex.getMessage());
         }
     }
 
     @Override
     public InventoryWarehouse update(CreateWarehouse createWarehouse) {
+        if (createWarehouse == null || createWarehouse.getId() == null) {
+            throw new InvalidRequestException("Warehouse id is required");
+        }
         try{
             if (inventoryWarehouseRepository.existsByCodeAndIdIsNot(createWarehouse.getCode(), createWarehouse.getId())){
-                throw new InvalidRequestException("Warehouse already existx");
+                throw new InvalidRequestException("Warehouse with that code already exists");
             }
-            val warehouse = findById(createWarehouse.getId());
+            val warehouse = inventoryWarehouseRepository.findById(createWarehouse.getId())
+                    .orElseThrow(() -> new RecordNotFoundException("Warehouse not found: " + createWarehouse.getId()));
             warehouse.update(createWarehouse);
             return inventoryWarehouseRepository.save(warehouse);
+        }catch (InvalidRequestException | RecordNotFoundException ex){
+            throw ex;
         }catch (Exception ex){
-            throw new InvalidRequestException("Error updating record "+ ex);
+            throw new InvalidRequestException("Error updating record: " + ex.getMessage());
         }
     }
 
     @Override
     protected Class<InventoryWarehouse> getEntityClass() {
-        return null;
+        return InventoryWarehouse.class;
     }
 }

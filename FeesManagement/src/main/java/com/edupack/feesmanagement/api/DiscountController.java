@@ -5,7 +5,7 @@ import com.edupack.feesmanagement.Models.Discount;
 import com.edupack.feesmanagement.services.DiscountService;
 import com.edupack.feesmanagement.services.commands.CreateDiscountCommand;
 import io.swagger.v3.oas.annotations.Operation;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -16,7 +16,8 @@ import java.util.Collection;
  * @Package : com.edupack.feesmanagement.api
  * @DATE : 04/28/2025
  */
-@Controller
+@RestController
+@RequestMapping("/v1/fees-management")
 public class DiscountController {
     private final DiscountService discountService;
     public DiscountController(DiscountService discountService) {

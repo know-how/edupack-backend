@@ -12,10 +12,11 @@ import jakarta.persistence.UniqueConstraint;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.math.BigDecimal;
+
 /**
- * Maps the V2 {@code chart_of_accounts} table (Flyway V2__financial_foundation.sql).
- * account_type per schema CHECK: ASSET | LIABILITY | EQUITY | REVENUE | EXPENSE.
- * normal_balance per schema CHECK: DEBIT | CREDIT.
+ * Maps the V2 {@code chart_of_accounts} table (Flyway V2__financial_foundation.sql)
+ * extended by the accounting classification fields from V53.
  */
 @Entity
 @Table(name = "chart_of_accounts", uniqueConstraints = @UniqueConstraint(name = "uk_coa_account_number", columnNames = "account_number"))
@@ -43,4 +44,34 @@ public class ChartOfAccount extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_account_id")
     private ChartOfAccount parentAccount;
+
+    @Column(name = "financial_category_class_id")
+    private Long financialCategoryClassId;
+
+    @Column(name = "financial_category_sub_class_id")
+    private Long financialCategorySubClassId;
+
+    @Column(name = "financial_category_id")
+    private Long financialCategoryId;
+
+    @Column(name = "billable")
+    private Boolean billable;
+
+    @Column(name = "taxable")
+    private Boolean taxable;
+
+    @Column(length = 32)
+    private String status;
+
+    @Column(length = 32)
+    private String type;
+
+    @Column(name = "bank_account", length = 120)
+    private String bankAccount;
+
+    @Column(length = 64)
+    private String scope;
+
+    @Column(precision = 19, scale = 4)
+    private BigDecimal price;
 }

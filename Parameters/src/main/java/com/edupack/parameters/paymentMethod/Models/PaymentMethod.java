@@ -28,6 +28,18 @@ public class PaymentMethod extends BaseEntity {
     @ManyToOne(cascade = CascadeType.ALL)
     private SystemCurrency systemCurrency;
 
+    private String type = "OFFLINE";
+
+    private String ledgerCode;
+
+    private boolean requiresReference;
+
+    private boolean requiresUpload;
+
+    private String transactionFeeType = "NONE";
+
+    private java.math.BigDecimal transactionFeeValue = java.math.BigDecimal.ZERO;
+
     public static PaymentMethod fromCommand(CreatePaymentMethod createPaymentMethod) {
         if (createPaymentMethod == null) {
             return null;
@@ -40,5 +52,13 @@ public class PaymentMethod extends BaseEntity {
     public void update(CreatePaymentMethod createPaymentMethod) {
         this.setName(createPaymentMethod.getName());
         this.setDescription(createPaymentMethod.getDescription());
+        this.setType(createPaymentMethod.getType() == null ? "OFFLINE" : createPaymentMethod.getType());
+        this.setLedgerCode(createPaymentMethod.getLedgerCode());
+        this.setRequiresReference(createPaymentMethod.isRequiresReference());
+        this.setRequiresUpload(createPaymentMethod.isRequiresUpload());
+        this.setTransactionFeeType(createPaymentMethod.getTransactionFeeType() == null
+                ? "NONE" : createPaymentMethod.getTransactionFeeType());
+        this.setTransactionFeeValue(createPaymentMethod.getTransactionFeeValue() == null
+                ? java.math.BigDecimal.ZERO : createPaymentMethod.getTransactionFeeValue());
     }
 }

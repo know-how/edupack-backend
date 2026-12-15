@@ -11,7 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.time.YearMonth;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -30,17 +31,18 @@ public class FleetDashboardServiceImpl implements FleetDashboardService {
         FleetDashboardStats stats = new FleetDashboardStats();
 
         stats.setTotalVehicles(vehicleRepository.countByDeletedFalse());
-        stats.setAvailableVehicles(vehicleRepository.countByStatus("AVAILABLE"));
-        stats.setInUseVehicles(vehicleRepository.countByStatus("IN_USE"));
-        stats.setMaintenanceVehicles(vehicleRepository.countByStatus("MAINTENANCE"));
-        stats.setPendingRequests(requestRepository.countByStatus("REQUESTED"));
-        stats.setApprovedRequests(requestRepository.countByStatus("APPROVED"));
+        stats.setAvailableVehicles(vehicleRepository.countByStatusAndDeletedFalse("AVAILABLE"));
+        stats.setInUseVehicles(vehicleRepository.countByStatusAndDeletedFalse("IN_USE"));
+        stats.setMaintenanceVehicles(vehicleRepository.countByStatusAndDeletedFalse("MAINTENANCE"));
+        stats.setPendingRequests(requestRepository.countByStatusAndDeletedFalse("REQUESTED"));
+        stats.setApprovedRequests(requestRepository.countByStatusAndDeletedFalse("APPROVED"));
 
-        YearMonth month = YearMonth.now();
-        LocalDate start = month.atDay(1);
-        LocalDate end = month.atEndOfMonth();
+        LocalDate startOfMonth = LocalDate.now().withDayOfMonth(1);
+        Date monthStart = Date.from(startOfMonth.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date now = new Date();
         stats.setCompletedRequestsThisMonth(
-                logRepository.countByLogDateBetweenAndDeletedFalse(start, end));
+                requestRepository.countByStatusAndCreatedDateBetweenAndDeletedFalse(
+                        "COMPLETED", monthStart, now));
         stats.setTotalMileage(logRepository.sumDistanceTravelled());
 
         List<Vehicle> vehicles = vehicleRepository.findAll(

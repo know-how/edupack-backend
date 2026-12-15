@@ -10,9 +10,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.util.Map;
 
@@ -30,8 +33,21 @@ public class AuthenticationRestController {
 
     @PostMapping(value = "/authenticate")
     @Operation(summary = "Create an Authentication token or Login")
-    public AuthenticationResponse createAuthenticationToken(@RequestBody AuthenticationRequest authenticationRequest) {
-        return authenticationService.authenticate(authenticationRequest);
+    public AuthenticationResponse createAuthenticationToken(@RequestBody AuthenticationRequest authenticationRequest,
+                                                            HttpServletRequest servletRequest) {
+        return authenticationService.authenticate(authenticationRequest,
+                clientIp(servletRequest), servletRequest.getHeader("User-Agent"));
+    }
+
+    @PostMapping(value = "/2fa/verify")
+    @Operation(summary = "Complete a two-factor challenge")
+    public AuthenticationResponse verifyTwoFactor(@RequestBody TwoFactorVerifyRequest request,
+                                                  HttpServletRequest servletRequest) {
+        return authenticationService.verifyTwoFactor(request.challengeToken(), request.code(),
+                clientIp(servletRequest), servletRequest.getHeader("User-Agent"));
+    }
+
+    public record TwoFactorVerifyRequest(String challengeToken, String code) {
     }
 
     @PostMapping(value = "/token/refresh")
@@ -73,6 +89,17 @@ public class AuthenticationRestController {
             }
         }
         return trimmed;
+    }
+
+    private String clientIp(HttpServletRequest request) {
+        if (request == null) {
+            return null;
+        }
+        String forwarded = request.getHeader("X-Forwarded-For");
+        if (forwarded != null && !forwarded.isBlank()) {
+            return forwarded.split(",")[0].trim();
+        }
+        return request.getRemoteAddr();
     }
 
 }

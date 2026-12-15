@@ -4,6 +4,7 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.feesmanagement.Models.FeeItem;
 import com.edupack.feesmanagement.Repositories.FeeItemRepository;
+import com.edupack.feesmanagement.services.FeeItemService;
 import com.edupack.feesmanagement.services.commands.CreateFeeItem;
 import lombok.val;
 import org.springframework.stereotype.Service;
@@ -15,7 +16,8 @@ import org.springframework.stereotype.Service;
  * @DATE : 06/24/2025
  */
 @Service
-public class FeeItemServiceImpl extends DomainServiceImpl<FeeItem, CreateFeeItem, CreateFeeItem> {
+public class FeeItemServiceImpl extends DomainServiceImpl<FeeItem, CreateFeeItem, CreateFeeItem>
+        implements FeeItemService {
     private final FeeItemRepository feeItemRepository;
     public FeeItemServiceImpl(FeeItemRepository feeItemRepository) {
         super(feeItemRepository);

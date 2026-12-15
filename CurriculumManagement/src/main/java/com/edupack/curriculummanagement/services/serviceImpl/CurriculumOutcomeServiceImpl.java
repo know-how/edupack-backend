@@ -4,6 +4,7 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.curriculummanagement.Models.CurriculumOutcome;
 import com.edupack.curriculummanagement.Repositories.CurriculumCategoryRepository;
+import com.edupack.curriculummanagement.Repositories.CurriculumGradingCriteriaRepository;
 import com.edupack.curriculummanagement.Repositories.CurriculumOutcomeRepository;
 import com.edupack.curriculummanagement.services.CurriculumOutcomeService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumOutcome;
@@ -21,11 +22,15 @@ public class CurriculumOutcomeServiceImpl extends DomainServiceImpl<CurriculumOu
         CurriculumOutcomeService {
     private final CurriculumOutcomeRepository curriculumOutcomeRepository;
     private final CurriculumCategoryRepository curriculumCategoryRepository;
+    private final CurriculumGradingCriteriaRepository curriculumGradingCriteriaRepository;
 
-    public CurriculumOutcomeServiceImpl(CurriculumOutcomeRepository curriculumOutcomeRepository, CurriculumCategoryRepository curriculumCategoryRepository) {
+    public CurriculumOutcomeServiceImpl(CurriculumOutcomeRepository curriculumOutcomeRepository,
+                                        CurriculumCategoryRepository curriculumCategoryRepository,
+                                        CurriculumGradingCriteriaRepository curriculumGradingCriteriaRepository) {
         super(curriculumOutcomeRepository);
         this.curriculumOutcomeRepository = curriculumOutcomeRepository;
         this.curriculumCategoryRepository = curriculumCategoryRepository;
+        this.curriculumGradingCriteriaRepository = curriculumGradingCriteriaRepository;
     }
 
     @Override
@@ -40,10 +45,14 @@ public class CurriculumOutcomeServiceImpl extends DomainServiceImpl<CurriculumOu
                 throw new InvalidRequestException("Curriculum already exists with this title : " + createCurriculumOutcome.getTitle());
             }
             val outcome = CurriculumOutcome.fromCommand(createCurriculumOutcome);
-            val category = curriculumCategoryRepository.findById(createCurriculumOutcome.getCategory())
-                    .orElseThrow(() -> new InvalidRequestException("Curriculum category does not exist"));
-
-            outcome.setCategory(category);
+            if (createCurriculumOutcome.getCategory() != null) {
+                outcome.setCategory(curriculumCategoryRepository.findById(createCurriculumOutcome.getCategory())
+                        .orElseThrow(() -> new InvalidRequestException("Curriculum category does not exist")));
+            }
+            if (createCurriculumOutcome.getGradingCriteria() != null) {
+                outcome.setGrading(curriculumGradingCriteriaRepository.findById(createCurriculumOutcome.getGradingCriteria())
+                        .orElseThrow(() -> new InvalidRequestException("Curriculum grading criteria does not exist")));
+            }
             return curriculumOutcomeRepository.saveAndFlush(outcome);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
@@ -57,11 +66,14 @@ public class CurriculumOutcomeServiceImpl extends DomainServiceImpl<CurriculumOu
                 throw new InvalidRequestException("Curriculum already exists with this title : " + createCurriculumOutcome.getTitle());
             }
             val outcome = findById(createCurriculumOutcome.getId());
-            val category = curriculumCategoryRepository.findById(createCurriculumOutcome.getId())
-                    .orElseThrow(() -> new InvalidRequestException("Curriculum category does not exist"));
 
             outcome.update(createCurriculumOutcome);
-            outcome.setCategory(category);
+            outcome.setCategory(createCurriculumOutcome.getCategory() == null ? null
+                    : curriculumCategoryRepository.findById(createCurriculumOutcome.getCategory())
+                            .orElseThrow(() -> new InvalidRequestException("Curriculum category does not exist")));
+            outcome.setGrading(createCurriculumOutcome.getGradingCriteria() == null ? null
+                    : curriculumGradingCriteriaRepository.findById(createCurriculumOutcome.getGradingCriteria())
+                            .orElseThrow(() -> new InvalidRequestException("Curriculum grading criteria does not exist")));
             return curriculumOutcomeRepository.saveAndFlush(outcome);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);

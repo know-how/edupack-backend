@@ -3,12 +3,15 @@ package com.edupack.admission.Repositories;
 import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.admission.Models.Enums.ApplictionProgress;
 import com.edupack.commons.jpa.BaseDao;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author knowhow
@@ -36,4 +39,20 @@ public interface AdmissionStudentRepository extends BaseDao<AdmissionStudent> {
             "where s.deleted = false and s.applicationStatus is not null " +
             "group by s.applicationStatus")
     List<Object[]> countGroupedByStatus();
+
+    @Query("select s from AdmissionStudent s where s.deleted = false and (" +
+            "lower(s.firstname) like lower(concat('%', :q, '%')) or " +
+            "lower(s.lastname) like lower(concat('%', :q, '%')) or " +
+            "lower(s.email) like lower(concat('%', :q, '%')) or " +
+            "lower(s.nationalId) like lower(concat('%', :q, '%')) or " +
+            "lower(s.studentNumber) like lower(concat('%', :q, '%')) or " +
+            "lower(s.applicationCode) like lower(concat('%', :q, '%')))")
+    Page<AdmissionStudent> search(@Param("q") String query, Pageable pageable);
+
+    List<AdmissionStudent> findByDeletedIsFalseOrderByIdDesc();
+
+    @Query("select s from AdmissionStudent s where s.deleted = false and (" +
+            "lower(s.email) = lower(:login) or lower(s.studentNumber) = lower(:login) or " +
+            "lower(s.applicationCode) = lower(:login))")
+    Optional<AdmissionStudent> findByLogin(@Param("login") String login);
 }

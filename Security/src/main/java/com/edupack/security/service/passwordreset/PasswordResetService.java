@@ -1,5 +1,7 @@
 package com.edupack.security.service.passwordreset;
 
+import com.edupack.security.management.services.PasswordPolicyService;
+import com.edupack.security.management.services.UserSecurityProfileService;
 import com.edupack.usermanager.user.model.User;
 import com.edupack.usermanager.user.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -46,18 +48,24 @@ public class PasswordResetService {
     private final PasswordEncoder passwordEncoder;
     private final PasswordResetNotifier notifier;
     private final boolean exposeTokenInResponse;
+    private final PasswordPolicyService passwordPolicyService;
+    private final UserSecurityProfileService profileService;
 
     public PasswordResetService(
             JdbcTemplate jdbcTemplate,
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
             PasswordResetNotifier notifier,
-            @Value("${edupack.security.expose-reset-token:false}") boolean exposeTokenInResponse) {
+            @Value("${edupack.security.expose-reset-token:false}") boolean exposeTokenInResponse,
+            PasswordPolicyService passwordPolicyService,
+            UserSecurityProfileService profileService) {
         this.jdbcTemplate = jdbcTemplate;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.notifier = notifier;
         this.exposeTokenInResponse = exposeTokenInResponse;
+        this.passwordPolicyService = passwordPolicyService;
+        this.profileService = profileService;
     }
 
     /**
@@ -136,8 +144,12 @@ public class PasswordResetService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("Account no longer exists."));
 
-        user.setPassword(passwordEncoder.encode(newPassword));
+        passwordPolicyService.validateNewPassword(user, newPassword);
+        String encoded = passwordEncoder.encode(newPassword);
+        user.setPassword(encoded);
         userRepository.save(user);
+        passwordPolicyService.recordPassword(user, encoded);
+        profileService.recordPasswordChange(user);
 
         jdbcTemplate.update(
                 "UPDATE password_reset_token SET used_at = ? WHERE id = ?",

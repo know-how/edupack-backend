@@ -10,6 +10,7 @@ import com.edupack.hostelmanagement.services.HostelRoomService;
 import com.edupack.hostelmanagement.services.commands.CreateHostelRoom;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 /**
  * @author knowhow
@@ -18,6 +19,7 @@ import lombok.val;
  * @Date 28/7/2023
  */
 @Slf4j
+@Service
 public class HostelRoomServiceImpl extends DomainServiceImpl<HostelRoom, CreateHostelRoom,CreateHostelRoom> implements
         HostelRoomService {
     /* Created by knowhow on 28/7/2023 */
@@ -39,7 +41,7 @@ public class HostelRoomServiceImpl extends DomainServiceImpl<HostelRoom, CreateH
 //            validate(createHostelAmenity);
             val hostel = hostelDetailsService.findById(createHostelRoom.getHostel());
             val category = hostelRoomCategoryService.findById(createHostelRoom.getCategory());
-            if(hostelRoomRepository.existsByRoom_numberAndHostel(createHostelRoom.getRoomNumber(),hostel)){
+            if(hostelRoomRepository.existsByRoomNumberAndHostel(createHostelRoom.getRoomNumber(),hostel)){
                 throw new InvalidRequestException("Hostel room already exist");
             }
             val room = HostelRoom.fromCommand(createHostelRoom);
@@ -60,11 +62,13 @@ public class HostelRoomServiceImpl extends DomainServiceImpl<HostelRoom, CreateH
 
             val hostel = hostelDetailsService.findById(updateHostelRoom.getHostel());
             val category = hostelRoomCategoryService.findById(updateHostelRoom.getCategory());
-            if(hostelRoomRepository.existsByRoom_numberAndHostelAndIdIsNot(updateHostelRoom.getRoomNumber(),hostel, updateHostelRoom.getId())){
-                throw new InvalidRequestException("Hostel category already exists");
+            if(hostelRoomRepository.existsByRoomNumberAndHostelAndIdIsNot(updateHostelRoom.getRoomNumber(),hostel, updateHostelRoom.getId())){
+                throw new InvalidRequestException("Hostel room already exists");
             }
             val room = findById(updateHostelRoom.getId());
-            room.update(updateHostelRoom );
+            room.update(updateHostelRoom);
+            room.setHostel(hostel);
+            room.setCategory(category);
             return hostelRoomRepository.save(room);
         }catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
@@ -75,7 +79,7 @@ public class HostelRoomServiceImpl extends DomainServiceImpl<HostelRoom, CreateH
 
     @Override
     protected Class<HostelRoom> getEntityClass() {
-        return null;
+        return HostelRoom.class;
     }
 }
  

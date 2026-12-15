@@ -1,5 +1,6 @@
 package com.edupack.fleetmanagement.services.serviceImpl;
 
+import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.fleetmanagement.Model.Vehicle;
 import com.edupack.fleetmanagement.Repositories.VehicleRepository;
@@ -63,13 +64,13 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     public Vehicle findById(Long id) {
-        return vehicleRepository.findById(id)
+        return vehicleRepository.findByIdAndDeletedFalse(id)
                 .orElseThrow(() -> new RecordNotFoundException("Vehicle not found with id: " + id));
     }
 
     @Override
     public Vehicle create(CreateVehicleCommand command) {
-        validate(command);
+        validate(null, command);
         Vehicle vehicle = new Vehicle();
         applyCommand(vehicle, command);
         return vehicleRepository.save(vehicle);
@@ -77,8 +78,8 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     public Vehicle update(Long id, CreateVehicleCommand command) {
-        validate(command);
         Vehicle vehicle = findById(id);
+        validate(vehicle, command);
         applyCommand(vehicle, command);
         return vehicleRepository.save(vehicle);
     }
@@ -140,20 +141,21 @@ public class VehicleServiceImpl implements VehicleService {
                 ChronoUnit.DAYS.between(today, expiry)));
     }
 
-    private void validate(CreateVehicleCommand command) {
+    private void validate(Vehicle current, CreateVehicleCommand command) {
         if (!VALID_TYPES.contains(command.getVehicleType())) {
-            throw new IllegalArgumentException("Invalid vehicle type: " + command.getVehicleType());
+            throw new InvalidRequestException("Invalid vehicle type: " + command.getVehicleType());
         }
         if (!VALID_FUELS.contains(command.getFuelType())) {
-            throw new IllegalArgumentException("Invalid fuel type: " + command.getFuelType());
+            throw new InvalidRequestException("Invalid fuel type: " + command.getFuelType());
         }
         if (!VALID_STATUS.contains(command.getStatus())) {
-            throw new IllegalArgumentException("Invalid vehicle status: " + command.getStatus());
+            throw new InvalidRequestException("Invalid vehicle status: " + command.getStatus());
         }
+        Long currentId = current == null ? null : current.getId();
         vehicleRepository.findByRegistrationNumberIgnoreCase(command.getRegistrationNumber().trim())
-                .filter(existing -> !existing.getId().equals(command.getId()))
+                .filter(existing -> !existing.getId().equals(currentId))
                 .ifPresent(existing -> {
-                    throw new IllegalArgumentException(
+                    throw new InvalidRequestException(
                             "A vehicle with registration " + command.getRegistrationNumber() + " already exists");
                 });
     }

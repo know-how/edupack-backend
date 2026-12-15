@@ -10,4 +10,7 @@ public class CreateCountryCommand {
     @NotBlank(message = "Country name should be provided")
     private String name;
 
+    @NotBlank(message = "Country ISO code should be provided")
+    private String code;
+
 }

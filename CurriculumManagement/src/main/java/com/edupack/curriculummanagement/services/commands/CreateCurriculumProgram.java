@@ -4,7 +4,9 @@ import com.edupack.curriculummanagement.Models.Enums.StudyMode;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * @author knowhow
@@ -29,14 +31,16 @@ public class CreateCurriculumProgram {
     @NotBlank(message = "Program duration should be provided")
     private String duration;
 
-    @NotBlank(message = "Program school should be provided")
+    @Min(value = 1, message = "Program school should be provided")
     private long subDepartment;
 
-    @NotBlank(message = "Program study should be provided")
+    @NotNull(message = "Program study should be provided")
     private StudyMode studyMode;
 
     @NotBlank(message = "Program description should be provided")
     private String description;
+
+    private Long curriculumOutcome;
 
 }
  

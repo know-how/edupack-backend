@@ -6,7 +6,7 @@ import lombok.Data;
 
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.util.Date;
@@ -28,15 +28,15 @@ public class CreateAdmissionProgram {
 
 //    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    @NotBlank(message = "Opening date for applications should be provided")
+    @NotNull(message = "Opening date for applications should be provided")
     private LocalDate applicationStartDate;
 
 //    // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
-    @NotBlank(message = "Closing date for applications should be provided")
+    @NotNull(message = "Closing date for applications should be provided")
     private LocalDate applicationClosingDate;
 
-    @NotBlank(message = "Admission programme should be provided")
+    @NotNull(message = "Admission programme should be provided")
     private Long program;
 }
  

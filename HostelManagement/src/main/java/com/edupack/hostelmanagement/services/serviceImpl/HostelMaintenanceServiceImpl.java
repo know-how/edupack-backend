@@ -9,6 +9,7 @@ import com.edupack.hostelmanagement.services.HostelMaintenanceService;
 import com.edupack.hostelmanagement.services.commands.CreateHostelMaintenance;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 /**
  * @author knowhow
@@ -17,6 +18,7 @@ import lombok.val;
  * @Date 28/7/2023
  */
 @Slf4j
+@Service
 public class HostelMaintenanceServiceImpl extends DomainServiceImpl<HostelMaintenance, CreateHostelMaintenance,CreateHostelMaintenance> implements
         HostelMaintenanceService {
     /* Created by knowhow on 28/7/2023 */

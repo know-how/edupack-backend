@@ -1,5 +1,10 @@
 package com.edupack.utilities.ai;
 
+import com.edupack.utilities.ai.audit.AiInteractionAuditService;
+import com.edupack.utilities.ai.security.AiPiiRedactor;
+import com.edupack.utilities.ai.security.AiQuotaService;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -21,11 +26,21 @@ public class AiSearchService {
 
     private final AiProviderClient providerClient;
     private final AiProviderSettingsService settingsService;
+    private final AiInteractionAuditService auditService;
+    private final AiQuotaService quotaService;
+    private final AiPiiRedactor piiRedactor;
     private final Map<String, IndexedEntity> indexedEntities = new ConcurrentHashMap<>();
 
-    public AiSearchService(AiProviderClient providerClient, AiProviderSettingsService settingsService) {
+    public AiSearchService(AiProviderClient providerClient,
+                           AiProviderSettingsService settingsService,
+                           AiInteractionAuditService auditService,
+                           AiQuotaService quotaService,
+                           AiPiiRedactor piiRedactor) {
         this.providerClient = providerClient;
         this.settingsService = settingsService;
+        this.auditService = auditService;
+        this.quotaService = quotaService;
+        this.piiRedactor = piiRedactor;
     }
 
     public void updateProviderSettings(AiProviderSettingsRequest request) {
@@ -70,6 +85,39 @@ public class AiSearchService {
     }
 
     public ChatResponse chat(String question, int requestedLimit) {
+        quotaService.enforce(SecurityContextHolder.getContext().getAuthentication());
+        long startedAt = System.currentTimeMillis();
+        try {
+            ChatResponse response = doChat(question, requestedLimit);
+            auditService.record(new AiInteractionAuditService.Interaction(
+                    "SEARCH",
+                    actor(),
+                    question,
+                    response.answer(),
+                    response.provider(),
+                    response.model(),
+                    null,
+                    null,
+                    response.sources().size(),
+                    response.sources().isEmpty() ? 0.0 : response.sources().get(0).score(),
+                    System.currentTimeMillis() - startedAt,
+                    true,
+                    null));
+            return response;
+        } catch (RuntimeException exception) {
+            auditService.record(new AiInteractionAuditService.Interaction(
+                    "SEARCH",
+                    actor(),
+                    question,
+                    null, null, null, null, null, null, null,
+                    System.currentTimeMillis() - startedAt,
+                    false,
+                    exception.getMessage()));
+            throw exception;
+        }
+    }
+
+    private ChatResponse doChat(String question, int requestedLimit) {
         List<SearchResult> sources = search(question, requestedLimit);
         if (sources.isEmpty()) {
             return new ChatResponse(
@@ -82,15 +130,21 @@ public class AiSearchService {
 
         String context = sources.stream()
                 .map(source -> "[source " + source.id() + ", relevance " +
-                        String.format("%.3f", source.score()) + "] " + source.description())
+                        String.format("%.3f", source.score()) + "] " + piiRedactor.redact(source.description()))
                 .reduce((left, right) -> left + "\n\n" + right)
                 .orElse("");
         String answer = providerClient.complete(
                 GROUNDED_SYSTEM_PROMPT,
-                "Knowledge context:\n" + context + "\n\nQuestion:\n" + question
+                "Knowledge context:\n" + context + "\n\nQuestion:\n" + piiRedactor.redact(question)
         );
         AiProviderClient.ProviderStatus status = providerClient.status();
         return new ChatResponse(answer, status.provider(), status.chatModel(), sources);
+    }
+
+    private String actor() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication == null || authentication.getName() == null
+                ? "system" : authentication.getName();
     }
 
     private int normalizeLimit(int requestedLimit) {

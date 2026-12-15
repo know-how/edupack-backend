@@ -14,5 +14,8 @@ public class AuthenticationResponse {
     private String jwtToken;
     private String refreshToken;
     private String tokenType;
-
+    private boolean twoFactorRequired;
+    private String challengeToken;
+    private boolean mustChangePassword;
+    private boolean twoFactorSetupRequired;
 }

@@ -38,14 +38,10 @@ spring:
   flyway:
     enabled: true
   datasource:
-    username: postgres
-    password: knowledge
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:knowledge}
     driver-class-name: org.postgresql.Driver
-    #username: ${DB_USERNAME:postgres}
-    #password: ${DB_PASSWORD:}
-    #driver-class-name: org.postgresql.Driver
-    #url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:edupack}
-    url: jdbc:postgresql://${database-host}:${database-port}/edupack?reWriteBatchedInserts=true
+    url: jdbc:postgresql://${database-host:localhost}:${database-port:5432}/edupack?reWriteBatchedInserts=true&sslmode=disable
     hikari:
       connection-timeout: 30000
       validation-timeout: 5000

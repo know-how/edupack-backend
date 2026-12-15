@@ -12,4 +12,13 @@
     <artifactId>Utilities</artifactId>
     <version>1.0.0.RELEASE</version>
 
+    <dependencies>
+        <!-- PDF text extraction for AI document ingestion. -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>2.0.24</version>
+        </dependency>
+    </dependencies>
+
 </project>

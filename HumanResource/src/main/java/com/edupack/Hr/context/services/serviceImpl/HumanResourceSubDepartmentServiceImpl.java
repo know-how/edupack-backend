@@ -75,6 +75,8 @@ public class HumanResourceSubDepartmentServiceImpl extends DomainServiceImpl<Hum
             subDepartment.update(subDepartmentCommand);
 
             return humanResourceSubDepartmentRepository.save(subDepartment);
+        }catch (InvalidRequestException ex) {
+            throw ex;
         }catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);

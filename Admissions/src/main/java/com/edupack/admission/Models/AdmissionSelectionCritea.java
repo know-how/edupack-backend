@@ -21,8 +21,6 @@ import jakarta.persistence.Id;
 public class AdmissionSelectionCritea extends BaseEntity {
     /* Created by knowhow on 12/11/2022 */
 
-
-
     private String name;
 
     private String formula;

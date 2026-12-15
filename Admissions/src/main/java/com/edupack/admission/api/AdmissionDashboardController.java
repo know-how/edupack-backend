@@ -29,4 +29,9 @@ public class AdmissionDashboardController {
     public List<AdmissionDashboardService.ActivityItem> activity() {
         return dashboardService.activity();
     }
+
+    @GetMapping("/trend")
+    public List<AdmissionDashboardService.TrendPoint> trend() {
+        return dashboardService.trend();
+    }
 }

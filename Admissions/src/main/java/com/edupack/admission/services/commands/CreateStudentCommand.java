@@ -10,6 +10,7 @@ import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.util.Date;
@@ -36,7 +37,7 @@ public class CreateStudentCommand {
     @NotBlank(message = "Last name should be provided")
     private String lastname;
 
-    @NotBlank(message = "Gender should be provided")
+    @NotNull(message = "Gender should be provided")
     private Gender gender;
 
 
@@ -67,7 +68,7 @@ public class CreateStudentCommand {
     private String altcontact;
 
 
-    @NotBlank(message = "Date of application should be provided")
+    @NotNull(message = "Date of application should be provided")
     // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate applicationDate;

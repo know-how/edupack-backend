@@ -36,11 +36,19 @@ public class MainController {
     @GetMapping("/{filename}/{directory}")
     public ResponseEntity<byte[]> getResume(@PathVariable String filename , @PathVariable String directory) {
         try {
-            Path file = Paths.get(uploadDir + File.separator + directory,filename);
+            Path base = Paths.get(uploadDir).toAbsolutePath().normalize();
+            Path file = base.resolve(directory).resolve(filename).normalize();
+            if (!file.startsWith(base)) {
+                return ResponseEntity.notFound().build();
+            }
             byte[] contents = Files.readAllBytes(file);
+            String contentType = Files.probeContentType(file);
+            MediaType mediaType = contentType != null
+                    ? MediaType.parseMediaType(contentType)
+                    : MediaType.APPLICATION_OCTET_STREAM;
 
             return ResponseEntity.ok()
-                    .contentType(MediaType.APPLICATION_PDF) // Or determine type dynamically
+                    .contentType(mediaType)
                     .header("Content-Disposition", "inline; filename=\"" + filename + "\"")
                     .body(contents);
         } catch (IOException e) {

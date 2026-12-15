@@ -25,5 +25,11 @@ public class CreateStageCommand {
     private Boolean  enabled;
 
     private Integer priority;
+
+    private String description;
+
+    private String stageType;
+
+    private Boolean isFinal;
 }
  

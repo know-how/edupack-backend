@@ -10,23 +10,20 @@ import com.edupack.hostelmanagement.services.HostelRoomService;
 import com.edupack.hostelmanagement.services.commands.CreateHostelHistory;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
-/**
- * @author knowhow
- * @Project IntelliJ IDEA
- * @Package com.edupack.hostelmanagement.services.serviceImpl
- * @Date 28/7/2023
- */
 @Slf4j
-public class HostelHistoryServiceImpl extends DomainServiceImpl<HostelHistory, CreateHostelHistory,CreateHostelHistory>
-implements HostelHistoryService {
-    /* Created by knowhow on 28/7/2023 */
+@Service
+public class HostelHistoryServiceImpl extends DomainServiceImpl<HostelHistory, CreateHostelHistory, CreateHostelHistory>
+        implements HostelHistoryService {
 
     private final HostelHistoryRepository hostelHistoryRepository;
     private final HostelRoomService hostelRoomService;
     private final AdmissionStudentService admissionStudentService;
 
-    public HostelHistoryServiceImpl(HostelHistoryRepository hostelHistoryRepository, HostelRoomService hostelRoomService, AdmissionStudentService admissionStudentService) {
+    public HostelHistoryServiceImpl(HostelHistoryRepository hostelHistoryRepository,
+                                    HostelRoomService hostelRoomService,
+                                    AdmissionStudentService admissionStudentService) {
         super(hostelHistoryRepository);
         this.hostelHistoryRepository = hostelHistoryRepository;
         this.hostelRoomService = hostelRoomService;
@@ -35,28 +32,35 @@ implements HostelHistoryService {
 
     @Override
     public HostelHistory create(CreateHostelHistory createHostelHistory) {
-        try{
-          val student = admissionStudentService.findById(createHostelHistory.getStudent());
-          val room = hostelRoomService.findById(createHostelHistory.getRoom());
+        try {
+            val student = admissionStudentService.findById(createHostelHistory.getStudent());
+            val room = hostelRoomService.findById(createHostelHistory.getRoom());
             val history = HostelHistory.fromCommand(createHostelHistory);
             history.setRoom(room);
             history.setStudent(student);
             return hostelHistoryRepository.save(history);
-        }catch (Exception ex){
-            log.error("### Error message : {}", ex.getMessage());
-            log.error("### Error : ", ex);
-            throw new InvalidRequestException("Error creating record "+ ex);
+        } catch (Exception ex) {
+            log.error("### Error creating hostel history", ex);
+            throw new InvalidRequestException("Error creating record " + ex.getMessage());
         }
     }
 
     @Override
     public HostelHistory update(CreateHostelHistory updateHistory) {
-        return null;
+        HostelHistory history = findById(updateHistory.getId());
+        history.setCheckInDate(updateHistory.getCheckInDate());
+        history.setCheckOutDate(updateHistory.getCheckOutDate());
+        if (updateHistory.getRoom() > 0) {
+            history.setRoom(hostelRoomService.findById(updateHistory.getRoom()));
+        }
+        if (updateHistory.getStudent() > 0) {
+            history.setStudent(admissionStudentService.findById(updateHistory.getStudent()));
+        }
+        return hostelHistoryRepository.save(history);
     }
 
     @Override
     protected Class<HostelHistory> getEntityClass() {
-        return null;
+        return HostelHistory.class;
     }
 }
- 

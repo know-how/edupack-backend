@@ -48,6 +48,9 @@ public class JournalEntry extends BaseEntity {
     @Column(name = "source_document_id")
     private Long sourceDocumentId;
 
+    @Column(name = "fiscal_period_id")
+    private Long fiscalPeriodId;
+
     // @JsonIgnore: lazy self-reference; only populated by future reversal workflows
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)

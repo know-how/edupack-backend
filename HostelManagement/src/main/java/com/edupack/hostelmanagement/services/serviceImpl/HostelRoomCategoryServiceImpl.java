@@ -8,6 +8,7 @@ import com.edupack.hostelmanagement.services.HostelRoomCategoryService;
 import com.edupack.hostelmanagement.services.commands.CreateHostelRoomCategory;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.stereotype.Service;
 
 /**
  * @author knowhow
@@ -16,6 +17,7 @@ import lombok.val;
  * @Date 28/7/2023
  */
 @Slf4j
+@Service
 public class HostelRoomCategoryServiceImpl extends DomainServiceImpl<HostelRoomCategory, CreateHostelRoomCategory,CreateHostelRoomCategory> implements
         HostelRoomCategoryService {
     /* Created by knowhow on 28/7/2023 */
@@ -63,7 +65,7 @@ public class HostelRoomCategoryServiceImpl extends DomainServiceImpl<HostelRoomC
 
     @Override
     protected Class<HostelRoomCategory> getEntityClass() {
-        return null;
+        return HostelRoomCategory.class;
     }
 }
  

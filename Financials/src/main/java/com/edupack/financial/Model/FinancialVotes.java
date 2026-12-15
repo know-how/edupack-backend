@@ -22,8 +22,6 @@ public class FinancialVotes extends BaseEntity {
     @Column(unique=true, nullable = false)
     private String voteCode;
 
-    private String promun_vote_code;
-
 //    @DefaultValue("active")
     private String status;
 

@@ -46,6 +46,19 @@ public class AdmissionStudent extends BaseEntity implements UserSource {
     @Enumerated(EnumType.STRING)
     private ApplictionProgress applicationStatus;
 
+    private String applicationCode;
+
+    private String pipelineStatus;
+
+    @ManyToOne
+    private AdmissionProgram program;
+
+    @ManyToOne
+    private AdmissionSession session;
+
+    @ManyToOne
+    private AdmissionStage stage;
+
     private String physicalAddress;
     private String contact;
     private String altcontact;
@@ -64,6 +77,7 @@ public class AdmissionStudent extends BaseEntity implements UserSource {
             return null;
         }
         AdmissionStudent admissionStudent = new AdmissionStudent();
+        admissionStudent.update(createStudentCommand);
 
         return admissionStudent;
     }

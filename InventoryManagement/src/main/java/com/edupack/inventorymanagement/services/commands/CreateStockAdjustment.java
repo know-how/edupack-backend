@@ -5,7 +5,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
-import java.util.Date;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 /**
  * @author knowhow
@@ -18,16 +19,17 @@ public class CreateStockAdjustment {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Adjustment type should be provided")
+    @NotNull(message = "Adjustment type should be provided")
     private AdjumentType adjustmentType;
 
-    @NotBlank(message = "Warehouse should be provided")
+    @NotNull(message = "Warehouse should be provided")
     private Long warehouse;
 
-    @NotBlank(message = "Item sholud be provided")
+    @NotNull(message = "Item should be provided")
     private Long product;
 
-    @NotBlank(message = "Adjustment quantity should be provided")
+    @NotNull(message = "Adjustment quantity should be provided")
+    @Positive(message = "Adjustment quantity must be greater than zero")
     private Integer quantityAdjustment;
 
     @NotBlank(message = "Reason should be provided")

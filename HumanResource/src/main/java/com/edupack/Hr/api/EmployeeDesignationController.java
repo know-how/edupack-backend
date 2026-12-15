@@ -44,7 +44,7 @@ public class EmployeeDesignationController {
         return humanResourceDesignationService.create(createDesignation);
     }
 
-    @PostMapping("/update-designation/{designationId}")
+    @PutMapping("/update-designation/{designationId}")
     @Operation(summary = "Update Designation")
     public HumanResourceDesignation updateGrade(@RequestBody CreateDesignation updateDesignationContext, @PathVariable long designationId) {
         updateDesignationContext.setId(designationId);

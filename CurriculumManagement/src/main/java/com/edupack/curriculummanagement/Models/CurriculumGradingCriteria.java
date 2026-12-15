@@ -2,6 +2,7 @@ package com.edupack.curriculummanagement.Models;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumGradingCriteria;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 import jakarta.persistence.*;
@@ -31,6 +32,7 @@ public class CurriculumGradingCriteria extends BaseEntity {
     private Integer weight;
 
     @OneToMany(mappedBy = "gradingCriteria")
+    @JsonIgnore
     private List<CurriculumRubic> rubrics;
 
     public static CurriculumGradingCriteria fromCommand(CreateCurriculumGradingCriteria createCurriculumGradingCriteria){

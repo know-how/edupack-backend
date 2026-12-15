@@ -3,7 +3,8 @@ package com.edupack.admission.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.util.Date;
@@ -22,16 +23,16 @@ public class CreateAcademicYear {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Academic year should be provided")
+    @NotNull(message = "Academic year should be provided")
     private LocalDate year;
 
-    @NotBlank(message = "Please Select semester")
+    @Min(value = 1, message = "Please Select semester")
     private long semester;
 
-    @NotBlank(message = "Please Select when semester start")
+    @NotNull(message = "Please Select when semester start")
     private LocalDate semester_start;
 
-    @NotBlank(message = "Please Select when semester ends")
+    @NotNull(message = "Please Select when semester ends")
     private LocalDate semester_end;
 }
  

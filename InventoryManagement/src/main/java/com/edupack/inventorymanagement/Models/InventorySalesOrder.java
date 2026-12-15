@@ -53,6 +53,6 @@ public class InventorySalesOrder extends BaseEntity {
         this.setSalesOrderNumber(updateSalesOrder.getSalesOrderNumber());
         this.setExpectedShippingDate(updateSalesOrder.getExpectedShippingDate());
         this.setOrderDate(updateSalesOrder.getOrderDate());
-        this.setStatus(updateSalesOrder.getStatus());
+        this.setStatus(updateSalesOrder.getStatus() != null ? updateSalesOrder.getStatus() : Status.PENNDING);
     }
 }

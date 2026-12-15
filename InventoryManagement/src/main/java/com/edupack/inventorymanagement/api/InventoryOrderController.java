@@ -43,6 +43,7 @@ public class InventoryOrderController {
     public ResponseEntity<InventoryPurchaseOrder> updatePurchaseOrder(
             @PathVariable Long id,
             @Valid @RequestBody CreatePurchaseOrder updatePurchaseOrder) {
+        updatePurchaseOrder.setId(id);
         InventoryPurchaseOrder order = purchaseOrderService.update(updatePurchaseOrder);
         return ResponseEntity.ok(order);
     }
@@ -82,6 +83,7 @@ public class InventoryOrderController {
     public ResponseEntity<InventorySalesOrder> updateSalesOrder(
             @PathVariable Long id,
             @Valid @RequestBody CreateSalesOrder updateSalesOrder) {
+        updateSalesOrder.setId(id);
         InventorySalesOrder order = salesOrderService.update(updateSalesOrder);
         return ResponseEntity.ok(order);
     }

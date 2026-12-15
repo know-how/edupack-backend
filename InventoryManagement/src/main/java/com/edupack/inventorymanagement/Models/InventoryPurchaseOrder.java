@@ -46,7 +46,10 @@ public class InventoryPurchaseOrder extends BaseEntity{
 
     public void update(CreatePurchaseOrder updatePurchaseOrder){
         this.setPurchaseOrderNumber(updatePurchaseOrder.getPurchaseOrderNumber());
+        this.setSupplierCode(updatePurchaseOrder.getSupplierCode());
+        this.setSupplierName(updatePurchaseOrder.getSupplierName());
         this.setExpectedDeliveryDate(updatePurchaseOrder.getExpectedDeliveryDate());
         this.setOrderDate(updatePurchaseOrder.getOrderDate());
+        this.setStatus(updatePurchaseOrder.getStatus());
     }
 }

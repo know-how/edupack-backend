@@ -11,6 +11,16 @@ public interface LedgerAccountRepository extends JpaRepository<LedgerAccount, Lo
 
     Optional<LedgerAccount> findByAccountNumberAndFiscalYearId(String accountNumber, Long fiscalYearId);
 
+    Optional<LedgerAccount> findByIdAndDeletedFalse(Long id);
+
+    List<LedgerAccount> findByFiscalYearIdAndDeletedFalseOrderByAccountNumberAsc(Long fiscalYearId);
+
+    List<LedgerAccount> findByAccountNumberAndDeletedFalse(String accountNumber);
+
+    List<LedgerAccount> findByDeletedFalseOrderByAccountNumberAsc();
+
+    boolean existsByAccountNumberAndFiscalYearId(String accountNumber, Long fiscalYearId);
+
     @Query("select coalesce(sum(l.currentBalance), 0) from LedgerAccount l")
     java.math.BigDecimal sumCurrentBalances();
 

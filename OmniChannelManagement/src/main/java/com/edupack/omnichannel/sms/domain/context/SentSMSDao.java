@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.Optional;
 
-interface SentSMSDao extends BaseDao<SentSMS> {
+public interface SentSMSDao extends BaseDao<SentSMS> {
 
     Page<SentSMS> findByDeliveryStatus(SMSStatus deliveryStatus, Pageable pageable);
 

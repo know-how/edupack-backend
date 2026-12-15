@@ -9,7 +9,7 @@ import java.util.Optional;
  * @created 24/09/2022 - 08:54
  * @project edupack-gateway
  */
-interface SMSChargeDao extends BaseDao<SMSCharge> {
+public interface SMSChargeDao extends BaseDao<SMSCharge> {
 
     Optional<SMSCharge> findByCurrency_Code(String currencyCode);
 

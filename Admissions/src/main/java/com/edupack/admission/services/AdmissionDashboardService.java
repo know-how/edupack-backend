@@ -13,7 +13,12 @@ public interface AdmissionDashboardService {
 
     List<ActivityItem> activity();
 
+    List<TrendPoint> trend();
+
     record DashboardMetrics(long totalApplicants, long underReview, long interviewsScheduled, long offersSent) {
+    }
+
+    record TrendPoint(String label, long count) {
     }
 
     record FunnelStage(String stage, long count, long percent) {

@@ -27,5 +27,7 @@ public class CreateHostel {
     @NotBlank(message = "Total rooms should be provided")
     private int total_rooms;
 
+    private String wardenName;
+
 }
  

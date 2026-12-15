@@ -25,7 +25,7 @@ public class CurriculumCourse extends BaseEntity {
     @ManyToOne(optional = false)
     private CurriculumProgram curriculumProgram;
 
-    @OneToOne
+    @ManyToOne
     private CurriculumOutcome curriculumOutcome;
 
 //    @ManyToMany

@@ -19,7 +19,11 @@ import jakarta.persistence.*;
 public class AdmissionStage  extends Stages {
     /* Created by knowhow on 9/11/2022 */
 
+    private String description;
 
+    private String stageType;
+
+    private Boolean isFinal;
 
     public static AdmissionStage fromCommand(CreateStageCommand createStageCommand){
         if (createStageCommand == null) {
@@ -35,6 +39,9 @@ public class AdmissionStage  extends Stages {
     public void update(CreateStageCommand updateStageCommand) {
         this.setName(updateStageCommand.getName());
         this.setPriority(updateStageCommand.getPriority());
+        this.setDescription(updateStageCommand.getDescription());
+        this.setStageType(updateStageCommand.getStageType());
+        this.setIsFinal(updateStageCommand.getIsFinal());
     }
 }
  

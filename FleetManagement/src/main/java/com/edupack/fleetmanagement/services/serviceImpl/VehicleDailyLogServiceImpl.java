@@ -1,5 +1,6 @@
 package com.edupack.fleetmanagement.services.serviceImpl;
 
+import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.fleetmanagement.Model.Vehicle;
 import com.edupack.fleetmanagement.Model.VehicleDailyLog;
@@ -55,7 +56,7 @@ public class VehicleDailyLogServiceImpl implements VehicleDailyLogService {
 
     @Override
     public VehicleDailyLog findById(Long id) {
-        return logRepository.findById(id)
+        return logRepository.findByIdAndDeletedFalse(id)
                 .orElseThrow(() -> new RecordNotFoundException("Daily log not found with id: " + id));
     }
 
@@ -86,10 +87,11 @@ public class VehicleDailyLogServiceImpl implements VehicleDailyLogService {
 
     private void applyCommand(VehicleDailyLog log, CreateVehicleDailyLogCommand command) {
         Vehicle vehicle = vehicleRepository.findById(command.getVehicleId())
+                .filter(found -> !found.isDeleted())
                 .orElseThrow(() -> new RecordNotFoundException("Vehicle not found with id: " + command.getVehicleId()));
         if (command.getEndOdometer() != null && command.getStartOdometer() != null
                 && command.getEndOdometer() < command.getStartOdometer()) {
-            throw new IllegalArgumentException("End odometer cannot be less than start odometer");
+            throw new InvalidRequestException("End odometer cannot be less than start odometer");
         }
         log.setLogDate(command.getLogDate());
         log.setVehicle(vehicle);
@@ -103,9 +105,18 @@ public class VehicleDailyLogServiceImpl implements VehicleDailyLogService {
         log.setTripPurpose(command.getTripPurpose());
         if (command.getRequestId() != null) {
             VehicleRequest request = requestRepository.findById(command.getRequestId())
-                    .orElseThrow(() -> new RecordNotFoundException(
+                    .filter(found -> !found.isDeleted())
+                    .orElseThrow(() -> new InvalidRequestException(
                             "Vehicle request not found with id: " + command.getRequestId()));
+            if (request.getVehicle() != null
+                    && !request.getVehicle().getId().equals(vehicle.getId())) {
+                throw new InvalidRequestException(
+                        "Daily log vehicle does not match the vehicle assigned to request "
+                                + request.getRequestReference());
+            }
             log.setRequest(request);
+        } else {
+            log.setRequest(null);
         }
     }
 

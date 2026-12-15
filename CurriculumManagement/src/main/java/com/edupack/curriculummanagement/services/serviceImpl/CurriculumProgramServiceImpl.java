@@ -2,7 +2,9 @@ package com.edupack.curriculummanagement.services.serviceImpl;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
+import com.edupack.curriculummanagement.Models.CurriculumOutcome;
 import com.edupack.curriculummanagement.Models.CurriculumProgram;
+import com.edupack.curriculummanagement.Repositories.CurriculumOutcomeRepository;
 import com.edupack.curriculummanagement.Repositories.CurriculumProgramRepository;
 import com.edupack.curriculummanagement.services.CurriculumProgramService;
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumProgram;
@@ -26,13 +28,16 @@ public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumPr
 
 //    @Autowired
     private final CurriculumProgramRepository curriculumProgramRepository;
+    private final CurriculumOutcomeRepository curriculumOutcomeRepository;
     private final HumanResourceSubDepartmentService humanResourceSubDepartmentService;
 
     public CurriculumProgramServiceImpl(CurriculumProgramRepository curriculumProgramRepository,
+                                        CurriculumOutcomeRepository curriculumOutcomeRepository,
                                         HumanResourceSubDepartmentService humanResourceSubDepartmentService
     ) {
         super(curriculumProgramRepository);
         this.curriculumProgramRepository = curriculumProgramRepository;
+        this.curriculumOutcomeRepository = curriculumOutcomeRepository;
         this.humanResourceSubDepartmentService = humanResourceSubDepartmentService;
     }
 
@@ -50,6 +55,8 @@ public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumPr
             val program = CurriculumProgram.fromCommand(createCurriculumProgram);
 
             program.setSubDepartment(sub_department);
+            program.setStudyMode(createCurriculumProgram.getStudyMode());
+            applyOutcome(program, createCurriculumProgram.getCurriculumOutcome());
 
             return curriculumProgramRepository.save(program);
         }catch (Exception ex) {
@@ -73,10 +80,14 @@ public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumPr
             }
 
             val program = findById(updateProgramCommand.getId());
+            val sub_department = humanResourceSubDepartmentService.findById(updateProgramCommand.getSubDepartment());
 
             program.update(updateProgramCommand);
+            program.setSubDepartment(sub_department);
+            program.setStudyMode(updateProgramCommand.getStudyMode());
+            applyOutcome(program, updateProgramCommand.getCurriculumOutcome());
 
-            return program;
+            return curriculumProgramRepository.save(program);
         }catch(Exception ex){
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);
@@ -87,6 +98,16 @@ public class CurriculumProgramServiceImpl extends DomainServiceImpl<CurriculumPr
     @Override
     protected Class<CurriculumProgram> getEntityClass() {
         return null;
+    }
+
+    private void applyOutcome(CurriculumProgram program, Long outcomeId) {
+        if (outcomeId == null) {
+            program.setCurriculumOutcome(null);
+            return;
+        }
+        CurriculumOutcome outcome = curriculumOutcomeRepository.findById(outcomeId)
+                .orElseThrow(() -> new InvalidRequestException("Curriculum outcome " + outcomeId + " does not exist"));
+        program.setCurriculumOutcome(outcome);
     }
 }
  

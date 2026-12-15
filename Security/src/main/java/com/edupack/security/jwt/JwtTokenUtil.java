@@ -75,6 +75,15 @@ public class JwtTokenUtil implements Serializable {
         return decodedJWT.getSubject();
     }
 
+    public String extractJti(String token) {
+        DecodedJWT decodedJWT = decodeToken(token);
+        return decodedJWT.getId();
+    }
+
+    public Date extractExpirationDate(String token) {
+        return extractExpiration(token);
+    }
+
     public boolean isTokenValid(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));

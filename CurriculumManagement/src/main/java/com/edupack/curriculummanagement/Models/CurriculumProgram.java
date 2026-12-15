@@ -27,7 +27,7 @@ public class CurriculumProgram extends BaseEntity {
     @Column(unique=true, nullable = false)
     private String code;
 
-    @OneToOne
+    @ManyToOne
     private CurriculumOutcome curriculumOutcome;
 
     private String duration;

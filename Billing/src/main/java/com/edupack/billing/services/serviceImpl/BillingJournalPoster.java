@@ -52,11 +52,11 @@ public class BillingJournalPoster {
 
         List<PostJournalLine> legs = new ArrayList<>();
         legs.add(leg(AR_ACCOUNT_NUMBER, fiscalYearId, invoice.getTotalAmount(), BigDecimal.ZERO,
-                "Invoice " + invoice.getInvoiceNumber() + " receivable"));
+                "Invoice " + invoice.getInvoiceNumber() + " receivable", invoice.getCurrency()));
         for (InvoiceLine line : lines) {
             Long revenueAccountId = resolveRevenueAccount(line, fiscalYearId);
             legs.add(legByAccountId(revenueAccountId, fiscalYearId, BigDecimal.ZERO, line.getLineAmount(),
-                    line.getDescription()));
+                    line.getDescription(), invoice.getCurrency()));
         }
         command.setLines(legs);
         return postingService.post(command);
@@ -128,20 +128,31 @@ public class BillingJournalPoster {
 
     private PostJournalLine leg(String accountNumber, Long fiscalYearId,
                                 BigDecimal debit, BigDecimal credit, String narration) {
+        return leg(accountNumber, fiscalYearId, debit, credit, narration, null);
+    }
+
+    private PostJournalLine leg(String accountNumber, Long fiscalYearId,
+                                BigDecimal debit, BigDecimal credit, String narration, String currency) {
         Long accountId = ledgerAccountRepository.findByAccountNumberAndFiscalYearId(accountNumber, fiscalYearId)
                 .map(a -> a.getId())
                 .orElseThrow(() -> new InvalidRequestException("Ledger account " + accountNumber
                         + " not found for fiscal year " + fiscalYearId));
-        return legByAccountId(accountId, fiscalYearId, debit, credit, narration);
+        return legByAccountId(accountId, fiscalYearId, debit, credit, narration, currency);
     }
 
     private PostJournalLine legByAccountId(Long accountId, Long fiscalYearId,
                                            BigDecimal debit, BigDecimal credit, String narration) {
+        return legByAccountId(accountId, fiscalYearId, debit, credit, narration, null);
+    }
+
+    private PostJournalLine legByAccountId(Long accountId, Long fiscalYearId,
+                                           BigDecimal debit, BigDecimal credit, String narration, String currency) {
         PostJournalLine leg = new PostJournalLine();
         leg.setLedgerAccountId(accountId);
         leg.setDebitAmount(debit);
         leg.setCreditAmount(credit);
         leg.setNarration(narration);
+        leg.setCurrency(currency);
         return leg;
     }
 

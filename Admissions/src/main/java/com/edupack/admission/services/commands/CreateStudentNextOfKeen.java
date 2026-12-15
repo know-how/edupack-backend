@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * @author knowhow
@@ -22,7 +23,7 @@ public class CreateStudentNextOfKeen {
     @NotBlank(message = "Fullname should be provided")
     private String fullname;
 
-    @NotBlank(message = "Gender should be provided")
+    @NotNull(message = "Gender should be provided")
     private Gender gender;
 
     @NotBlank(message = "Gender should be provided")

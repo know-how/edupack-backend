@@ -25,8 +25,6 @@ import java.util.List;
 public class AdmissionAcademicYear  extends BaseEntity {
     /* Created by knowhow on 12/11/2022 */
 
-
-
     @Column(nullable = false)
     // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
@@ -54,7 +52,7 @@ public class AdmissionAcademicYear  extends BaseEntity {
 
     }
 
-    private void update(CreateAcademicYear updateAcademicYear) {
+    public void update(CreateAcademicYear updateAcademicYear) {
         this.setYear(updateAcademicYear.getYear());
         this.setSemesterStart(updateAcademicYear.getSemester_start());
         this.setSemesterEnd(updateAcademicYear.getSemester_end());

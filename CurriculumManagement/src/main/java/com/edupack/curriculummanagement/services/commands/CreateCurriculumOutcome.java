@@ -19,4 +19,5 @@ public class CreateCurriculumOutcome {
     private String level;
     private String assessmentMethod;
     private Long category;
+    private Long gradingCriteria;
 }

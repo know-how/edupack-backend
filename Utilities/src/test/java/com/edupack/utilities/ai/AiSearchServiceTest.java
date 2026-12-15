@@ -1,5 +1,9 @@
 package com.edupack.utilities.ai;
 
+import com.edupack.utilities.ai.audit.AiInteractionAuditService;
+import com.edupack.utilities.ai.security.AiPiiRedactor;
+import com.edupack.utilities.ai.security.AiQuotaService;
+import com.edupack.utilities.ai.security.AiSecurityProperties;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -11,7 +15,11 @@ class AiSearchServiceTest {
 
     private final AiProviderClient providerClient = mock(AiProviderClient.class);
     private final AiProviderSettingsService settingsService = mock(AiProviderSettingsService.class);
-    private final AiSearchService service = new AiSearchService(providerClient, settingsService);
+    private final AiInteractionAuditService auditService = mock(AiInteractionAuditService.class);
+    private final AiQuotaService quotaService = mock(AiQuotaService.class);
+    private final AiPiiRedactor piiRedactor = new AiPiiRedactor(new AiSecurityProperties());
+    private final AiSearchService service =
+            new AiSearchService(providerClient, settingsService, auditService, quotaService, piiRedactor);
 
     @Test
     void searchRanksIndexedKnowledgeByEmbeddingSimilarity() {

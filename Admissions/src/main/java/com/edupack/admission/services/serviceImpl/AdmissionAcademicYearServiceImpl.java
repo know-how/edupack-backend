@@ -9,12 +9,9 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.admission.services.AdmissionAcademicYearService;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
-import static com.edupack.commons.validations.Validations.validate;
 
 /**
  * @author knowhow
@@ -38,38 +35,49 @@ public class AdmissionAcademicYearServiceImpl extends DomainServiceImpl<Admissio
 
     @Override
     public AdmissionAcademicYear create(CreateAcademicYear createAcademicYear) {
-        validate(createAcademicYear);
-        val semester = admissionSemesterRepository.getReferenceById(createAcademicYear.getSemester());
-        if(admissionAcademicYearRepository.existsByYearAndSemester_Id(createAcademicYear.getYear(),createAcademicYear.getSemester())){
-            throw new InvalidRequestException("Academic year with same semester exists");
-        }
+        validateAcademicYear(createAcademicYear);
+        AdmissionSemester semester = resolveSemester(createAcademicYear.getSemester());
 
-        val academicYear = AdmissionAcademicYear.fromCommand(createAcademicYear);
+        AdmissionAcademicYear academicYear = AdmissionAcademicYear.fromCommand(createAcademicYear);
+        academicYear.setSemester(List.of(semester));
 
-        academicYear.setSemester((List<AdmissionSemester>) semester);
-
-        return academicYear;
+        return admissionAcademicYearRepository.save(academicYear);
     }
 
     @Override
     public AdmissionAcademicYear update(CreateAcademicYear createAcademicYear) {
-        validate(createAcademicYear);
-        val semester = admissionSemesterRepository.getReferenceById(createAcademicYear.getSemester());
-        if(admissionAcademicYearRepository.existsByYearAndSemester_Id(createAcademicYear.getYear(),createAcademicYear.getSemester())){
-            throw new InvalidRequestException("Academic year with same semester exists");
+        validateAcademicYear(createAcademicYear);
+        if (createAcademicYear.getId() == null) {
+            throw new InvalidRequestException("Academic year id should be provided");
         }
+        AdmissionSemester semester = resolveSemester(createAcademicYear.getSemester());
 
-        val academicYear = findById(createAcademicYear.getId());
+        AdmissionAcademicYear academicYear = findById(createAcademicYear.getId());
+        academicYear.update(createAcademicYear);
+        academicYear.setSemester(List.of(semester));
 
-        academicYear.setSemester((List<AdmissionSemester>) semester);
-
-        return academicYear;
+        return admissionAcademicYearRepository.save(academicYear);
     }
 
     @Override
     protected Class<AdmissionAcademicYear> getEntityClass() {
-        return null;
+        return AdmissionAcademicYear.class;
     }
-    /* Created by knowhow on 12/11/2022 */
+
+    private void validateAcademicYear(CreateAcademicYear createAcademicYear) {
+        if (createAcademicYear.getYear() == null) {
+            throw new InvalidRequestException("Academic year should be provided");
+        }
+        if (createAcademicYear.getSemester() <= 0) {
+            throw new InvalidRequestException("Please select a semester");
+        }
+        if (createAcademicYear.getSemester_start() == null || createAcademicYear.getSemester_end() == null) {
+            throw new InvalidRequestException("Semester start and end dates should be provided");
+        }
+    }
+
+    private AdmissionSemester resolveSemester(long semesterId) {
+        return admissionSemesterRepository.findById(semesterId)
+                .orElseThrow(() -> new InvalidRequestException("Semester " + semesterId + " does not exist"));
+    }
 }
- 

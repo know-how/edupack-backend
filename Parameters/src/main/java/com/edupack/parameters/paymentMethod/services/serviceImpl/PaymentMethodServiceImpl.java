@@ -30,13 +30,13 @@ public class PaymentMethodServiceImpl extends DomainServiceImpl<PaymentMethod,Cr
 
     @Override
     protected Class<PaymentMethod> getEntityClass() {
-        return null;
+        return PaymentMethod.class;
     }
 
     @Override
     public PaymentMethod create(CreatePaymentMethod createPaymentMethod) {
         try{
-            val currency = systemCurrencyRepository.findById(createPaymentMethod.getId())
+            val currency = systemCurrencyRepository.findById(createPaymentMethod.getCurrency())
                     .orElseThrow(()->new InvalidRequestException("Currency not found"));
             val paymentMethod = PaymentMethod.fromCommand(createPaymentMethod);
             paymentMethod.setSystemCurrency(currency);
@@ -49,9 +49,10 @@ public class PaymentMethodServiceImpl extends DomainServiceImpl<PaymentMethod,Cr
     @Override
     public PaymentMethod update(CreatePaymentMethod createPaymentMethod) {
         try{
-            val currency = systemCurrencyRepository.findById(createPaymentMethod.getId())
+            val currency = systemCurrencyRepository.findById(createPaymentMethod.getCurrency())
                     .orElseThrow(()->new InvalidRequestException("Currency not found"));
             val paymentMethod = findById(createPaymentMethod.getId());
+            paymentMethod.update(createPaymentMethod);
             paymentMethod.setSystemCurrency(currency);
             return paymentMethodRepository.save(paymentMethod);
         } catch (RuntimeException e) {

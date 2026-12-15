@@ -5,6 +5,9 @@ import com.edupack.parameters.currency.context.Models.SystemCurrency;
 import com.edupack.parameters.currency.context.services.CurrencyService;
 import com.edupack.parameters.currency.context.services.commands.CreateSystemCurrencyCommand;
 import com.edupack.parameters.currency.context.services.commands.UpdateCurrencyCommand;
+import com.edupack.parameters.currency.context.exchange.CreateCurrencyExchangeRateCommand;
+import com.edupack.parameters.currency.context.exchange.CurrencyExchangeRateService;
+import com.edupack.parameters.currency.context.exchange.CurrencyExchangeRateService.ExchangeRateView;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -27,6 +30,7 @@ import java.util.Collection;
 public class CurrencyRestController {
     
     private final CurrencyService currencyService;
+    private final CurrencyExchangeRateService exchangeRateService;
 
     @GetMapping("/all-currencies-pageable")
     @Operation(summary = "Get Currencies")
@@ -63,6 +67,31 @@ public class CurrencyRestController {
     @Operation(summary = "Get a System Currency by code")
     public SystemCurrency getSystemCurrency(@RequestParam String currencyCode) {
         return currencyService.findByCode(currencyCode);
+    }
+
+    @GetMapping("/currencies/{currencyId}/exchange-rates")
+    @Operation(summary = "Get the exchange-rate history for a currency")
+    public Collection<ExchangeRateView> getExchangeRates(@PathVariable long currencyId) {
+        return exchangeRateService.findRates(currencyId);
+    }
+
+    @PostMapping("/currencies/{currencyId}/exchange-rates")
+    @Operation(summary = "Record a new exchange-rate version for a currency")
+    public ExchangeRateView createExchangeRate(@PathVariable long currencyId,
+                                               @RequestBody CreateCurrencyExchangeRateCommand command) {
+        return exchangeRateService.addRate(currencyId, command);
+    }
+
+    @GetMapping("/currencies/{currencyId}/exchange-rate")
+    @Operation(summary = "Resolve the exchange-rate version effective on a date")
+    public CurrencyExchangeRateService.ExchangeRateSnapshot getExchangeRate(
+            @PathVariable long currencyId,
+            @RequestParam(required = false) String date) {
+        SystemCurrency currency = currencyService.findById(currencyId);
+        java.time.LocalDate effectiveOn = date == null || date.isBlank()
+                ? java.time.LocalDate.now()
+                : java.time.LocalDate.parse(date);
+        return exchangeRateService.resolve(currency.getCode(), effectiveOn);
     }
 
     @PostMapping("/create-currency")

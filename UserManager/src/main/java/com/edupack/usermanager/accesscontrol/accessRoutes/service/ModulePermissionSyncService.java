@@ -48,7 +48,10 @@ public class ModulePermissionSyncService {
     private static final Set<String> ADMIN_AUTHORITIES = Set.of("ROLE_ADMIN", "ADMIN");
     private static final String ADMIN_GROUP = "ADMIN";
     private static final Set<String> PUBLIC_CATALOGUE_PATHS = Set.of(
-            "/v1/access-control/functions"
+            "/v1/access-control/functions",
+            "/v1/user/my-profile",
+            "/v1/user/update-my-account/my-account",
+            "/v1/system-modules/visibility"
     );
     private static final List<String> PROTECTED_PREFIXES = List.of("/v1/", "/api/");
 
@@ -74,13 +77,15 @@ public class ModulePermissionSyncService {
     public record SyncResult(int modules, int routes, int skipped) {
     }
 
-    public record RouteView(long id, String name, String method, String path, String functionName) {
+    public record RouteView(long id, String name, String method, String path, String functionName,
+                            String status, boolean enabled) {
     }
 
     public record ModuleRoutes(String module, List<RouteView> routes) {
     }
 
-    public record RouteFunction(String module, String method, String path, String name, String functionName) {
+    public record RouteFunction(String module, String method, String path, String name, String functionName,
+                                String status, boolean enabled) {
     }
 
     private record IndexedFunction(DiscoveredFunction function, String pattern, boolean anyMethod) {
@@ -109,7 +114,8 @@ public class ModulePermissionSyncService {
                         .thenComparing(Route::getMethod))
                 .map(route -> new RouteFunction(moduleNameOf(route), route.getMethod(),
                         route.getPath(), route.getName(),
-                        functionNames.getOrDefault(routeKey(route), route.getName())))
+                        functionNames.getOrDefault(routeKey(route), route.getName()),
+                        route.getStatus(), route.isEnabled()))
                 .toList();
     }
 
@@ -128,7 +134,8 @@ public class ModulePermissionSyncService {
                     byModule.computeIfAbsent(module, key -> new ArrayList<>())
                             .add(new RouteView(route.getId(), route.getName(),
                                     route.getMethod(), route.getPath(),
-                                    functionNames.getOrDefault(routeKey(route), route.getName())));
+                                    functionNames.getOrDefault(routeKey(route), route.getName()),
+                                    route.getStatus(), route.isEnabled()));
                 });
         return byModule.entrySet().stream()
                 .map(entry -> new ModuleRoutes(entry.getKey(), entry.getValue()))

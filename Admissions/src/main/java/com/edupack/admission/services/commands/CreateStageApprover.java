@@ -3,7 +3,7 @@ package com.edupack.admission.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Min;
 
 /**
  * @author knowhow
@@ -18,10 +18,10 @@ public class CreateStageApprover {
     @JsonIgnore
     private long id;
 
-    @NotBlank(message = "Stage should be provided")
+    @Min(value = 1, message = "Stage should be provided")
     private long stage;
 
-    @NotBlank(message = "Approver should be provided")
+    @Min(value = 1, message = "Approver should be provided")
     private long employee;
 }
  

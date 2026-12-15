@@ -1,6 +1,8 @@
 package com.edupack.commons.exceptions;
 
 import com.edupack.utilities.ai.AiProviderException;
+import com.edupack.utilities.ai.security.AiQuotaExceededException;
+import com.edupack.utilities.ai.tools.AiToolAccessDeniedException;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
@@ -57,6 +59,18 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleAiProviderFailure(AiProviderException ex) {
         log.error("AI provider request failed: {}", ex.getMessage());
         return buildResponse(HttpStatus.BAD_GATEWAY, ex.getMessage());
+    }
+
+    @ExceptionHandler(AiToolAccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAiToolAccessDenied(AiToolAccessDeniedException ex) {
+        log.warn("AI tool access denied: {}", ex.getMessage());
+        return buildResponse(HttpStatus.FORBIDDEN, ex.getMessage());
+    }
+
+    @ExceptionHandler(AiQuotaExceededException.class)
+    public ResponseEntity<ErrorResponse> handleAiQuotaExceeded(AiQuotaExceededException ex) {
+        log.warn("AI quota exceeded: {}", ex.getMessage());
+        return buildResponse(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
     }
 
     @ExceptionHandler(Exception.class)

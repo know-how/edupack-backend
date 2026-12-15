@@ -2,6 +2,7 @@ package com.edupack.inventorymanagement.Models;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
 import com.edupack.inventorymanagement.Models.enums.AdjumentType;
+import com.edupack.inventorymanagement.Models.enums.AdjumentTypeConverter;
 import com.edupack.inventorymanagement.services.commands.CreateStockAdjustment;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,7 +21,7 @@ import jakarta.persistence.*;
 public class InventoryStockAdjustment extends BaseEntity {
 
 
-    @Enumerated(EnumType.STRING)
+    @Convert(converter = AdjumentTypeConverter.class)
     private AdjumentType adjustmentType;
 
     @OneToOne

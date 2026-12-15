@@ -20,6 +20,9 @@ public class Country extends BaseEntity {
     @Column(unique = true, nullable = false)
     private String name;
 
+    @Column(length = 2)
+    private String code;
+
     public static Country fromCommand(CreateCountryCommand createDto) {
 
         if (createDto == null) {
@@ -27,12 +30,14 @@ public class Country extends BaseEntity {
         }
         Country country = new Country();
         country.setName(createDto.getName());
+        country.setCode(createDto.getCode());
         return country;
     }
 
     public void update(CreateCountryCommand createCountryCommand){
 
         this.name = createCountryCommand.getName();
+        this.code = createCountryCommand.getCode();
 
     }
 

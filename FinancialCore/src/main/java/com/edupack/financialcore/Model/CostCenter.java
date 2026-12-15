@@ -9,7 +9,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * Maps the V2 {@code cost_center} table (Flyway V2__financial_foundation.sql).
+ * Maps the V2 {@code cost_center} table extended by V57 with department /
+ * sub-department ownership and the ERP module route that posts to it.
  */
 @Entity
 @Table(name = "cost_center", uniqueConstraints = @UniqueConstraint(name = "uk_cost_center_code", columnNames = "code"))
@@ -25,4 +26,13 @@ public class CostCenter extends BaseEntity {
 
     @Column(length = 500)
     private String description;
+
+    @Column(name = "department_id")
+    private Long departmentId;
+
+    @Column(name = "sub_department_id")
+    private Long subDepartmentId;
+
+    @Column(name = "module_route", length = 255)
+    private String moduleRoute;
 }

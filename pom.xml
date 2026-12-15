@@ -180,13 +180,6 @@
 			<version>4.0.0</version>
 		</dependency>
 
-		<dependency>
-			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-			<version>2.6.0</version> <!-- use a version compatible with your Spring -->
-		</dependency>
-
-
 		<!-- Test dependencies -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -269,6 +262,8 @@
 		<module>FinancialCore</module>
 		<module>GovernanceRiskAndComplience</module>
 		<module>FleetManagement</module>
+		<module>FileMovement</module>
+		<module>PropertyManagement</module>
 		<module>HostelManagement</module>
 		<module>HumanResource</module>
 		<module>InternalAudit</module>
@@ -278,8 +273,9 @@
 <!--		<module>OmniChannelManagement</module>-->
 		<module>PaymentGateway</module>
 		<module>Fiscalization</module>
-<!--		<module>PaymentPlan</module>-->
-<!--		<module>ProcurementManagement</module>-->
+		<module>PaymentPlan</module>
+		<module>ProcurementManagement</module>
+		<module>AssetManagement</module>
 		<module>ProjectManagement</module>
 		<module>Receipting</module>
 		<module>StudentPortal</module>
@@ -288,7 +284,6 @@
 		<module>VehicleDailyLogs</module>
 		<module>VehicleRequest</module>
 		<module>VoucherManagement</module>
-<!--		<module>Settings</module>-->
 		<module>Security</module>
 
 	</modules>

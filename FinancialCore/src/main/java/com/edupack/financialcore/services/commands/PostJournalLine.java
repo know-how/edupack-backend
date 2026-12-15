@@ -20,4 +20,7 @@ public class PostJournalLine {
     private BigDecimal creditAmount = BigDecimal.ZERO;
 
     private String narration;
+
+    /** Optional transaction currency; defaults to the configured base currency. */
+    private String currency;
 }

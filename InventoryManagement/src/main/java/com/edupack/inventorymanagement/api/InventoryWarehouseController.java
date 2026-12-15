@@ -37,6 +37,7 @@ public class InventoryWarehouseController {
     public ResponseEntity<InventoryWarehouse> updateWarehouse(
             @PathVariable Long id,
             @Valid @RequestBody CreateWarehouse updateWarehouse) {
+        updateWarehouse.setId(id);
         InventoryWarehouse warehouse = warehouseService.update(updateWarehouse);
         return ResponseEntity.ok(warehouse);
     }

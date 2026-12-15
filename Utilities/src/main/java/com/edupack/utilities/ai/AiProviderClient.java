@@ -20,15 +20,18 @@ public class AiProviderClient {
 
     private final AiProviderProperties properties;
     private final AiProviderSettingsService settingsService;
+    private final AiModelManagementService modelManagementService;
     private final RestTemplate restTemplate;
 
     public AiProviderClient(
             AiProviderProperties properties,
             AiProviderSettingsService settingsService,
+            AiModelManagementService modelManagementService,
             RestTemplateBuilder restTemplateBuilder
     ) {
         this.properties = properties;
         this.settingsService = settingsService;
+        this.modelManagementService = modelManagementService;
         this.restTemplate = restTemplateBuilder
                 .setConnectTimeout(Duration.ofMillis(properties.getConnectTimeoutMs()))
                 .setReadTimeout(Duration.ofMillis(properties.getReadTimeoutMs()))
@@ -37,8 +40,11 @@ public class AiProviderClient {
 
     public List<Double> createEmbedding(String text) {
         AiProviderSettingsService.ProviderSettings settings = settingsService.getSettings();
-        JsonNode response = post("/embeddings", Map.of(
-                "model", settings.embeddingModel(),
+        AiModelManagementService.ResolvedModel resolved = modelManagementService.resolveTask("EMBEDDING");
+        String model = resolved != null ? resolved.modelId() : settings.embeddingModel();
+        String baseUrl = resolved != null ? resolved.baseUrl() : settings.baseUrl();
+        JsonNode response = post(baseUrl, "/embeddings", Map.of(
+                "model", model,
                 "input", text
         ));
         JsonNode embedding = response.path("data").path(0).path("embedding");
@@ -58,8 +64,11 @@ public class AiProviderClient {
 
     public String complete(String systemPrompt, String userPrompt) {
         AiProviderSettingsService.ProviderSettings settings = settingsService.getSettings();
-        JsonNode response = post("/chat/completions", Map.of(
-                "model", settings.chatModel(),
+        AiModelManagementService.ResolvedModel resolved = modelManagementService.resolveTask("CHAT");
+        String model = resolved != null ? resolved.modelId() : settings.chatModel();
+        String baseUrl = resolved != null ? resolved.baseUrl() : settings.baseUrl();
+        JsonNode response = post(baseUrl, "/chat/completions", Map.of(
+                "model", model,
                 "messages", List.of(
                         Map.of("role", "system", "content", systemPrompt),
                         Map.of("role", "user", "content", userPrompt)
@@ -83,8 +92,7 @@ public class AiProviderClient {
         );
     }
 
-    private JsonNode post(String path, Map<String, Object> body) {
-        String baseUrl = settingsService.getSettings().baseUrl();
+    private JsonNode post(String baseUrl, String path, Map<String, Object> body) {
         if (baseUrl == null || baseUrl.isBlank()) {
             throw new AiProviderException("AI provider base URL is not configured.");
         }

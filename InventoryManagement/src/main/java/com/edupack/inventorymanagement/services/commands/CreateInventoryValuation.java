@@ -5,9 +5,9 @@ import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 import java.math.BigDecimal;
-import java.util.Date;
 
 /**
  * @author knowhow
@@ -20,19 +20,22 @@ public class CreateInventoryValuation {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Product should be provided")
+    @NotNull(message = "Product should be provided")
     private Long product;
 
     @NotBlank(message = "Product description should be provided")
     private String itemDescription;
 
-    @NotBlank(message = "Quantity on hand should be provided")
+    @NotNull(message = "Quantity on hand should be provided")
+    @PositiveOrZero(message = "Quantity on hand cannot be negative")
     private Integer quantityOnHand;
 
     @NotNull(message = "Cost price should be provided")
+    @PositiveOrZero(message = "Cost price cannot be negative")
     private BigDecimal costPrice;
 
     @NotNull(message = "Total value should be provided")
+    @PositiveOrZero(message = "Total value cannot be negative")
     private BigDecimal totalValue;
 
 }

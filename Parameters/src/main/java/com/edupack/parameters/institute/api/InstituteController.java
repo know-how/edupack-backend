@@ -45,9 +45,9 @@ public class InstituteController {
     }
 
     @Operation(summary = "Get Institute Account")
-    @GetMapping("/{edupackaAccountId}")
-    public Institute getPaginatedEdupackAccounts(@PathVariable("edupackAccountId") Long edupackAccountId) {
-        return instituteService.findById(edupackAccountId);
+    @GetMapping("/{instituteId}")
+    public Institute getPaginatedEdupackAccounts(@PathVariable("instituteId") Long instituteId) {
+        return instituteService.findById(instituteId);
     }
 
     @Operation(summary = "Create Institute Account")
@@ -58,16 +58,16 @@ public class InstituteController {
 
     @Operation(summary = "Update Institute Account")
     @PutMapping("/{instituteId}")
-    public Institute update(@PathVariable("edupackAccountId") Long edupackAccountId,
+    public Institute update(@PathVariable("instituteId") Long instituteId,
                                 @RequestBody UpdateInstituteCommand updateInstituteCommand) {
-        updateInstituteCommand.setId(edupackAccountId);
+        updateInstituteCommand.setId(instituteId);
         return instituteService.update(updateInstituteCommand);
     }
 
     @Operation(summary = "Delete Schoo Account")
     @DeleteMapping("/{instituteId}")
-    public void delete(@PathVariable("instituteId") Long edupackAccountId) {
-        instituteService.delete(edupackAccountId);
+    public void delete(@PathVariable("instituteId") Long instituteId) {
+        instituteService.delete(instituteId);
     }
 }
  

@@ -1,6 +1,7 @@
 package com.edupack.admission.services.serviceImpl;
 
 import com.edupack.admission.Models.AdmissionStageHistory;
+import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.admission.Models.Enums.ApplictionProgress;
 import com.edupack.admission.Repositories.AdmissionStageHistoryRepository;
 import com.edupack.admission.Repositories.AdmissionStudentRepository;
@@ -11,8 +12,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -79,6 +86,28 @@ public class AdmissionDashboardServiceImpl implements AdmissionDashboardService 
                                 ? history.getLastModifiedDate()
                                 : history.getCreatedDate())))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<TrendPoint> trend() {
+        Map<YearMonth, Long> counts = new HashMap<>();
+        for (AdmissionStudent student : admissionStudentRepository.findByDeletedIsFalseOrderByIdDesc()) {
+            LocalDate applied = student.getApplicationDate();
+            if (applied == null) {
+                continue;
+            }
+            counts.merge(YearMonth.from(applied), 1L, Long::sum);
+        }
+        YearMonth end = counts.keySet().stream()
+                .max(YearMonth::compareTo)
+                .orElse(YearMonth.now());
+        DateTimeFormatter labelFormat = DateTimeFormatter.ofPattern("MMM yy", Locale.ENGLISH);
+        List<TrendPoint> points = new ArrayList<>();
+        for (int offset = 5; offset >= 0; offset--) {
+            YearMonth month = end.minusMonths(offset);
+            points.add(new TrendPoint(month.format(labelFormat), counts.getOrDefault(month, 0L)));
+        }
+        return points;
     }
 
     private String fullName(AdmissionStageHistory history) {

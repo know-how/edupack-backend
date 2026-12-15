@@ -3,11 +3,10 @@ package com.edupack.inventorymanagement.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 import java.time.LocalDate;
-import java.util.Date;
-import java.util.Date;
 
 /**
  * @author knowhow
@@ -22,13 +21,18 @@ public class CreateStockCount {
 
     private LocalDate countDate;
 
-    @NotBlank(message = "Warehouse should be provided")
+    @NotNull(message = "Warehouse should be provided")
     private Long warehouse;
 
-    @NotBlank(message = "Product should be provided")
+    @NotNull(message = "Product should be provided")
     private Long product;
 
+    @NotNull(message = "Physical count quantity should be provided")
+    @PositiveOrZero(message = "Physical count quantity cannot be negative")
     private Integer physicalCountQuantity;
+
+    @PositiveOrZero(message = "System count quantity cannot be negative")
     private Integer systemCountQuantity;
+
     private Integer discrepancy;
 }

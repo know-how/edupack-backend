@@ -45,7 +45,11 @@ public class WebSecurityConfig {
             "/error",
             "/error/**",
             "/v1/hr/recruitment/all-job-vacancies",
-            "/v1/hr/recruitment/create-applicant-details"
+            "/v1/hr/recruitment/create-applicant-details",
+            "/api/v1/admissions/public/**",
+            "/v1/hostel/student/**",
+            "/v1/security/two-factor/**",
+            "/v1/security/change-password"
     };
 
     @Bean

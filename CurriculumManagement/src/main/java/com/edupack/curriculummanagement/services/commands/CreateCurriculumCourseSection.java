@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 /**
@@ -19,13 +20,11 @@ public class CreateCurriculumCourseSection {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Curriculum programme should be provided")
+    @NotNull(message = "Curriculum programme should be provided")
     private Long curriculumProgram;
 
-    @NotBlank(message = "Curriculum course outcome should be provided")
     private Long curriculumOutcome;
 
-    @NotBlank(message = "Course section instructor should be provided")
     private List<Long> employee;
 
     @NotBlank(message = "Course section title  should be provided")

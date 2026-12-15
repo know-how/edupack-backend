@@ -14,6 +14,8 @@ public class AiProviderProperties {
     private String embeddingModel = "text-embedding-3-small";
     private int connectTimeoutMs = 5000;
     private int readTimeoutMs = 30000;
+    private boolean healthEnabled = true;
+    private int healthTimeoutMs = 5000;
 
     public String getName() {
         return name;
@@ -69,5 +71,21 @@ public class AiProviderProperties {
 
     public void setReadTimeoutMs(int readTimeoutMs) {
         this.readTimeoutMs = readTimeoutMs;
+    }
+
+    public boolean isHealthEnabled() {
+        return healthEnabled;
+    }
+
+    public void setHealthEnabled(boolean healthEnabled) {
+        this.healthEnabled = healthEnabled;
+    }
+
+    public int getHealthTimeoutMs() {
+        return healthTimeoutMs;
+    }
+
+    public void setHealthTimeoutMs(int healthTimeoutMs) {
+        this.healthTimeoutMs = healthTimeoutMs;
     }
 }

@@ -9,7 +9,7 @@ import java.util.Optional;
  * @created 24/09/2022 - 08:54
  * @project edupack-gateway
  */
-interface BankDao extends BaseDao<Bank> {
+public interface BankDao extends BaseDao<Bank> {
 
     boolean existsByNameOrCode(String name, String code);
 

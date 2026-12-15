@@ -26,12 +26,12 @@ public class HostelHistory  extends BaseEntity {
 
     @Column(nullable = false)
     // @Temporal(TemporalType.DATE)
-    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    @JsonFormat(pattern = "yyyy-MM-dd", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate checkInDate;
 
     @Column(nullable = false)
     // @Temporal(TemporalType.DATE)
-    @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
+    @JsonFormat(pattern = "yyyy-MM-dd", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate checkOutDate;
 
     @ManyToOne
@@ -52,7 +52,7 @@ public class HostelHistory  extends BaseEntity {
 
     }
 
-    private void update(CreateHostelHistory updateHostelHistory) {
+    public void update(CreateHostelHistory updateHostelHistory) {
         this.setCheckInDate(updateHostelHistory.getCheckInDate());
         this.setCheckOutDate(updateHostelHistory.getCheckOutDate());
     }

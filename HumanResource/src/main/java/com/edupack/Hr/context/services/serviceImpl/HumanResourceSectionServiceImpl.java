@@ -66,6 +66,8 @@ implements HumanResourceSectionService {
             section.update(updateSection);
             return humanResourceSectionRepository.save(section);
 
+        }catch (InvalidRequestException ex) {
+            throw ex;
         }catch (Exception ex) {
             log.error("### Error message : {}", ex.getMessage());
             log.error("### Error : ", ex);

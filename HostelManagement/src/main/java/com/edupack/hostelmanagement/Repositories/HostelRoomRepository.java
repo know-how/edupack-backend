@@ -5,14 +5,26 @@ import com.edupack.hostelmanagement.Models.HostelDetail;
 import com.edupack.hostelmanagement.Models.HostelRoom;
 import org.springframework.stereotype.Repository;
 
-/**
- * @author knowhow
- * @Project IntelliJ IDEA
- * @Package com.edupack.hostelmanagement.Repositories
- * @Date 28/7/2023
- */
+import java.util.List;
+
 @Repository
 public interface HostelRoomRepository extends BaseDao<HostelRoom> {
-    boolean existsByRoom_numberAndHostel(String room_number, HostelDetail hostel);
-    boolean existsByRoom_numberAndHostelAndIdIsNot(String room_number, HostelDetail hostel, Long id);
+
+    boolean existsByRoomNumberAndHostel(String roomNumber, HostelDetail hostel);
+
+    boolean existsByRoomNumberAndHostelAndIdIsNot(String roomNumber, HostelDetail hostel, Long id);
+
+    List<HostelRoom> findByHostel_IdAndDeletedFalseOrderByRoomNumberAsc(Long hostelId);
+
+    List<HostelRoom> findByDeletedFalseOrderByRoomNumberAsc();
+
+    long countByDeletedFalse();
+
+    long countByDeletedFalseAndAvailabilityTrue();
+
+    long countByDeletedFalseAndAvailabilityFalse();
+
+    long countByHostel_IdAndDeletedFalse(Long hostelId);
+
+    long countByHostel_IdAndDeletedFalseAndAvailabilityFalse(Long hostelId);
 }

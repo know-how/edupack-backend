@@ -37,6 +37,7 @@ public class InventoryProductController {
     public ResponseEntity<InventoryProduct> updateProduct(
             @PathVariable Long id,
             @Valid @RequestBody CreateProduct updateProduct) {
+        updateProduct.setId(id);
         InventoryProduct product = productService.update(updateProduct);
         return ResponseEntity.ok(product);
     }

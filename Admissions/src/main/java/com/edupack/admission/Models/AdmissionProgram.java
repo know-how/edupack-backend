@@ -25,9 +25,6 @@ import java.util.Date;
 public class AdmissionProgram  extends BaseEntity {
     /* Created by knowhow on 9/11/2022 */
 
-
-
-
     // @Temporal(TemporalType.DATE)
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate applicationStartDate;

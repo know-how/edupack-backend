@@ -7,6 +7,8 @@ import lombok.Setter;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.Objects;
 
 @Entity
@@ -24,6 +26,24 @@ public class SystemCurrency extends BaseEntity {
     @Column
     private boolean defaultCurrency;
 
+    @Column(length = 12)
+    private String symbol;
+
+    @Column(name = "symbol_position", length = 10)
+    private String symbolPosition = "BEFORE";
+
+    @Column(name = "decimal_precision")
+    private Integer decimalPrecision = 2;
+
+    @Column(name = "sub_unit_name", length = 40)
+    private String subUnitName;
+
+    @Column(name = "exchange_rate", precision = 19, scale = 8)
+    private BigDecimal exchangeRate = BigDecimal.ONE;
+
+    @Column(name = "effective_date")
+    private LocalDate effectiveDate;
+
     public static SystemCurrency fromCommand(CreateSystemCurrencyCommand createCurrencyCommand) {
 
         if (createCurrencyCommand == null) {
@@ -39,6 +59,12 @@ public class SystemCurrency extends BaseEntity {
         this.setName(createCurrencyCommand.getName());
         this.setCode(createCurrencyCommand.getCode());
         this.setDefaultCurrency(createCurrencyCommand.isDefaultCurrency());
+        this.setSymbol(createCurrencyCommand.getSymbol());
+        this.setSymbolPosition(createCurrencyCommand.getSymbolPosition());
+        this.setDecimalPrecision(createCurrencyCommand.getDecimalPrecision());
+        this.setSubUnitName(createCurrencyCommand.getSubUnitName());
+        this.setExchangeRate(createCurrencyCommand.getExchangeRate());
+        this.setEffectiveDate(createCurrencyCommand.getEffectiveDate());
 //        this.setActive(createCurrencyCommand.isActive());
 
     }

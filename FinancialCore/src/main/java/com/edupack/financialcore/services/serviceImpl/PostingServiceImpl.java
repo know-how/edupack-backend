@@ -3,11 +3,13 @@ package com.edupack.financialcore.services.serviceImpl;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.financialcore.Model.CostCenter;
+import com.edupack.financialcore.Model.FiscalPeriod;
 import com.edupack.financialcore.Model.FiscalYear;
 import com.edupack.financialcore.Model.JournalEntry;
 import com.edupack.financialcore.Model.JournalEntryLine;
 import com.edupack.financialcore.Model.LedgerAccount;
 import com.edupack.financialcore.Repositories.CostCenterRepository;
+import com.edupack.financialcore.Repositories.FiscalPeriodRepository;
 import com.edupack.financialcore.Repositories.FiscalYearRepository;
 import com.edupack.financialcore.Repositories.JournalEntryLineRepository;
 import com.edupack.financialcore.Repositories.JournalEntryRepository;
@@ -15,6 +17,7 @@ import com.edupack.financialcore.Repositories.LedgerAccountRepository;
 import com.edupack.financialcore.services.PostingService;
 import com.edupack.financialcore.services.commands.PostJournalCommand;
 import com.edupack.financialcore.services.commands.PostJournalLine;
+import com.edupack.parameters.currency.context.exchange.CurrencyExchangeRateService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -56,6 +59,8 @@ public class PostingServiceImpl implements PostingService {
     private final CostCenterRepository costCenterRepository;
     private final JournalEntryRepository journalEntryRepository;
     private final JournalEntryLineRepository journalEntryLineRepository;
+    private final FiscalPeriodRepository fiscalPeriodRepository;
+    private final CurrencyExchangeRateService exchangeRateService;
 
     @Override
     @Transactional
@@ -123,6 +128,16 @@ public class PostingServiceImpl implements PostingService {
             journal.setFiscalYear(fiscalYear);
             journal.setSourceDocumentType(command.getSourceDocumentType());
             journal.setSourceDocumentId(command.getSourceDocumentId());
+            for (FiscalPeriod period : fiscalPeriodRepository
+                    .findByFiscalYearIdAndDeletedFalseOrderByStartDateAsc(fiscalYear.getId())) {
+                if ("OPEN".equalsIgnoreCase(period.getStatus())
+                        && period.getStartDate() != null && period.getEndDate() != null
+                        && !command.getEntryDate().isBefore(period.getStartDate())
+                        && !command.getEntryDate().isAfter(period.getEndDate())) {
+                    journal.setFiscalPeriodId(period.getId());
+                    break;
+                }
+            }
             journal = journalEntryRepository.save(journal);
 
             Map<Long, BigDecimal> balanceDeltas = new HashMap<>();
@@ -143,13 +158,23 @@ public class PostingServiceImpl implements PostingService {
                 journalLine.setLedgerAccount(ledgerAccount);
                 journalLine.setCostCenter(resolveCostCenter(line.getCostCenterId()));
                 journalLine.setLineNumber(lineNumber++);
-                journalLine.setDebitAmount(nonNull(line.getDebitAmount()));
-                journalLine.setCreditAmount(nonNull(line.getCreditAmount()));
+                BigDecimal debitAmount = nonNull(line.getDebitAmount());
+                BigDecimal creditAmount = nonNull(line.getCreditAmount());
+                journalLine.setDebitAmount(debitAmount);
+                journalLine.setCreditAmount(creditAmount);
                 journalLine.setNarration(line.getNarration());
+
+                CurrencyExchangeRateService.ExchangeRateSnapshot rate =
+                        exchangeRateService.resolve(line.getCurrency(), command.getEntryDate());
+                journalLine.setCurrency(rate.currencyCode());
+                journalLine.setFxRate(rate.rate());
+                journalLine.setExchangeRateVersionId(rate.versionId());
+                journalLine.setBaseDebit(debitAmount.multiply(rate.rate()));
+                journalLine.setBaseCredit(creditAmount.multiply(rate.rate()));
                 journalEntryLineRepository.save(journalLine);
 
-                // signed delta in the account's own direction
-                BigDecimal signed = journalLine.getDebitAmount().subtract(journalLine.getCreditAmount());
+                // signed delta in the account's own direction, in base currency
+                BigDecimal signed = journalLine.getBaseDebit().subtract(journalLine.getBaseCredit());
                 if (NORMAL_CREDIT.equals(ledgerAccount.getNormalBalance())) {
                     signed = signed.negate();
                 }

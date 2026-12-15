@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * @author knowhow
@@ -18,13 +19,11 @@ public class CreateCurriculumCourse {
     @JsonIgnore
     private Long id;
 
-    @NotBlank(message = "Curriculum programme should be proovided")
+    @NotNull(message = "Curriculum programme should be proovided")
     private Long curriculumProgram;
 
-    @NotBlank(message = "Curriculum outcome should be proovided")
     private Long curriculumOutcome;
 
-    @NotBlank(message = "Curriculum instructor should be proovided")
     private Long instructor;
 
     @NotBlank(message = "Curriculum title should be proovided")

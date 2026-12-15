@@ -7,8 +7,11 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 public interface VehicleDailyLogRepository extends JpaRepository<VehicleDailyLog, Long>, JpaSpecificationExecutor<VehicleDailyLog> {
+
+    Optional<VehicleDailyLog> findByIdAndDeletedFalse(Long id);
 
     long countByLogDateBetweenAndDeletedFalse(LocalDate start, LocalDate end);
 

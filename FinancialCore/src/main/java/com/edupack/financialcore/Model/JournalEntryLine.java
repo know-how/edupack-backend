@@ -49,4 +49,19 @@ public class JournalEntryLine extends BaseEntity {
 
     @Column(length = 500)
     private String narration;
+
+    @Column(length = 8)
+    private String currency;
+
+    @Column(name = "fx_rate", precision = 19, scale = 8)
+    private BigDecimal fxRate = BigDecimal.ONE;
+
+    @Column(name = "base_debit", precision = 19, scale = 4)
+    private BigDecimal baseDebit = BigDecimal.ZERO;
+
+    @Column(name = "base_credit", precision = 19, scale = 4)
+    private BigDecimal baseCredit = BigDecimal.ZERO;
+
+    @Column(name = "exchange_rate_version_id")
+    private Long exchangeRateVersionId;
 }

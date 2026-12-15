@@ -9,6 +9,8 @@ import java.util.Optional;
 
 public interface VehicleRepository extends JpaRepository<Vehicle, Long>, JpaSpecificationExecutor<Vehicle> {
 
+    Optional<Vehicle> findByIdAndDeletedFalse(Long id);
+
     Optional<Vehicle> findByRegistrationNumberIgnoreCase(String registrationNumber);
 
     List<Vehicle> findByStatus(String status);
@@ -16,6 +18,8 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long>, JpaSpec
     List<Vehicle> findByStatusAndDeletedFalse(String status);
 
     long countByStatus(String status);
+
+    long countByStatusAndDeletedFalse(String status);
 
     long countByDeletedFalse();
 }

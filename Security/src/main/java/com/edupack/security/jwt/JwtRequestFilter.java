@@ -5,6 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.edupack.security.management.services.SecuritySessionService;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,9 +24,13 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
     private final JwtTokenUtil jwtService;
 
-    public JwtRequestFilter(JwtUserDetailsService jwtUserDetailsService, JwtTokenUtil jwtService) {
+    private final SecuritySessionService sessionService;
+
+    public JwtRequestFilter(JwtUserDetailsService jwtUserDetailsService, JwtTokenUtil jwtService,
+                            SecuritySessionService sessionService) {
         this.jwtUserDetailsService = jwtUserDetailsService;
         this.jwtService = jwtService;
+        this.sessionService = sessionService;
     }
 
     @Override
@@ -46,7 +51,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
             if(StringUtils.hasText(username) && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails =  this.jwtUserDetailsService.loadUserByUsername(username);
-                if(jwtService.isTokenValid(token, userDetails)) {
+                if(jwtService.isTokenValid(token, userDetails) && sessionService.isSessionUsable(token)) {
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                             userDetails, null, userDetails.getAuthorities()
                     );

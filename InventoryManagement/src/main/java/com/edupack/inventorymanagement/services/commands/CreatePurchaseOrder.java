@@ -4,10 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
-import java.util.Date;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -27,15 +27,17 @@ public class CreatePurchaseOrder {
     @NotBlank(message = "Product supplier should be provided")
     private String supplierCode;
 
-    @NotBlank(message = "Date order should be provided")
+    private String supplierName;
+
+    @NotNull(message = "Date order should be provided")
     private LocalDate orderDate;
 
-    @NotBlank(message = "Expected deliver  should be provided")
+    @NotNull(message = "Expected delivery date should be provided")
     private LocalDate expectedDeliveryDate;
 
     @NotBlank(message = "Order status should be provided")
     private String status;
 
-    @NotBlank(message = "items should be provided")
+    @NotEmpty(message = "Items should be provided")
     private List<Long> orderedItems;
 }

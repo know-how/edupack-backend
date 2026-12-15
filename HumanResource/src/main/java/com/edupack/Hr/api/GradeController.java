@@ -39,7 +39,7 @@ public class GradeController {
         return humanResourceEmployeeGradeService.create(createGrade);
     }
 
-    @PostMapping("/update-grade/{gradeId}")
+    @PutMapping("/update-grade/{gradeId}")
     @Operation(summary = "Update Grade")
     public HumanResourceEmployeeGrade updateGrade(@RequestBody CreateGrade updateGradeContext, @PathVariable long gradeId) {
         updateGradeContext.setId(gradeId);

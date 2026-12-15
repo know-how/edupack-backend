@@ -5,6 +5,7 @@ import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 import java.math.BigDecimal;
 
@@ -29,9 +30,11 @@ public class CreateProduct {
     private String description;
 
     @NotNull(message = "Product reorder level should be provided")
+    @PositiveOrZero(message = "Product reorder level cannot be negative")
     private Integer reorderLevel;
 
     @NotNull(message = "Product cost price should be provided")
+    @PositiveOrZero(message = "Product cost price cannot be negative")
     private BigDecimal costPrice;
 
 

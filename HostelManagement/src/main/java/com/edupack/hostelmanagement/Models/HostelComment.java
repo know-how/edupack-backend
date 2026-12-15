@@ -25,7 +25,8 @@ public class HostelComment extends BaseEntity {
     private String message;
 
 
-    @NotBlank(message = "Amenity name should be provided")
+    @ManyToOne
+    @JoinColumn(name = "student_id")
     private AdmissionStudent student;
 
     @ManyToOne

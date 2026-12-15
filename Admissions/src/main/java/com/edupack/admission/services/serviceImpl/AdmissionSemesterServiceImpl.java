@@ -9,6 +9,7 @@ import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import static com.edupack.commons.validations.Validations.validate;
 
@@ -21,31 +22,33 @@ import static com.edupack.commons.validations.Validations.validate;
 @Slf4j
 @Service
 public class AdmissionSemesterServiceImpl extends DomainServiceImpl<AdmissionSemester, CreateSemester,CreateSemester> implements AdmissionSemesterService {
-    private final AdmissionSemesterRepository admissionSemesterrepository;
-    public AdmissionSemesterServiceImpl( AdmissionSemesterRepository admissionSemesterrepository) {
-        super(admissionSemesterrepository);
-        this.admissionSemesterrepository = admissionSemesterrepository;
+    private final AdmissionSemesterRepository admissionSemesterRepository;
+    public AdmissionSemesterServiceImpl( AdmissionSemesterRepository admissionSemesterRepository) {
+        super(admissionSemesterRepository);
+        this.admissionSemesterRepository = admissionSemesterRepository;
     }
 
     @Override
+    @Transactional
     public AdmissionSemester create(CreateSemester createSemester) {
         validate(createSemester);
 
-        if (admissionSemesterrepository.name(createSemester.getName())) {
+        if (admissionSemesterRepository.name(createSemester.getName())) {
             throw new InvalidRequestException("Semester with the same name [" + createSemester.getName() +  "] " +
                     "already exist");
         }
 
         val semester = AdmissionSemester.fromCommand(createSemester);
 
-        return admissionSemesterrepository.save(semester);
+        return admissionSemesterRepository.save(semester);
     }
 
     @Override
+    @Transactional
     public AdmissionSemester update(CreateSemester createSemester) {
         validate(createSemester);
 
-        val semesterExists = admissionSemesterrepository.existsByNameAndIdIsNot(createSemester.getName(), createSemester.getId());
+        val semesterExists = admissionSemesterRepository.existsByNameAndIdIsNot(createSemester.getName(), createSemester.getId());
 
         if(semesterExists){
             throw new InvalidRequestException("Another semester with same name already exists");
@@ -54,13 +57,12 @@ public class AdmissionSemesterServiceImpl extends DomainServiceImpl<AdmissionSem
         val semester = findById(createSemester.getId());
 
         semester.update(createSemester);
-
-        return semester;
+        return admissionSemesterRepository.save(semester);
     }
 
     @Override
     protected Class<AdmissionSemester> getEntityClass() {
-        return null;
+        return AdmissionSemester.class;
     }
     /* Created by knowhow on 12/11/2022 */
 }

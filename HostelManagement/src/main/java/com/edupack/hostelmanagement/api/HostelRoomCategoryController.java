@@ -4,6 +4,10 @@ import com.edupack.hostelmanagement.Models.HostelRoomCategory;
 import com.edupack.hostelmanagement.services.HostelRoomCategoryService;
 import com.edupack.hostelmanagement.services.commands.CreateHostelRoomCategory;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -47,6 +51,31 @@ public class HostelRoomCategoryController {
     public Collection<HostelRoomCategory> getAllHostelRoomCategory (){
 
         return hostelRoomCategoryService.findAll();
+    }
+
+    @GetMapping("/all-hostel-room-category-pageable")
+    @Operation(summary = "Get paginated hostel room categories")
+    public Page<HostelRoomCategory> getCategoryPage(
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size,
+            @RequestParam(value = "searchQuery", required = false) String searchQuery,
+            @RequestParam(value = "sort", required = false) String[] sort) {
+        String property = "id";
+        Sort.Direction direction = Sort.Direction.ASC;
+        if (sort != null && sort.length > 0 && sort[0] != null && !sort[0].isBlank()) {
+            property = sort[0];
+            if (sort.length > 1 && "desc".equalsIgnoreCase(sort[1])) {
+                direction = Sort.Direction.DESC;
+            }
+        }
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, property));
+        return hostelRoomCategoryService.findAllAndDeletedIsFalse(pageable, searchQuery);
+    }
+
+    @GetMapping("/activate-hostel-room-category/{categoryId}/{status}")
+    @Operation(summary = "Activate or deactivate a hostel room category")
+    public HostelRoomCategory activate(@PathVariable long categoryId, @PathVariable boolean status) {
+        return hostelRoomCategoryService.activateOrDeactivate(categoryId, status);
     }
 
     @DeleteMapping("/delete-hostel-room-category/{categoryId}")

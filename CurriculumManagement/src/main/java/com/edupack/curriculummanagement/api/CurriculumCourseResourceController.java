@@ -37,7 +37,7 @@ public class CurriculumCourseResourceController {
         return curriculumCourseResourceService.findAllAndDeletedIsFalse();
     }
 
-    @PutMapping("/curriculum-update-course-resource/{c}")
+    @PutMapping("/curriculum-update-course-resource/{courseResourceId}")
     @Operation(summary="Update  course-resource")
     public CurriculumCourseResource update(@RequestBody CreateCurriculumCourseResource createCurriculumCourseResource, @PathVariable long courseResourceId) {
         createCurriculumCourseResource.setId(courseResourceId);

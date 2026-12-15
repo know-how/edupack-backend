@@ -3,6 +3,7 @@ package com.edupack.Hr.context.services.commands;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
 /**
@@ -24,7 +25,7 @@ public class SubDepartmentCommand {
     @NotBlank(message = "Sub Department code should be provided")
     private String code;
 
-    @NotBlank(message = "Sub Department name should be provided")
+    @Min(value = 1, message = "Department should be provided")
     private long department;
 
     private String description;

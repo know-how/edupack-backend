@@ -45,6 +45,8 @@ public class CurriculumRubic extends BaseEntity {
 
     public void update(CreateCurriculumRubic createCurriculumRubic){
         this.setTitle(createCurriculumRubic.getTitle());
+        this.setDescription(createCurriculumRubic.getDescription());
+        this.setLevel(createCurriculumRubic.getLevel());
     }
 }
  

@@ -1,5 +1,7 @@
 package com.edupack.curriculummanagement.services.serviceImpl;
 
+import com.edupack.Hr.context.Models.HumanResourceEmployee;
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.curriculummanagement.Models.CurriculumCourseSection;
@@ -10,6 +12,8 @@ import com.edupack.curriculummanagement.services.CurriculumCoursesSectionService
 import com.edupack.curriculummanagement.services.commands.CreateCurriculumCourseSection;
 import lombok.val;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * @Author : Knowleldge Kwaramba
@@ -23,12 +27,17 @@ public class CurriculumCourseSectionServiceImpl extends DomainServiceImpl<Curric
     private final CurriculumCoursesSectionRepository curriculumCoursesSectionRepository;
     private final CurriculumProgramRepository curriculumProgramRepository;
     private final CurriculumOutcomeRepository curriculumOutcomeRepository;
+    private final HumanResourceEmployeeRepository employeeRepository;
 
-    public CurriculumCourseSectionServiceImpl(CurriculumCoursesSectionRepository curriculumCoursesSectionRepository, CurriculumProgramRepository curriculumProgramRepository, CurriculumOutcomeRepository curriculumOutcomeRepository) {
+    public CurriculumCourseSectionServiceImpl(CurriculumCoursesSectionRepository curriculumCoursesSectionRepository,
+                                              CurriculumProgramRepository curriculumProgramRepository,
+                                              CurriculumOutcomeRepository curriculumOutcomeRepository,
+                                              HumanResourceEmployeeRepository employeeRepository) {
         super(curriculumCoursesSectionRepository);
         this.curriculumCoursesSectionRepository = curriculumCoursesSectionRepository;
         this.curriculumProgramRepository = curriculumProgramRepository;
         this.curriculumOutcomeRepository = curriculumOutcomeRepository;
+        this.employeeRepository = employeeRepository;
     }
 
     @Override
@@ -45,13 +54,14 @@ public class CurriculumCourseSectionServiceImpl extends DomainServiceImpl<Curric
             val program = curriculumProgramRepository.findById(createCurriculumCourseSection.getCurriculumProgram())
                     .orElseThrow(()-> new InvalidRequestException("Curriculum program not found"));
 
-            val outcome = curriculumOutcomeRepository.findById(createCurriculumCourseSection.getCurriculumOutcome())
-                    .orElseThrow(()-> new InvalidRequestException("Curriculum outcome not found"));
-
             val section = CurriculumCourseSection.fromCommand(createCurriculumCourseSection);
 
             section.setCurriculumProgram(program);
-            section.setCurriculumOutcome(outcome);
+            if (createCurriculumCourseSection.getCurriculumOutcome() != null) {
+                section.setCurriculumOutcome(curriculumOutcomeRepository.findById(createCurriculumCourseSection.getCurriculumOutcome())
+                        .orElseThrow(()-> new InvalidRequestException("Curriculum outcome not found")));
+            }
+            section.setEmployee(resolveEmployees(createCurriculumCourseSection));
             return curriculumCoursesSectionRepository.save(section);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
@@ -67,16 +77,26 @@ public class CurriculumCourseSectionServiceImpl extends DomainServiceImpl<Curric
             val program = curriculumProgramRepository.findById(createCurriculumCourseSection.getCurriculumProgram())
                     .orElseThrow(()-> new InvalidRequestException("Curriculum program not found"));
 
-            val outcome = curriculumOutcomeRepository.findById(createCurriculumCourseSection.getCurriculumOutcome())
-                    .orElseThrow(()-> new InvalidRequestException("Curriculum outcome not found"));
+            val section = findById(createCurriculumCourseSection.getId());
 
-            val section = CurriculumCourseSection.fromCommand(createCurriculumCourseSection);
-
+            section.update(createCurriculumCourseSection);
             section.setCurriculumProgram(program);
-            section.setCurriculumOutcome(outcome);
+            section.setCurriculumOutcome(createCurriculumCourseSection.getCurriculumOutcome() == null ? null
+                    : curriculumOutcomeRepository.findById(createCurriculumCourseSection.getCurriculumOutcome())
+                            .orElseThrow(()-> new InvalidRequestException("Curriculum outcome not found")));
+            if (createCurriculumCourseSection.getEmployee() != null) {
+                section.setEmployee(resolveEmployees(createCurriculumCourseSection));
+            }
             return curriculumCoursesSectionRepository.save(section);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private List<HumanResourceEmployee> resolveEmployees(CreateCurriculumCourseSection command) {
+        if (command.getEmployee() == null || command.getEmployee().isEmpty()) {
+            return List.of();
+        }
+        return employeeRepository.findAllByIdIn(command.getEmployee());
     }
 }

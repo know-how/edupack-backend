@@ -1,5 +1,6 @@
 package com.edupack.curriculummanagement.services.serviceImpl;
 
+import com.edupack.Hr.context.Repositories.HumanResourceEmployeeRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.service.DomainServiceImpl;
 import com.edupack.curriculummanagement.Models.CurriculumCourse;
@@ -24,16 +25,19 @@ public class CurriculumCourseServiceImpl
     private final CurriculumCourseRepository curriculumCourseRepository;
     private final CurriculumProgramRepository curriculumProgramRepository;
     private final CurriculumOutcomeRepository curriculumOutcomeRepository;
+    private final HumanResourceEmployeeRepository employeeRepository;
     private final com.edupack.utilities.ai.AiSearchService aiSearchService;
 
     public CurriculumCourseServiceImpl(CurriculumCourseRepository curriculumCourseRepository,
             CurriculumProgramRepository curriculumProgramRepository,
             CurriculumOutcomeRepository curriculumOutcomeRepository,
+            HumanResourceEmployeeRepository employeeRepository,
             com.edupack.utilities.ai.AiSearchService aiSearchService) {
         super(curriculumCourseRepository);
         this.curriculumCourseRepository = curriculumCourseRepository;
         this.curriculumProgramRepository = curriculumProgramRepository;
         this.curriculumOutcomeRepository = curriculumOutcomeRepository;
+        this.employeeRepository = employeeRepository;
         this.aiSearchService = aiSearchService;
     }
 
@@ -51,11 +55,16 @@ public class CurriculumCourseServiceImpl
             }
             val curriculumProgram = curriculumProgramRepository.findById(createCurriculumCourse.getCurriculumProgram())
                     .orElseThrow(() -> new InvalidRequestException("Curriculum program not found"));
-            val curriculumOutcome = curriculumOutcomeRepository.findById(createCurriculumCourse.getCurriculumOutcome())
-                    .orElseThrow(() -> new InvalidRequestException("Curriculum outcome not found"));
             val course = CurriculumCourse.fromCommand(createCurriculumCourse);
             course.setCurriculumProgram(curriculumProgram);
-            course.setCurriculumOutcome(curriculumOutcome);
+            if (createCurriculumCourse.getCurriculumOutcome() != null) {
+                course.setCurriculumOutcome(curriculumOutcomeRepository.findById(createCurriculumCourse.getCurriculumOutcome())
+                        .orElseThrow(() -> new InvalidRequestException("Curriculum outcome not found")));
+            }
+            if (createCurriculumCourse.getInstructor() != null) {
+                course.setInstructor(employeeRepository.findById(createCurriculumCourse.getInstructor())
+                        .orElseThrow(() -> new InvalidRequestException("Curriculum instructor not found")));
+            }
             CurriculumCourse savedCourse = curriculumCourseRepository.save(course);
 
             // Index for AI Search
@@ -84,7 +93,16 @@ public class CurriculumCourseServiceImpl
                         "Curricum course already exists with title: " + createCurriculumCourse.getTitle());
             }
             val course = findById(createCurriculumCourse.getId());
+            val curriculumProgram = curriculumProgramRepository.findById(createCurriculumCourse.getCurriculumProgram())
+                    .orElseThrow(() -> new InvalidRequestException("Curriculum program not found"));
             course.update(createCurriculumCourse);
+            course.setCurriculumProgram(curriculumProgram);
+            course.setCurriculumOutcome(createCurriculumCourse.getCurriculumOutcome() == null ? null
+                    : curriculumOutcomeRepository.findById(createCurriculumCourse.getCurriculumOutcome())
+                            .orElseThrow(() -> new InvalidRequestException("Curriculum outcome not found")));
+            course.setInstructor(createCurriculumCourse.getInstructor() == null ? null
+                    : employeeRepository.findById(createCurriculumCourse.getInstructor())
+                            .orElseThrow(() -> new InvalidRequestException("Curriculum instructor not found")));
             return curriculumCourseRepository.save(course);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);

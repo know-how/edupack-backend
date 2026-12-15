@@ -13,5 +13,4 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface FeeStructureRepository extends BaseDao<FeeStructure> {
     boolean existsByNameAndAdmissionAcademicYear_Id(String name,  Long academicYearId);
-    boolean existsByNameAndAdmissionAcademicYear_IdAndIdIsNot(String name, Long id);
 }
