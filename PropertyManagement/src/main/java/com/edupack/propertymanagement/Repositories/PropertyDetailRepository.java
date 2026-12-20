@@ -16,4 +16,6 @@ public interface PropertyDetailRepository extends BaseDao<PropertyDetail> {
     boolean existsByFileBarcodeIgnoreCase(String fileBarcode);
 
     long countByDeletedFalse();
+
+    Optional<PropertyDetail> findFirstByAssetIdAndDeletedFalse(Long assetId);
 }

@@ -18,6 +18,8 @@ public interface ProcurementRequisitionHeaderRepository extends BaseDao<Procurem
 
     long countByStatus(String status);
 
+    boolean existsByStage_IdAndDeletedFalse(Long stageId);
+
     @Query("select r.status, count(r) from ProcurementRequisitionHeader r where r.deleted = false group by r.status")
     List<Object[]> countGroupedByStatus();
 }

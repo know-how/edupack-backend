@@ -1,13 +1,21 @@
 package com.edupack.financialcore.Model;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Entity
 @Table(name = "finance_budget")
@@ -44,4 +52,41 @@ public class FinanceBudget extends BaseEntity {
 
     @Column(name = "budget_type", length = 32)
     private String budgetType = "GENERAL";
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fiscal_year_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private FiscalYear fiscalYear;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cost_center_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private CostCenter costCenter;
+
+    @JsonProperty("fiscalYear")
+    public Map<String, Object> fiscalYearSummary() {
+        if (fiscalYear == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", fiscalYear.getId());
+        map.put("yearName", fiscalYear.getYearName());
+        map.put("status", fiscalYear.getStatus());
+        map.put("startDate", fiscalYear.getStartDate());
+        map.put("endDate", fiscalYear.getEndDate());
+        map.put("label", fiscalYear.getYearName()
+                + (fiscalYear.getStatus() == null ? "" : " (" + fiscalYear.getStatus() + ")"));
+        return map;
+    }
+
+    @JsonProperty("costCenter")
+    public Map<String, Object> costCenterSummary() {
+        if (costCenter == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", costCenter.getId());
+        map.put("code", costCenter.getCode());
+        map.put("name", costCenter.getName());
+        map.put("label", costCenter.getCode() + " - " + costCenter.getName());
+        return map;
+    }
 }

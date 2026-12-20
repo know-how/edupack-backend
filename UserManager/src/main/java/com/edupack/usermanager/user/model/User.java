@@ -6,6 +6,7 @@ import com.edupack.usermanager.group.Models.UserGroup;
 import com.edupack.usermanager.user.model.enums.UserSourceType;
 import com.edupack.usermanager.user.service.commands.CreateUserCommand;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,6 +29,7 @@ import java.util.*;
     }
 )
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "authorities"})
 public class User extends BaseEntity implements UserDetails {
 
     @Column(nullable = false)
@@ -65,6 +67,7 @@ public class User extends BaseEntity implements UserDetails {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "campus_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Campus campus;
 
     /**

@@ -1,6 +1,7 @@
 package com.edupack.propertymanagement.api;
 
 import com.edupack.commons.exceptions.InvalidRequestException;
+import com.edupack.propertymanagement.Model.PropertyComponent;
 import com.edupack.propertymanagement.Model.PropertyConnection;
 import com.edupack.propertymanagement.Model.PropertyDependant;
 import com.edupack.propertymanagement.Model.PropertyDetail;
@@ -9,8 +10,10 @@ import com.edupack.propertymanagement.Model.PropertyDocument;
 import com.edupack.propertymanagement.Model.PropertyOwnership;
 import com.edupack.propertymanagement.Model.PropertyServiceType;
 import com.edupack.propertymanagement.services.PropertyManagementService;
+import com.edupack.propertymanagement.services.commands.CommissionPropertyCommand;
 import com.edupack.propertymanagement.services.commands.CreatePropertyCommand;
 import com.edupack.propertymanagement.services.commands.DependantCommand;
+import com.edupack.propertymanagement.services.commands.PropertyComponentCommand;
 import com.edupack.propertymanagement.services.commands.DisconnectionCommand;
 import com.edupack.propertymanagement.services.commands.DocumentCommand;
 import com.edupack.propertymanagement.services.commands.OwnershipChangeCommand;
@@ -102,6 +105,34 @@ public class PropertyManagementController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         propertyManagementService.softDelete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "List fixed-asset components for a property")
+    @GetMapping("/{id}/components")
+    public ResponseEntity<List<PropertyComponent>> listComponents(@PathVariable Long id) {
+        return ResponseEntity.ok(propertyManagementService.listComponents(id));
+    }
+
+    @Operation(summary = "Add a component asset to a property (component accounting)")
+    @PostMapping("/{id}/components")
+    public ResponseEntity<PropertyComponent> addComponent(@PathVariable Long id,
+                                                          @RequestBody PropertyComponentCommand command) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(propertyManagementService.addComponent(id, command));
+    }
+
+    @Operation(summary = "Remove a property component and derecognise its asset")
+    @DeleteMapping("/components/{componentId}")
+    public ResponseEntity<Void> removeComponent(@PathVariable Long componentId) {
+        propertyManagementService.removeComponent(componentId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Commission a property under construction (CIP -> building asset)")
+    @PostMapping("/{id}/commission")
+    public ResponseEntity<PropertyDetail> commission(@PathVariable Long id,
+                                                     @RequestBody(required = false) CommissionPropertyCommand command) {
+        return ResponseEntity.ok(propertyManagementService.commission(id, command));
     }
 
     @Operation(summary = "List property dependants")

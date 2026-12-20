@@ -20,6 +20,7 @@ public class CreateStage {
     @NotBlank(message = "Stage name should be provided")
     private String name;
 
+    private String description;
 
     private boolean enabled;
 

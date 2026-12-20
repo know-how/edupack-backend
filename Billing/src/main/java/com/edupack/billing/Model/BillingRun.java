@@ -1,8 +1,18 @@
 package com.edupack.billing.Model;
 
+import com.edupack.admission.Models.AdmissionAcademicYear;
+import com.edupack.admission.Models.AdmissionProgram;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.financialcore.Model.FiscalYear;
+import com.edupack.usermanager.user.model.User;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.Data;
@@ -12,6 +22,7 @@ import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -65,4 +76,79 @@ public class BillingRun extends BaseEntity {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "summary_json")
     private Map<String, Object> summaryJson = new HashMap<>();
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fiscal_year_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private FiscalYear fiscalYear;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "academic_year_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private AdmissionAcademicYear academicYear;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "program_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private AdmissionProgram program;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "operator_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private User operator;
+
+    @JsonProperty("fiscalYear")
+    public Map<String, Object> fiscalYearSummary() {
+        if (fiscalYear == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", fiscalYear.getId());
+        map.put("yearName", fiscalYear.getYearName());
+        map.put("status", fiscalYear.getStatus());
+        map.put("startDate", fiscalYear.getStartDate());
+        map.put("endDate", fiscalYear.getEndDate());
+        map.put("label", fiscalYear.getYearName()
+                + (fiscalYear.getStatus() == null ? "" : " (" + fiscalYear.getStatus() + ")"));
+        return map;
+    }
+
+    @JsonProperty("academicYear")
+    public Map<String, Object> academicYearSummary() {
+        if (academicYear == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", academicYear.getId());
+        String label = academicYear.getYear() == null ? null : String.valueOf(academicYear.getYear().getYear());
+        map.put("name", label);
+        map.put("label", label);
+        return map;
+    }
+
+    @JsonProperty("program")
+    public Map<String, Object> programSummary() {
+        if (program == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", program.getId());
+        if (program.getProgram() != null) {
+            map.put("curriculumProgramId", program.getProgram().getId());
+            map.put("name", program.getProgram().getName());
+            map.put("code", program.getProgram().getCode());
+            map.put("label", program.getProgram().getName() + " (" + program.getProgram().getCode() + ")");
+        } else {
+            map.put("label", "Admission programme #" + program.getId());
+        }
+        return map;
+    }
+
+    @JsonProperty("operator")
+    public Map<String, Object> operatorSummary() {
+        if (operator == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", operator.getId());
+        map.put("username", operator.getUsername());
+        map.put("label", operator.getUsername());
+        return map;
+    }
 }

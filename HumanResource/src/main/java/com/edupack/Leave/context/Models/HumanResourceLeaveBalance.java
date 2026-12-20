@@ -19,10 +19,10 @@ import lombok.Setter;
 public class HumanResourceLeaveBalance extends BaseEntity {
     /* Created by knowhow on 8/11/2022 */
 
-    @OneToOne
+    @ManyToOne
     private HumanResourceEmployee employee;
 
-    @OneToOne
+    @ManyToOne
     private HumanResourceLeaveType leaveType;
 
     private Integer balance;

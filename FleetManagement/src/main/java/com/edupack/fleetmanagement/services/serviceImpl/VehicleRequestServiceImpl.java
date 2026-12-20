@@ -1,5 +1,6 @@
 package com.edupack.fleetmanagement.services.serviceImpl;
 
+import com.edupack.assetmanagement.services.AssetService;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.fleetmanagement.Model.Vehicle;
@@ -31,6 +32,7 @@ public class VehicleRequestServiceImpl implements VehicleRequestService {
 
     private final VehicleRequestRepository requestRepository;
     private final VehicleRepository vehicleRepository;
+    private final AssetService assetService;
 
     @Override
     public List<VehicleRequest> findAll() {
@@ -136,6 +138,7 @@ public class VehicleRequestServiceImpl implements VehicleRequestService {
         vehicle.setStatus("IN_USE");
         vehicle.setAssignedDriver(command.getDriverName());
         vehicleRepository.save(vehicle);
+        assetService.syncCustodian(vehicle.getAssetId(), command.getDriverName());
         return requestRepository.save(request);
     }
 
@@ -172,6 +175,7 @@ public class VehicleRequestServiceImpl implements VehicleRequestService {
             vehicle.setStatus("AVAILABLE");
             vehicle.setAssignedDriver(null);
             vehicleRepository.save(vehicle);
+            assetService.syncCustodian(vehicle.getAssetId(), null);
         }
         return requestRepository.save(request);
     }
@@ -191,6 +195,7 @@ public class VehicleRequestServiceImpl implements VehicleRequestService {
             vehicle.setStatus("AVAILABLE");
             vehicle.setAssignedDriver(null);
             vehicleRepository.save(vehicle);
+            assetService.syncCustodian(vehicle.getAssetId(), null);
         }
         request.setStatus("CANCELLED");
         return requestRepository.save(request);

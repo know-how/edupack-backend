@@ -7,8 +7,6 @@ import com.edupack.billing.Repositories.StudentAccountRepository;
 import com.edupack.billing.services.BillingRunService;
 import com.edupack.billing.services.InvoiceService;
 import com.edupack.billing.services.commands.CreateBillingRunCommand;
-import com.edupack.billing.services.commands.CreateInvoiceCommand;
-import com.edupack.billing.services.commands.CreateInvoiceLineCommand;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import lombok.AllArgsConstructor;
@@ -32,6 +30,7 @@ public class BillingRunServiceImpl implements BillingRunService {
     private final StudentAccountRepository studentAccountRepository;
     private final InvoiceRepository invoiceRepository;
     private final InvoiceService invoiceService;
+    private final FeeBillingService feeBillingService;
 
     @Override
     @Transactional
@@ -84,30 +83,25 @@ public class BillingRunServiceImpl implements BillingRunService {
 
         int generated = 0;
         int failed = 0;
+        int skipped = 0;
         try {
-            // One invoice per ACTIVE student account (full-population run;
-            // program/academic-year filtering is a later refinement).
             for (var account : studentAccountRepository.findAll()) {
                 if (!account.isActive() || account.isDeleted()) {
                     continue;
                 }
-                CreateInvoiceCommand invoice = new CreateInvoiceCommand();
-                invoice.setStudentAccountId(account.getId());
-                invoice.setBillingRunId(run.getId());
-                invoice.setFiscalYearId(run.getFiscalYearId());
-                invoice.setInvoiceDate(run.getRunDate());
-                invoice.setDueDate(run.getRunDate().plusDays(30));
-                invoice.setCurrency(account.getCurrency());
-                invoice.setIssuedBy(run.getOperatorId());
-                invoice.setLines(java.util.List.of(defaultLine(run.getRunType())));
-                // create + issue = generate & post the invoice journal atomically.
-                // NOTE: issue() throws for zero-total invoices (fee structures are
-                // not wired yet), and a throw inside the shared transaction marks
-                // it rollback-only — so pre-check the total and skip silently
-                // instead of letting the exception poison the whole run.
+                FeeBillingService.PreparedInvoice prepared = feeBillingService.prepare(account,
+                        run.getFiscalYearId(), run.getRunDate(), run.getProgramId(), run.getAcademicYearId());
+                if (!prepared.isBillable()) {
+                    skipped++;
+                    log.info("Billing run {} skipped student account {}: {}", run.getRunNumber(), account.getId(),
+                            prepared.getSkipReason() == null ? "zero total" : prepared.getSkipReason());
+                    continue;
+                }
+                var invoice = prepared.toCommand(account.getId(), run.getFiscalYearId(), run.getId(),
+                        run.getRunDate(), run.getRunDate().plusDays(30), run.getOperatorId());
                 var created = invoiceService.create(invoice);
-                if (created.getTotalAmount().signum() <= 0) {
-                    failed++;
+                if (created.getTotalAmount() == null || created.getTotalAmount().signum() <= 0) {
+                    skipped++;
                     log.warn("Billing run {} skipped student account {} (zero total)", run.getRunNumber(), account.getId());
                     continue;
                 }
@@ -118,6 +112,7 @@ public class BillingRunServiceImpl implements BillingRunService {
             Map<String, Object> summary = new HashMap<>();
             summary.put("accounts", studentAccountRepository.count());
             summary.put("generated", generated);
+            summary.put("skipped", skipped);
             summary.put("failed", failed);
             run.setSummaryJson(summary);
             run.setStatus(failed > 0 && generated > 0 ? "PARTIAL" : (generated > 0 ? "COMPLETED" : "FAILED"));
@@ -133,14 +128,6 @@ public class BillingRunServiceImpl implements BillingRunService {
         run.setDeleted(true);
         run.setActive(false);
         repository.save(run);
-    }
-
-    private CreateInvoiceLineCommand defaultLine(String runType) {
-        CreateInvoiceLineCommand line = new CreateInvoiceLineCommand();
-        line.setDescription(runType + " fees — billing run");
-        line.setLineType(runType);
-        line.setUnitAmount(java.math.BigDecimal.ZERO); // zero until fee structures are wired
-        return line;
     }
 
     private String generateRunNumber() {

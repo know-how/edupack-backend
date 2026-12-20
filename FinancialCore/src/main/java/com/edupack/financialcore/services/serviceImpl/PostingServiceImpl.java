@@ -135,6 +135,7 @@ public class PostingServiceImpl implements PostingService {
                         && !command.getEntryDate().isBefore(period.getStartDate())
                         && !command.getEntryDate().isAfter(period.getEndDate())) {
                     journal.setFiscalPeriodId(period.getId());
+                    journal.setFiscalPeriod(period);
                     break;
                 }
             }
@@ -157,6 +158,7 @@ public class PostingServiceImpl implements PostingService {
                 journalLine.setJournalEntry(journal);
                 journalLine.setLedgerAccount(ledgerAccount);
                 journalLine.setCostCenter(resolveCostCenter(line.getCostCenterId()));
+                journalLine.setCampusId(line.getCampusId());
                 journalLine.setLineNumber(lineNumber++);
                 BigDecimal debitAmount = nonNull(line.getDebitAmount());
                 BigDecimal creditAmount = nonNull(line.getCreditAmount());

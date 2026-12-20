@@ -14,4 +14,8 @@ public interface ProcurementRequisitionLineRepository extends BaseDao<Procuremen
     List<ProcurementRequisitionLine> findByStatusOrderByIdAsc(String status);
 
     long countByHeaderIdAndStatus(Long headerId, String status);
+
+    boolean existsByItemUnit_Id(Long itemUnitId);
+
+    boolean existsByFundTypeIgnoreCaseAndDeletedFalse(String fundType);
 }

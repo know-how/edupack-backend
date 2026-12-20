@@ -20,23 +20,25 @@ import java.util.List;
 public class RecruitmentApplicantApprovalStage extends Stages {
     /* Created by knowhow on 5/3/2023 */
 
-
+    @Column(length = 500)
+    private String description;
 
     @OneToMany(mappedBy = "stage")
     private List<RecruitmentApplicantStageApprover> approvers;
 
-    public static RecruitmentApplicantApprovalStage fromCommand(CreateStage createStage){
-        if(createStage == null){
+    public static RecruitmentApplicantApprovalStage fromCommand(CreateStage createStage) {
+        if (createStage == null) {
             return null;
         }
-        RecruitmentApplicantApprovalStage recruitmentApplicantApprovalStage = new RecruitmentApplicantApprovalStage();
-        recruitmentApplicantApprovalStage.update(createStage);
-        return recruitmentApplicantApprovalStage;
+        RecruitmentApplicantApprovalStage stage = new RecruitmentApplicantApprovalStage();
+        stage.update(createStage);
+        return stage;
     }
 
-    public void update(CreateStage updateStage){
-        this.setName(updateStage.getName());
-        this.setPriority(0);
+    public void update(CreateStage command) {
+        this.setName(command.getName());
+        if (command.getDescription() != null) {
+            this.setDescription(command.getDescription().trim());
+        }
     }
 }
- 

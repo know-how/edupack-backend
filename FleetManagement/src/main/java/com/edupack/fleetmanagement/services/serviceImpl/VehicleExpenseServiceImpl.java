@@ -1,5 +1,9 @@
 package com.edupack.fleetmanagement.services.serviceImpl;
 
+import com.edupack.assetmanagement.Model.Asset;
+import com.edupack.assetmanagement.Model.AssetMaintenance;
+import com.edupack.assetmanagement.services.AssetService;
+import com.edupack.assetmanagement.services.commands.MaintainAssetCommand;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.fleetmanagement.Model.Vehicle;
@@ -22,6 +26,7 @@ import org.springframework.util.StringUtils;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -30,6 +35,7 @@ public class VehicleExpenseServiceImpl implements VehicleExpenseService {
 
     private final VehicleExpenseRepository expenseRepository;
     private final VehicleRepository vehicleRepository;
+    private final AssetService assetService;
 
     @Override
     public List<VehicleExpense> findAll() {
@@ -80,6 +86,8 @@ public class VehicleExpenseServiceImpl implements VehicleExpenseService {
         validate(command);
         VehicleExpense expense = new VehicleExpense();
         applyCommand(expense, command);
+        expense = expenseRepository.saveAndFlush(expense);
+        postToAssetLedger(expense, command);
         return expenseRepository.save(expense);
     }
 
@@ -87,13 +95,35 @@ public class VehicleExpenseServiceImpl implements VehicleExpenseService {
     public VehicleExpense update(Long id, CreateVehicleExpenseCommand command) {
         VehicleExpense expense = findById(id);
         validate(command);
+        if (expense.getJournalEntryId() != null) {
+            boolean materialChange = !Objects.equals(expense.getExpenseDate(), command.getExpenseDate())
+                    || !Objects.equals(expense.getExpenseType(), command.getExpenseType())
+                    || expense.getExpenseCost() == null || command.getExpenseCost() == null
+                    || expense.getExpenseCost().compareTo(command.getExpenseCost()) != 0
+                    || expense.getVehicle() == null || command.getVehicleId() == null
+                    || !Objects.equals(expense.getVehicle().getId(), command.getVehicleId());
+            if (materialChange) {
+                throw new InvalidRequestException(
+                        "This fleet expense has already been posted to the asset ledger; only notes may be changed");
+            }
+            expense.setNotes(trimToNull(command.getNotes()));
+            if (command.getDescription() != null) {
+                expense.setDescription(trimToNull(command.getDescription()));
+            }
+            return expenseRepository.save(expense);
+        }
         applyCommand(expense, command);
+        postToAssetLedger(expense, command);
         return expenseRepository.save(expense);
     }
 
     @Override
     public void delete(Long id) {
         VehicleExpense expense = findById(id);
+        if (expense.getJournalEntryId() != null) {
+            throw new InvalidRequestException(
+                    "This fleet expense has already been posted to the asset ledger and cannot be deleted");
+        }
         expense.setDeleted(true);
         expenseRepository.save(expense);
     }
@@ -110,6 +140,43 @@ public class VehicleExpenseServiceImpl implements VehicleExpenseService {
         expense.setDescription(trimToNull(command.getDescription()));
         expense.setExpenseCost(command.getExpenseCost());
         expense.setNotes(trimToNull(command.getNotes()));
+        expense.setCapitalized(Boolean.TRUE.equals(command.getCapitalize()));
+        expense.setBudgetId(command.getBudgetId());
+        expense.setCreditAccountNumber(trimToNull(command.getCreditAccountNumber()));
+    }
+
+    private void postToAssetLedger(VehicleExpense expense, CreateVehicleExpenseCommand command) {
+        Vehicle vehicle = expense.getVehicle();
+        if (vehicle == null || vehicle.getAssetId() == null
+                || expense.getExpenseCost() == null || expense.getExpenseCost().signum() <= 0) {
+            return;
+        }
+        Asset asset;
+        try {
+            asset = assetService.get(vehicle.getAssetId());
+        } catch (RecordNotFoundException ex) {
+            return;
+        }
+        if ("DISPOSED".equalsIgnoreCase(asset.getStatus())) {
+            return;
+        }
+        boolean capitalize = Boolean.TRUE.equals(command.getCapitalize());
+        String description = StringUtils.hasText(expense.getDescription())
+                ? expense.getDescription() : expense.getNotes();
+        AssetMaintenance maintenance = assetService.maintain(vehicle.getAssetId(), new MaintainAssetCommand(
+                expense.getExpenseType(),
+                description,
+                expense.getExpenseDate(),
+                "Fleet Expense",
+                expense.getExpenseCost(),
+                null,
+                capitalize,
+                command.getBudgetId(),
+                command.getCreditAccountNumber(),
+                command.getFiscalYearId()));
+        expense.setAssetMaintenanceId(maintenance.getId());
+        expense.setJournalEntryId(maintenance.getJournalEntryId());
+        expense.setCapitalized(capitalize);
     }
 
     private void validate(CreateVehicleExpenseCommand command) {

@@ -1,6 +1,11 @@
 package com.edupack.procurement.Model;
 
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.financialcore.Model.VoteLine;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -12,6 +17,8 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Entity
 @Table(name = "procurement_order_header")
@@ -70,4 +77,38 @@ public class ProcurementOrderHeader extends BaseEntity {
 
     @Column(name = "tax_amount", precision = 19, scale = 4)
     private BigDecimal taxAmount;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private HumanResourceDepartment department;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "vote_code", referencedColumnName = "vote_code", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private VoteLine voteLine;
+
+    @JsonProperty("department")
+    public Map<String, Object> departmentSummary() {
+        if (department == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", department.getId());
+        map.put("name", department.getName());
+        map.put("code", department.getCode());
+        map.put("label", department.getName() + (department.getCode() == null ? "" : " (" + department.getCode() + ")"));
+        return map;
+    }
+
+    @JsonProperty("voteLine")
+    public Map<String, Object> voteLineSummary() {
+        if (voteLine == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", voteLine.getId());
+        map.put("voteCode", voteLine.getVoteCode());
+        map.put("description", voteLine.getDescription());
+        map.put("label", voteLine.getVoteCode() + " - " + voteLine.getDescription());
+        return map;
+    }
 }

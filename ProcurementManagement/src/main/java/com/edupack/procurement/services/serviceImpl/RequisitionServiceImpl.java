@@ -270,6 +270,9 @@ public class RequisitionServiceImpl implements RequisitionService {
     @Override
     public void deleteStage(Long id) {
         ProcurementRequisitionStage stage = requireStage(id);
+        if (headerRepository.existsByStage_IdAndDeletedFalse(id)) {
+            throw new InvalidRequestException("Requisition stage cannot be deleted because it is assigned to requisitions");
+        }
         stage.setDeleted(true);
         stageRepository.save(stage);
     }

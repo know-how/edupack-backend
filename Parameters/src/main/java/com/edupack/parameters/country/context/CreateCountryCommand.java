@@ -13,4 +13,9 @@ public class CreateCountryCommand {
     @NotBlank(message = "Country ISO code should be provided")
     private String code;
 
+    private String dialCode;
+    private String currencyCode;
+    private String currencyName;
+    private String region;
+    private Boolean defaultCountry;
 }

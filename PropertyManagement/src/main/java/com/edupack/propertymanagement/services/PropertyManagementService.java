@@ -1,5 +1,6 @@
 package com.edupack.propertymanagement.services;
 
+import com.edupack.propertymanagement.Model.PropertyComponent;
 import com.edupack.propertymanagement.Model.PropertyConnection;
 import com.edupack.propertymanagement.Model.PropertyDependant;
 import com.edupack.propertymanagement.Model.PropertyDetail;
@@ -7,8 +8,10 @@ import com.edupack.propertymanagement.Model.PropertyDisconnection;
 import com.edupack.propertymanagement.Model.PropertyDocument;
 import com.edupack.propertymanagement.Model.PropertyOwnership;
 import com.edupack.propertymanagement.Model.PropertyServiceType;
+import com.edupack.propertymanagement.services.commands.CommissionPropertyCommand;
 import com.edupack.propertymanagement.services.commands.CreatePropertyCommand;
 import com.edupack.propertymanagement.services.commands.DependantCommand;
+import com.edupack.propertymanagement.services.commands.PropertyComponentCommand;
 import com.edupack.propertymanagement.services.commands.DisconnectionCommand;
 import com.edupack.propertymanagement.services.commands.DocumentCommand;
 import com.edupack.propertymanagement.services.commands.OwnershipChangeCommand;
@@ -33,6 +36,14 @@ public interface PropertyManagementService {
     PropertyDetail update(Long id, UpdatePropertyCommand command);
 
     void softDelete(Long id);
+
+    List<PropertyComponent> listComponents(Long propertyId);
+
+    PropertyComponent addComponent(Long propertyId, PropertyComponentCommand command);
+
+    void removeComponent(Long componentId);
+
+    PropertyDetail commission(Long propertyId, CommissionPropertyCommand command);
 
     List<PropertyDependant> listDependants(Long propertyId);
 

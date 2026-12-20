@@ -1,6 +1,11 @@
 package com.edupack.billing.Model;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.financialcore.Model.JournalEntry;
+import com.edupack.usermanager.user.model.User;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -13,6 +18,8 @@ import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Maps the V3 {@code credit_note} table (Flyway V3__student_billing.sql).
@@ -56,7 +63,40 @@ public class CreditNote extends BaseEntity {
     @Column(name = "approved_by")
     private Long approvedBy;
 
-    /** FK -> journal_entry.id (FinancialCore table, kept as plain id). */
+    /** FK -> journal_entry.id (FinancialCore table). */
     @Column(name = "journal_entry_id")
     private Long journalEntryId;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "journal_entry_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private JournalEntry journalEntry;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "approved_by", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private User approvedByUser;
+
+    @JsonProperty("journalEntry")
+    public Map<String, Object> journalEntrySummary() {
+        if (journalEntry == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", journalEntry.getId());
+        map.put("entryNumber", journalEntry.getEntryNumber());
+        map.put("status", journalEntry.getStatus());
+        map.put("entryDate", journalEntry.getEntryDate());
+        return map;
+    }
+
+    @JsonProperty("approvedByUser")
+    public Map<String, Object> approvedByUserSummary() {
+        if (approvedByUser == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", approvedByUser.getId());
+        map.put("username", approvedByUser.getUsername());
+        map.put("label", approvedByUser.getUsername());
+        return map;
+    }
 }

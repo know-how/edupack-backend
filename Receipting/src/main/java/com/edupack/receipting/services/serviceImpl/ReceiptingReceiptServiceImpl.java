@@ -90,6 +90,7 @@ public class ReceiptingReceiptServiceImpl implements ReceiptingReceiptService {
         Receipt receipt = new Receipt();
         receipt.setReceiptNumber(generateReceiptNumber());
         receipt.setStudentAccountId(account.getId());
+        receipt.setStudentAccount(account);
         receipt.setPayerName(command.getPayerName());
         receipt.setReceiptDate(command.getReceiptDate() == null ? LocalDate.now() : command.getReceiptDate());
         receipt.setCurrency(command.getCurrency() == null ? account.getCurrency() : command.getCurrency());
@@ -131,6 +132,7 @@ public class ReceiptingReceiptServiceImpl implements ReceiptingReceiptService {
             allocation.setSourceDocumentType("RECEIPT");
             allocation.setSourceDocumentId(receipt.getId());
             allocation.setJournalEntryId(postedJournal.getId());
+            allocation.setJournalEntry(postedJournal);
             allocation.setReceiptId(receipt.getId());
             allocation.setNotes(command.getRemarks());
             paymentAllocationRepository.save(allocation);
@@ -140,6 +142,7 @@ public class ReceiptingReceiptServiceImpl implements ReceiptingReceiptService {
 
         // ---- mark POSTED -----------------------------------------------------
         receipt.setJournalEntryId(postedJournal.getId());
+        receipt.setJournalEntry(postedJournal);
         receipt.setStatus("POSTED");
         return repository.save(receipt);
     }

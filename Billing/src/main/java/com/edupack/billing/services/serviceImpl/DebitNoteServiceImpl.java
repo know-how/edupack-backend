@@ -92,6 +92,7 @@ public class DebitNoteServiceImpl implements DebitNoteService {
                 note.getId(),
                 fiscalYearId);
         note.setJournalEntryId(journal.getId());
+        note.setJournalEntry(journal);
         note.setStatus("POSTED");
         if (note.getInvoice() != null) {
             applyDebitToInvoice(note.getInvoice(), note.getTotalAmount());

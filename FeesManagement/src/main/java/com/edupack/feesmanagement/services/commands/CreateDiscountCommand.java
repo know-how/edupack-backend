@@ -2,17 +2,14 @@ package com.edupack.feesmanagement.services.commands;
 
 import com.edupack.feesmanagement.Models.Enums.DiscountType;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.feesmanagement.services.commands
- * @DATE : 04/28/2025
- */
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 public class CreateDiscountCommand {
     @JsonIgnore
@@ -21,8 +18,13 @@ public class CreateDiscountCommand {
     @NotBlank(message = "Discount code is required")
     private String code;
 
+    private String name;
     private String description;
-
-    @Enumerated(EnumType.STRING)
-    private DiscountType discountType;
+    private DiscountType discountType = DiscountType.PERCENTAGE;
+    private BigDecimal value = BigDecimal.ZERO;
+    private LocalDate validFrom;
+    private LocalDate validTo;
+    private Boolean requiresApproval = false;
+    private Boolean active = true;
+    private List<Long> feeItemIds = new ArrayList<>();
 }

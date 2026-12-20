@@ -9,6 +9,7 @@ import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.TenantId;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Date;
@@ -58,6 +59,14 @@ public class BaseEntity implements Serializable {
 
     @Column(columnDefinition = "boolean default true")
     private boolean active;
+
+    /**
+     * Discriminator tenant column. Hibernate automatically filters all
+     * queries and assigns the current institute identifier on persist.
+     */
+    @TenantId
+    @Column(name = "tenant_id")
+    private Long tenantId;
 
 
     public BaseEntity() {

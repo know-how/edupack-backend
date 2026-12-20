@@ -8,6 +8,7 @@ import com.edupack.procurement.Model.ProcurementItemUnit;
 import com.edupack.procurement.Repositories.ProcurementConfigurationRepository;
 import com.edupack.procurement.Repositories.ProcurementFundTypeRepository;
 import com.edupack.procurement.Repositories.ProcurementItemUnitRepository;
+import com.edupack.procurement.Repositories.ProcurementRequisitionLineRepository;
 import com.edupack.procurement.services.ProcurementConfigurationService;
 import com.edupack.procurement.services.commands.CreateFundTypeCommand;
 import com.edupack.procurement.services.commands.CreateItemUnitCommand;
@@ -29,6 +30,7 @@ public class ProcurementConfigurationServiceImpl implements ProcurementConfigura
     private final ProcurementConfigurationRepository configurationRepository;
     private final ProcurementItemUnitRepository itemUnitRepository;
     private final ProcurementFundTypeRepository fundTypeRepository;
+    private final ProcurementRequisitionLineRepository requisitionLineRepository;
 
     @Override
     public ProcurementConfiguration getConfiguration() {
@@ -90,6 +92,10 @@ public class ProcurementConfigurationServiceImpl implements ProcurementConfigura
     @Override
     public void deleteItemUnit(Long id) {
         ProcurementItemUnit itemUnit = requireItemUnit(id);
+        if (requisitionLineRepository.existsByItemUnit_Id(id)) {
+            throw new InvalidRequestException("Item unit " + itemUnit.getUnit()
+                    + " cannot be deleted because it is used by procurement requisition lines");
+        }
         itemUnit.setDeleted(true);
         itemUnit.setActive(false);
         itemUnitRepository.save(itemUnit);
@@ -134,6 +140,11 @@ public class ProcurementConfigurationServiceImpl implements ProcurementConfigura
     @Override
     public void deleteFundType(Long id) {
         ProcurementFundType fundType = requireFundType(id);
+        if (fundType.getDescription() != null
+                && requisitionLineRepository.existsByFundTypeIgnoreCaseAndDeletedFalse(fundType.getDescription())) {
+            throw new InvalidRequestException("Fund type " + fundType.getDescription()
+                    + " cannot be deleted because it is used by procurement requisition lines");
+        }
         fundType.setDeleted(true);
         fundType.setActive(false);
         fundTypeRepository.save(fundType);

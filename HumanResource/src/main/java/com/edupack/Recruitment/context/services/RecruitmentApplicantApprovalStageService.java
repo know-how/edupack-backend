@@ -1,11 +1,11 @@
 package com.edupack.Recruitment.context.services;
 
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
+import com.edupack.Recruitment.context.services.commands.StagePriorityCommand;
 import com.edupack.commons.jpa.commands.CreateStage;
 import com.edupack.commons.service.DomainService;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 
 
@@ -23,7 +23,7 @@ public interface RecruitmentApplicantApprovalStageService extends DomainService<
 
     Integer findMax();
 
-    RecruitmentApplicantApprovalStage setPriorities(List<Arrays> priority);
+    List<RecruitmentApplicantApprovalStage> setPriorities(List<StagePriorityCommand> priority);
 
     RecruitmentApplicantApprovalStage getFinalStage();
 }

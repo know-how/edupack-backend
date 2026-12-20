@@ -1,52 +1,61 @@
 package com.edupack.parameters.holidays.context.Models;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.parameters.country.context.Country;
 import com.edupack.parameters.holidays.context.services.commands.CreateHoliday;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-
-/**
- * @author Knowledge Kwaramba
- * @created 24/09/2022 - 08:54
- * @project edupack-gateway
- */
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Entity
-@Table(name = "holidays", uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"date"}) // A date can only be a holiday once
-})
+@Table(name = "holidays")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class Holiday extends BaseEntity {
 
     @Column(nullable = false)
     private LocalDate date;
 
-    /**
-     * A reference back to the definition of this holiday.
-     * Many holiday instances (e.g., Christmas 2023, 2024) can point to one definition.
-     */
-//    @JsonIgnore
     @ManyToOne()
-//    @JoinColumn(name = "definition_id", nullable = false)
     private HolidayDefinition definition;
 
+    @Column(name = "country_code", length = 2)
+    private String countryCode = "ZW";
+
+    @Column(length = 30)
+    private String source = "GENERATED";
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "country_code", referencedColumnName = "code", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private Country country;
+
+    @JsonProperty("country")
+    public Map<String, Object> countrySummary() {
+        if (country == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", country.getId());
+        map.put("name", country.getName());
+        map.put("code", country.getCode());
+        map.put("label", country.getName() + " (" + country.getCode() + ")");
+        return map;
+    }
+
     public static Holiday fromCommand(CreateHoliday createHoliday) {
-        if (createHoliday == null) {
-            return null;
-        }
+        if (createHoliday == null) return null;
         Holiday holiday = new Holiday();
         holiday.update(createHoliday);
         return holiday;
@@ -54,10 +63,11 @@ public class Holiday extends BaseEntity {
 
     public void update(CreateHoliday createHoliday) {
         this.setDate(createHoliday.getDate());
+        if (createHoliday.getCountryCode() != null) this.setCountryCode(createHoliday.getCountryCode());
+        if (createHoliday.getSource() != null) this.setSource(createHoliday.getSource());
     }
 
-    // You can delegate getting the name to the definition
-    @Transient // This means it's not a database column
+    @Transient
     public String getName() {
         return definition != null ? definition.getName() : "Unnamed Holiday";
     }

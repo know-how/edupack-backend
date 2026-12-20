@@ -14,5 +14,19 @@ public record CreateAssetCommand(
         String model,
         BigDecimal value,
         LocalDate datePurchased,
-        String notes) {
+        String notes,
+        Long campusId,
+        Long costCenterId,
+        Long departmentId,
+        String fundSource,
+        String custodian,
+        Integer usefulLifeMonths,
+        BigDecimal residualValue,
+        String depreciationMethod,
+        LocalDate depreciationStartDate,
+        LocalDate inServiceDate,
+        Boolean capitalize,
+        Long budgetId,
+        String creditAccountNumber,
+        Long fiscalYearId) {
 }

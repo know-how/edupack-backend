@@ -4,12 +4,12 @@ import com.edupack.commons.jpa.BaseDao;
 import com.edupack.feesmanagement.Models.Discount;
 import org.springframework.stereotype.Repository;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.feesmanagement.Repositories
- * @DATE : 04/28/2025
- */
+import java.util.List;
+
 @Repository
 public interface DiscountRepository extends BaseDao<Discount> {
+    List<Discount> findByDeletedFalseOrderByCodeAsc();
+    boolean existsByCodeIgnoreCaseAndDeletedFalse(String code);
+    boolean existsByCodeIgnoreCaseAndDeletedFalseAndIdIsNot(String code, Long id);
+    long countByFeeItems_IdAndDeletedFalse(Long feeItemId);
 }

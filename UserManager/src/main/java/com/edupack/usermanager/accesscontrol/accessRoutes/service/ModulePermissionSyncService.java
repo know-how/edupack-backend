@@ -51,7 +51,11 @@ public class ModulePermissionSyncService {
             "/v1/access-control/functions",
             "/v1/user/my-profile",
             "/v1/user/update-my-account/my-account",
-            "/v1/system-modules/visibility"
+            "/v1/system-modules/visibility",
+            "/v1/events/calendar",
+            "/v1/settings/countries/default",
+            "/v1/settings/countries/all",
+            "/v1/parameters/holiday-types/all"
     );
     private static final List<String> PROTECTED_PREFIXES = List.of("/v1/", "/api/");
 

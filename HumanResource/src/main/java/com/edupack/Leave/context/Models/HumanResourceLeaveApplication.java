@@ -38,10 +38,10 @@ public class HumanResourceLeaveApplication extends BaseEntity {
     @JsonFormat(pattern = "dd/MM/yyyy", shape = JsonFormat.Shape.STRING, timezone = "Africa/Harare", locale = "en_ZW")
     private LocalDate endDate;
 
-    @OneToOne
+    @ManyToOne
     private HumanResourceEmployee employee;
 
-    @OneToOne
+    @ManyToOne
     private HumanResourceLeaveType leaveType;
 
     private String reason;

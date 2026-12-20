@@ -3,6 +3,8 @@ package com.edupack.parameters.bank.api;
 import com.edupack.parameters.bank.context.Bank;
 import com.edupack.parameters.bank.context.BankCommand;
 import com.edupack.parameters.bank.context.BankService;
+import com.edupack.parameters.currency.context.Models.SystemCurrency;
+import com.edupack.parameters.currency.context.Repository.SystemCurrencyRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -27,6 +29,17 @@ import java.util.Collection;
 public class BanksRestController {
 
     private final BankService bankService;
+    private final SystemCurrencyRepository currencyRepository;
+
+    private Bank enrich(Bank bank) {
+        if (bank != null && bank.getCurrencyId() != null) {
+            currencyRepository.findById(bank.getCurrencyId()).ifPresent(currency -> {
+                bank.setCurrencyName(currency.getName());
+                bank.setCurrencyCode(currency.getCode());
+            });
+        }
+        return bank;
+    }
 
     @GetMapping("/banks-pagination")
     @Operation(summary ="Get Bank Sort Codes")
@@ -44,19 +57,23 @@ public class BanksRestController {
         }
 
         Pageable pageable = PageRequest.of(page, size, sorting);
-        return  bankService.findAllAndDeletedIsFalse(pageable, searchQuery);
+        Page<Bank> result = bankService.findAllAndDeletedIsFalse(pageable, searchQuery);
+        result.getContent().forEach(this::enrich);
+        return result;
     }
 
     @GetMapping("/get-all-banks")
     @Operation(summary ="Get All Bank Sort Codes")
     public Collection<Bank> getAll() {
-        return bankService.findAll();
+        Collection<Bank> banks = bankService.findAll();
+        banks.forEach(this::enrich);
+        return banks;
     }
 
     @GetMapping("/v1/banks/{bankId}")
     @Operation(summary ="Get a Bank by Id")
     public Bank getBank(@PathVariable long bankId) {
-        return bankService.findById(bankId);
+        return enrich(bankService.findById(bankId));
     }
 
     @GetMapping("/system/v1/banks/by-code")
@@ -68,14 +85,14 @@ public class BanksRestController {
     @PostMapping("/v1/banks")
     @Operation(summary ="Create Bank")
     public Bank create(@RequestBody BankCommand createBankContext) {
-        return bankService.create(createBankContext);
+        return enrich(bankService.create(createBankContext));
     }
 
     @PutMapping("/v1/banks/{bankId}")
     @Operation(summary ="Update Bank")
     public Bank update(@RequestBody BankCommand updateBankContext, @PathVariable long bankId) {
         updateBankContext.setId(bankId);
-        return bankService.update(updateBankContext);
+        return enrich(bankService.update(updateBankContext));
     }
 
     @DeleteMapping("/v1/banks/{bankId}")

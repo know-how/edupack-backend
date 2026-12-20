@@ -43,6 +43,30 @@ public class SecurityAuditLog extends BaseEntity {
     @Column(columnDefinition = "text")
     private String details;
 
+    @Column(length = 120)
+    private String module;
+
+    @Column(length = 255)
+    private String action;
+
+    @Column(name = "http_method", length = 12)
+    private String httpMethod;
+
+    @Column(name = "request_path", length = 512)
+    private String requestPath;
+
+    @Column(name = "status_code")
+    private Integer statusCode;
+
+    @Column(name = "duration_ms")
+    private Long durationMs;
+
+    @Column(length = 30)
+    private String outcome;
+
+    @Column(name = "resource_id", length = 120)
+    private String resourceId;
+
     @Column(nullable = false)
     private LocalDateTime occurredAt = LocalDateTime.now();
 }

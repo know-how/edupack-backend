@@ -4,14 +4,13 @@ import com.edupack.commons.jpa.BaseDao;
 import com.edupack.feesmanagement.Models.FeeStructureItem;
 import org.springframework.stereotype.Repository;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.feesmanagement.Repositories
- * @DATE : 06/24/2025
- */
+import java.util.List;
+
 @Repository
 public interface FeeStructureItemRepository extends BaseDao<FeeStructureItem> {
     boolean existsByFeeItem_IdAndFeeStructure_Id(Long feeItemId, Long feeStructureId);
-    boolean existsByFeeItem_IdAndFeeStructure_IdAndIdIsNot(Long feeItemId, Long feeStructureId, Long structureId);
+    boolean existsByFeeItem_IdAndFeeStructure_IdAndDeletedFalse(Long feeItemId, Long feeStructureId);
+    boolean existsByFeeItem_IdAndFeeStructure_IdAndDeletedFalseAndIdIsNot(Long feeItemId, Long feeStructureId, Long id);
+    List<FeeStructureItem> findByFeeStructure_IdAndDeletedFalseOrderBySortOrderAscIdAsc(Long feeStructureId);
+    long countByFeeItem_IdAndDeletedFalse(Long feeItemId);
 }

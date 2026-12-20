@@ -1,37 +1,35 @@
 package com.edupack.feesmanagement.services.commands;
 
-import com.edupack.admission.Models.AdmissionAcademicYear;
-import com.edupack.curriculummanagement.Models.CurriculumProgram;
-import com.edupack.feesmanagement.Models.FeeItem;
-import com.edupack.feesmanagement.Models.FeeStructure;
+import com.edupack.feesmanagement.Models.Enums.StudentCategory;
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.Column;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-import java.math.BigDecimal;
+import java.time.LocalDate;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.feesmanagement.services.commands
- * @DATE : 06/24/2025
- */
 @Data
 public class CreateFeeStructure {
     @JsonIgnore
     private Long id;
 
-    private String name; // e.g., "Computer Science - Year 1 Fees 2024"
+    private String name;
 
-    // --- Relationships ---
-    @NotBlank(message ="Academic year should be provided")
+    @NotNull(message = "Programme should be provided")
     private Long program;
 
-    @NotBlank(message ="Academic year should be provided")
+    @JsonAlias({"academicYearId"})
+    @NotNull(message = "Academic year should be provided")
     private Long admissionAcademicYear;
 
+    private Integer yearOfStudy = 1;
+
+    private StudentCategory studentCategory = StudentCategory.LOCAL;
+
+    @JsonAlias({"currencyId"})
+    private Long currency;
+
+    private LocalDate effectiveFrom;
+    private LocalDate effectiveTo;
 }

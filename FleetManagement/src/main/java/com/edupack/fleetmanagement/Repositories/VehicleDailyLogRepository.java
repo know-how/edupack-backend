@@ -13,6 +13,8 @@ public interface VehicleDailyLogRepository extends JpaRepository<VehicleDailyLog
 
     Optional<VehicleDailyLog> findByIdAndDeletedFalse(Long id);
 
+    boolean existsByVehicle_IdAndDeletedFalse(Long vehicleId);
+
     long countByLogDateBetweenAndDeletedFalse(LocalDate start, LocalDate end);
 
     @Query("SELECT COALESCE(SUM(l.distanceTravelled), 0) FROM VehicleDailyLog l WHERE l.deleted = false")

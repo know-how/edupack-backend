@@ -1,6 +1,12 @@
 package com.edupack.billing.Model;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.feesmanagement.Models.FeeStructure;
+import com.edupack.financialcore.Model.FiscalYear;
+import com.edupack.usermanager.user.model.User;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -13,6 +19,8 @@ import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Maps the V3 {@code invoice} table (Flyway V3__student_billing.sql).
@@ -36,6 +44,29 @@ public class Invoice extends BaseEntity {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "billing_run_id")
     private BillingRun billingRun;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fee_structure_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private FeeStructure feeStructure;
+
+    @Column(name = "fee_structure_version")
+    private Integer feeStructureVersion;
+
+    @JsonProperty("feeStructure")
+    public java.util.Map<String, Object> feeStructureSummary() {
+        if (feeStructure == null) return null;
+        java.util.Map<String, Object> map = new java.util.LinkedHashMap<>();
+        map.put("id", feeStructure.getId());
+        map.put("name", feeStructure.getName());
+        map.put("version", feeStructure.getStructureVersion());
+        map.put("status", feeStructure.getStatus() == null ? null : feeStructure.getStatus().name());
+        map.put("program", feeStructure.programSummary());
+        map.put("academicYear", feeStructure.academicYearSummary());
+        map.put("currency", feeStructure.currencySummary());
+        return map;
+    }
 
     /** FK -> fiscal_year.id (FinancialCore table, kept as plain id). */
     @Column(name = "fiscal_year_id", nullable = false)
@@ -77,4 +108,40 @@ public class Invoice extends BaseEntity {
 
     @Column(columnDefinition = "text")
     private String notes;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fiscal_year_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private FiscalYear fiscalYear;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "issued_by", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private User issuedByUser;
+
+    @JsonProperty("fiscalYear")
+    public Map<String, Object> fiscalYearSummary() {
+        if (fiscalYear == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", fiscalYear.getId());
+        map.put("yearName", fiscalYear.getYearName());
+        map.put("status", fiscalYear.getStatus());
+        map.put("startDate", fiscalYear.getStartDate());
+        map.put("endDate", fiscalYear.getEndDate());
+        map.put("label", fiscalYear.getYearName()
+                + (fiscalYear.getStatus() == null ? "" : " (" + fiscalYear.getStatus() + ")"));
+        return map;
+    }
+
+    @JsonProperty("issuedByUser")
+    public Map<String, Object> issuedByUserSummary() {
+        if (issuedByUser == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", issuedByUser.getId());
+        map.put("username", issuedByUser.getUsername());
+        map.put("label", issuedByUser.getUsername());
+        return map;
+    }
 }

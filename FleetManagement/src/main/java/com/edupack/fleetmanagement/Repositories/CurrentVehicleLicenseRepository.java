@@ -14,4 +14,6 @@ public interface CurrentVehicleLicenseRepository
             LocalDate start, LocalDate end);
 
     List<CurrentVehicleLicense> findByVehicleIdAndDeletedFalse(Long vehicleId);
+
+    boolean existsByVehicle_IdAndDeletedFalse(Long vehicleId);
 }

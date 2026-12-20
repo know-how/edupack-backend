@@ -13,5 +13,31 @@
     <artifactId>EventManagement</artifactId>
     <version>1.0.0.RELEASE</version>
 
-
+    <dependencies>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Utilities</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>Admissions</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>HumanResource</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>ExamManagement</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>com.edupack</groupId>
+            <artifactId>UserManager</artifactId>
+            <version>1.0.0.RELEASE</version>
+        </dependency>
+    </dependencies>
 </project>

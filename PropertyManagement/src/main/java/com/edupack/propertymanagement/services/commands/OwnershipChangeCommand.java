@@ -1,5 +1,6 @@
 package com.edupack.propertymanagement.services.commands;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record OwnershipChangeCommand(
@@ -11,5 +12,14 @@ public record OwnershipChangeCommand(
         String previousOwnerId,
         String previousOwnerContact,
         LocalDate yearOfPurchase,
-        LocalDate yearSold) {
+        LocalDate yearSold,
+        Long toCampusId,
+        Long toLocationId,
+        Long toCostCenterId,
+        String toFundSource,
+        LocalDate effectiveDate,
+        Boolean dispose,
+        BigDecimal saleProceeds,
+        String buyer,
+        String fundingClearanceReference) {
 }

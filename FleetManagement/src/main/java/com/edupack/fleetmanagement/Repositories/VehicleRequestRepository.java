@@ -12,6 +12,8 @@ public interface VehicleRequestRepository extends JpaRepository<VehicleRequest, 
 
     Optional<VehicleRequest> findByIdAndDeletedFalse(Long id);
 
+    boolean existsByVehicle_IdAndDeletedFalse(Long vehicleId);
+
     Optional<VehicleRequest> findByRequestReferenceIgnoreCase(String requestReference);
 
     List<VehicleRequest> findByStatus(String status);

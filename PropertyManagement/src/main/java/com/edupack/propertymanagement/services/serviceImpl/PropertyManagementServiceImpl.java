@@ -1,7 +1,15 @@
 package com.edupack.propertymanagement.services.serviceImpl;
 
+import com.edupack.assetmanagement.Model.Asset;
+import com.edupack.assetmanagement.services.AssetService;
+import com.edupack.assetmanagement.services.commands.CommissionAssetCommand;
+import com.edupack.assetmanagement.services.commands.CreateAssetTransferCommand;
+import com.edupack.assetmanagement.services.commands.DisposeAssetCommand;
+import com.edupack.assetmanagement.services.commands.RegisterPropertyAssetCommand;
+import com.edupack.assetmanagement.services.commands.UpdateAssetCommand;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
+import com.edupack.propertymanagement.Model.PropertyComponent;
 import com.edupack.propertymanagement.Model.PropertyConnection;
 import com.edupack.propertymanagement.Model.PropertyDependant;
 import com.edupack.propertymanagement.Model.PropertyDetail;
@@ -9,6 +17,7 @@ import com.edupack.propertymanagement.Model.PropertyDisconnection;
 import com.edupack.propertymanagement.Model.PropertyDocument;
 import com.edupack.propertymanagement.Model.PropertyOwnership;
 import com.edupack.propertymanagement.Model.PropertyServiceType;
+import com.edupack.propertymanagement.Repositories.PropertyComponentRepository;
 import com.edupack.propertymanagement.Repositories.PropertyConnectionRepository;
 import com.edupack.propertymanagement.Repositories.PropertyDependantRepository;
 import com.edupack.propertymanagement.Repositories.PropertyDetailRepository;
@@ -17,11 +26,13 @@ import com.edupack.propertymanagement.Repositories.PropertyDocumentRepository;
 import com.edupack.propertymanagement.Repositories.PropertyOwnershipRepository;
 import com.edupack.propertymanagement.Repositories.PropertyServiceTypeRepository;
 import com.edupack.propertymanagement.services.PropertyManagementService;
+import com.edupack.propertymanagement.services.commands.CommissionPropertyCommand;
 import com.edupack.propertymanagement.services.commands.CreatePropertyCommand;
 import com.edupack.propertymanagement.services.commands.DependantCommand;
 import com.edupack.propertymanagement.services.commands.DisconnectionCommand;
 import com.edupack.propertymanagement.services.commands.DocumentCommand;
 import com.edupack.propertymanagement.services.commands.OwnershipChangeCommand;
+import com.edupack.propertymanagement.services.commands.PropertyComponentCommand;
 import com.edupack.propertymanagement.services.commands.ReconnectionCommand;
 import com.edupack.propertymanagement.services.commands.UpdatePropertyCommand;
 import jakarta.persistence.criteria.Predicate;
@@ -33,8 +44,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -52,6 +67,8 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
     private final PropertyConnectionRepository propertyConnectionRepository;
     private final PropertyDocumentRepository propertyDocumentRepository;
     private final PropertyServiceTypeRepository propertyServiceTypeRepository;
+    private final PropertyComponentRepository propertyComponentRepository;
+    private final AssetService assetService;
 
     @Override
     @Transactional(readOnly = true)
@@ -69,13 +86,15 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
             }
             return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
         };
-        return propertyDetailRepository.findAll(specification, pageable);
+        Page<PropertyDetail> page = propertyDetailRepository.findAll(specification, pageable);
+        page.getContent().forEach(this::enrich);
+        return page;
     }
 
     @Override
     @Transactional(readOnly = true)
     public PropertyDetail findById(Long id) {
-        return requireProperty(id);
+        return enrich(requireProperty(id));
     }
 
     @Override
@@ -106,7 +125,47 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         property.setMeterStatus(trimToNull(command.meterStatus()));
         property.setFileNumber(fileNumber);
         property.setFileBarcode(fileBarcode);
-        return propertyDetailRepository.save(property);
+        String propertyType = normalizePropertyType(command.propertyType());
+        property.setPropertyType(propertyType);
+        property.setStatus(Boolean.TRUE.equals(command.underConstruction())
+                ? PropertyDetail.STATUS_UNDER_CONSTRUCTION : PropertyDetail.STATUS_IN_USE);
+        property.setCampusId(command.campusId());
+        property.setLocationId(command.locationId());
+        property.setCostCenterId(command.costCenterId());
+        property.setDepartmentId(command.departmentId());
+        property.setFundSource(trimUpper(command.fundSource()));
+        property = propertyDetailRepository.saveAndFlush(property);
+
+        LocalDate acquisitionDate = command.acquisitionDate() != null
+                ? command.acquisitionDate() : LocalDate.now();
+        boolean underConstruction = Boolean.TRUE.equals(command.underConstruction());
+        boolean capitalize = command.capitalize() != null
+                ? command.capitalize()
+                : (command.acquisitionCost() != null && command.acquisitionCost().signum() > 0) || underConstruction;
+        Asset asset = assetService.registerFromProperty(new RegisterPropertyAssetCommand(
+                accountNumber,
+                propertyType,
+                propertyAssetName(property),
+                acquisitionDate,
+                command.acquisitionCost(),
+                command.campusId(),
+                command.locationId(),
+                command.costCenterId(),
+                command.departmentId(),
+                command.fundSource(),
+                command.custodian(),
+                command.usefulLifeMonths(),
+                command.residualValue(),
+                command.depreciationMethod(),
+                underConstruction,
+                capitalize,
+                command.budgetId(),
+                command.creditAccountNumber(),
+                command.fiscalYearId(),
+                null,
+                null));
+        mirrorAsset(property, asset);
+        return enrich(propertyDetailRepository.save(property));
     }
 
     @Override
@@ -115,6 +174,41 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
             throw new InvalidRequestException("Property update payload is required");
         }
         PropertyDetail property = requireProperty(id);
+        String requestedType = command.propertyType() == null
+                ? property.getPropertyType() : normalizePropertyType(command.propertyType());
+        if (property.getAssetId() != null && !requestedType.equalsIgnoreCase(property.getPropertyType())) {
+            throw new InvalidRequestException(
+                    "Property type controls the fixed-asset classification and cannot be changed once linked");
+        }
+
+        Asset linkedAsset = linkedAsset(property);
+        boolean hasOwnershipUpdate = command.campusId() != null || command.locationId() != null
+                || command.costCenterId() != null || command.departmentId() != null
+                || command.fundSource() != null;
+
+        if (linkedAsset == null && property.getAssetId() == null
+                && (hasOwnershipUpdate || command.propertyValue() != null)) {
+            Asset asset = assetService.registerFromProperty(new RegisterPropertyAssetCommand(
+                    property.getAccountNumber(),
+                    property.getPropertyType(),
+                    propertyAssetName(property),
+                    command.establishmentYear() != null
+                            ? LocalDate.of(command.establishmentYear(), 1, 1) : LocalDate.now(),
+                    command.propertyValue(),
+                    command.campusId() != null ? command.campusId() : property.getCampusId(),
+                    command.locationId() != null ? command.locationId() : property.getLocationId(),
+                    command.costCenterId() != null ? command.costCenterId() : property.getCostCenterId(),
+                    command.departmentId() != null ? command.departmentId() : property.getDepartmentId(),
+                    command.fundSource() != null ? trimUpper(command.fundSource()) : property.getFundSource(),
+                    null, null, null, null, false,
+                    command.propertyValue() != null && command.propertyValue().signum() > 0,
+                    null, null, null, null, null));
+            mirrorAsset(property, asset);
+            linkedAsset = asset;
+        } else if (linkedAsset != null && !isDisposed(linkedAsset) && hasOwnershipUpdate) {
+            requestTransferIfChanged(property, linkedAsset, command);
+        }
+
         property.setHouseNumber(trimToNull(command.houseNumber()));
         property.setStandNumber(trimToNull(command.standNumber()));
         property.setStandSize(command.standSize());
@@ -127,16 +221,159 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         property.setSewerConnection(command.sewerConnection());
         property.setMeterNumber(command.meterNumber());
         property.setMeterStatus(trimToNull(command.meterStatus()));
-        return propertyDetailRepository.save(property);
+        if (property.getAssetId() == null) {
+            if (command.campusId() != null) {
+                property.setCampusId(command.campusId());
+            }
+            if (command.locationId() != null) {
+                property.setLocationId(command.locationId());
+            }
+            if (command.costCenterId() != null) {
+                property.setCostCenterId(command.costCenterId());
+            }
+            if (command.departmentId() != null) {
+                property.setDepartmentId(command.departmentId());
+            }
+            if (command.fundSource() != null) {
+                property.setFundSource(trimUpper(command.fundSource()));
+            }
+        }
+
+        if (linkedAsset != null && !isDisposed(linkedAsset)) {
+            propertyDetailRepository.save(property);
+            syncAssetName(property, linkedAsset, command.propertyValue());
+        }
+        return enrich(propertyDetailRepository.save(property));
     }
 
     @Override
     public void softDelete(Long id) {
         PropertyDetail property = requireProperty(id);
+        List<PropertyComponent> components = propertyComponentRepository
+                .findByPropertyIdAndDeletedFalseOrderByIdAsc(id);
+        if (!components.isEmpty()) {
+            throw new InvalidRequestException("Property " + property.getAccountNumber()
+                    + " cannot be deleted because it has " + components.size()
+                    + " active asset component(s); remove components first");
+        }
+        boolean activeDisconnection = propertyDisconnectionRepository.findByPropertyIdOrderByIdDesc(id).stream()
+                .anyMatch(d -> d != null && !d.isDeleted() && STATUS_ACTIVE.equalsIgnoreCase(d.getStatus()));
+        if (activeDisconnection) {
+            throw new InvalidRequestException("Property " + property.getAccountNumber()
+                    + " cannot be deleted while a service disconnection is ACTIVE; reconnect or resolve it first");
+        }
+        Asset asset = linkedAsset(property);
+        if (asset != null && !isDisposed(asset)) {
+            assetService.dispose(asset.getId(), new DisposeAssetCommand(
+                    LocalDate.now(), "PROPERTY_DISPOSAL",
+                    "Property record deleted", SYSTEM_ACTOR, null,
+                    BigDecimal.ZERO, null, null, null));
+        }
+        property.setStatus(PropertyDetail.STATUS_DISPOSED);
         property.setDeleted(true);
         property.setActive(false);
         propertyDetailRepository.save(property);
     }
+
+    // ---- Components (1 property -> N fixed-asset components) -------------------
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PropertyComponent> listComponents(Long propertyId) {
+        requireProperty(propertyId);
+        List<PropertyComponent> components = propertyComponentRepository
+                .findByPropertyIdAndDeletedFalseOrderByIdAsc(propertyId);
+        components.forEach(this::enrichComponent);
+        return components;
+    }
+
+    @Override
+    public PropertyComponent addComponent(Long propertyId, PropertyComponentCommand command) {
+        if (command == null) {
+            throw new InvalidRequestException("Component payload is required");
+        }
+        PropertyDetail property = requireProperty(propertyId);
+        if (property.getAssetId() == null) {
+            throw new InvalidRequestException(
+                    "The property is not linked to a fixed-asset record yet; update the property financial details first");
+        }
+        Asset parent = assetService.get(property.getAssetId());
+        if (isDisposed(parent)) {
+            throw new InvalidRequestException("Cannot add a component to a disposed property asset");
+        }
+        String componentName = requiredText(command.componentName(), "Component name");
+        boolean capitalize = command.capitalize() != null
+                ? command.capitalize()
+                : command.acquisitionCost() != null && command.acquisitionCost().signum() > 0;
+        Asset componentAsset = assetService.registerFromProperty(new RegisterPropertyAssetCommand(
+                property.getAccountNumber(),
+                property.getPropertyType(),
+                parent.getAssetName() + " - " + componentName,
+                command.acquisitionDate() != null ? command.acquisitionDate() : LocalDate.now(),
+                command.acquisitionCost(),
+                null, null, null, null, null, null,
+                command.usefulLifeMonths(),
+                command.residualValue(),
+                command.depreciationMethod(),
+                false,
+                capitalize,
+                command.budgetId(),
+                command.creditAccountNumber(),
+                command.fiscalYearId(),
+                parent.getId(),
+                command.notes()));
+        PropertyComponent component = new PropertyComponent();
+        component.setProperty(property);
+        component.setAssetId(componentAsset.getId());
+        component.setComponentName(componentName);
+        component.setComponentType(trimToNull(command.componentType()));
+        component.setNotes(trimToNull(command.notes()));
+        component = propertyComponentRepository.save(component);
+        component.setAssetNumber(componentAsset.getAssetNumber());
+        component.setAssetStatus(componentAsset.getStatus());
+        return component;
+    }
+
+    @Override
+    public void removeComponent(Long componentId) {
+        PropertyComponent component = propertyComponentRepository.findByIdAndDeletedFalse(componentId)
+                .orElseThrow(() -> new RecordNotFoundException("Property component not found: " + componentId));
+        if (component.getAssetId() != null) {
+            try {
+                Asset asset = assetService.get(component.getAssetId());
+                if (!isDisposed(asset)) {
+                    assetService.dispose(asset.getId(), new DisposeAssetCommand(
+                            LocalDate.now(), "COMPONENT_DERECOGNITION",
+                            "Component " + component.getComponentName() + " removed from property",
+                            SYSTEM_ACTOR, null, BigDecimal.ZERO, null, null, null));
+                }
+            } catch (RecordNotFoundException ignored) {
+                // Asset already gone.
+            }
+        }
+        component.setDeleted(true);
+        component.setActive(false);
+        propertyComponentRepository.save(component);
+    }
+
+    @Override
+    public PropertyDetail commission(Long propertyId, CommissionPropertyCommand command) {
+        PropertyDetail property = requireProperty(propertyId);
+        if (property.getAssetId() == null) {
+            throw new InvalidRequestException("Property is not linked to a fixed-asset record");
+        }
+        assetService.commissionAsset(property.getAssetId(), new CommissionAssetCommand(
+                command == null ? null : command.commissionDate(),
+                command == null ? null : command.inServiceDate(),
+                command == null ? null : command.usefulLifeMonths(),
+                command == null ? null : command.residualValue(),
+                command == null ? null : command.depreciationMethod(),
+                command == null ? null : command.fiscalYearId()));
+        property.setStatus(PropertyDetail.STATUS_IN_USE);
+        return enrich(propertyDetailRepository.save(property));
+    }
+
+    // ---- Dependants / ownership / disconnections / documents ------------------
 
     @Override
     @Transactional(readOnly = true)
@@ -201,7 +438,55 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         ownership.setYearOfPurchase(command.yearOfPurchase());
         ownership.setYearSold(command.yearSold());
         ownership.setPostedBy(SYSTEM_ACTOR);
-        return propertyOwnershipRepository.save(ownership);
+        ownership = propertyOwnershipRepository.saveAndFlush(ownership);
+
+        Asset asset = linkedAsset(property);
+        if (asset != null && !isDisposed(asset)) {
+            if (Boolean.TRUE.equals(command.dispose())) {
+                LocalDate saleDate = command.cessionDate() != null ? command.cessionDate()
+                        : (command.effectiveDate() != null ? command.effectiveDate() : LocalDate.now());
+                String disposalType = StringUtils.hasText(command.natureOfChange())
+                        ? command.natureOfChange().trim().toUpperCase(Locale.ROOT) : "OWNERSHIP_CHANGE";
+                assetService.dispose(asset.getId(), new DisposeAssetCommand(
+                        saleDate,
+                        disposalType,
+                        "Ownership change cession #" + command.cessionNumber(),
+                        StringUtils.hasText(command.newOwner()) ? command.newOwner().trim() : SYSTEM_ACTOR,
+                        null,
+                        command.saleProceeds(),
+                        StringUtils.hasText(command.buyer()) ? command.buyer().trim() : command.newOwner(),
+                        null,
+                        null));
+                property.setStatus(PropertyDetail.STATUS_DISPOSED);
+                propertyDetailRepository.save(property);
+            } else if (hasDimensionChange(property, asset, command)) {
+                Long targetCampus = command.toCampusId() != null
+                        ? command.toCampusId()
+                        : (property.getCampusId() != null ? property.getCampusId()
+                            : (asset.getCampus() != null ? asset.getCampus().getId() : null));
+                if (targetCampus == null) {
+                    throw new InvalidRequestException("A destination campus is required for a property ownership transfer");
+                }
+                LocalDate effective = command.effectiveDate() != null
+                        ? command.effectiveDate() : LocalDate.now().plusDays(1);
+                assetService.requestTransfer(asset.getId(), new CreateAssetTransferCommand(
+                        targetCampus,
+                        command.toLocationId(),
+                        command.toCostCenterId(),
+                        null,
+                        command.toFundSource() != null ? trimUpper(command.toFundSource()) : null,
+                        StringUtils.hasText(command.natureOfChange())
+                                ? command.natureOfChange().trim()
+                                : "Property ownership change cession #" + command.cessionNumber(),
+                        LocalDate.now(),
+                        "Property Management",
+                        effective,
+                        command.fundingClearanceReference(),
+                        null,
+                        null));
+            }
+        }
+        return ownership;
     }
 
     @Override
@@ -338,6 +623,173 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
                 propertyDetailRepository.countByDeletedFalse(),
                 propertyDisconnectionRepository.countByStatusAndDeletedFalse(STATUS_ACTIVE),
                 propertyDocumentRepository.countByDeletedFalse());
+    }
+
+    // ---- Asset linkage helpers --------------------------------------------------
+
+    private boolean requestTransferIfChanged(PropertyDetail property, Asset asset, UpdatePropertyCommand command) {
+        Long currentCampus = property.getCampusId() != null ? property.getCampusId()
+                : (asset.getCampus() != null ? asset.getCampus().getId() : null);
+        Long currentLocation = property.getLocationId() != null ? property.getLocationId()
+                : (asset.getLocation() != null ? asset.getLocation().getId() : null);
+        Long currentCostCenter = property.getCostCenterId() != null ? property.getCostCenterId()
+                : (asset.getCostCenter() != null ? asset.getCostCenter().getId() : null);
+        Long currentDepartment = property.getDepartmentId() != null ? property.getDepartmentId() : asset.getDepartmentId();
+        String currentFund = StringUtils.hasText(property.getFundSource())
+                ? property.getFundSource() : asset.getFundSource();
+
+        boolean campusChanged = command.campusId() != null && !Objects.equals(command.campusId(), currentCampus);
+        boolean locationChanged = command.locationId() != null && !Objects.equals(command.locationId(), currentLocation);
+        boolean costCenterChanged = command.costCenterId() != null && !Objects.equals(command.costCenterId(), currentCostCenter);
+        boolean departmentChanged = command.departmentId() != null && !Objects.equals(command.departmentId(), currentDepartment);
+        boolean fundChanged = command.fundSource() != null
+                && !Objects.equals(trimUpper(command.fundSource()), trimUpper(currentFund));
+        if (!campusChanged && !locationChanged && !costCenterChanged && !departmentChanged && !fundChanged) {
+            return false;
+        }
+        Long targetCampus = command.campusId() != null ? command.campusId() : currentCampus;
+        if (targetCampus == null) {
+            throw new InvalidRequestException("Select a destination campus to transfer the property");
+        }
+        assetService.requestTransfer(asset.getId(), new CreateAssetTransferCommand(
+                targetCampus,
+                locationChanged ? command.locationId() : null,
+                costCenterChanged ? command.costCenterId() : null,
+                departmentChanged ? command.departmentId() : null,
+                fundChanged ? trimUpper(command.fundSource()) : null,
+                StringUtils.hasText(command.transferReason())
+                        ? command.transferReason().trim()
+                        : "Property ownership / location change: " + property.getAccountNumber(),
+                LocalDate.now(),
+                StringUtils.hasText(command.requestedBy()) ? command.requestedBy().trim() : "Property Management",
+                command.transferEffectiveDate() != null ? command.transferEffectiveDate() : LocalDate.now().plusDays(1),
+                command.fundingClearanceReference(),
+                null,
+                null));
+        return true;
+    }
+
+    private boolean hasDimensionChange(PropertyDetail property, Asset asset, OwnershipChangeCommand command) {
+        Long currentCampus = property.getCampusId() != null ? property.getCampusId()
+                : (asset.getCampus() != null ? asset.getCampus().getId() : null);
+        Long currentLocation = property.getLocationId() != null ? property.getLocationId()
+                : (asset.getLocation() != null ? asset.getLocation().getId() : null);
+        Long currentCostCenter = property.getCostCenterId() != null ? property.getCostCenterId()
+                : (asset.getCostCenter() != null ? asset.getCostCenter().getId() : null);
+        String currentFund = StringUtils.hasText(property.getFundSource())
+                ? property.getFundSource() : asset.getFundSource();
+        return (command.toCampusId() != null && !Objects.equals(command.toCampusId(), currentCampus))
+                || (command.toLocationId() != null && !Objects.equals(command.toLocationId(), currentLocation))
+                || (command.toCostCenterId() != null && !Objects.equals(command.toCostCenterId(), currentCostCenter))
+                || (command.toFundSource() != null && !Objects.equals(trimUpper(command.toFundSource()), trimUpper(currentFund)));
+    }
+
+    private void syncAssetName(PropertyDetail property, Asset asset, BigDecimal propertyValue) {
+        String assetName = propertyAssetName(property);
+        BigDecimal valueForUpdate = null;
+        if (propertyValue != null && !Boolean.TRUE.equals(asset.getCapitalized())) {
+            valueForUpdate = propertyValue;
+        }
+        assetService.update(asset.getId(), new UpdateAssetCommand(
+                assetName, null, null, null, null, null, null, null,
+                valueForUpdate, null, null, null, null, null, null, null, null, null, null, null, null));
+    }
+
+    private Asset linkedAsset(PropertyDetail property) {
+        if (property.getAssetId() == null) {
+            return null;
+        }
+        try {
+            return assetService.get(property.getAssetId());
+        } catch (RecordNotFoundException ex) {
+            return null;
+        }
+    }
+
+    private void mirrorAsset(PropertyDetail property, Asset asset) {
+        property.setAssetId(asset.getId());
+        if (asset.getCampus() != null) {
+            property.setCampusId(asset.getCampus().getId());
+        }
+        if (asset.getLocation() != null) {
+            property.setLocationId(asset.getLocation().getId());
+        }
+        if (asset.getCostCenter() != null) {
+            property.setCostCenterId(asset.getCostCenter().getId());
+        }
+        if (asset.getDepartmentId() != null) {
+            property.setDepartmentId(asset.getDepartmentId());
+        }
+        if (StringUtils.hasText(asset.getFundSource())) {
+            property.setFundSource(asset.getFundSource());
+        }
+    }
+
+    private PropertyDetail enrich(PropertyDetail property) {
+        if (property == null || property.getAssetId() == null) {
+            return property;
+        }
+        try {
+            Asset asset = assetService.get(property.getAssetId());
+            property.setAssetNumber(asset.getAssetNumber());
+            property.setAssetStatus(asset.getStatus());
+        } catch (RecordNotFoundException ignored) {
+            property.setAssetNumber(null);
+            property.setAssetStatus(null);
+        }
+        return property;
+    }
+
+    private void enrichComponent(PropertyComponent component) {
+        if (component.getAssetId() == null) {
+            return;
+        }
+        try {
+            Asset asset = assetService.get(component.getAssetId());
+            component.setAssetNumber(asset.getAssetNumber());
+            component.setAssetStatus(asset.getStatus());
+        } catch (RecordNotFoundException ignored) {
+            component.setAssetNumber(null);
+            component.setAssetStatus(null);
+        }
+    }
+
+    private String propertyAssetName(PropertyDetail property) {
+        StringBuilder name = new StringBuilder("Property ").append(property.getAccountNumber());
+        if (StringUtils.hasText(property.getHouseNumber()) || StringUtils.hasText(property.getStandNumber())) {
+            name.append(" - ");
+            if (StringUtils.hasText(property.getHouseNumber())) {
+                name.append(property.getHouseNumber().trim());
+            }
+            if (StringUtils.hasText(property.getStandNumber())) {
+                if (StringUtils.hasText(property.getHouseNumber())) {
+                    name.append(" / ");
+                }
+                name.append(property.getStandNumber().trim());
+            }
+        }
+        return name.toString();
+    }
+
+    private String normalizePropertyType(String propertyType) {
+        if (!StringUtils.hasText(propertyType)) {
+            return PropertyDetail.TYPE_BUILDING;
+        }
+        String normalized = propertyType.trim().toUpperCase(Locale.ROOT);
+        return switch (normalized) {
+            case "LAND" -> PropertyDetail.TYPE_LAND;
+            case "INFRASTRUCTURE", "INFR", "INFRA" -> PropertyDetail.TYPE_INFRASTRUCTURE;
+            case "OTHER" -> PropertyDetail.TYPE_OTHER;
+            default -> PropertyDetail.TYPE_BUILDING;
+        };
+    }
+
+    private boolean isDisposed(Asset asset) {
+        return asset != null && "DISPOSED".equalsIgnoreCase(asset.getStatus());
+    }
+
+    private String trimUpper(String value) {
+        return StringUtils.hasText(value) ? value.trim().toUpperCase(Locale.ROOT) : null;
     }
 
     private PropertyDetail requireProperty(Long id) {

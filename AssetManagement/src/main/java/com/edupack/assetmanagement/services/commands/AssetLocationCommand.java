@@ -4,5 +4,6 @@ public record AssetLocationCommand(
         String code,
         String locationName,
         String area,
-        String notes) {
+        String notes,
+        Long campusId) {
 }

@@ -9,6 +9,8 @@ public class CreateInvoiceLineCommand {
 
     private Long feeItemId;
 
+    private Long feeStructureItemId;
+
     private String lineType = "OTHER";
 
     private String description;

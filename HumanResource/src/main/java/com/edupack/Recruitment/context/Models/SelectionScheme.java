@@ -7,21 +7,31 @@ import lombok.Setter;
 import jakarta.persistence.*;
 
 /**
- * @author knowhow
- * @Project IntelliJ IDEA
- * @Package com.edupack.Recruitment.context.models
- * @Date 3/3/2023
+ * Recruitment selection scheme: scoring weights used to evaluate applicants.
  */
-
 @Entity
 @Getter
 @Setter
 public class SelectionScheme extends BaseEntity {
-    /* Created by knowhow on 3/3/2023 */
-
-
 
     @Column(nullable = false)
     private String name;
+
+    @Column(length = 500)
+    private String description;
+
+    @Column(name = "academic_weight")
+    private Integer academicWeight = 30;
+
+    @Column(name = "experience_weight")
+    private Integer experienceWeight = 20;
+
+    @Column(name = "interview_weight")
+    private Integer interviewWeight = 50;
+
+    @Column(name = "minimum_score")
+    private Integer minimumScore = 50;
+
+    @Column(length = 20)
+    private String status = "ACTIVE";
 }
- 

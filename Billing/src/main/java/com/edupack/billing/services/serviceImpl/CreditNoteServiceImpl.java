@@ -92,6 +92,7 @@ public class CreditNoteServiceImpl implements CreditNoteService {
                 note.getId(),
                 fiscalYearId);
         note.setJournalEntryId(journal.getId());
+        note.setJournalEntry(journal);
         note.setStatus("POSTED");
         if (note.getInvoice() != null) {
             applyCreditToInvoice(note.getInvoice(), note.getTotalAmount());

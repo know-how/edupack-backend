@@ -51,6 +51,19 @@ public interface AdmissionStudentRepository extends BaseDao<AdmissionStudent> {
 
     List<AdmissionStudent> findByDeletedIsFalseOrderByIdDesc();
 
+    @Query("select s from AdmissionStudent s where s.deleted = false and s.applicationStatus = :status")
+    Page<AdmissionStudent> findByApplicationStatus(@Param("status") ApplictionProgress status, Pageable pageable);
+
+    @Query("select s from AdmissionStudent s where s.deleted = false and s.applicationStatus = :status and (" +
+            "lower(s.firstname) like lower(concat('%', :q, '%')) or " +
+            "lower(s.lastname) like lower(concat('%', :q, '%')) or " +
+            "lower(s.email) like lower(concat('%', :q, '%')) or " +
+            "lower(s.nationalId) like lower(concat('%', :q, '%')) or " +
+            "lower(s.studentNumber) like lower(concat('%', :q, '%')) or " +
+            "lower(s.applicationCode) like lower(concat('%', :q, '%')))")
+    Page<AdmissionStudent> searchByApplicationStatus(@Param("status") ApplictionProgress status,
+                                                     @Param("q") String query, Pageable pageable);
+
     @Query("select s from AdmissionStudent s where s.deleted = false and (" +
             "lower(s.email) = lower(:login) or lower(s.studentNumber) = lower(:login) or " +
             "lower(s.applicationCode) = lower(:login))")

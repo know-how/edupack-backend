@@ -15,7 +15,16 @@ public record UpdateAssetCommand(
         BigDecimal value,
         LocalDate datePurchased,
         String notes,
-        String status) {
+        String status,
+        Long campusId,
+        Long costCenterId,
+        Long departmentId,
+        String fundSource,
+        String custodian,
+        Integer usefulLifeMonths,
+        BigDecimal residualValue,
+        String depreciationMethod,
+        LocalDate inServiceDate) {
 
     public UpdateAssetCommand(String assetName,
                               String serialNumber,
@@ -29,6 +38,7 @@ public record UpdateAssetCommand(
                               LocalDate datePurchased,
                               String notes) {
         this(assetName, serialNumber, classificationId, groupId, locationId, condition,
-                manufacturer, model, value, datePurchased, notes, null);
+                manufacturer, model, value, datePurchased, notes, null,
+                null, null, null, null, null, null, null, null, null);
     }
 }

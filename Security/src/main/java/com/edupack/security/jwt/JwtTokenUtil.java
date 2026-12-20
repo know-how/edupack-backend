@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -113,16 +114,42 @@ public class JwtTokenUtil implements Serializable {
         return Algorithm.HMAC256(jwtSecret);
     }
 
+    /**
+     * JWT claims only accept primitive/JSON-simple values, so the linked
+     * employee/student/supplier record is flattened into a small claim map
+     * (the Angular client reads firstname/lastname from "userDetails").
+     */
     private Object getAssociatedUserSource(User user) {
         if (user.getSourceType() == null || user.getSourceId() == null) {
             return null;
         }
         return switch (user.getSourceType()) {
-            case UserSourceType.EMPLOYEE -> employeeRepository.findById(user.getSourceId()).orElse(null);
-            case UserSourceType.STUDENT -> studentRepository.findById(user.getSourceId()).orElse(null);
-            case UserSourceType.SUPPLIER -> supplierRepository.findById(user.getSourceId()).orElse(null);
-            case UserSourceType.EXTERNAL_EXAMINER -> supplierRepository.findById(user.getSourceId()).orElse(null);
-            default -> null;
+            case EMPLOYEE -> employeeRepository.findById(user.getSourceId()).map(employee -> {
+                Map<String, Object> details = new LinkedHashMap<>();
+                details.put("id", employee.getId());
+                details.put("username", user.getUsername());
+                details.put("firstname", employee.getFirstname());
+                details.put("lastname", employee.getLastname());
+                details.put("email", employee.getEmail());
+                details.put("ecnumber", employee.getEcnumber());
+                return (Object) details;
+            }).orElse(null);
+            case STUDENT -> studentRepository.findById(user.getSourceId()).map(student -> {
+                Map<String, Object> details = new LinkedHashMap<>();
+                details.put("id", student.getId());
+                details.put("username", user.getUsername());
+                details.put("firstname", student.getFirstname());
+                details.put("lastname", student.getLastname());
+                details.put("email", student.getEmail());
+                details.put("studentNumber", student.getStudentNumber());
+                return (Object) details;
+            }).orElse(null);
+            case SUPPLIER, EXTERNAL_EXAMINER -> supplierRepository.findById(user.getSourceId()).map(supplier -> {
+                Map<String, Object> details = new LinkedHashMap<>();
+                details.put("id", supplier.getId());
+                details.put("username", user.getUsername());
+                return (Object) details;
+            }).orElse(null);
         };
     }
 

@@ -13,6 +13,8 @@ public interface VehicleExpenseRepository extends JpaRepository<VehicleExpense, 
 
     Optional<VehicleExpense> findByIdAndDeletedFalse(Long id);
 
+    boolean existsByVehicle_IdAndDeletedFalse(Long vehicleId);
+
     List<VehicleExpense> findByVehicleIdAndDeletedFalse(Long vehicleId);
 
     long countByDeletedFalse();

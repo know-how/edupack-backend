@@ -20,6 +20,8 @@ import com.edupack.assetmanagement.services.commands.ClassificationCommand;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.parameters.campus.Models.Campus;
+import com.edupack.parameters.campus.Repositories.CampusRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -40,6 +42,7 @@ public class AssetConfigurationServiceImpl implements AssetConfigurationService 
     private final AssetGroupRepository groupRepository;
     private final AssetLocationRepository locationRepository;
     private final AssetRepository assetRepository;
+    private final CampusRepository campusRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -291,6 +294,15 @@ public class AssetConfigurationServiceImpl implements AssetConfigurationService 
         location.setLocationName(requiredText(command.locationName(), "Asset location name"));
         location.setArea(trimToNull(command.area()));
         location.setNotes(trimToNull(command.notes()));
+        if (command.campusId() != null) {
+            Campus campus = campusRepository.findById(command.campusId())
+                    .filter(found -> !found.isDeleted())
+                    .orElseThrow(() -> new RecordNotFoundException(
+                            "Campus not found with id: " + command.campusId()));
+            location.setCampus(campus);
+        } else {
+            location.setCampus(null);
+        }
     }
 
     private AssetClassification requireClassification(Long id) {

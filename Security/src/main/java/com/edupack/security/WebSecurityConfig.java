@@ -41,15 +41,23 @@ public class WebSecurityConfig {
             "/swagger-ui/**",
             "/swagger-ui.html",
             "/actuator/**",
+            "/v1/license/status",
+            "/v1/user/preferences",
+            "/v1/user/preferences/**",
+            "/v1/parameters/holidays-definition/all-holiday-definitions",
             "/api/monitor/**",
             "/error",
             "/error/**",
             "/v1/hr/recruitment/all-job-vacancies",
+            "/v1/hr/recruitment/job-vacants/all-job-vacancies",
             "/v1/hr/recruitment/create-applicant-details",
             "/api/v1/admissions/public/**",
             "/v1/hostel/student/**",
             "/v1/security/two-factor/**",
-            "/v1/security/change-password"
+            "/v1/security/change-password",
+            "/v1/license-server/verify",
+            "/seed/docs/**",
+            "/v1/security/password-change-requests/**"
     };
 
     @Bean

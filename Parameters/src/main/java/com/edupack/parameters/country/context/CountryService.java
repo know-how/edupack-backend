@@ -8,4 +8,8 @@ import com.edupack.commons.service.DomainService;
  * @project edupack-gateway
  */
 public interface CountryService extends DomainService<Country, CreateCountryCommand, UpdateCountryCommand> {
+
+    Country getDefaultCountry();
+
+    Country setDefaultCountry(Long id);
 }

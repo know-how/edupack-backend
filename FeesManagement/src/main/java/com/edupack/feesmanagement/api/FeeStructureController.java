@@ -12,64 +12,89 @@ import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+import java.util.Map;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.feesmanagement.api
- * @DATE : 06/25/2025
- */
 @RestController
 @Tag(name = "Fees Management")
 @RequestMapping("/v1/fees-management")
 public class FeeStructureController {
     private final FeeStructureService feeStructureService;
+
     public FeeStructureController(FeeStructureService feeStructureService) {
         this.feeStructureService = feeStructureService;
     }
 
     @PostMapping("/fee-structure/create")
-    @Operation(summary ="Create fee-structure")
+    @Operation(summary = "Create fee structure (DRAFT)")
     public FeeStructure createFeeStructure(@RequestBody CreateFeeStructure createFeeStructure) {
         return feeStructureService.create(createFeeStructure);
     }
 
     @GetMapping("/fee-structure/all")
-    @Operation(summary ="Get all fee-structure")
-    public Collection<FeeStructure> getFeeType(){
+    @Operation(summary = "Get all fee structures")
+    public Collection<FeeStructure> getFeeType() {
         return feeStructureService.findAll();
     }
 
     @GetMapping("/get-fee-structure-by-id/{feeStructureId}")
-    @Operation(summary = "Get Fee type by id")
+    @Operation(summary = "Get fee structure by id")
     public FeeStructure getFeeStructure(@PathVariable Long feeStructureId) {
         return feeStructureService.findById(feeStructureId);
     }
 
+    @GetMapping("/fee-structure/{feeStructureId}/detail")
+    @Operation(summary = "Get fee structure with items and totals")
+    public Map<String, Object> detail(@PathVariable Long feeStructureId) {
+        return feeStructureService.detail(feeStructureId);
+    }
+
     @GetMapping("/all-fee-structures-pageable")
-    @Operation(summary = "Get All Fee Structures Pageable")
+    @Operation(summary = "Get all fee structures pageable")
     public Page<FeeStructure> getAllPageableFeeStructure(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "") String searchQuery,
-            @RequestParam(defaultValue = "id,asc") String[] sort // Example: "name,asc" or "price,desc"
-    ) {
-        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]); // field, direction
-        if (sort.length > 2) { // Handle multiple sort fields if needed, though usually one is enough for simple cases
+            @RequestParam(defaultValue = "id,asc") String[] sort) {
+        Sort sorting = Sort.by(Sort.Direction.fromString(sort[1]), sort[0]);
+        if (sort.length > 2) {
             for (int i = 2; i < sort.length; i += 2) {
-                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i+1]), sort[i]));
+                sorting = sorting.and(Sort.by(Sort.Direction.fromString(sort[i + 1]), sort[i]));
             }
         }
-
         Pageable pageable = PageRequest.of(page, size, sorting);
-        return  feeStructureService.findAllAndDeletedIsFalse(pageable, searchQuery);
+        return feeStructureService.findAllAndDeletedIsFalse(pageable, searchQuery);
     }
 
     @PatchMapping("/fee-structure/update/{feeStructureId}")
-    @Operation(summary = "Update fee component")
-    public FeeStructure update(@PathVariable long feeStructureId, @RequestBody CreateFeeStructure createFeeStructure){
+    @Operation(summary = "Update a DRAFT fee structure")
+    public FeeStructure update(@PathVariable long feeStructureId, @RequestBody CreateFeeStructure createFeeStructure) {
         createFeeStructure.setId(feeStructureId);
         return feeStructureService.update(createFeeStructure);
+    }
+
+    @PostMapping("/fee-structure/{feeStructureId}/publish")
+    @Operation(summary = "Publish a DRAFT fee structure and lock it")
+    public FeeStructure publish(@PathVariable Long feeStructureId) {
+        return feeStructureService.publish(feeStructureId);
+    }
+
+    @PostMapping("/fee-structure/{feeStructureId}/archive")
+    @Operation(summary = "Archive a fee structure")
+    public FeeStructure archive(@PathVariable Long feeStructureId) {
+        return feeStructureService.archive(feeStructureId);
+    }
+
+    @PostMapping("/fee-structure/{feeStructureId}/new-version")
+    @Operation(summary = "Create a new DRAFT version from an existing structure")
+    public FeeStructure newVersion(@PathVariable Long feeStructureId) {
+        return feeStructureService.createNewVersion(feeStructureId);
+    }
+
+    @PostMapping("/fee-structure/{feeStructureId}/duplicate/{academicYearId}")
+    @Operation(summary = "Duplicate a fee structure to another academic year")
+    public FeeStructure duplicate(@PathVariable Long feeStructureId, @PathVariable Long academicYearId,
+                                  @RequestParam(required = false) String name) {
+        return feeStructureService.duplicateToAcademicYear(feeStructureId, academicYearId, name);
     }
 
     @Operation(summary = "Activate/Deactivate Fee Structure")
@@ -81,13 +106,13 @@ public class FeeStructureController {
     }
 
     @DeleteMapping("/delete-fee-structure/{feeStructureId}")
-    @Operation(summary = "Permanently Delete fee-structure")
+    @Operation(summary = "Permanently delete a draft fee structure")
     public void delete(@PathVariable long feeStructureId) {
         feeStructureService.delete(feeStructureId);
     }
 
     @DeleteMapping("/soft-delete-fee-structure/{feeStructureId}")
-    @Operation(summary = "Soft Delete fee-structure")
+    @Operation(summary = "Soft delete a fee structure")
     public void softDelete(@PathVariable long feeStructureId) {
         feeStructureService.pseudoDelete(feeStructureId);
     }

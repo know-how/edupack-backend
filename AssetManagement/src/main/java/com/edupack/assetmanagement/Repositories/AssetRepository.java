@@ -37,4 +37,10 @@ public interface AssetRepository extends BaseDao<Asset> {
     boolean existsByLocationId(Long locationId);
 
     long countByDeletedFalse();
+
+    List<Asset> findByDeletedFalse();
+
+    List<Asset> findByCapitalizedTrueAndDeletedFalse();
+
+    long countByCapitalizedTrueAndDeletedFalse();
 }

@@ -1,7 +1,11 @@
 package com.edupack.parameters.holidays.api;
 
 import com.edupack.parameters.holidays.context.Models.HolidayDefinition;
+import com.edupack.parameters.holidays.context.Models.HolidayGenerationHistory;
+import com.edupack.parameters.holidays.context.Repositories.HolidayGenerationHistoryRepository;
 import com.edupack.parameters.holidays.context.services.HolidayDefinitionService;
+import com.edupack.parameters.holidays.context.services.HolidayGenerationService;
+import com.edupack.parameters.holidays.context.services.HolidayTemplateCatalog;
 import com.edupack.parameters.holidays.context.services.commands.CreateHolidayDefinition;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -12,7 +16,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+import java.time.LocalDate;
 import java.util.Collection;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @Author : Knowleldge Kwaramba
@@ -26,6 +34,42 @@ import java.util.Collection;
 @AllArgsConstructor
 public class HolidayDefinitionController {
     private final HolidayDefinitionService holidayDefinitionService;
+    private final HolidayGenerationService holidayGenerationService;
+    private final HolidayGenerationHistoryRepository holidayGenerationHistoryRepository;
+
+    @PostMapping("/generate-for-country/{countryCode}")
+    @Operation(summary = "Auto-populate holiday definitions and generate holidays for a country and year")
+    public Map<String, Object> generateForCountry(@PathVariable String countryCode,
+                                                  @RequestParam(required = false) Integer year,
+                                                  Principal principal) {
+        int targetYear = year == null ? LocalDate.now().getYear() : year;
+        return holidayGenerationService.generateAndRecord(targetYear, countryCode, "MANUAL",
+                principal == null ? "system" : principal.getName());
+    }
+
+    @PostMapping("/generate-all-countries")
+    @Operation(summary = "Generate holidays for all configured countries and years")
+    public List<Map<String, Object>> generateAll(@RequestParam(required = false) Integer year, Principal principal) {
+        int targetYear = year == null ? LocalDate.now().getYear() + 1 : year;
+        return holidayGenerationService.generateForAllCountries(targetYear, "MANUAL",
+                principal == null ? "system" : principal.getName());
+    }
+
+    @GetMapping("/generation-history")
+    @Operation(summary = "Holiday generation history per country and year")
+    public List<HolidayGenerationHistory> generationHistory(@RequestParam(required = false) String countryCode) {
+        if (countryCode != null && !countryCode.isBlank()) {
+            return holidayGenerationHistoryRepository
+                    .findByCountryCodeAndDeletedFalseOrderByHolidayYearDescGeneratedAtDesc(countryCode.toUpperCase());
+        }
+        return holidayGenerationHistoryRepository.findByDeletedFalseOrderByGeneratedAtDescIdDesc();
+    }
+
+    @GetMapping("/templates/{countryCode}")
+    @Operation(summary = "Default holiday templates for a country")
+    public List<HolidayTemplateCatalog.Template> templates(@PathVariable String countryCode) {
+        return HolidayTemplateCatalog.forCountry(countryCode.toUpperCase());
+    }
 
     /**
      * Consolidates create and update logic into a single method.

@@ -16,4 +16,12 @@ public interface SecurityAuditLogRepository extends BaseDao<SecurityAuditLog> {
     long countByOccurredAtAfter(LocalDateTime since);
 
     long countBySeverityAndOccurredAtAfter(String severity, LocalDateTime since);
+
+    List<SecurityAuditLog> findByOccurredAtAfterOrderByOccurredAtDesc(LocalDateTime since, Pageable pageable);
+
+    List<SecurityAuditLog> findAllByOrderByOccurredAtDesc();
+
+    long countByOccurredAtBetween(LocalDateTime start, LocalDateTime end);
+
+    long countBySeverityInAndOccurredAtAfter(java.util.Collection<String> severities, LocalDateTime since);
 }

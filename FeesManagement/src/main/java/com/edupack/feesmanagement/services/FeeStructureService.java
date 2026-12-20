@@ -4,11 +4,12 @@ import com.edupack.commons.service.DomainService;
 import com.edupack.feesmanagement.Models.FeeStructure;
 import com.edupack.feesmanagement.services.commands.CreateFeeStructure;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.feesmanagement.services
- * @DATE : 06/24/2025
- */
-public interface FeeStructureService extends DomainService<FeeStructure, CreateFeeStructure,CreateFeeStructure> {
+import java.util.Map;
+
+public interface FeeStructureService extends DomainService<FeeStructure, CreateFeeStructure, CreateFeeStructure> {
+    FeeStructure publish(Long id);
+    FeeStructure archive(Long id);
+    FeeStructure createNewVersion(Long id);
+    FeeStructure duplicateToAcademicYear(Long id, Long academicYearId, String name);
+    Map<String, Object> detail(Long id);
 }

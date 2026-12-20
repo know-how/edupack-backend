@@ -7,10 +7,15 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Entity
 @Table(name = "procurement_comparative_schedule")
@@ -62,4 +67,23 @@ public class ProcurementComparativeSchedule extends BaseEntity {
 
     @Column(name = "status", length = 32)
     private String status = "ACTIVE";
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "requisition_line_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private ProcurementRequisitionLine requisitionLine;
+
+    @JsonProperty("requisitionLine")
+    public Map<String, Object> requisitionLineSummary() {
+        if (requisitionLine == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", requisitionLine.getId());
+        map.put("itemSpecification", requisitionLine.getItemSpecification());
+        map.put("quantity", requisitionLine.getQuantity());
+        map.put("unitCost", requisitionLine.getUnitCost());
+        map.put("status", requisitionLine.getStatus());
+        map.put("label", requisitionLine.getItemSpecification());
+        return map;
+    }
 }

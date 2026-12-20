@@ -9,6 +9,9 @@ import com.edupack.commons.service.DomainServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import static com.edupack.commons.validations.Validations.validate;
 
 /**
@@ -78,6 +81,19 @@ implements AdmissionStudentService {
     @Override
     protected Class<AdmissionStudent> getEntityClass() {
         return null;
+    }
+
+    @Override
+    public Page<AdmissionStudent> findByApplicationStatus(com.edupack.admission.Models.Enums.ApplictionProgress status,
+                                                         Pageable pageable, String search) {
+        if (status == null) {
+            return admissionStudentRepository.findAll(pageable);
+        }
+        String query = search == null ? "" : search.trim();
+        if (query.isEmpty()) {
+            return admissionStudentRepository.findByApplicationStatus(status, pageable);
+        }
+        return admissionStudentRepository.searchByApplicationStatus(status, query, pageable);
     }
 }
  

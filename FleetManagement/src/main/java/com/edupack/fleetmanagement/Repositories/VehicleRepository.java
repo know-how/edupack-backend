@@ -22,4 +22,10 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long>, JpaSpec
     long countByStatusAndDeletedFalse(String status);
 
     long countByDeletedFalse();
+
+    Optional<Vehicle> findFirstByAssetIdAndDeletedFalse(Long assetId);
+
+    boolean existsByAssetIdAndDeletedFalse(Long assetId);
+
+    boolean existsByAssetIdAndDeletedFalseAndIdNot(Long assetId, Long id);
 }

@@ -1,7 +1,7 @@
 package com.edupack.exammanagement.Repositories;
 
 import com.edupack.commons.jpa.BaseDao;
-import com.edupack.exammanagement.Models.ExamManagementQuestion;
+import com.edupack.exammanagement.Models.ExamManagementOption;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -11,5 +11,5 @@ import org.springframework.stereotype.Repository;
  * @DATE : 06/25/2025
  */
 @Repository
-public interface ExamManagementOptionRepository extends BaseDao<ExamManagementQuestion> {
+public interface ExamManagementOptionRepository extends BaseDao<ExamManagementOption> {
 }

@@ -2,17 +2,15 @@ package com.edupack.feesmanagement.Repositories;
 
 import com.edupack.commons.jpa.BaseDao;
 import com.edupack.feesmanagement.Models.FeeItem;
-import com.edupack.feesmanagement.Models.FeeStructureItem;
 import org.springframework.stereotype.Repository;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.feesmanagement.Repositories
- * @DATE : 04/28/2025
- */
+import java.util.List;
+
 @Repository
 public interface FeeItemRepository extends BaseDao<FeeItem> {
     boolean existsByFeeCode(String code);
-    boolean existsByFeeCodeAndIdIsNot(String name, Long id);
+    boolean existsByFeeCodeAndIdIsNot(String code, Long id);
+    boolean existsByFeeCodeIgnoreCaseAndDeletedFalse(String code);
+    boolean existsByFeeCodeIgnoreCaseAndDeletedFalseAndIdIsNot(String code, Long id);
+    List<FeeItem> findByDeletedFalseOrderByFeeCodeAsc();
 }

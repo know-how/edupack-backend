@@ -1,24 +1,17 @@
 package com.edupack.parameters.holidays.context.Models;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.parameters.country.context.Country;
 import com.edupack.parameters.holidays.context.services.commands.CreateHolidayDefinition;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * @Author : Knowleldge Kwaramba
- * @Project : edupack-backend
- * @Package : com.edupack.parameters.holidays.context.Models
- * @DATE : 09/18/2025-11:12
- */
 @Entity
 @Table(name = "holiday_definitions")
 @Getter
@@ -27,53 +20,60 @@ import lombok.Setter;
 public class HolidayDefinition extends BaseEntity {
 
     @NotBlank
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String name;
 
-    @NotBlank
-    @Pattern(regexp = "^[A-Z]{2}$", message = "Country code must be a 2-letter uppercase ISO code")
-    @Column(nullable = false, length = 2)
-    private String countryCode;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "country_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "deleted", "active", "tenantId",
+            "version", "createdBy", "lastModifiedBy", "createdDate", "lastModifiedDate"})
+    private Country country;
 
-    /**
-     * A flag to indicate if this holiday should be automatically generated each year.
-     * Set to false for one-off holidays.
-     */
     @Column(nullable = false)
     private boolean isRecurring = false;
 
-    /**
-     * The day of the month for the recurring holiday (e.g., 25 for Christmas).
-     */
     @Min(1)
     @Max(31)
-    @Column(nullable = true)
     private Integer recurrenceDayOfMonth;
 
-    /**
-     * The month of the year for the recurring holiday (1=Jan, 12=Dec).
-     */
     @Min(1)
     @Max(12)
-    @Column(nullable = true)
     private Integer recurrenceMonth;
 
-    public static HolidayDefinition fromCommand(CreateHolidayDefinition createHolidayDefinition){
-        if(createHolidayDefinition == null){
-            return null;
-        }
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "holiday_type_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "deleted", "active", "tenantId",
+            "version", "createdBy", "lastModifiedBy", "createdDate", "lastModifiedDate"})
+    private HolidayType holidayType;
 
+    private Boolean paid = true;
+
+    @Column(name = "applies_to", length = 100)
+    private String appliesTo = "ALL";
+
+    @Transient
+    public String getCountryCode() {
+        return country == null ? null : country.getCode();
+    }
+
+    @Transient
+    public String getHolidayTypeName() {
+        return holidayType == null ? null : holidayType.getName();
+    }
+
+    public static HolidayDefinition fromCommand(CreateHolidayDefinition createHolidayDefinition) {
+        if (createHolidayDefinition == null) return null;
         HolidayDefinition holidayDefinition = new HolidayDefinition();
-
         holidayDefinition.update(createHolidayDefinition);
         return holidayDefinition;
     }
 
-    public void update(CreateHolidayDefinition createHolidayDefinition){
-        this.setName(createHolidayDefinition.getName());
-        this.setCountryCode(createHolidayDefinition.getCountryCode());
-        this.setRecurring(createHolidayDefinition.isRecurring());
-        this.setRecurrenceDayOfMonth(createHolidayDefinition.getRecurrenceDayOfMonth());
-        this.setRecurrenceMonth(createHolidayDefinition.getRecurrenceMonth());
+    public void update(CreateHolidayDefinition command) {
+        this.setName(command.getName());
+        this.setRecurring(command.isRecurring());
+        this.setRecurrenceDayOfMonth(command.getRecurrenceDayOfMonth());
+        this.setRecurrenceMonth(command.getRecurrenceMonth());
+        if (command.getPaid() != null) this.setPaid(command.getPaid());
+        if (command.getAppliesTo() != null) this.setAppliesTo(command.getAppliesTo());
     }
 }

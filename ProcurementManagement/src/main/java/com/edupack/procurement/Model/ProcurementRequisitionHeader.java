@@ -1,6 +1,11 @@
 package com.edupack.procurement.Model;
 
+import com.edupack.Hr.context.Models.HumanResourceDepartment;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.financialcore.Model.FinanceBudget;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -11,6 +16,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Entity
 @Table(name = "procurement_requisition_header")
@@ -39,4 +46,40 @@ public class ProcurementRequisitionHeader extends BaseEntity {
 
     @Column(name = "budget_id")
     private Long budgetId;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private HumanResourceDepartment department;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "budget_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private FinanceBudget budget;
+
+    @JsonProperty("department")
+    public Map<String, Object> departmentSummary() {
+        if (department == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", department.getId());
+        map.put("name", department.getName());
+        map.put("code", department.getCode());
+        map.put("label", department.getName() + (department.getCode() == null ? "" : " (" + department.getCode() + ")"));
+        return map;
+    }
+
+    @JsonProperty("budget")
+    public Map<String, Object> budgetSummary() {
+        if (budget == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", budget.getId());
+        map.put("name", budget.getName());
+        map.put("accountNumber", budget.getAccountNumber());
+        map.put("budgetType", budget.getBudgetType());
+        map.put("fiscalYearId", budget.getFiscalYearId());
+        map.put("label", budget.getName());
+        return map;
+    }
 }

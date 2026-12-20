@@ -18,4 +18,5 @@ public class CreateCampusCommand {
     private String logoUrl;
     private String contactPerson;
     private Long instituteId;
+    private Long legalEntityId;
 }

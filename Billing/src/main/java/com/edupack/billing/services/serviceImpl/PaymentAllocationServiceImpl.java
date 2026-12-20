@@ -84,6 +84,7 @@ public class PaymentAllocationServiceImpl implements PaymentAllocationService {
                 account.getId(), allocation.getAllocationNumber(), allocation.getPaymentDate(),
                 allocation.getAmount(), allocation.getId(), fiscalYearId);
         allocation.setJournalEntryId(journal.getId());
+        allocation.setJournalEntry(journal);
         allocation = repository.save(allocation);
 
         if (invoice != null) {

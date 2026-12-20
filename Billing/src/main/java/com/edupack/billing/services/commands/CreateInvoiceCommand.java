@@ -13,6 +13,8 @@ public class CreateInvoiceCommand {
 
     private Long billingRunId;
 
+    private Long feeStructureId;
+
     private Long fiscalYearId;
 
     private LocalDate invoiceDate;

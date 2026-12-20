@@ -11,6 +11,14 @@ import com.edupack.billing.Repositories.StudentAccountRepository;
 import com.edupack.billing.services.InvoiceService;
 import com.edupack.billing.services.commands.CreateInvoiceCommand;
 import com.edupack.billing.services.commands.CreateInvoiceLineCommand;
+import com.edupack.feesmanagement.Models.FeeStructure;
+import com.edupack.feesmanagement.Models.FeeStructureItem;
+import com.edupack.feesmanagement.Repositories.FeeStructureItemRepository;
+import com.edupack.feesmanagement.Repositories.FeeStructureRepository;
+import com.edupack.financialcore.Model.FiscalYear;
+import com.edupack.financialcore.Repositories.FiscalYearRepository;
+import com.edupack.usermanager.user.model.User;
+import com.edupack.usermanager.user.repository.UserRepository;
 import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import lombok.AllArgsConstructor;
@@ -36,6 +44,10 @@ public class InvoiceServiceImpl implements InvoiceService {
     private final StudentAccountRepository studentAccountRepository;
     private final BillingRunRepository billingRunRepository;
     private final BillingJournalPoster journalPoster;
+    private final FeeStructureRepository feeStructureRepository;
+    private final FeeStructureItemRepository feeStructureItemRepository;
+    private final FiscalYearRepository fiscalYearRepository;
+    private final UserRepository userRepository;
 
     @Override
     @Transactional
@@ -67,7 +79,20 @@ public class InvoiceServiceImpl implements InvoiceService {
                     .orElseThrow(() -> new RecordNotFoundException("Billing run not found: " + command.getBillingRunId()));
             invoice.setBillingRun(run);
         }
+        if (command.getFeeStructureId() != null) {
+            FeeStructure structure = feeStructureRepository.findById(command.getFeeStructureId())
+                    .filter(s -> !s.isDeleted())
+                    .orElseThrow(() -> new RecordNotFoundException("Fee structure not found: " + command.getFeeStructureId()));
+            invoice.setFeeStructure(structure);
+            invoice.setFeeStructureVersion(structure.getStructureVersion());
+        }
+        FiscalYear fiscalYear = fiscalYearRepository.findById(command.getFiscalYearId())
+                .orElseThrow(() -> new RecordNotFoundException("Fiscal year not found: " + command.getFiscalYearId()));
         invoice.setFiscalYearId(command.getFiscalYearId());
+        invoice.setFiscalYear(fiscalYear);
+        if (command.getIssuedBy() != null) {
+            invoice.setIssuedByUser(userRepository.findById(command.getIssuedBy()).orElse(null));
+        }
         invoice.setInvoiceDate(command.getInvoiceDate() == null ? LocalDate.now() : command.getInvoiceDate());
         invoice.setDueDate(command.getDueDate() == null ? invoice.getInvoiceDate().plusDays(30) : command.getDueDate());
         invoice.setCurrency(command.getCurrency() == null ? account.getCurrency() : command.getCurrency());
@@ -78,6 +103,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         repository.save(invoice);
 
         BigDecimal subtotal = BigDecimal.ZERO;
+        BigDecimal discountTotal = BigDecimal.ZERO;
         int lineNumber = 1;
         for (CreateInvoiceLineCommand lineCommand : lineCommands) {
             if (lineCommand.getUnitAmount() == null) {
@@ -85,12 +111,30 @@ public class InvoiceServiceImpl implements InvoiceService {
             }
             BigDecimal quantity = lineCommand.getQuantity() == null ? BigDecimal.ONE : lineCommand.getQuantity();
             BigDecimal discount = lineCommand.getDiscountAmount() == null ? BigDecimal.ZERO : lineCommand.getDiscountAmount();
+            if (discount.signum() < 0) {
+                throw new InvalidRequestException("Invoice line discount cannot be negative");
+            }
             BigDecimal gross = quantity.multiply(lineCommand.getUnitAmount());
+            if (discount.compareTo(gross) > 0) {
+                throw new InvalidRequestException("Invoice line discount cannot exceed the line gross amount");
+            }
             BigDecimal lineAmount = gross.subtract(discount);
 
             InvoiceLine line = new InvoiceLine();
             line.setInvoice(invoice);
-            line.setFeeItemId(lineCommand.getFeeItemId());
+            FeeStructureItem structureItem = null;
+            if (lineCommand.getFeeStructureItemId() != null) {
+                structureItem = feeStructureItemRepository.findById(lineCommand.getFeeStructureItemId())
+                        .filter(i -> !i.isDeleted())
+                        .orElseThrow(() -> new RecordNotFoundException(
+                                "Fee structure item not found: " + lineCommand.getFeeStructureItemId()));
+                line.setFeeStructureItem(structureItem);
+            }
+            Long feeItemId = lineCommand.getFeeItemId();
+            if (feeItemId == null && structureItem != null && structureItem.getFeeItem() != null) {
+                feeItemId = structureItem.getFeeItem().getId();
+            }
+            line.setFeeItemId(feeItemId);
             line.setLineNumber(lineNumber++);
             line.setLineType(lineCommand.getLineType() == null ? "OTHER" : lineCommand.getLineType());
             line.setDescription(lineCommand.getDescription() == null ? "Charge" : lineCommand.getDescription());
@@ -102,11 +146,13 @@ public class InvoiceServiceImpl implements InvoiceService {
             line.setCostCenterId(lineCommand.getCostCenterId());
             line.setRefundable(lineCommand.isRefundable());
             lineRepository.save(line);
-            subtotal = subtotal.add(lineAmount);
+            subtotal = subtotal.add(gross);
+            discountTotal = discountTotal.add(discount);
         }
 
         invoice.setSubtotal(subtotal);
-        BigDecimal total = subtotal.add(invoice.getTaxTotal());
+        invoice.setDiscountTotal(discountTotal);
+        BigDecimal total = subtotal.subtract(discountTotal).add(invoice.getTaxTotal());
         invoice.setTotalAmount(total);
         invoice.setTotalPaid(BigDecimal.ZERO);
         invoice.setTotalCredited(BigDecimal.ZERO);
@@ -121,7 +167,7 @@ public class InvoiceServiceImpl implements InvoiceService {
             throw new InvalidRequestException("Only DRAFT invoices can be issued (status: " + invoice.getStatus() + ")");
         }
         if (invoice.getTotalAmount().signum() <= 0) {
-            throw new InvalidRequestException("Invoice " + invoice.getInvoiceNumber() + " has a zero total — nothing to post");
+            throw new InvalidRequestException("Invoice " + invoice.getInvoiceNumber() + " has a zero total â€” nothing to post");
         }
         List<InvoiceLine> lines = lineRepository.findByInvoiceIdOrderByLineNumberAsc(invoice.getId());
         // Balanced journal (DR AR, CR revenue) via PostingService; the V2 partial
@@ -169,3 +215,4 @@ public class InvoiceServiceImpl implements InvoiceService {
         return "INV-" + stamp + "-" + String.format("%05d", next);
     }
 }
+

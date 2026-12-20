@@ -1,8 +1,16 @@
 package com.edupack.receipting.Models;
 
+import com.edupack.billing.Model.StudentAccount;
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.financialcore.Model.JournalEntry;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.Data;
@@ -10,6 +18,8 @@ import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Maps the V10 {@code receipt} table (Flyway V10__receipting.sql).
@@ -63,4 +73,45 @@ public class Receipt extends BaseEntity {
 
     @Column(length = 500)
     private String remarks;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "student_account_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private StudentAccount studentAccount;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "journal_entry_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private JournalEntry journalEntry;
+
+    @JsonProperty("studentAccount")
+    public Map<String, Object> studentAccountSummary() {
+        if (studentAccount == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", studentAccount.getId());
+        map.put("accountNumber", studentAccount.getAccountNumber());
+        map.put("currency", studentAccount.getCurrency());
+        map.put("status", studentAccount.getStatus());
+        map.put("label", studentAccount.getAccountNumber());
+        Map<String, Object> student = studentAccount.studentSummary();
+        if (student != null) map.put("student", student);
+        Map<String, Object> campus = studentAccount.campusSummary();
+        if (campus != null) map.put("campus", campus);
+        return map;
+    }
+
+    @JsonProperty("journalEntry")
+    public Map<String, Object> journalEntrySummary() {
+        if (journalEntry == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", journalEntry.getId());
+        map.put("entryNumber", journalEntry.getEntryNumber());
+        map.put("status", journalEntry.getStatus());
+        map.put("entryDate", journalEntry.getEntryDate());
+        map.put("fiscalYear", journalEntry.fiscalYearSummary());
+        map.put("fiscalPeriod", journalEntry.fiscalPeriodSummary());
+        return map;
+    }
 }

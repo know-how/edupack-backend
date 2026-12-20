@@ -260,6 +260,9 @@ public class RfqServiceImpl implements RfqService {
     @Override
     public void deleteStage(Long id) {
         ProcurementRfqStage stage = requireStage(id);
+        if (rfqHeaderRepository.existsByStage_IdAndDeletedFalse(id)) {
+            throw new InvalidRequestException("RFQ stage cannot be deleted because it is assigned to RFQs");
+        }
         stage.setDeleted(true);
         rfqStageRepository.save(stage);
     }

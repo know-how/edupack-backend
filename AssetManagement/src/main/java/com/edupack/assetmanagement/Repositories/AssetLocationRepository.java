@@ -13,4 +13,6 @@ public interface AssetLocationRepository extends BaseDao<AssetLocation> {
     boolean existsByCodeIgnoreCase(String code);
 
     List<AssetLocation> findByDeletedFalseOrderByLocationNameAsc();
+
+    Optional<AssetLocation> findFirstByCampusIdAndDeletedFalse(Long campusId);
 }

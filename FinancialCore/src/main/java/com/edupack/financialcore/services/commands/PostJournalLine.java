@@ -15,6 +15,9 @@ public class PostJournalLine {
 
     private Long costCenterId;
 
+    /** Optional campus dimension (organisation-structure campus). */
+    private Long campusId;
+
     private BigDecimal debitAmount = BigDecimal.ZERO;
 
     private BigDecimal creditAmount = BigDecimal.ZERO;

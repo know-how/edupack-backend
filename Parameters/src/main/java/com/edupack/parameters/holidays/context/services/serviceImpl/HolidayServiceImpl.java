@@ -37,43 +37,36 @@ class HolidayServiceImpl extends DomainServiceImpl<Holiday, CreateHoliday,Create
 
     @Override
     public Holiday create(CreateHoliday createHoliday) {
-        try {
-            val exists = holidayDao.existsByDate(createHoliday.getDate());
-
-            if (exists) {
-                throw new InvalidRequestException("Holiday date already present in the system");
-            }
-
-            HolidayDefinition holidayDefinition = holidayDefinitionRepository.findById(createHoliday.getDefinition())
-                    .orElseThrow(()-> new InvalidRequestException("Holiday definition not found"));
-
-            Holiday holiday = Holiday.fromCommand(createHoliday);
-            holiday.setDefinition(holidayDefinition);
-            return holidayDao.save(holiday);
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
+        HolidayDefinition holidayDefinition = holidayDefinitionRepository.findById(createHoliday.getDefinition())
+                .orElseThrow(() -> new InvalidRequestException("Holiday definition not found"));
+        String definitionCountry = holidayDefinition.getCountry() == null ? "ZW" : holidayDefinition.getCountry().getCode();
+        String countryCode = createHoliday.getCountryCode() == null || createHoliday.getCountryCode().isBlank()
+                ? definitionCountry : createHoliday.getCountryCode().toUpperCase();
+        if (holidayDao.existsByDateAndCountryCode(createHoliday.getDate(), countryCode)) {
+            throw new InvalidRequestException("Holiday date already present for country " + countryCode);
         }
+        Holiday holiday = Holiday.fromCommand(createHoliday);
+        holiday.setDefinition(holidayDefinition);
+        holiday.setCountryCode(countryCode);
+        holiday.setSource(createHoliday.getSource() == null ? "MANUAL" : createHoliday.getSource());
+        return holidayDao.save(holiday);
     }
 
     @Override
     public Holiday update(CreateHoliday createHoliday) {
-        try {
-            val exists = holidayDao.existsByDate(createHoliday.getDate());
-//
-            if (exists) {
-                throw new InvalidRequestException("Holiday date already present in the system");
-            }
-
-            HolidayDefinition holidayDefinition = holidayDefinitionRepository.findById(createHoliday.getDefinition())
-                    .orElseThrow(()-> new InvalidRequestException("Holiday definition not found"));
-
-            Holiday holiday =findById(createHoliday.getId());
-            holiday.setDefinition(holidayDefinition);
-            holiday.update(createHoliday);
-            return holidayDao.save(holiday);
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
+        Holiday holiday = findById(createHoliday.getId());
+        HolidayDefinition holidayDefinition = holidayDefinitionRepository.findById(createHoliday.getDefinition())
+                .orElseThrow(() -> new InvalidRequestException("Holiday definition not found"));
+        String definitionCountry = holidayDefinition.getCountry() == null ? "ZW" : holidayDefinition.getCountry().getCode();
+        String countryCode = createHoliday.getCountryCode() == null || createHoliday.getCountryCode().isBlank()
+                ? definitionCountry : createHoliday.getCountryCode().toUpperCase();
+        if (holidayDao.existsByDateAndCountryCodeAndIdIsNot(createHoliday.getDate(), countryCode, holiday.getId())) {
+            throw new InvalidRequestException("Holiday date already present for country " + countryCode);
         }
+        holiday.setDefinition(holidayDefinition);
+        holiday.update(createHoliday);
+        holiday.setCountryCode(countryCode);
+        return holidayDao.save(holiday);
     }
 
     @Override

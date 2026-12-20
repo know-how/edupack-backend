@@ -1,6 +1,9 @@
 package com.edupack.procurement.Model;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -11,6 +14,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Entity
 @Table(name = "procurement_order_line")
@@ -39,4 +44,24 @@ public class ProcurementOrderLine extends BaseEntity {
 
     @Column(name = "status", length = 32)
     private String status = "ACTIVE";
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "requisition_line_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private ProcurementRequisitionLine requisitionLine;
+
+    @JsonProperty("requisitionLine")
+    public Map<String, Object> requisitionLineSummary() {
+        if (requisitionLine == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", requisitionLine.getId());
+        map.put("itemSpecification", requisitionLine.getItemSpecification());
+        map.put("quantity", requisitionLine.getQuantity());
+        map.put("unitCost", requisitionLine.getUnitCost());
+        map.put("totalCost", requisitionLine.getTotalCost());
+        map.put("status", requisitionLine.getStatus());
+        map.put("label", requisitionLine.getItemSpecification());
+        return map;
+    }
 }

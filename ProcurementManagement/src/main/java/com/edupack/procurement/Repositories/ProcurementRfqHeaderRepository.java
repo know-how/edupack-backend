@@ -21,4 +21,6 @@ public interface ProcurementRfqHeaderRepository extends BaseDao<ProcurementRfqHe
     boolean existsByRfqNumber(String rfqNumber);
 
     long countByRfqNumberStartingWith(String prefix);
+
+    boolean existsByStage_IdAndDeletedFalse(Long stageId);
 }

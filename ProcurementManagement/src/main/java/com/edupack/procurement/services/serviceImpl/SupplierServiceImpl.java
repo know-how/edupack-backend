@@ -4,6 +4,9 @@ import com.edupack.commons.exceptions.InvalidRequestException;
 import com.edupack.commons.exceptions.RecordNotFoundException;
 import com.edupack.procurement.Model.ProcurementSupplier;
 import com.edupack.procurement.Model.ProcurementSupplierDocument;
+import com.edupack.procurement.Repositories.ProcurementComparativeScheduleRepository;
+import com.edupack.procurement.Repositories.ProcurementOrderHeaderRepository;
+import com.edupack.procurement.Repositories.ProcurementRfqResponseRepository;
 import com.edupack.procurement.Repositories.ProcurementSupplierDocumentRepository;
 import com.edupack.procurement.Repositories.ProcurementSupplierRepository;
 import com.edupack.procurement.services.SupplierService;
@@ -28,6 +31,9 @@ public class SupplierServiceImpl implements SupplierService {
 
     private final ProcurementSupplierRepository supplierRepository;
     private final ProcurementSupplierDocumentRepository supplierDocumentRepository;
+    private final ProcurementOrderHeaderRepository orderHeaderRepository;
+    private final ProcurementRfqResponseRepository rfqResponseRepository;
+    private final ProcurementComparativeScheduleRepository comparativeScheduleRepository;
 
     @Override
     public ProcurementSupplier create(CreateSupplierCommand command) {
@@ -74,6 +80,15 @@ public class SupplierServiceImpl implements SupplierService {
     @Override
     public void delete(Long id) {
         ProcurementSupplier supplier = requireSupplier(id);
+        List<String> references = new java.util.ArrayList<>();
+        if (!orderHeaderRepository.findBySupplierIdOrderByIdDesc(id).isEmpty()) references.add("purchase orders");
+        if (!rfqResponseRepository.findBySupplierIdOrderByIdDesc(id).isEmpty()) references.add("RFQ responses");
+        if (!comparativeScheduleRepository.findBySupplierIdOrderByIdDesc(id).isEmpty()) references.add("comparative schedules");
+        if (supplierDocumentRepository.countBySupplierIdAndDeletedFalse(id) > 0) references.add("documents");
+        if (!references.isEmpty()) {
+            throw new InvalidRequestException("Supplier " + supplier.getName()
+                    + " cannot be deleted because it is referenced by " + String.join(", ", references));
+        }
         supplier.setDeleted(true);
         supplier.setActive(false);
         supplierRepository.save(supplier);

@@ -2,6 +2,7 @@ package com.edupack.Recruitment.api;
 
 import com.edupack.Recruitment.context.Models.RecruitmentApplicantApprovalStage;
 import com.edupack.Recruitment.context.services.RecruitmentApplicantApprovalStageService;
+import com.edupack.Recruitment.context.services.commands.StagePriorityCommand;
 import com.edupack.commons.jpa.commands.CreateStage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -12,7 +13,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
@@ -49,7 +49,8 @@ public class RecruitmentApplicantApprovalStageController {
 
     @PostMapping("/set-applicant-approval-stage-priority")
     @Operation(summary = "Set Job applicant approval stage")
-    public Object setApplicantStagePriority(@RequestBody List<Arrays> priority) {
+    public List<RecruitmentApplicantApprovalStage> setApplicantStagePriority(
+            @RequestBody List<StagePriorityCommand> priority) {
         return recruitmentApplicantApprovalStageService.setPriorities(priority);
     }
 

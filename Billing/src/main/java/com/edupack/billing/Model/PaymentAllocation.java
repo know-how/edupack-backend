@@ -1,6 +1,10 @@
 package com.edupack.billing.Model;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.financialcore.Model.JournalEntry;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -13,6 +17,8 @@ import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Maps the V3 {@code payment_allocation} table (Flyway V3__student_billing.sql).
@@ -67,4 +73,21 @@ public class PaymentAllocation extends BaseEntity {
 
     @Column(length = 500)
     private String notes;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "journal_entry_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private JournalEntry journalEntry;
+
+    @JsonProperty("journalEntry")
+    public Map<String, Object> journalEntrySummary() {
+        if (journalEntry == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", journalEntry.getId());
+        map.put("entryNumber", journalEntry.getEntryNumber());
+        map.put("status", journalEntry.getStatus());
+        map.put("entryDate", journalEntry.getEntryDate());
+        return map;
+    }
 }

@@ -1,5 +1,7 @@
 package com.edupack.parameters.paymentMethod.api;
 
+import com.edupack.parameters.bank.context.Bank;
+import com.edupack.parameters.bank.context.BankDao;
 import com.edupack.parameters.paymentMethod.Models.PaymentMethod;
 import com.edupack.parameters.paymentMethod.services.PaymentMethodService;
 import com.edupack.parameters.paymentMethod.services.commands.CreatePaymentMethod;
@@ -26,24 +28,37 @@ import java.util.Collection;
 @AllArgsConstructor
 public class PaymentMethodController {
     private final PaymentMethodService paymentMethodService;
+    private final BankDao bankDao;
+
+    private PaymentMethod enrich(PaymentMethod method) {
+        if (method != null && method.getBankId() != null) {
+            bankDao.findById(method.getBankId()).ifPresent(bank -> {
+                method.setBankName(bank.getName());
+                method.setBankCode(bank.getCode());
+            });
+        }
+        return method;
+    }
 
     @PostMapping("/create-payment-method")
     @Operation(summary = "Create Payment method")
     public PaymentMethod createPaymentMethod(@RequestBody CreatePaymentMethod createPaymentMethod) {
-        return paymentMethodService.create(createPaymentMethod);
+        return enrich(paymentMethodService.create(createPaymentMethod));
     }
 
     @PutMapping("/update-payment-method/{paymentMethodId}")
     @Operation(summary = "Update PaymentMethod")
     public PaymentMethod updatePayroll(@RequestBody CreatePaymentMethod updatePaymentMethod, @PathVariable Long paymentMethodId) {
         updatePaymentMethod.setId(paymentMethodId);
-        return paymentMethodService.update(updatePaymentMethod);
+        return enrich(paymentMethodService.update(updatePaymentMethod));
     }
 
     @GetMapping("/all-payment-method")
     @Operation(summary = "Get All Leave Type")
     public Collection<PaymentMethod> getAllLeaveTypes() {
-        return  paymentMethodService.findAllAndDeletedIsFalse();
+        Collection<PaymentMethod> methods = paymentMethodService.findAllAndDeletedIsFalse();
+        methods.forEach(this::enrich);
+        return methods;
     }
 
     @GetMapping("/all-payment-methods-pageable")
@@ -62,7 +77,9 @@ public class PaymentMethodController {
         }
 
         Pageable pageable = PageRequest.of(page, size, sorting);
-        return  paymentMethodService.findAllAndDeletedIsFalse(pageable, searchQuery);
+        Page<PaymentMethod> result = paymentMethodService.findAllAndDeletedIsFalse(pageable, searchQuery);
+        result.getContent().forEach(this::enrich);
+        return result;
     }
 
     @Operation(summary = "Activate/Deactivate Human Resource Leave Type")
@@ -76,7 +93,7 @@ public class PaymentMethodController {
     @GetMapping("/get-payment-method-by-id/{paymentMethodId}")
     @Operation(summary = "Get PaymentMethod by id")
     public PaymentMethod getLeaveType(@PathVariable Long paymentMethodId) {
-        return paymentMethodService.findById(paymentMethodId);
+        return enrich(paymentMethodService.findById(paymentMethodId));
     }
 
     @DeleteMapping("/delete-payment-method/{paymentMethodId}")

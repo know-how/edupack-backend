@@ -6,6 +6,8 @@ import com.edupack.admission.services.commands.CreateStudentCommand;
 import com.edupack.admission.services.commands.CreateStudentNextOfKeen;
 import com.edupack.admission.Models.AdmissionStudent;
 import com.edupack.admission.Models.AdmissionStudentNextOfKeen;
+import com.edupack.admission.Models.Enums.ApplictionProgress;
+import com.edupack.commons.exceptions.InvalidRequestException;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -39,10 +41,24 @@ public class AdmissionStudentController {
     }
 
     @GetMapping("/admission-student")
-    @Operation(summary = "Get Admission  students sort by lastname")
+    @Operation(summary = "Get Admission students sorted by lastname, optionally filtered by application status")
     public Page<AdmissionStudent> getAll(@PageableDefault(sort = "last_name") Pageable pageable,
-                                         @RequestParam(required = false) String search) {
-        return admissionStudentService.findAll(pageable, search);
+                                         @RequestParam(required = false) String search,
+                                         @RequestParam(required = false) String applicationStatus) {
+        if (applicationStatus != null && !applicationStatus.isBlank()) {
+            ApplictionProgress status = null;
+            for (ApplictionProgress candidate : ApplictionProgress.values()) {
+                if (candidate.name().equalsIgnoreCase(applicationStatus.trim())) {
+                    status = candidate;
+                    break;
+                }
+            }
+            if (status == null) {
+                throw new InvalidRequestException("Unknown application status: " + applicationStatus);
+            }
+            return admissionStudentService.findByApplicationStatus(status, pageable, search);
+        }
+        return admissionStudentService.findAllAndDeletedIsFalse(pageable, search);
     }
 
 //    @GetMapping("/admission-stage/all")

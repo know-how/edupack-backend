@@ -37,4 +37,14 @@ public class CreateVehicleExpenseCommand {
 
     @Size(max = 500)
     private String notes;
+
+    /** When true and the vehicle is asset-linked, the cost is capitalised to the asset. */
+    private Boolean capitalize;
+
+    private Long budgetId;
+
+    @Size(max = 20)
+    private String creditAccountNumber;
+
+    private Long fiscalYearId;
 }

@@ -1,6 +1,10 @@
 package com.edupack.financialcore.Model;
 
 import com.edupack.commons.jpa.Models.BaseEntity;
+import com.edupack.parameters.campus.Models.Campus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -11,6 +15,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Maps the V2 {@code journal_entry_line} table (Flyway V2__financial_foundation.sql).
@@ -50,6 +56,9 @@ public class JournalEntryLine extends BaseEntity {
     @Column(length = 500)
     private String narration;
 
+    @Column(name = "campus_id")
+    private Long campusId;
+
     @Column(length = 8)
     private String currency;
 
@@ -64,4 +73,21 @@ public class JournalEntryLine extends BaseEntity {
 
     @Column(name = "exchange_rate_version_id")
     private Long exchangeRateVersionId;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "campus_id", insertable = false, updatable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private Campus campus;
+
+    @JsonProperty("campus")
+    public Map<String, Object> campusSummary() {
+        if (campus == null) return null;
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("id", campus.getId());
+        map.put("name", campus.getName());
+        map.put("code", campus.getCode());
+        map.put("label", campus.getName() + (campus.getCode() == null ? "" : " (" + campus.getCode() + ")"));
+        return map;
+    }
 }

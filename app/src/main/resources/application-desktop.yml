@@ -1,0 +1,53 @@
+server:
+  port: ${SERVER_PORT:8181}
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  application:
+    name: EDUPACK
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: com.edupack.commons.jpa.CustomSnakeCasePhysicalNamingStrategy
+  flyway:
+    enabled: true
+  datasource:
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${database-host:127.0.0.1}:${database-port:55432}/edupack?reWriteBatchedInserts=true&sslmode=disable
+    hikari:
+      connection-timeout: 60000
+      validation-timeout: 5000
+      initialization-fail-timeout: 60000
+
+jwt:
+  secret: ${JWT_SECRET:edupack-desktop-local-secret-change-me}
+
+edupack:
+  security:
+    expose-reset-token: false
+
+upload:
+  directory: ${UPLOAD_DIR:documents}
+
+openai:
+  api:
+    url: ${OPENAI_API_URL:}
+    key: ${OPENAI_API_KEY:}
+
+notifications-service:
+  url: ${NOTIFICATIONS_URL:}
+
+emails:
+  from:
+    name: no-reply@edupack.com
+
+system:
+  name: Edupack
